@@ -1,0 +1,34 @@
+@model DocumentPortal.Services.Tenancy.ITenantContext
+@{
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+    var active = Model.ActiveMembership;
+}
+<li class="dropdown">
+    <button class="pt-btn pt-btn--ghost dropdown-toggle pt-switcher" type="button" id="navbarInstitution"
+            data-bs-toggle="dropdown" aria-expanded="false" title="@Localizer["Active institution"]">
+        <i class="bi bi-building" aria-hidden="true"></i>
+        <span class="pt-switcher__name">@(active?.DisplayName ?? Localizer["Choose institution"].Value)</span>
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarInstitution">
+        <li><h6 class="dropdown-header">@Localizer["Active institution"]</h6></li>
+        @foreach (var membership in Model.Memberships)
+        {
+            var isActive = membership.InstitutionId == active?.InstitutionId;
+            <li>
+                <form asp-controller="MyInstitutions" asp-action="Switch" method="post">
+                    <input type="hidden" name="institutionId" value="@membership.InstitutionId" />
+                    <input type="hidden" name="returnUrl" value="@returnUrl" />
+                    <button type="submit" class="dropdown-item @(isActive ? "active" : null)" aria-current="@(isActive ? "true" : null)">
+                        @membership.DisplayName
+                        @if (membership.IsDefault)
+                        {
+                            <span class="pt-badge pt-badge--soft ms-1">@Localizer["Default"]</span>
+                        }
+                    </button>
+                </form>
+            </li>
+        }
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item" asp-controller="MyInstitutions" asp-action="Index">@Localizer["My institutions"]</a></li>
+    </ul>
+</li>

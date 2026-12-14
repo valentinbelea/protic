@@ -1,17 +1,28 @@
 # Modulul „Orar” – Analiză și proiectare (Etapa 1)
 
-> Stare: **propunere pentru aprobare**. Documentul nu implică modificări de cod sau de bază de date.
+> Stare: **propunere aprobată; în implementare** (Etapa 1 implementare: instituții, solicitări, roluri, context instituțional).
 > Branch analizat: `master_task_02` (commit `f8d91f3`).
+
+### Decizii luate după analiză
+
+| Decizie | Efect în acest document |
+|---|---|
+| ProTIC **este** aplicația denumită inițial „Jurnal” (`DocumentPortal/DocumentPortal/DocumentPortal.csproj`); nu există alt sistem Jurnal de integrat | Q1 închisă. Modulul Orar se dezvoltă integrat în aplicația existentă |
+| Integrarea cu un Jurnal extern, `LessonSessions` și funcționalitățile de catalog electronic **se scot din planificarea actuală** (dezvoltare viitoare) | §2.3, §4.13 și §6 rămân doar ca referință pentru viitor; etapa 10 din §9 este amânată |
+| Instituțiile, profesorii, disciplinele, clasele și anii școlari formează un **nucleu educațional comun**, reutilizabil de alte module | Confirmă §2.1 |
+| Fluxul instituțiilor: solicitare de înregistrare de către orice utilizator autentificat → aprobare/respingere de către administratorul platformei (sau creare directă) → desemnarea administratorului instituției → configurare instituție → configurare Orar | §4.1 actualizat: `InstitutionRequests` |
+| Roluri globale păstrate (`Admin` = administrator platformă); roluri pe instituție distincte: `InstitutionAdmin`, `TimetableManager`, `Director`, `Secretariat`, `Teacher`, `Viewer`, **mai multe pe aceeași instituție** | §3 și §4.1 actualizate: `InstitutionRoles` + `UserInstitutionRoles` în locul coloanei `UserInstitutions.Role`. Q2 închisă |
+| Limba implicită: română (cu posibilitatea schimbării) | Q15 închisă |
 
 ---
 
 ## 0. Rezumat executiv
 
 1. **Proiectul actual nu conține încă domeniul școlar.** Soluția `DocumentPortal` (ProTIC) este un portal de documente și teste (meniuri → secțiuni → documente/quiz-uri) cu autentificare simplă. În cod **nu există** entitățile: instituție, an școlar, profesor, disciplină, clasă, elev sau Jurnal. Singurele elemente reutilizabile sunt `User`, mecanismul de autentificare/autorizare, `ApplicationDbContext`, localizarea (ro/en) și layout-ul/tema UI.
-2. Prin urmare, modulul Orar trebuie să introducă un **nucleu școlar comun** (instituții, ani școlari, profesori, discipline, clase), proiectat ca entități ale aplicației, nu ale Orarului, astfel încât Jurnalul (existent în altă parte sau viitor) să le folosească fără duplicare.
+2. Prin urmare, modulul Orar trebuie să introducă un **nucleu școlar comun** (instituții, ani școlari, profesori, discipline, clase), proiectat ca entități ale aplicației, nu ale Orarului, astfel încât alte module (inclusiv un viitor catalog) să le folosească fără duplicare. *Decizie ulterioară: ProTIC este chiar aplicația „Jurnal”; nu există alt sistem de integrat.*
 3. Este necesară o **izolare multi-instituție** (tenant = instituție), introdusă de la început prin `InstitutionId` și filtre globale EF Core.
 4. Pentru generarea automată se recomandă **Google OR-Tools CP-SAT** (pachetul NuGet `Google.OrTools`), încapsulat în spatele unei interfețe `ITimetableSolver` și rulat ca job în fundal. **Blocaj important:** profilul de publicare actual este `win-x86` (self-contained), iar OR-Tools livrează binare native doar pentru `win-x64`, `linux-x64/arm64` și `osx`. Publicarea trebuie mutată pe x64.
-5. Integrarea cu Jurnalul se face prin **materializarea orarului publicat în „ore datate”** (`LessonSessions`), care conțin o copie (snapshot) a datelor. Astfel, modificarea ulterioară a orarului nu afectează istoricul.
+5. ~~Integrarea cu Jurnalul se face prin materializarea orarului publicat în „ore datate” (`LessonSessions`).~~ *Amânat prin decizie: integrarea cu un Jurnal extern și `LessonSessions` sunt dezvoltări viitoare; propunerea rămâne în §6 ca referință.*
 
 ---
 
@@ -50,7 +61,7 @@
 | Discipline | Nu | Entitate nouă (nucleu comun) |
 | Clase | Nu | Entitate nouă (nucleu comun) |
 | Ani școlari | Nu | Entitate nouă (nucleu comun) |
-| Jurnal | **Nu** (nicio referință „jurnal/journal” în cod sau în branch-uri) | Vezi întrebarea Q1: trebuie stabilit unde se află Jurnalul |
+| Jurnal | ProTIC însuși (decizie) | Nu există alt sistem de integrat; catalogul electronic este o dezvoltare viitoare |
 | Autentificare/autorizare | Da (cookie + rol text) | Reutilizată, extinsă cu roluri pe instituție |
 
 ### 1.4 Observații tehnice relevante (fără refactorizare acum)
@@ -114,7 +125,9 @@ Denumirile urmează convenția existentă: clase C# în engleză, tabele la plur
 | `GenerationRun` | Execuție a motorului de generare (parametri, scor, jurnal, durată) |
 | `TimetableException` | Modificări punctuale pe dată: anulare, mutare, suplinire, oră suplimentară |
 
-### 2.3 Integrare Jurnal
+### 2.3 Integrare Jurnal (amânată – dezvoltare viitoare)
+
+> **Decizie:** scos din planificarea actuală. Secțiunea rămâne ca referință pentru un viitor modul de catalog.
 
 | Entitate | Descriere |
 |---|---|
@@ -131,8 +144,8 @@ Modificările sunt minime și compatibile retroactiv.
 | Entitate/Componentă | Modificare | Motiv |
 |---|---|---|
 | `User` | Fără coloane noi obligatorii. Relație nouă 1:N spre `UserInstitution`; relație opțională 1:0..1 spre `Teacher` (per instituție) | Multi-instituție; legarea profesorului de cont |
-| `User.Role` | Se păstrează pentru rolurile globale (`Admin` = administrator de platformă). Rolurile pe instituție (`OrarAdmin`, `Secretariat`, `Director`, `Profesor`, `Vizualizare`) se stochează în `UserInstitution.Role` | Autorizare per tenant fără a rupe codul existent |
-| Login (`AccountController`) | La autentificare se adaugă claim-uri `InstitutionId` (instituția activă) și rolurile din acea instituție; selector de instituție dacă utilizatorul are mai multe | Izolarea datelor |
+| `User.Role` | Se păstrează pentru rolurile globale (`Admin` = administrator de platformă). Rolurile pe instituție (`InstitutionAdmin`, `TimetableManager`, `Director`, `Secretariat`, `Teacher`, `Viewer`) se stochează în `UserInstitutionRoles` (M:N; *decizie: un utilizator poate avea mai multe roluri în aceeași instituție*) | Autorizare per tenant fără a rupe codul existent |
+| Login (`AccountController`) | La autentificare se adaugă claim-urile `NameIdentifier` și instituția activă (doar ca preferință). *Implementat:* rolurile pe instituție **nu** se pun în cookie; se citesc din baza de date la fiecare cerere, astfel încât revocarea unui rol sau a apartenenței are efect imediat. Utilizatorii cu mai multe instituții fără una implicită aleg instituția după login | Izolarea datelor |
 | `ApplicationDbContext` | `DbSet`-uri noi; configurări Fluent API în clase `IEntityTypeConfiguration<T>` separate (`Data/Configurations/Orar/…`); **filtre globale** `HasQueryFilter(e => e.InstitutionId == _tenant.InstitutionId)` | Izolare; evitarea unui `OnModelCreating` uriaș |
 | `Program.cs` | Înregistrare `ITenantContext`, servicii Orar, `BackgroundService` pentru generare, politici de autorizare (`AddAuthorization(o => o.AddPolicy("OrarEdit", …))`) | — |
 | Navigație (`_Layout` / `NavigationViewComponent`) | Intrare fixă „Orar”, vizibilă după rol (nu se folosește tabela `Menus`) | Meniul Orar este funcțional, nu de conținut |
@@ -156,6 +169,8 @@ Convenții:
 
 ### 4.1 Nucleu: instituții și utilizatori
 
+> *Actualizat după decizii (implementat în Etapa 1, migrația `AddInstitutions`).* Coloanele de audit `CreatedByUserId`, `UpdatedByUserId`, `ReviewedByUserId`, `AssignedByUserId` nu au FK, intenționat: ștergerea unui utilizator (funcționalitate existentă) nu trebuie blocată de istoric.
+
 **Institutions**
 
 | Coloană | Tip | Note |
@@ -163,18 +178,50 @@ Convenții:
 | Id | int PK | |
 | Name | nvarchar(200) NOT NULL | |
 | ShortName | nvarchar(50) NULL | |
-| Code | nvarchar(30) NOT NULL | Cod SIIIR sau cod intern; **UNIQUE** |
-| FiscalCode, Address, City, County | nvarchar NULL | |
-| IsActive | bit NOT NULL DEFAULT 1 | |
+| Code | nvarchar(30) NOT NULL | Cod SIIIR sau cod intern, normalizat la majuscule; **UNIQUE** |
+| FiscalCode | nvarchar(20) NULL | Opțional |
+| Address | nvarchar(250) NOT NULL | |
+| City, County | nvarchar(100) NOT NULL | |
+| Email | nvarchar(150) NULL | |
+| Phone | nvarchar(30) NULL | |
+| Website | nvarchar(200) NULL | |
+| IsActive | bit NOT NULL DEFAULT 1 | Activare/dezactivare; fără ștergere fizică dacă există date asociate (FK restrictive) |
+| CreatedAt, CreatedByUserId | datetime2(0), int NULL | Audit |
+| UpdatedAt, UpdatedByUserId | datetime2(0) NULL, int NULL | Audit |
+
+**InstitutionRequests** (solicitări de înregistrare)
+
+| Coloană | Tip | Note |
+|---|---|---|
+| Id | int PK | |
+| Name … Website | ca în `Institutions` | Datele instituției solicitate |
+| RequestedByUserId | int FK → Users (CASCADE) NOT NULL | |
+| RequestedAt, UpdatedAt | datetime2(0) | |
+| Status | tinyint NOT NULL | 0 = Pending, 1 = Approved, 2 = Rejected, 3 = Cancelled; **CHECK** |
+| ReviewedByUserId, ReviewedAt | int NULL, datetime2(0) NULL | |
+| ReviewNotes | nvarchar(1000) NULL | **CHECK**: obligatoriu (nevid) când Status = Rejected |
+| InstitutionId | int FK → Institutions NULL | **CHECK**: obligatoriu când Status = Approved; **UNIQUE filtrat** |
+| PreviousRequestId | int FK → InstitutionRequests NULL | Solicitarea respinsă din care a fost creată |
+| RowVersion | rowversion | Concurență optimistă la editarea de către solicitant |
+
+Aprobarea rulează într-o singură tranzacție: preluarea atomică a cererii (`UPDATE … WHERE Status = Pending`, care blochează rândul până la commit), verificarea codului, crearea instituției, apartenența solicitantului cu rolul `InstitutionAdmin`, închiderea cererii. Aprobările concurente produc o singură instituție. Un cod deja existent oprește aprobarea și **nu** acordă acces solicitantului.
+
+**InstitutionRoles** (catalog, populat prin seed): Id, Code (**UNIQUE**), Name, SortOrder. Valori: `InstitutionAdmin`, `TimetableManager`, `Director`, `Secretariat`, `Teacher`, `Viewer`.
 
 **UserInstitutions**
 
 | Coloană | Tip | Note |
 |---|---|---|
-| UserId | int FK → Users | PK (UserId, InstitutionId) |
-| InstitutionId | int FK → Institutions | |
-| Role | tinyint NOT NULL | OrarAdmin, Secretariat, Director, Profesor, Vizualizare (vezi Q2) |
-| IsDefault | bit | Instituția selectată implicit la login |
+| Id | int PK | |
+| UserId | int FK → Users (CASCADE) | **UNIQUE (UserId, InstitutionId)** |
+| InstitutionId | int FK → Institutions (RESTRICT) | |
+| IsActive | bit NOT NULL DEFAULT 1 | Dezactivarea apartenenței |
+| IsDefault | bit NOT NULL | Instituția selectată implicit la login; **UNIQUE filtrat (UserId) WHERE IsDefault = 1** |
+| CreatedAt/By, UpdatedAt/By | | Audit |
+
+**UserInstitutionRoles**: (UserInstitutionId FK CASCADE, InstitutionRoleId FK RESTRICT) PK, AssignedAt, AssignedByUserId.
+
+Regulă de business: ultimul administrator activ al unei instituții active nu poate fi eliminat, dezactivat sau lipsit de rol (verificare într-o tranzacție `SERIALIZABLE`; aceeași regulă blochează ștergerea utilizatorului din Administrare › Utilizatori).
 
 ### 4.2 An școlar și calendar
 
@@ -604,7 +651,9 @@ De ce se păstrează snapshot-ul (Teacher/Class/Subject) în `TimetableEntries`:
 
 **UNIQUE (TimetableEntryId, Date)**, filtrat pentru `TimetableEntryId` NOT NULL: o singură excepție per oră și dată.
 
-### 4.13 Integrare Jurnal: ore datate
+### 4.13 Integrare Jurnal: ore datate (amânată – dezvoltare viitoare)
+
+> **Decizie:** `LessonSessions` nu face parte din planificarea actuală. Modelul rămâne ca referință.
 
 **LessonSessions**
 
@@ -642,10 +691,17 @@ Indecși:
 
 ## 5. Diagrama ER (Mermaid)
 
+> *Actualizată:* rolurile pe instituție sunt M:N, s-au adăugat solicitările de înregistrare, iar `LessonSessions` (amânat) a fost scos din diagramă.
+
 ```mermaid
 erDiagram
     Users ||--o{ UserInstitutions : "membru"
     Institutions ||--o{ UserInstitutions : ""
+    UserInstitutions ||--o{ UserInstitutionRoles : ""
+    InstitutionRoles ||--o{ UserInstitutionRoles : ""
+    Users ||--o{ InstitutionRequests : "solicita"
+    Institutions |o--o| InstitutionRequests : "creata din"
+    InstitutionRequests |o--o{ InstitutionRequests : "retrimisa din"
     Institutions ||--o{ SchoolYears : ""
     Institutions ||--o{ Buildings : ""
     Institutions ||--o{ Rooms : ""
@@ -719,15 +775,13 @@ erDiagram
     Timetables ||--o{ TimetableExceptions : ""
     TimetableEntries |o--o{ TimetableExceptions : ""
 
-    TimetableEntries |o--o{ LessonSessions : "sursa (SET NULL)"
-    TimetableExceptions |o--o{ LessonSessions : ""
-    StudentClasses ||--o{ LessonSessions : ""
-    Teachers ||--o{ LessonSessions : "planificat / efectiv"
 ```
 
 ---
 
-## 6. Strategia de integrare cu Jurnalul
+## 6. Strategia de integrare cu Jurnalul (amânată – dezvoltare viitoare)
+
+> **Decizie:** ProTIC este aplicația „Jurnal”; nu există un Jurnal extern de integrat. Integrarea orelor planificate cu activitățile efective (catalog) este scoasă din planificarea actuală. Strategia de mai jos rămâne ca propunere pentru un modul viitor.
 
 ### 6.1 Principiu
 
@@ -882,7 +936,7 @@ UI „Generare” ──► GenerationService.Enqueue() ──► GenerationRuns
 | # | Etapă | Livrabile | Dependențe |
 |---|---|---|---|
 | 0 | Prerechizite | Decizii Q1–Q12; rotirea credențialelor din `appsettings.json` și hash-uirea parolelor (recomandat); publicare `win-x64` | — |
-| 1 | Multi-instituție și autorizare | `Institutions`, `UserInstitutions`, `ITenantContext`, filtre globale, claim-uri, politici, selector de instituție | 0 |
+| 1 | Multi-instituție și autorizare **(implementată)** | `Institutions`, `InstitutionRequests`, `InstitutionRoles`, `UserInstitutions`, `UserInstitutionRoles`, `ITenantContext`, filtre globale, politici, selector de instituție | 0 |
 | 2 | Nomenclatoare de bază | An școlar și calendar; clădiri, tipuri de săli, săli; cicluri, ani de studiu, profiluri, specializări; discipline și tipuri de activitate; profesori și discipline predate | 1 |
 | 3 | Schimburi și intervale; clase și grupe | Generarea intervalelor; generarea automată a claselor; grupe | 2 |
 | 4 | Planuri de învățământ și încadrare | Planuri, override-uri, încadrare cu validări și totaluri | 3 |
@@ -891,9 +945,9 @@ UI „Generare” ──► GenerationService.Enqueue() ──► GenerationRuns
 | 7 | Prototipul motorului CP-SAT | Proiect separat de test/consolă pe date reale; calibrare | 5 (paralel cu 6) |
 | 8 | Generare integrată | `GenerationRuns`, worker, generare integrală/parțială, diagnostic | 6, 7 |
 | 9 | Versiuni și publicare | Clonare, comparare, publicare, arhivare | 6 |
-| 10 | Integrare Jurnal | `LessonSessions`, materializare, `TimetableExceptions`, suplinire, reconciliere | 9, Q1 |
+| 10 | ~~Integrare Jurnal~~ (amânată prin decizie) | `TimetableExceptions` și suplinirile rămân în etapa 9; `LessonSessions` și materializarea sunt dezvoltare viitoare | 9 |
 | 11 | Preluare din anul anterior | Wizard de copiere | 2–5 |
-| 12 | Rapoarte și export | PDF/Excel, rapoarte de încărcare și realizare | 9, 10 |
+| 12 | Rapoarte și export | PDF/Excel, rapoarte de încărcare (rapoartele de realizare depind de modulul viitor de catalog) | 9 |
 
 Fiecare etapă vine cu migrația EF proprie, testele de serviciu (proiect de teste nou, xUnit) și resursele ro/en.
 
@@ -903,19 +957,19 @@ Fiecare etapă vine cu migrația EF proprie, testele de serviciu (proiect de tes
 
 | # | Întrebare | Recomandarea mea |
 |---|---|---|
-| **Q1** | **Unde este „Jurnalul”?** Nu există în acest repository (nici în branch-uri). Este alt sistem sau repository, o bază de date separată, sau urmează să fie construit în ProTIC? | Dacă se construiește în ProTIC: `LessonSession` = ora din Jurnal. Dacă este extern: `LessonSession` + API/export ca punct de integrare. Am nevoie de acces la modelul lui pentru a evita duplicarea profesorilor, claselor și disciplinelor |
-| **Q2** | Ce roluri pe instituție și ce drepturi (cine configurează, cine publică, ce vede profesorul, ce văd elevii/părinții)? | OrarAdmin (tot), Director (aprobă/publică), Secretariat (clase, profesori), Profesor (vede orarul, își propune disponibilitatea), Vizualizare |
+| **Q1** ✅ | *Închisă: ProTIC este Jurnalul; integrarea externă este amânată.* **Unde este „Jurnalul”?** Nu există în acest repository (nici în branch-uri). Este alt sistem sau repository, o bază de date separată, sau urmează să fie construit în ProTIC? | Dacă se construiește în ProTIC: `LessonSession` = ora din Jurnal. Dacă este extern: `LessonSession` + API/export ca punct de integrare. Am nevoie de acces la modelul lui pentru a evita duplicarea profesorilor, claselor și disciplinelor |
+| **Q2** ✅ | *Închisă: rolurile `InstitutionAdmin`, `TimetableManager`, `Director`, `Secretariat`, `Teacher`, `Viewer`, mai multe per instituție; drepturile pe module se stabilesc la fiecare etapă.* Ce roluri pe instituție și ce drepturi (cine configurează, cine publică, ce vede profesorul, ce văd elevii/părinții)? | OrarAdmin (tot), Director (aprobă/publică), Secretariat (clase, profesori), Profesor (vede orarul, își propune disponibilitatea), Vizualizare |
 | **Q3** | Își introduc profesorii singuri disponibilitatea și preferințele, cu aprobare? | Da, cu aprobare din partea OrarAdmin |
 | **Q4** | Un profesor care predă la mai multe instituții din platformă (cumul): verificăm conflictele **între instituții**? Ar însemna o identitate comună (`Person`/`User`) peste tenanți | Faza 1: indisponibilitățile externe se introduc manual ca `AvailabilityRules`. Ulterior: detectare automată prin `UserId` comun |
 | **Q5** | Ce înseamnă exact „nivel de învățământ X–Y”: ciclul (gimnaziu V–VIII) sau anul de studiu? Avem nevoie și de primar și preșcolar? | Modelul propus are ambele: `EducationCycle` (interval) + `GradeLevel` (an) |
 | **Q6** | Există **clase reunite** (o oră cu elevi din mai multe clase, de ex. religie sau limbi străine pe grupe mixte) și **predare în echipă** (2 profesori în aceeași oră)? | Dacă da, includem extensiile `TeachingAssignmentAudiences` / `CoTeachers` de la început, pentru că sunt greu de adăugat după motor |
 | **Q7** | Sala de sport sau terenul pot găzdui mai multe clase simultan? Care sunt „activitățile incompatibile” dintr-o sală? | `MaxConcurrentActivities` per sală; implicit 1 |
-| **Q8** | Materializarea orelor în Jurnal: fereastră glisantă (de ex. 4 săptămâni) sau anul întreg la publicare? | Fereastră glisantă |
+| **Q8** ⏸ | *Amânată odată cu integrarea Jurnal.* Materializarea orelor în Jurnal: fereastră glisantă (de ex. 4 săptămâni) sau anul întreg la publicare? | Fereastră glisantă |
 | **Q9** | Unde rulează aplicația în producție (IIS partajat? câte nuclee și ce limită de memorie)? Se poate trece pe x64 și accepta un proces sau serviciu separat pentru solver? | Trecere pe x64 obligatorie pentru OR-Tools; solver în proces cu limită de timp, cu opțiunea de serviciu separat |
 | **Q10** | Putem primi un set de date real (anonimizat) al unei școli: clase, încadrare, planuri, săli? | Necesar pentru prototip și calibrarea ponderilor |
 | **Q11** | Săptămâni A/B: sunt necesare din prima versiune sau ulterior? Ore de 0,5/săpt.? | Modelul le suportă; în UI și în motor le putem amâna pentru faza 2 |
 | **Q12** | Cine introduce planurile-cadru: manual per școală, sau dorim un catalog central (la nivel de platformă) al planurilor-cadru ministeriale, copiat în fiecare instituție? | Catalog central opțional, copiat în instituție (păstrează izolarea) |
 | **Q13** | Ora de dirigenție: oră obișnuită din încadrare, sau cu regulă specială (de ex. fixă, cu dirigintele)? | Oră obișnuită + regulă opțională de poziționare |
-| **Q14** | Interval de editare a Jurnalului: după cât timp o oră „Realizată” devine needitabilă? Cine poate confirma o suplinire? | Configurabil per instituție (de ex. 7 zile); confirmarea de către Director/Secretariat |
-| **Q15** | Limba implicită a aplicației este `en`. Modulul Orar va fi folosit preponderent în română: schimbăm cultura implicită în `ro`? | Da, `ro` implicit (schimbare de configurare, separată) |
+| **Q14** ⏸ | *Amânată odată cu integrarea Jurnal.* Interval de editare a Jurnalului: după cât timp o oră „Realizată” devine needitabilă? Cine poate confirma o suplinire? | Configurabil per instituție (de ex. 7 zile); confirmarea de către Director/Secretariat |
+| **Q15** ✅ | *Închisă: română implicit (implementat).* Limba implicită a aplicației este `en`. Modulul Orar va fi folosit preponderent în română: schimbăm cultura implicită în `ro`? | Da, `ro` implicit (schimbare de configurare, separată) |
 | **Q16** | Securitate: rotim credențialele SQL expuse în git și introducem hash-ul parolelor înainte de a stoca date personale ale profesorilor? | Da, ca etapă 0 separată |

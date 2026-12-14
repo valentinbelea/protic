@@ -1,0 +1,22 @@
+@model DocumentPortal.ViewModels.Institutions.InstitutionFormModel
+@{
+    ViewData["CodeReadOnly"] = Model.CodeReadOnly;
+    var isNew = Model.Id == null;
+    var action = isNew ? "Create" : "Edit";
+    var title = isNew ? Localizer["Add institution"] : Localizer["Edit institution"];
+}
+<form asp-controller="@Model.FormController" asp-action="@action" asp-route-id="@(Model.FormController == "Institutions" ? Model.Id : null)"
+      method="post" data-pt-ajax>
+    <div class="modal-header">
+        <h2 class="modal-title h5">@title</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <partial name="_InstitutionFields" for="Input" />
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        <button type="submit" class="btn btn-primary">@Localizer["Save"]</button>
+    </div>
+</form>

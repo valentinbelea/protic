@@ -1,0 +1,101 @@
+@model DocumentPortal.ViewModels.Institutions.InstitutionRequestsIndexModel
+@using DocumentPortal.Models.Institutions
+@{
+    ViewData["Title"] = Localizer["Institution requests"];
+    var tabs = new (InstitutionRequestStatus? Status, string Label)[]
+    {
+        (InstitutionRequestStatus.Pending, "Pending"),
+        (InstitutionRequestStatus.Approved, "Approved"),
+        (InstitutionRequestStatus.Rejected, "Rejected"),
+        (InstitutionRequestStatus.Cancelled, "Cancelled"),
+        (null, "All")
+    };
+}
+
+<div class="pt-pagehead">
+    <div>
+        <span class="pt-hand pt-title__eyebrow">@Localizer["Platform administration"]</span>
+        <h1>@Localizer["Institution requests"]</h1>
+    </div>
+    <div class="pt-pagehead__actions">
+        <a asp-controller="Institutions" asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-building" aria-hidden="true"></i> @Localizer["Institutions"]
+        </a>
+    </div>
+</div>
+
+<nav class="pt-tabs" aria-label="@Localizer["Filter by status"]">
+    @foreach (var tab in tabs)
+    {
+        var isCurrent = tab.Status == Model.Status;
+        var count = tab.Status == null ? Model.Counts.Values.Sum() : Model.Counts[tab.Status.Value];
+        <a class="pt-tabs__link @(isCurrent ? "is-active" : null)" aria-current="@(isCurrent ? "page" : null)"
+           asp-action="Index" asp-route-status="@tab.Status" asp-route-all="@(tab.Status == null ? "true" : null)">
+            @Localizer[tab.Label]
+            <span class="@(tab.Status == InstitutionRequestStatus.Pending && count > 0 ? "pt-count" : "pt-count pt-count--muted")">@count</span>
+        </a>
+    }
+</nav>
+
+<div class="card">
+    <div class="card-body p-0">
+        @if (Model.Items.Count == 0)
+        {
+            <p class="pt-card__empty p-4 m-0">@Localizer["There are no requests here."]</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>@Localizer["Institution"]</th>
+                            <th>@Localizer["Code"]</th>
+                            <th>@Localizer["Requested by"]</th>
+                            <th>@Localizer["Requested at"]</th>
+                            <th>@Localizer["Status"]</th>
+                            <th class="text-end">@Localizer["Actions"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Items)
+                        {
+                            <tr>
+                                <td>
+                                    <strong>@item.Name</strong>
+                                    <div class="small text-muted">@item.City, @item.County</div>
+                                </td>
+                                <td>
+                                    <code>@item.Code</code>
+                                    @if (item.CodeAlreadyRegistered)
+                                    {
+                                        <div><span class="badge bg-danger">@Localizer["Code already registered"]</span></div>
+                                    }
+                                </td>
+                                <td>@item.RequestedBy</td>
+                                <td>@item.RequestedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+                                <td>
+                                    <partial name="_RequestStatusBadge" model="item.Status" />
+                                    @if (item.Status == InstitutionRequestStatus.Rejected && !string.IsNullOrEmpty(item.ReviewNotes))
+                                    {
+                                        <div class="small text-muted pt-clamp" title="@item.ReviewNotes">@item.ReviewNotes</div>
+                                    }
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    @if (item.Status == InstitutionRequestStatus.Pending)
+                                    {
+                                        <button type="button" class="btn btn-sm btn-primary" data-pt-modal="@Url.Action("Review", new { id = item.Id })">@Localizer["Review"]</button>
+                                    }
+                                    else
+                                    {
+                                        <button type="button" class="btn btn-sm btn-outline-secondary" data-pt-modal="@Url.Action("Review", new { id = item.Id })">@Localizer["Details"]</button>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

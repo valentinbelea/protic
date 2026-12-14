@@ -1,0 +1,73 @@
+@model IReadOnlyList<DocumentPortal.Models.Institutions.InstitutionRequest>
+@using DocumentPortal.Models.Institutions
+@{
+    ViewData["Title"] = Localizer["My requests"];
+    var openNew = ViewData["OpenNew"] as bool? == true;
+}
+
+<div class="pt-pagehead">
+    <div>
+        <span class="pt-hand pt-title__eyebrow">@Localizer["Institutions"]</span>
+        <h1>@Localizer["My requests"]</h1>
+    </div>
+    <div class="pt-pagehead__actions">
+        <a asp-controller="MyInstitutions" asp-action="Index" class="btn btn-outline-secondary">@Localizer["My institutions"]</a>
+        <button type="button" class="btn btn-primary" data-pt-modal="@Url.Action("Create")" data-pt-autoopen="@(openNew ? "true" : null)">
+            <i class="bi bi-plus-lg" aria-hidden="true"></i> @Localizer["Request an institution"]
+        </button>
+    </div>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="pt-notice">@Localizer["You have not requested the registration of any institution yet."]</div>
+}
+else
+{
+    <div class="pt-sections">
+        @foreach (var request in Model)
+        {
+            <article class="pt-card pt-card--request">
+                <header class="pt-card__head">
+                    <h2 class="pt-card__title">@request.Name</h2>
+                    <partial name="_RequestStatusBadge" model="request.Status" />
+                </header>
+                <div class="pt-card__body">
+                    <p class="mb-2">
+                        <code>@request.Code</code> · @request.City, @request.County
+                        <br /><span class="small text-muted">@Localizer["Requested at"] @request.RequestedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</span>
+                    </p>
+                    @if (request.Status == InstitutionRequestStatus.Rejected)
+                    {
+                        <div class="alert alert-danger mb-3">
+                            <strong>@Localizer["Reason for rejection"]:</strong>
+                            <div class="pt-prewrap">@request.ReviewNotes</div>
+                        </div>
+                    }
+                    @if (request.Status == InstitutionRequestStatus.Approved)
+                    {
+                        <p class="text-success mb-3"><i class="bi bi-check-circle" aria-hidden="true"></i> @Localizer["The institution was created and you are its administrator."]</p>
+                    }
+                    <div class="d-flex flex-wrap gap-2">
+                        @if (request.Status == InstitutionRequestStatus.Pending)
+                        {
+                            <button type="button" class="btn btn-sm btn-primary" data-pt-modal="@Url.Action("Edit", new { id = request.Id })">@Localizer["Edit"]</button>
+                            <form asp-action="Cancel" method="post" class="d-inline">
+                                <input type="hidden" name="id" value="@request.Id" />
+                                <button type="submit" class="btn btn-sm btn-outline-secondary" data-pt-confirm="@Localizer["Cancel this request?"]">@Localizer["Cancel request"]</button>
+                            </form>
+                        }
+                        @if (request.Status == InstitutionRequestStatus.Rejected)
+                        {
+                            <button type="button" class="btn btn-sm btn-primary" data-pt-modal="@Url.Action("Create", new { fromRequestId = request.Id })">@Localizer["New request from this one"]</button>
+                        }
+                        @if (request.Status == InstitutionRequestStatus.Approved)
+                        {
+                            <a class="btn btn-sm btn-outline-secondary" asp-controller="MyInstitutions" asp-action="Index">@Localizer["My institutions"]</a>
+                        }
+                    </div>
+                </div>
+            </article>
+        }
+    </div>
+}

@@ -1,0 +1,13 @@
+@* Errors that do not belong to a field (service errors such as conflicts). *@
+@{
+    var errors = ViewData.ModelState.TryGetValue(string.Empty, out var entry) ? entry.Errors : null;
+}
+@if (errors != null && errors.Count > 0)
+{
+    <div class="alert alert-danger" role="alert">
+        @foreach (var error in errors)
+        {
+            <div>@error.ErrorMessage</div>
+        }
+    </div>
+}

@@ -11,3 +11,8 @@
 /DocumentPortal/DocumentPortal/obj/Release/net10.0/win-x86/compressed/jknktfxam2-{0}-68cqchcwqv-68cqchcwqv.gz
 /DocumentPortal/DocumentPortal/obj/Release/net10.0/win-x86/compressed/zp060kai2l-{0}-68cqchcwqv-68cqchcwqv.gz
 /DocumentPortal/DocumentPortal/Properties/PublishProfiles/FolderProfile.pubxml.user
+
+# Build output
+bin/
+obj/
+TestResults/

@@ -1,0 +1,113 @@
+@model DocumentPortal.ViewModels.Institutions.InstitutionsIndexModel
+@{
+    ViewData["Title"] = Localizer["Institutions"];
+}
+
+<div class="pt-pagehead">
+    <div>
+        <span class="pt-hand pt-title__eyebrow">@Localizer["Platform administration"]</span>
+        <h1>@Localizer["Institutions"]</h1>
+    </div>
+    <div class="pt-pagehead__actions">
+        <a asp-controller="InstitutionRequests" asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-inbox" aria-hidden="true"></i> @Localizer["Institution requests"]
+            @if (Model.PendingRequests > 0)
+            {
+                <span class="pt-count">@Model.PendingRequests</span>
+            }
+        </a>
+        <button type="button" class="btn btn-primary" data-pt-modal="@Url.Action("Create")">
+            <i class="bi bi-plus-lg" aria-hidden="true"></i> @Localizer["Add institution"]
+        </button>
+    </div>
+</div>
+
+<form method="get" class="pt-filters" role="search">
+    <label class="visually-hidden" for="search">@Localizer["Search"]</label>
+    <input type="search" id="search" name="search" value="@Model.Search" class="form-control" placeholder="@Localizer["Name, code or city"]" />
+    <label class="visually-hidden" for="isActive">@Localizer["Status"]</label>
+    <select id="isActive" name="isActive" class="form-select">
+        <option value="" selected="@(Model.IsActive == null)">@Localizer["All"]</option>
+        <option value="true" selected="@(Model.IsActive == true)">@Localizer["Active"]</option>
+        <option value="false" selected="@(Model.IsActive == false)">@Localizer["Inactive"]</option>
+    </select>
+    <button type="submit" class="btn btn-outline-secondary">@Localizer["Filter"]</button>
+</form>
+
+<div class="card">
+    <div class="card-body p-0">
+        @if (Model.Items.Count == 0)
+        {
+            <p class="pt-card__empty p-4 m-0">@Localizer["No institutions found."]</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>@Localizer["Institution"]</th>
+                            <th>@Localizer["Code"]</th>
+                            <th>@Localizer["Location"]</th>
+                            <th class="text-center">@Localizer["Members"]</th>
+                            <th>@Localizer["Status"]</th>
+                            <th class="text-end">@Localizer["Actions"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Items)
+                        {
+                            <tr>
+                                <td>
+                                    <strong>@item.Name</strong>
+                                    @if (!string.IsNullOrEmpty(item.ShortName))
+                                    {
+                                        <div class="small text-muted">@item.ShortName</div>
+                                    }
+                                </td>
+                                <td><code>@item.Code</code></td>
+                                <td>@item.City, @item.County</td>
+                                <td class="text-center">
+                                    @item.MemberCount
+                                    @if (item.AdminCount == 0)
+                                    {
+                                        <div><span class="badge bg-warning">@Localizer["No administrator"]</span></div>
+                                    }
+                                </td>
+                                <td>
+                                    @if (item.IsActive)
+                                    {
+                                        <span class="badge bg-success">@Localizer["Active"]</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">@Localizer["Inactive"]</span>
+                                    }
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    <button type="button" class="btn btn-sm btn-primary" data-pt-modal="@Url.Action("Edit", new { id = item.Id })">@Localizer["Edit"]</button>
+                                    <a class="btn btn-sm btn-outline-secondary" asp-controller="InstitutionMembers" asp-action="Index" asp-route-institutionId="@item.Id">@Localizer["Members"]</a>
+                                    <form asp-action="SetActive" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@item.Id" />
+                                        <input type="hidden" name="isActive" value="@(item.IsActive ? "false" : "true")" />
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary"
+                                                data-pt-confirm="@(item.IsActive ? Localizer["Deactivate this institution? Its members lose access to it."] : Localizer["Activate this institution?"])">
+                                            @(item.IsActive ? Localizer["Deactivate"] : Localizer["Activate"])
+                                        </button>
+                                    </form>
+                                    @if (item.MemberCount == 0)
+                                    {
+                                        <form asp-action="Delete" method="post" class="d-inline">
+                                            <input type="hidden" name="id" value="@item.Id" />
+                                            <button type="submit" class="btn btn-sm btn-danger" data-pt-confirm="@Localizer["Delete this institution permanently?"]">@Localizer["Delete"]</button>
+                                        </form>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

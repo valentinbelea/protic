@@ -10,6 +10,8 @@ using System.Threading.Tasks;
 using DocumentPortal.Data;
 using DocumentPortal.Models;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using DocumentPortal.Services.Institutions;
+using Microsoft.Extensions.Localization;
 
 namespace DocumentPortal.Controllers
 {
@@ -18,11 +20,16 @@ namespace DocumentPortal.Controllers
     {
         private readonly ApplicationDbContext _context;
         private readonly IWebHostEnvironment _env;
+        private readonly IInstitutionMembershipService _memberships;
+        private readonly IStringLocalizer<SharedResource> _localizer;
 
-        public AdminController(ApplicationDbContext context, IWebHostEnvironment env)
+        public AdminController(ApplicationDbContext context, IWebHostEnvironment env,
+            IInstitutionMembershipService memberships, IStringLocalizer<SharedResource> localizer)
         {
             _context = context;
             _env = env;
+            _memberships = memberships;
+            _localizer = localizer;
         }
 
         public IActionResult Index()
@@ -477,6 +484,12 @@ namespace DocumentPortal.Controllers
         public async Task<IActionResult> DeleteUser(int id)
         {
             var user = await _context.Users.FindAsync(id);
+            if (user != null && await _memberships.IsLastActiveAdminAsync(user.Id))
+            {
+                // Deleting the user would leave an active institution without an administrator.
+                TempData[AppControllerBase.ErrorKey] = _localizer["The user is the last active administrator of an institution and cannot be deleted."].Value;
+                return RedirectToAction(nameof(Users));
+            }
             if (user != null && user.Username != "admin")
             {
                 _context.Users.Remove(user);

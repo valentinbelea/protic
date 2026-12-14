@@ -1,0 +1,18 @@
+@model DocumentPortal.ViewModels.Institutions.MemberRolesModel
+<form asp-action="Roles" method="post" data-pt-ajax>
+    <input type="hidden" asp-for="InstitutionId" />
+    <input type="hidden" asp-for="MembershipId" />
+    <input type="hidden" asp-for="Username" />
+    <div class="modal-header">
+        <h2 class="modal-title h5">@Localizer["Roles of"] @Model.Username</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <partial name="_RoleCheckboxes" model="(Model.AvailableRoles, Model.Roles)" />
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        <button type="submit" class="btn btn-primary">@Localizer["Save"]</button>
+    </div>
+</form>

@@ -1,5 +1,7 @@
+@inject DocumentPortal.Services.Institutions.IInstitutionRequestService InstitutionRequests
 @{
     ViewData["Title"] = @Localizer["Admin Dashboard"];
+    var pendingRequests = await InstitutionRequests.CountPendingAsync();
 }
 
 <div class="row mb-3">
@@ -51,6 +53,30 @@
                 <h5 class="card-title">@Localizer["Quizzes"]</h5>
                 <p class="card-text text-muted">@Localizer["Manage section quizzes."]</p>
                 <a asp-action="Quizzes" class="btn btn-primary w-100">@Localizer["Manage"]</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center mb-3">
+            <div class="card-body shadow-sm">
+                <h5 class="card-title">@Localizer["Institutions"]</h5>
+                <p class="card-text text-muted">@Localizer["Register, activate and deactivate institutions."]</p>
+                <a asp-controller="Institutions" asp-action="Index" class="btn btn-primary w-100">@Localizer["Manage"]</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center mb-3">
+            <div class="card-body shadow-sm">
+                <h5 class="card-title">
+                    @Localizer["Institution requests"]
+                    @if (pendingRequests > 0)
+                    {
+                        <span class="pt-count" title="@Localizer["Pending"]">@pendingRequests</span>
+                    }
+                </h5>
+                <p class="card-text text-muted">@Localizer["Approve or reject institution registration requests."]</p>
+                <a asp-controller="InstitutionRequests" asp-action="Index" class="btn btn-primary w-100">@Localizer["Manage"]</a>
             </div>
         </div>
     </div>

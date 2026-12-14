@@ -1,0 +1,33 @@
+@model DocumentPortal.Services.Tenancy.ITenantContext
+@using DocumentPortal.Models.Institutions
+@{
+    ViewData["Title"] = Localizer["My institutions"];
+}
+
+<div class="pt-pagehead">
+    <div>
+        <span class="pt-hand pt-title__eyebrow">@Localizer["Institutions"]</span>
+        <h1>@Localizer["My institutions"]</h1>
+    </div>
+    <div class="pt-pagehead__actions">
+        <a asp-controller="MyInstitutionRequests" asp-action="Index" class="btn btn-outline-secondary">@Localizer["My requests"]</a>
+        <a asp-controller="MyInstitutionRequests" asp-action="Index" asp-route-new="true" class="btn btn-primary">
+            <i class="bi bi-plus-lg" aria-hidden="true"></i> @Localizer["Request an institution"]
+        </a>
+    </div>
+</div>
+
+@if (Model.Memberships.Count == 0)
+{
+    <div class="pt-notice">
+        @Localizer["You do not belong to any institution yet. You can keep using the portal and request the registration of your institution."]
+    </div>
+}
+else
+{
+    @if (Model.RequiresSelection)
+    {
+        <div class="alert alert-info">@Localizer["Choose the institution you want to work with."]</div>
+    }
+    <partial name="_MembershipCards" model="Model" />
+}
