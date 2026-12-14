@@ -1,0 +1,67 @@
+@model DocumentPortal.ViewModels.SchoolYears.CalendarDayModel
+@using DocumentPortal.ViewModels.SchoolYears
+@{
+    var day = Model.Day;
+}
+<div class="modal-header">
+    <h2 class="modal-title h5">@CalendarDisplay.LongDate(day.Date)</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+</div>
+<div class="modal-body">
+    <p class="mb-2">
+        <span class="sc-swatch sc-day--@CalendarDisplay.Css(day.Kind)" aria-hidden="true"></span>
+        <strong>@Localizer[CalendarDisplay.Key(day.Kind)]</strong>
+        @if (day.WeekType != null)
+        {
+            <span class="pt-badge pt-badge--soft ms-2">@Localizer["Week"] @day.WeekType</span>
+        }
+    </p>
+    <p class="small text-muted">
+        @if (day.HasRegularTimetable)
+        {
+            @(day.EffectiveDayOfWeek != day.Date.DayOfWeek
+                ? string.Format(Localizer["Timetable of {0}"].Value, CalendarDisplay.DayNameInText(day.EffectiveDayOfWeek!.Value))
+                : Localizer["Regular timetable"].Value)
+        }
+        else if (day.IsActivityDay)
+        {
+            @Localizer["School activity without regular timetable"]
+        }
+        else
+        {
+            @Localizer["No school activity"]
+        }
+    </p>
+
+    @if (day.Periods.Count > 0)
+    {
+        <h3 class="h6">@Localizer["Periods on this day"]</h3>
+        <ul class="list-group mb-2">
+            @foreach (var p in day.Periods)
+            {
+                <li class="list-group-item d-flex align-items-center justify-content-between gap-2">
+                    <span>
+                        <span class="sc-swatch sc-day--@CalendarDisplay.Css(p.Type)" aria-hidden="true"></span>
+                        <strong>@p.Name</strong>
+                        <span class="small text-muted d-block">@Localizer[CalendarDisplay.Key(p.Type)] · @CalendarDisplay.Range(p.StartDate, p.EndDate)</span>
+                    </span>
+                    @if (Model.CanEdit)
+                    {
+                        <span class="text-nowrap">
+                            <button type="button" class="btn btn-sm btn-primary" data-pt-modal="@Url.Action("EditPeriod", new { id = p.Id })">@Localizer["Edit"]</button>
+                        </span>
+                    }
+                </li>
+            }
+        </ul>
+    }
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Close"]</button>
+    @if (Model.CanEdit)
+    {
+        <button type="button" class="btn btn-primary" data-pt-modal="@Url.Action("CreatePeriod", new { year = Model.Year.Id, start = CalendarDisplay.Iso(day.Date), end = CalendarDisplay.Iso(day.Date) })">
+            <i class="bi bi-plus-lg" aria-hidden="true"></i> @Localizer["Add period"]
+        </button>
+    }
+</div>

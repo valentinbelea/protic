@@ -1,0 +1,62 @@
+@model DocumentPortal.ViewModels.SchoolYears.SchoolCalendarPageModel
+@using DocumentPortal.ViewModels.SchoolYears
+@{
+    ViewData["Title"] = Localizer["School calendar"];
+}
+
+<div class="pt-pagehead">
+    <div>
+        <span class="pt-hand pt-title__eyebrow">@Localizer["Timetable"] · @Localizer["Configuration"]</span>
+        <h1>@Localizer["School calendar"]@(Model.Year != null ? " " + Model.Year.Name : "")</h1>
+    </div>
+    <div class="pt-pagehead__actions">
+        <partial name="_SchoolYearSelector" model="Model.Selection" />
+        @if (Model.Year != null)
+        {
+            <partial name="_YearStatusBadge" model="Model.Year.Status" />
+        }
+        @if (Model.CanEdit)
+        {
+            <button type="button" class="btn btn-primary" data-pt-modal="@Url.Action("CreatePeriod", new { year = Model.Year!.Id })">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i> @Localizer["Add period"]
+            </button>
+        }
+    </div>
+</div>
+
+@if (Model.Year == null)
+{
+    <div class="pt-notice">
+        @Localizer["The institution has no school year yet."]
+        <a asp-controller="SchoolYears" asp-action="Index">@Localizer["School years"]</a>
+    </div>
+}
+else
+{
+    @if (Model.Year.Status == DocumentPortal.Models.SchoolYears.SchoolYearStatus.Closed)
+    {
+        <div class="pt-notice mb-3">@Localizer["This school year is closed. Its calendar is read only."]</div>
+    }
+    else if (Model.CanEdit)
+    {
+        <p class="sc-hint small text-muted">
+            <i class="bi bi-hand-index" aria-hidden="true"></i>
+            @Localizer["Click a day to add or edit a period. Drag over several days, also across months, to add a period for the whole interval."]
+        </p>
+    }
+
+    <div id="sc-calendar" class="sc-calendar"
+         data-body-url="@Url.Action("Body", new { year = Model.Year.Id })"
+         data-day-url="@Url.Action("Day", new { year = Model.Year.Id })"
+         data-create-url="@Url.Action("CreatePeriod", new { year = Model.Year.Id })"
+         data-can-edit="@(Model.CanEdit ? "true" : "false")">
+        <div id="sc-body">
+            <partial name="_CalendarBody" model="Model" />
+        </div>
+    </div>
+    <div class="visually-hidden" aria-live="polite" id="sc-live"></div>
+}
+
+@section Scripts {
+    <script src="~/js/school-calendar.js" asp-append-version="true"></script>
+}

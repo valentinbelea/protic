@@ -548,6 +548,174 @@ namespace DocumentPortal.Migrations
                     b.ToTable("QuizSubmissionAnswers");
                 });
 
+            modelBuilder.Entity("DocumentPortal.Models.SchoolYears.CalendarPeriod", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<byte?>("ActsAsDayOfWeek")
+                        .HasColumnType("tinyint");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("CreatedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly>("EndDate")
+                        .HasColumnType("date");
+
+                    b.Property<bool>("HasRegularClasses")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("InstitutionId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<int>("SchoolYearId")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly>("StartDate")
+                        .HasColumnType("date");
+
+                    b.Property<byte>("Type")
+                        .HasColumnType("tinyint");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("UpdatedByUserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SchoolYearId", "InstitutionId");
+
+                    b.HasIndex("SchoolYearId", "StartDate");
+
+                    b.ToTable("CalendarPeriods", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_CalendarPeriods_Dates", "[EndDate] >= [StartDate]");
+
+                            t.HasCheckConstraint("CK_CalendarPeriods_NoClasses", "[Type] NOT IN (2, 3, 10) OR [HasRegularClasses] = 0");
+
+                            t.HasCheckConstraint("CK_CalendarPeriods_Recovery", "([Type] = 8 AND [ActsAsDayOfWeek] BETWEEN 1 AND 7 AND [HasRegularClasses] = 1 AND [StartDate] = [EndDate]) OR ([Type] <> 8 AND [ActsAsDayOfWeek] IS NULL)");
+
+                            t.HasCheckConstraint("CK_CalendarPeriods_Type", "[Type] BETWEEN 1 AND 10");
+                        });
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.SchoolYears.SchoolYear", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("CopiedFromSchoolYearId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("CreatedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly>("EndDate")
+                        .HasColumnType("date");
+
+                    b.Property<int>("InstitutionId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsCurrent")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<DateOnly>("StartDate")
+                        .HasColumnType("date");
+
+                    b.Property<byte>("Status")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint")
+                        .HasDefaultValue((byte)0);
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("UpdatedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly?>("WeekAReferenceDate")
+                        .HasColumnType("date");
+
+                    b.Property<byte>("WeekMode")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint")
+                        .HasDefaultValue((byte)0);
+
+                    b.Property<byte>("WorkingDaysMask")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint")
+                        .HasDefaultValue((byte)31);
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CopiedFromSchoolYearId");
+
+                    b.HasIndex("InstitutionId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_SchoolYears_InstitutionId_Current")
+                        .HasFilter("[IsCurrent] = 1");
+
+                    b.HasIndex("InstitutionId", "Name")
+                        .IsUnique();
+
+                    b.HasIndex("InstitutionId", "StartDate");
+
+                    b.ToTable("SchoolYears", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_SchoolYears_ClosedNotCurrent", "NOT ([IsCurrent] = 1 AND [Status] = 2)");
+
+                            t.HasCheckConstraint("CK_SchoolYears_CopiedFrom", "[CopiedFromSchoolYearId] IS NULL OR [CopiedFromSchoolYearId] <> [Id]");
+
+                            t.HasCheckConstraint("CK_SchoolYears_Dates", "[EndDate] > [StartDate]");
+
+                            t.HasCheckConstraint("CK_SchoolYears_Status", "[Status] IN (0, 1, 2)");
+
+                            t.HasCheckConstraint("CK_SchoolYears_WeekMode", "[WeekMode] = 0 OR ([WeekMode] = 1 AND [WeekAReferenceDate] IS NOT NULL)");
+
+                            t.HasCheckConstraint("CK_SchoolYears_WorkingDays", "[WorkingDaysMask] BETWEEN 1 AND 127");
+                        });
+                });
+
             modelBuilder.Entity("DocumentPortal.Models.Section", b =>
                 {
                     b.Property<int>("Id")
@@ -760,6 +928,36 @@ namespace DocumentPortal.Migrations
                     b.Navigation("QuizSubmission");
                 });
 
+            modelBuilder.Entity("DocumentPortal.Models.SchoolYears.CalendarPeriod", b =>
+                {
+                    b.HasOne("DocumentPortal.Models.SchoolYears.SchoolYear", "SchoolYear")
+                        .WithMany("Periods")
+                        .HasForeignKey("SchoolYearId", "InstitutionId")
+                        .HasPrincipalKey("Id", "InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("SchoolYear");
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.SchoolYears.SchoolYear", b =>
+                {
+                    b.HasOne("DocumentPortal.Models.SchoolYears.SchoolYear", "CopiedFromSchoolYear")
+                        .WithMany()
+                        .HasForeignKey("CopiedFromSchoolYearId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("DocumentPortal.Models.Institutions.Institution", "Institution")
+                        .WithMany()
+                        .HasForeignKey("InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("CopiedFromSchoolYear");
+
+                    b.Navigation("Institution");
+                });
+
             modelBuilder.Entity("DocumentPortal.Models.Section", b =>
                 {
                     b.HasOne("DocumentPortal.Models.Menu", "Menu")
@@ -801,6 +999,11 @@ namespace DocumentPortal.Migrations
             modelBuilder.Entity("DocumentPortal.Models.QuizSubmission", b =>
                 {
                     b.Navigation("Answers");
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.SchoolYears.SchoolYear", b =>
+                {
+                    b.Navigation("Periods");
                 });
 
             modelBuilder.Entity("DocumentPortal.Models.Section", b =>

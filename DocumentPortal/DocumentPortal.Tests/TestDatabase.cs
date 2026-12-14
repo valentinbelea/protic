@@ -3,6 +3,7 @@ using DocumentPortal.Data;
 using DocumentPortal.Models;
 using DocumentPortal.Models.Institutions;
 using DocumentPortal.Services.Institutions;
+using DocumentPortal.Services.SchoolYears;
 using DocumentPortal.Services.Tenancy;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Http;
@@ -64,6 +65,10 @@ namespace DocumentPortal.Tests
             services.AddScoped<IInstitutionRequestService, InstitutionRequestService>();
             services.AddScoped<IInstitutionMembershipService, InstitutionMembershipService>();
             services.AddScoped<IInstitutionSessionService, InstitutionSessionService>();
+            services.AddScoped<ISchoolYearService, SchoolYearService>();
+            services.AddScoped<ICalendarPeriodService, CalendarPeriodService>();
+            services.AddScoped<ISchoolCalendarService, SchoolCalendarService>();
+            services.AddScoped<ISchoolYearSelection, SchoolYearSelection>();
             return services.BuildServiceProvider();
         }
 
@@ -91,6 +96,9 @@ namespace DocumentPortal.Tests
         public IInstitutionRequestService Requests => Services.GetRequiredService<IInstitutionRequestService>();
         public IInstitutionMembershipService Members => Services.GetRequiredService<IInstitutionMembershipService>();
         public IInstitutionSessionService Session => Services.GetRequiredService<IInstitutionSessionService>();
+        public ISchoolYearService Years => Services.GetRequiredService<ISchoolYearService>();
+        public ICalendarPeriodService Periods => Services.GetRequiredService<ICalendarPeriodService>();
+        public ISchoolCalendarService Calendar => Services.GetRequiredService<ISchoolCalendarService>();
 
         public static async Task<UserScope> CreateAsync(ServiceProvider provider, User user, int? activeInstitutionId = null)
         {

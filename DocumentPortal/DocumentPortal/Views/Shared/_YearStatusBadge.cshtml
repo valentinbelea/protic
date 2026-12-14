@@ -1,0 +1,10 @@
+@model DocumentPortal.Models.SchoolYears.SchoolYearStatus
+@{
+    var css = Model switch
+    {
+        DocumentPortal.Models.SchoolYears.SchoolYearStatus.Active => "bg-success",
+        DocumentPortal.Models.SchoolYears.SchoolYearStatus.Closed => "bg-secondary",
+        _ => "bg-warning text-dark"
+    };
+}
+<span class="badge @css">@Localizer[DocumentPortal.ViewModels.SchoolYears.CalendarDisplay.Key(Model)]</span>

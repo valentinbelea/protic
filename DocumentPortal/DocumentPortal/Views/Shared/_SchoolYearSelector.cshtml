@@ -1,0 +1,21 @@
+@model DocumentPortal.Services.SchoolYears.SchoolYearSelectionModel
+@* School year of the timetable area. A temporary choice of the user: it does not change the current year of the institution. *@
+@if (Model.Years.Count > 0)
+{
+    <form method="get" class="sc-yearpicker" data-sc-yearpicker>
+        <label for="sc-year" class="sc-yearpicker__label">@Localizer["School year"]</label>
+        <select id="sc-year" name="year" class="form-select form-select-sm">
+            @foreach (var year in Model.Years)
+            {
+                <option value="@year.Id" selected="@(Model.Selected?.Id == year.Id)">
+                    @year.Name@(year.IsCurrent ? $" ({Localizer["current"].Value})" : "")
+                </option>
+            }
+        </select>
+        <noscript><button type="submit" class="btn btn-sm btn-outline-secondary">@Localizer["Show"]</button></noscript>
+        @if (Model.Selected != null && !Model.Selected.IsCurrent && Model.Years.Any(y => y.IsCurrent))
+        {
+            <span class="pt-badge pt-badge--soft" title="@Localizer["The current year of the institution is not changed."]">@Localizer["Temporary selection"]</span>
+        }
+    </form>
+}

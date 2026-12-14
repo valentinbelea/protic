@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using DocumentPortal.Models;
 using DocumentPortal.Models.Institutions;
+using DocumentPortal.Models.SchoolYears;
 using DocumentPortal.Services.Tenancy;
 
 namespace DocumentPortal.Data
@@ -36,6 +37,10 @@ namespace DocumentPortal.Data
         public DbSet<InstitutionRole> InstitutionRoles { get; set; }
         public DbSet<UserInstitution> UserInstitutions { get; set; }
         public DbSet<UserInstitutionRole> UserInstitutionRoles { get; set; }
+
+        // --- Timetable: school years and school calendar ---
+        public DbSet<SchoolYear> SchoolYears { get; set; }
+        public DbSet<CalendarPeriod> CalendarPeriods { get; set; }
 
         /// <summary>Active institution of the request; used by the global query filters.</summary>
         public int? CurrentInstitutionId => _tenantState.InstitutionId;

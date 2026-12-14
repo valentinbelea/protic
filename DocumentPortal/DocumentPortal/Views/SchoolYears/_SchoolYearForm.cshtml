@@ -1,0 +1,73 @@
+@model DocumentPortal.ViewModels.SchoolYears.SchoolYearFormModel
+@using DocumentPortal.Models.SchoolYears
+@using DocumentPortal.ViewModels.SchoolYears
+@{
+    var isNew = Model.Id == null;
+    var title = isNew ? Localizer["Add school year"] : Localizer["Edit school year"];
+}
+<form asp-controller="SchoolYears" asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@Model.Id" method="post" data-pt-ajax data-sc-yearform>
+    <div class="modal-header">
+        <h2 class="modal-title h5">@title</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <input type="hidden" asp-for="RowVersion" />
+        <div class="row g-3">
+            <div class="col-sm-6">
+                <label asp-for="Input.StartDate" class="form-label pt-required"></label>
+                <input asp-for="Input.StartDate" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" required data-sc-start />
+                <span asp-validation-for="Input.StartDate" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-6">
+                <label asp-for="Input.EndDate" class="form-label pt-required"></label>
+                <input asp-for="Input.EndDate" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" required data-sc-end />
+                <span asp-validation-for="Input.EndDate" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-6">
+                <label asp-for="Input.Name" class="form-label pt-required"></label>
+                <input asp-for="Input.Name" class="form-control" required maxlength="20" data-sc-name aria-describedby="yearNameHelp" />
+                <div id="yearNameHelp" class="form-text">@Localizer["Proposed from the dates, for example 2026–2027."]</div>
+                <span asp-validation-for="Input.Name" class="text-danger small"></span>
+            </div>
+            <div class="col-12">
+                <fieldset>
+                    <legend class="form-label fs-6 pt-required">@Localizer["Working days"]</legend>
+                    <div class="sc-daytoggles" role="group">
+                        @foreach (var day in WorkingDays.Week)
+                        {
+                            var number = WorkingDays.IsoNumber(day);
+                            var id = "wd" + number;
+                            <input type="checkbox" class="btn-check" id="@id" name="Input.WorkingDays" value="@number" autocomplete="off" checked="@Model.Input.WorkingDays.Contains(number)" />
+                            <label class="btn btn-outline-primary" for="@id" title="@CalendarDisplay.DayName(day)">@CalendarDisplay.ShortDayName(day)</label>
+                        }
+                    </div>
+                    <span asp-validation-for="Input.WorkingDays" class="text-danger small"></span>
+                </fieldset>
+            </div>
+            <div class="col-12">
+                <fieldset>
+                    <legend class="form-label fs-6">@Localizer["Week type"]</legend>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" id="wmSingle" name="Input.WeekMode" value="@WeekMode.Single" checked="@(Model.Input.WeekMode == WeekMode.Single)" data-sc-weekmode />
+                        <label class="form-check-label" for="wmSingle">@Localizer["WeekMode.Single"]</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" id="wmAB" name="Input.WeekMode" value="@WeekMode.AlternatingAB" checked="@(Model.Input.WeekMode == WeekMode.AlternatingAB)" data-sc-weekmode />
+                        <label class="form-check-label" for="wmAB">@Localizer["WeekMode.AlternatingAB"]</label>
+                    </div>
+                </fieldset>
+            </div>
+            <div class="col-sm-6" data-sc-weekref>
+                <label asp-for="Input.WeekAReferenceDate" class="form-label"></label>
+                <input asp-for="Input.WeekAReferenceDate" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" aria-describedby="weekRefHelp" />
+                <div id="weekRefHelp" class="form-text">@Localizer["A Monday of a week A. Weeks alternate by the calendar, vacations included."]</div>
+                <span asp-validation-for="Input.WeekAReferenceDate" class="text-danger small"></span>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        <button type="submit" class="btn btn-primary">@Localizer["Save"]</button>
+    </div>
+</form>

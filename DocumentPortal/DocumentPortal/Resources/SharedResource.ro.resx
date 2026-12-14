@@ -708,4 +708,424 @@
   <data name="Manage section quizzes." xml:space="preserve">
     <value>Gestionați testele secțiunilor.</value>
   </data>
+  <data name="A closed school year cannot be changed." xml:space="preserve">
+    <value>Un an școlar închis nu poate fi modificat.</value>
+  </data>
+  <data name="A closed school year cannot be the current year." xml:space="preserve">
+    <value>Un an școlar închis nu poate fi anul curent.</value>
+  </data>
+  <data name="A learning module cannot overlap a vacation." xml:space="preserve">
+    <value>Un modul de învățare nu se poate suprapune peste o vacanță.</value>
+  </data>
+  <data name="A recovery day cannot fall on a public holiday, a class suspension or a special activity." xml:space="preserve">
+    <value>O zi de recuperare nu poate cădea într-o sărbătoare legală, într-o suspendare a cursurilor sau într-o activitate specială.</value>
+  </data>
+  <data name="A recovery day follows the timetable of a day that would no longer be a working day." xml:space="preserve">
+    <value>O zi de recuperare urmează orarul unei zile care nu ar mai fi zi lucrătoare.</value>
+  </data>
+  <data name="A recovery day must be a single day." xml:space="preserve">
+    <value>O zi de recuperare trebuie să fie o singură zi.</value>
+  </data>
+  <data name="A school year cannot be longer than one year." xml:space="preserve">
+    <value>Un an școlar nu poate depăși un an calendaristic.</value>
+  </data>
+  <data name="A school year with this name already exists." xml:space="preserve">
+    <value>Există deja un an școlar cu această denumire.</value>
+  </data>
+  <data name="A special activity with regular classes cannot overlap a vacation." xml:space="preserve">
+    <value>O activitate specială cu ore după orar nu se poate suprapune peste o vacanță.</value>
+  </data>
+  <data name="Alternating weeks need the date of a Monday in a week A." xml:space="preserve">
+    <value>Săptămânile alternative necesită data unei zile de luni dintr-o săptămână A.</value>
+  </data>
+  <data name="Choose the day of the week whose timetable is followed." xml:space="preserve">
+    <value>Alegeți ziua săptămânii al cărei orar se aplică.</value>
+  </data>
+  <data name="Choose the period type." xml:space="preserve">
+    <value>Alegeți tipul perioadei.</value>
+  </data>
+  <data name="Enter the name of the period." xml:space="preserve">
+    <value>Introduceți denumirea perioadei.</value>
+  </data>
+  <data name="Enter the start and end dates." xml:space="preserve">
+    <value>Introduceți data de început și data de sfârșit.</value>
+  </data>
+  <data name="Only active school years can be closed." xml:space="preserve">
+    <value>Doar anii școlari activi pot fi închiși.</value>
+  </data>
+  <data name="Only closed school years can be reopened." xml:space="preserve">
+    <value>Doar anii școlari închiși pot fi redeschiși.</value>
+  </data>
+  <data name="Only recovery days follow the timetable of another day." xml:space="preserve">
+    <value>Doar zilele de recuperare urmează orarul altei zile.</value>
+  </data>
+  <data name="Only school years being configured can be activated." xml:space="preserve">
+    <value>Doar anii școlari în configurare pot fi activați.</value>
+  </data>
+  <data name="Select at least one working day." xml:space="preserve">
+    <value>Selectați cel puțin o zi lucrătoare.</value>
+  </data>
+  <data name="Some calendar periods are outside the new interval. Change or delete them first." xml:space="preserve">
+    <value>Unele perioade din calendar sunt în afara noului interval. Modificați-le sau ștergeți-le mai întâi.</value>
+  </data>
+  <data name="Special activities cannot overlap each other." xml:space="preserve">
+    <value>Activitățile speciale nu se pot suprapune între ele.</value>
+  </data>
+  <data name="The current school year cannot be closed. Make another year current first." xml:space="preserve">
+    <value>Anul școlar curent nu poate fi închis. Setați mai întâi alt an ca an curent.</value>
+  </data>
+  <data name="The current school year cannot be deleted." xml:space="preserve">
+    <value>Anul școlar curent nu poate fi șters.</value>
+  </data>
+  <data name="The current school year was changed." xml:space="preserve">
+    <value>Anul școlar curent a fost schimbat.</value>
+  </data>
+  <data name="The end date must be after the start date." xml:space="preserve">
+    <value>Data de sfârșit trebuie să fie după data de început.</value>
+  </data>
+  <data name="The end date must not be before the start date." xml:space="preserve">
+    <value>Data de sfârșit nu poate fi înainte de data de început.</value>
+  </data>
+  <data name="The interval overlaps another school year of the institution." xml:space="preserve">
+    <value>Intervalul se suprapune peste alt an școlar al instituției.</value>
+  </data>
+  <data name="The period must be inside the school year." xml:space="preserve">
+    <value>Perioada trebuie să fie în intervalul anului școlar.</value>
+  </data>
+  <data name="The period overlaps another period of the same type." xml:space="preserve">
+    <value>Perioada se suprapune peste altă perioadă de același tip.</value>
+  </data>
+  <data name="The period was added." xml:space="preserve">
+    <value>Perioada a fost adăugată.</value>
+  </data>
+  <data name="The period was changed by someone else. Reload the page and try again." xml:space="preserve">
+    <value>Perioada a fost modificată de altcineva. Reîncărcați pagina și încercați din nou.</value>
+  </data>
+  <data name="The period was deleted." xml:space="preserve">
+    <value>Perioada a fost ștearsă.</value>
+  </data>
+  <data name="The period was saved." xml:space="preserve">
+    <value>Perioada a fost salvată.</value>
+  </data>
+  <data name="The recovered day of the week must be a working day of the school year." xml:space="preserve">
+    <value>Ziua recuperată trebuie să fie o zi lucrătoare a anului școlar.</value>
+  </data>
+  <data name="The reference date of week A must be a Monday." xml:space="preserve">
+    <value>Data de referință a săptămânii A trebuie să fie o zi de luni.</value>
+  </data>
+  <data name="The school year has associated data and cannot be deleted." xml:space="preserve">
+    <value>Anul școlar are date asociate și nu poate fi șters.</value>
+  </data>
+  <data name="The school year was activated." xml:space="preserve">
+    <value>Anul școlar a fost activat.</value>
+  </data>
+  <data name="The school year was added." xml:space="preserve">
+    <value>Anul școlar a fost adăugat.</value>
+  </data>
+  <data name="The school year was changed by someone else. Reload the page and try again." xml:space="preserve">
+    <value>Anul școlar a fost modificat de altcineva. Reîncărcați pagina și încercați din nou.</value>
+  </data>
+  <data name="The school year was closed." xml:space="preserve">
+    <value>Anul școlar a fost închis.</value>
+  </data>
+  <data name="The school year was deleted." xml:space="preserve">
+    <value>Anul școlar a fost șters.</value>
+  </data>
+  <data name="The school year was reopened." xml:space="preserve">
+    <value>Anul școlar a fost redeschis.</value>
+  </data>
+  <data name="The school year was saved." xml:space="preserve">
+    <value>Anul școlar a fost salvat.</value>
+  </data>
+  <data name="This type of period always has regular classes." xml:space="preserve">
+    <value>Acest tip de perioadă are întotdeauna ore după orar.</value>
+  </data>
+  <data name="This type of period cannot have regular classes." xml:space="preserve">
+    <value>Acest tip de perioadă nu poate avea ore după orar.</value>
+  </data>
+  <data name="A Monday of a week A. Weeks alternate by the calendar, vacations included." xml:space="preserve">
+    <value>O zi de luni dintr-o săptămână A. Săptămânile alternează calendaristic, inclusiv în vacanțe.</value>
+  </data>
+  <data name="Add period" xml:space="preserve">
+    <value>Adaugă perioadă</value>
+  </data>
+  <data name="Add school year" xml:space="preserve">
+    <value>Adaugă an școlar</value>
+  </data>
+  <data name="Calendar" xml:space="preserve">
+    <value>Calendar</value>
+  </data>
+  <data name="Calendar periods" xml:space="preserve">
+    <value>Perioadele calendarului</value>
+  </data>
+  <data name="Choose..." xml:space="preserve">
+    <value>Alegeți...</value>
+  </data>
+  <data name="Classes by day of the week" xml:space="preserve">
+    <value>Zile cu ore, pe zile ale săptămânii</value>
+  </data>
+  <data name="Click a day to add or edit a period. Drag over several days, also across months, to add a period for the whole interval." xml:space="preserve">
+    <value>Faceți clic pe o zi pentru a adăuga sau edita o perioadă. Trageți peste mai multe zile, inclusiv peste mai multe luni, pentru a adăuga o perioadă pe tot intervalul.</value>
+  </data>
+  <data name="Configuration" xml:space="preserve">
+    <value>Configurare</value>
+  </data>
+  <data name="Current year" xml:space="preserve">
+    <value>An curent</value>
+  </data>
+  <data name="Days" xml:space="preserve">
+    <value>Zile</value>
+  </data>
+  <data name="Delete this period?" xml:space="preserve">
+    <value>Ștergeți această perioadă?</value>
+  </data>
+  <data name="Edit period" xml:space="preserve">
+    <value>Editare perioadă</value>
+  </data>
+  <data name="Edit school year" xml:space="preserve">
+    <value>Editare an școlar</value>
+  </data>
+  <data name="End date" xml:space="preserve">
+    <value>Data de sfârșit</value>
+  </data>
+  <data name="Exams and simulations" xml:space="preserve">
+    <value>Examene și simulări</value>
+  </data>
+  <data name="Follows the timetable of" xml:space="preserve">
+    <value>Urmează orarul zilei de</value>
+  </data>
+  <data name="For example, a Saturday that recovers a Friday follows the Friday timetable." xml:space="preserve">
+    <value>De exemplu, o sâmbătă care recuperează o vineri urmează orarul de vineri.</value>
+  </data>
+  <data name="Interval" xml:space="preserve">
+    <value>Interval</value>
+  </data>
+  <data name="Legend" xml:space="preserve">
+    <value>Legendă</value>
+  </data>
+  <data name="Modules and recovery days always have classes; vacations, public holidays and suspensions never do." xml:space="preserve">
+    <value>Modulele și zilele de recuperare au întotdeauna ore; vacanțele, sărbătorile legale și suspendările nu au niciodată.</value>
+  </data>
+  <data name="More" xml:space="preserve">
+    <value>Mai multe</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>Nu</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Da</value>
+  </data>
+  <data name="No learning module is defined: every working day of the school year counts as a day with classes." xml:space="preserve">
+    <value>Nu este definit niciun modul de învățare: fiecare zi lucrătoare a anului școlar este considerată zi cu ore.</value>
+  </data>
+  <data name="No periods yet. Start with the learning modules and the vacations." xml:space="preserve">
+    <value>Nu există încă perioade. Începeți cu modulele de învățare și vacanțele.</value>
+  </data>
+  <data name="No school activity" xml:space="preserve">
+    <value>Fără activitate școlară</value>
+  </data>
+  <data name="No school years yet." xml:space="preserve">
+    <value>Nu există încă ani școlari.</value>
+  </data>
+  <data name="Notes" xml:space="preserve">
+    <value>Observații</value>
+  </data>
+  <data name="Outside the school year" xml:space="preserve">
+    <value>În afara anului școlar</value>
+  </data>
+  <data name="Period type" xml:space="preserve">
+    <value>Tipul perioadei</value>
+  </data>
+  <data name="Periods on this day" xml:space="preserve">
+    <value>Perioade în această zi</value>
+  </data>
+  <data name="Proposed from the dates, for example 2026–2027." xml:space="preserve">
+    <value>Propusă din date, de exemplu 2026–2027.</value>
+  </data>
+  <data name="Reference Monday of a week A" xml:space="preserve">
+    <value>Luni de referință a unei săptămâni A</value>
+  </data>
+  <data name="Regular timetable" xml:space="preserve">
+    <value>Orar regulat</value>
+  </data>
+  <data name="Regular timetable classes are held" xml:space="preserve">
+    <value>Se țin ore conform orarului</value>
+  </data>
+  <data name="School activity without regular timetable" xml:space="preserve">
+    <value>Activitate școlară fără orar regulat</value>
+  </data>
+  <data name="School calendar" xml:space="preserve">
+    <value>Calendar școlar</value>
+  </data>
+  <data name="School year" xml:space="preserve">
+    <value>An școlar</value>
+  </data>
+  <data name="School years" xml:space="preserve">
+    <value>Ani școlari</value>
+  </data>
+  <data name="Show" xml:space="preserve">
+    <value>Afișează</value>
+  </data>
+  <data name="Start date" xml:space="preserve">
+    <value>Data de început</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Sumar</value>
+  </data>
+  <data name="Temporary selection" xml:space="preserve">
+    <value>Selecție temporară</value>
+  </data>
+  <data name="The current year of the institution is not changed." xml:space="preserve">
+    <value>Anul curent al instituției nu se schimbă.</value>
+  </data>
+  <data name="The institution has no school year yet." xml:space="preserve">
+    <value>Instituția nu are încă niciun an școlar.</value>
+  </data>
+  <data name="This school year is closed. Its calendar is read only." xml:space="preserve">
+    <value>Acest an școlar este închis. Calendarul lui poate fi doar consultat.</value>
+  </data>
+  <data name="Timetable" xml:space="preserve">
+    <value>Orar</value>
+  </data>
+  <data name="Timetable of {0}" xml:space="preserve">
+    <value>Orarul de {0}</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>Astăzi</value>
+  </data>
+  <data name="Week" xml:space="preserve">
+    <value>Săptămâna</value>
+  </data>
+  <data name="Week A from" xml:space="preserve">
+    <value>Săptămâna A din</value>
+  </data>
+  <data name="Week type" xml:space="preserve">
+    <value>Tipul săptămânii</value>
+  </data>
+  <data name="Working days" xml:space="preserve">
+    <value>Zile lucrătoare</value>
+  </data>
+  <data name="current" xml:space="preserve">
+    <value>curent</value>
+  </data>
+  <data name="days with regular timetable" xml:space="preserve">
+    <value>zile cu orar regulat</value>
+  </data>
+  <data name="recovery days" xml:space="preserve">
+    <value>zile de recuperare</value>
+  </data>
+  <data name="special activity days" xml:space="preserve">
+    <value>zile cu activități speciale</value>
+  </data>
+  <data name="vacation days" xml:space="preserve">
+    <value>zile de vacanță</value>
+  </data>
+  <data name="weeks with classes" xml:space="preserve">
+    <value>săptămâni cu ore</value>
+  </data>
+  <data name="Activate this school year?" xml:space="preserve">
+    <value>Activați acest an școlar?</value>
+  </data>
+  <data name="Close this school year? It becomes read only." xml:space="preserve">
+    <value>Închideți acest an școlar? Va putea fi doar consultat.</value>
+  </data>
+  <data name="Delete this school year permanently?" xml:space="preserve">
+    <value>Ștergeți definitiv acest an școlar?</value>
+  </data>
+  <data name="Reopen this school year? It can be changed again." xml:space="preserve">
+    <value>Redeschideți acest an școlar? Va putea fi modificat din nou.</value>
+  </data>
+  <data name="Make this the current school year of the institution?" xml:space="preserve">
+    <value>Setați acest an ca an școlar curent al instituției?</value>
+  </data>
+  <data name="Reopen" xml:space="preserve">
+    <value>Redeschide</value>
+  </data>
+  <data name="Set as current year" xml:space="preserve">
+    <value>Setează ca an curent</value>
+  </data>
+  <data name="WeekMode.Single" xml:space="preserve">
+    <value>Săptămână unică</value>
+  </data>
+  <data name="WeekMode.AlternatingAB" xml:space="preserve">
+    <value>Săptămâni alternative A/B</value>
+  </data>
+  <data name="YearStatus.Draft" xml:space="preserve">
+    <value>În configurare</value>
+  </data>
+  <data name="YearStatus.Active" xml:space="preserve">
+    <value>Activ</value>
+  </data>
+  <data name="YearStatus.Closed" xml:space="preserve">
+    <value>Închis</value>
+  </data>
+  <data name="PeriodType.LearningModule" xml:space="preserve">
+    <value>Modul de învățare</value>
+  </data>
+  <data name="PeriodType.Vacation" xml:space="preserve">
+    <value>Vacanță</value>
+  </data>
+  <data name="PeriodType.PublicHoliday" xml:space="preserve">
+    <value>Sărbătoare legală</value>
+  </data>
+  <data name="PeriodType.SchoolDifferent" xml:space="preserve">
+    <value>Școala altfel</value>
+  </data>
+  <data name="PeriodType.GreenWeek" xml:space="preserve">
+    <value>Săptămâna verde</value>
+  </data>
+  <data name="PeriodType.Exams" xml:space="preserve">
+    <value>Examene</value>
+  </data>
+  <data name="PeriodType.Simulations" xml:space="preserve">
+    <value>Simulări</value>
+  </data>
+  <data name="PeriodType.RecoveryDay" xml:space="preserve">
+    <value>Zi de recuperare</value>
+  </data>
+  <data name="PeriodType.OtherActivities" xml:space="preserve">
+    <value>Alte activități</value>
+  </data>
+  <data name="PeriodType.ClassSuspension" xml:space="preserve">
+    <value>Suspendare cursuri</value>
+  </data>
+  <data name="DayKind.OutsideYear" xml:space="preserve">
+    <value>În afara anului școlar</value>
+  </data>
+  <data name="DayKind.Classes" xml:space="preserve">
+    <value>Ore conform orarului</value>
+  </data>
+  <data name="DayKind.NoClasses" xml:space="preserve">
+    <value>Zi lucrătoare fără ore (în afara modulelor)</value>
+  </data>
+  <data name="DayKind.Weekend" xml:space="preserve">
+    <value>Zi nelucrătoare</value>
+  </data>
+  <data name="DayKind.Vacation" xml:space="preserve">
+    <value>Vacanță</value>
+  </data>
+  <data name="DayKind.PublicHoliday" xml:space="preserve">
+    <value>Sărbătoare legală</value>
+  </data>
+  <data name="DayKind.ClassSuspension" xml:space="preserve">
+    <value>Suspendare cursuri</value>
+  </data>
+  <data name="DayKind.SchoolDifferent" xml:space="preserve">
+    <value>Școala altfel</value>
+  </data>
+  <data name="DayKind.GreenWeek" xml:space="preserve">
+    <value>Săptămâna verde</value>
+  </data>
+  <data name="DayKind.Exams" xml:space="preserve">
+    <value>Examene</value>
+  </data>
+  <data name="DayKind.Simulations" xml:space="preserve">
+    <value>Simulări</value>
+  </data>
+  <data name="DayKind.OtherActivities" xml:space="preserve">
+    <value>Alte activități</value>
+  </data>
+  <data name="DayKind.RecoveryDay" xml:space="preserve">
+    <value>Zi de recuperare</value>
+  </data>
 </root>

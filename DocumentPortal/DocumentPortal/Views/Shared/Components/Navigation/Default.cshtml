@@ -1,5 +1,11 @@
 @model IEnumerable<DocumentPortal.Models.Menu>
+@inject DocumentPortal.Services.Tenancy.ITenantContext TenantContext
 @{
+    var controller = routeValuesController();
+    // "Timetable" menu: members of the active institution (any role). Only implemented pages are listed.
+    bool showTimetable = TenantContext.InstitutionId != null && TenantContext.Roles.Count > 0;
+    bool inTimetable = controller is "SchoolYears" or "SchoolCalendar";
+    string? routeValuesController() => ViewContext.RouteData.Values["controller"]?.ToString();
     var routeValues = ViewContext.RouteData.Values;
     bool onMenuPage = string.Equals(routeValues["controller"]?.ToString(), "Home", StringComparison.OrdinalIgnoreCase)
                       && string.Equals(routeValues["action"]?.ToString(), "Menu", StringComparison.OrdinalIgnoreCase);
@@ -12,6 +18,19 @@
         bool isActive = currentId == menu.Id.ToString();
         <a class="pt-nav__link @(isActive ? "is-active" : null)" aria-current="@(isActive ? "page" : null)"
            asp-area="" asp-controller="Home" asp-action="Menu" asp-route-id="@menu.Id">@menu.Name</a>
+    }
+
+    @if (showTimetable)
+    {
+        <div class="dropdown pt-nav__menu">
+            <button class="pt-nav__link dropdown-toggle @(inTimetable ? "is-active" : null)" type="button" id="navTimetable"
+                    data-bs-toggle="dropdown" aria-expanded="false">@Localizer["Timetable"]</button>
+            <ul class="dropdown-menu" aria-labelledby="navTimetable">
+                <li><h6 class="dropdown-header">@Localizer["Configuration"]</h6></li>
+                <li><a class="dropdown-item @(controller == "SchoolYears" ? "active" : null)" asp-controller="SchoolYears" asp-action="Index"><i class="bi bi-calendar-range me-2" aria-hidden="true"></i>@Localizer["School years"]</a></li>
+                <li><a class="dropdown-item @(controller == "SchoolCalendar" ? "active" : null)" asp-controller="SchoolCalendar" asp-action="Index"><i class="bi bi-calendar3 me-2" aria-hidden="true"></i>@Localizer["School calendar"]</a></li>
+            </ul>
+        </div>
     }
 
     @if (User.Identity != null && User.IsInRole("Admin"))

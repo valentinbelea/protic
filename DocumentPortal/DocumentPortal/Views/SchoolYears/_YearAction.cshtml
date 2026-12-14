@@ -1,0 +1,5 @@
+@model DocumentPortal.ViewModels.SchoolYears.YearAction
+<form asp-controller="SchoolYears" asp-action="@Model.Action" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="dropdown-item @(Model.Danger ? "text-danger" : null)" data-pt-confirm="@Localizer[Model.Confirm]">@Localizer[Model.Label]</button>
+</form>

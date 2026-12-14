@@ -223,35 +223,53 @@ Aprobarea rulează într-o singură tranzacție: preluarea atomică a cererii (`
 
 Regulă de business: ultimul administrator activ al unei instituții active nu poate fi eliminat, dezactivat sau lipsit de rol (verificare într-o tranzacție `SERIALIZABLE`; aceeași regulă blochează ștergerea utilizatorului din Administrare › Utilizatori).
 
-### 4.2 An școlar și calendar
+### 4.2 An școlar și calendar *(implementat în etapa 2.1)*
 
-**SchoolYears**
+**SchoolYears** (`IInstitutionScoped`, filtru global pe instituția activă)
+
+| Coloană | Tip | Note |
+|---|---|---|
+| Id | int PK | **AK (Id, InstitutionId)** – ținta FK compus din `CalendarPeriods` |
+| InstitutionId | int FK → Institutions NOT NULL | Restrict; setat întotdeauna din instituția activă, niciodată din formular |
+| Name | nvarchar(20) NOT NULL | Propus automat din date („2026–2027”); **UNIQUE (InstitutionId, Name)** |
+| StartDate, EndDate | date NOT NULL | **CHECK (EndDate > StartDate)**; maximum 366 de zile; **fără suprapunere** între anii aceleiași instituții (validare în serviciu, sub blocare `UPDLOCK` pe rândul instituției) |
+| IsCurrent | bit NOT NULL | **UNIQUE filtrat (InstitutionId) WHERE IsCurrent = 1**; schimbarea anului curent: tranzacție (dezactivare + activare) |
+| WorkingDaysMask | tinyint NOT NULL DEFAULT 31 | Bitmask Lu (bit 0) … Du (bit 6); **CHECK 1–127** (cel puțin o zi) |
+| WeekMode | tinyint NOT NULL DEFAULT 0 | 0 = săptămână unică, 1 = A/B; **CHECK: WeekMode = 1 ⇒ WeekAReferenceDate NOT NULL** |
+| WeekAReferenceDate | date NULL | Luni dintr-o săptămână „A” (validare în serviciu); alternanța este calendaristică, continuă și în vacanțe |
+| Status | tinyint NOT NULL DEFAULT 0 | 0 Configurare / 1 Activ / 2 Închis; **CHECK NOT (IsCurrent = 1 AND Status = 2)**; anul închis este read-only |
+| CopiedFromSchoolYearId | int FK → SchoolYears NULL | Restrict; aceeași instituție (validare în serviciu); operația de copiere nu este încă implementată |
+| CreatedAt/By, UpdatedAt/By, RowVersion | | Audit + concurență optimistă |
+
+Tranziții: Configurare → Activ (activare) → Închis (închidere; nu pentru anul curent) → Activ (redeschidere). Ștergerea fizică doar pentru anii fără perioade, necurenți și nereferiți prin `CopiedFromSchoolYearId`.
+
+**CalendarPeriods** (`IInstitutionScoped`)
 
 | Coloană | Tip | Note |
 |---|---|---|
 | Id | int PK | |
-| InstitutionId | int FK NOT NULL | |
-| Name | nvarchar(20) NOT NULL | „2026-2027”; **UNIQUE (InstitutionId, Name)** |
-| StartDate, EndDate | date NOT NULL | **CHECK (EndDate > StartDate)** |
-| IsCurrent | bit NOT NULL | **UNIQUE filtrat (InstitutionId) WHERE IsCurrent = 1** |
-| WorkingDaysMask | tinyint NOT NULL DEFAULT 31 | Bitmask Lu–Du (31 = Lu–Vi) |
-| WeekMode | tinyint NOT NULL DEFAULT 0 | 0 = săptămână unică, 1 = săptămâni alternative A/B |
-| WeekAReferenceDate | date NULL | Luni dintr-o săptămână „A”, pentru calculul A/B |
-| Status | tinyint | Configurare / Activ / Închis |
-| CopiedFromSchoolYearId | int FK → SchoolYears NULL | Trasabilitatea preluării configurației |
-
-**CalendarPeriods**
-
-| Coloană | Tip | Note |
-|---|---|---|
-| Id | int PK | |
-| SchoolYearId | int FK NOT NULL | |
-| Type | tinyint NOT NULL | Vacanță, Sărbătoare legală, Modul/Semestru, Perioadă specială („Școala altfel”, „Săptămâna verde”, simulări), Zi recuperată |
+| InstitutionId, SchoolYearId | int NOT NULL | **FK compus (SchoolYearId, InstitutionId) → SchoolYears (Id, InstitutionId)**, Restrict: o perioadă nu poate aparține unui an din altă instituție |
+| Type | tinyint NOT NULL | 1 Modul de învățare, 2 Vacanță, 3 Sărbătoare legală, 4 Școala altfel, 5 Săptămâna verde, 6 Examene, 7 Simulări, 8 Zi de recuperare, 9 Alte activități, 10 Suspendare cursuri |
 | Name | nvarchar(150) NOT NULL | |
-| StartDate, EndDate | date NOT NULL | **CHECK (EndDate >= StartDate)**; în intervalul anului școlar (validare aplicație) |
-| IsTeachingDay | bit NOT NULL | 0 pentru vacanțe și sărbători; 1 pentru module și zile recuperate |
-| ActsAsDayOfWeek | tinyint NULL | Pentru zile recuperate: de ex. sâmbăta se ține după orarul de vineri |
-| AppliesToCycleId / AppliesToGradeLevelId | int FK NULL | Perioade valabile doar pentru anumite niveluri (de ex. vacanța specifică clasei a XII-a, examene) |
+| StartDate, EndDate | date NOT NULL | **CHECK (EndDate >= StartDate)**; perioade de o zi permise; în intervalul anului (serviciu) |
+| HasRegularClasses | bit NOT NULL | Fix după tip pentru module/recuperări (1) și vacanțe/sărbători/suspendări (0, **CHECK**); configurabil pentru activitățile speciale (4–7, 9) |
+| ActsAsDayOfWeek | tinyint NULL | Doar pentru recuperări: ziua (1 = Lu … 7 = Du) al cărei orar se aplică; **CHECK: Type = 8 ⇔ ActsAsDayOfWeek 1–7, o singură zi, cu ore**; ziua recuperată trebuie să fie zi lucrătoare |
+| Notes | nvarchar(1000) NULL | |
+| CreatedAt/By, UpdatedAt/By, RowVersion | | |
+
+Perioadele se aplică întregii instituții; restrângerea pe cicluri/ani de studiu (`AppliesToCycleId` / `AppliesToGradeLevelId`) se adaugă odată cu nomenclatoarele respective. Modificările perioadelor unui an sunt serializate prin `UPDLOCK, HOLDLOCK` pe rândul anului.
+
+**Calcul (`ISchoolCalendarService` / `SchoolCalendar`)** – zilele nu se persistă, se calculează. Pentru orice dată: zi de activitate, orar regulat, tip de activitate, ziua efectivă a orarului, săptămâna A/B, perioadele aplicabile. Prioritate (prima regulă aplicabilă): în afara anului → recuperare (orarul zilei `ActsAsDayOfWeek`) → sărbătoare legală → suspendare → activitate specială într-o zi lucrătoare (activitate școlară; orar regulat doar dacă perioada o cere) → vacanță → zi nelucrătoare → modul (ore). Dacă există module, o zi lucrătoare din afara modulelor nu are ore (intervalul administrativ ≠ intervalele efective de cursuri); fără module, fiecare zi lucrătoare a anului are ore.
+
+Suprapuneri permise: sărbători, suspendări, activități speciale și recuperări în module; sărbători și suspendări în vacanțe sau activități speciale; activități speciale fără ore și recuperări în vacanțe. Respinse: două perioade de același tip; modul ↔ vacanță; două activități speciale diferite; recuperare peste sărbătoare/suspendare/activitate specială; activitate specială cu ore într-o vacanță.
+
+Sumarul (zile cu orar regulat, săptămâni cu ore, zile de vacanță, zile cu activități speciale, zile de recuperare, distribuția pe zile ale săptămânii cu recuperările la ziua efectivă) se calculează pe tipul unic rezultat al fiecărei zile, deci fără dublă numărare.
+
+**Drepturi** (instituția activă, rolurile se cumulează): InstitutionAdmin – tot; TimetableManager – ani (inclusiv anul curent și activarea) și calendar, fără închidere/redeschidere; Director – vizualizare, activare, închidere, redeschidere; Secretariat, Teacher, Viewer – vizualizare.
+
+**Selecția anului** în zona Orar: preferință per browser (cookie „instituție:an”), validată la fiecare cerere; implicit anul curent; nu modifică anul curent al instituției; la schimbarea instituției se revine la anul curent al noii instituții.
+
+> **Idee de viitor (neimplementată):** un catalog național, la nivel de platformă, al structurii anului școlar (module, vacanțe, sărbători legale, vacanța mobilă pe județe, Școala altfel, Săptămâna verde, simulări, perioade diferite pentru clasele terminale, zile de recuperare), din care instituțiile importă și apoi personalizează calendarul propriu. Aceeași filozofie se poate aplica ulterior disciplinelor și planurilor-cadru.
 
 ### 4.3 Clădiri, tipuri de săli, săli
 
@@ -937,7 +955,8 @@ UI „Generare” ──► GenerationService.Enqueue() ──► GenerationRuns
 |---|---|---|---|
 | 0 | Prerechizite | Decizii Q1–Q12; rotirea credențialelor din `appsettings.json` și hash-uirea parolelor (recomandat); publicare `win-x64` | — |
 | 1 | Multi-instituție și autorizare **(implementată)** | `Institutions`, `InstitutionRequests`, `InstitutionRoles`, `UserInstitutions`, `UserInstitutionRoles`, `ITenantContext`, filtre globale, politici, selector de instituție | 0 |
-| 2 | Nomenclatoare de bază | An școlar și calendar; clădiri, tipuri de săli, săli; cicluri, ani de studiu, profiluri, specializări; discipline și tipuri de activitate; profesori și discipline predate | 1 |
+| 2.1 | An școlar și calendar școlar **(implementată)** | `SchoolYears`, `CalendarPeriods`, `ISchoolCalendarService`, meniul Orar › Configurare (Ani școlari, Calendar școlar), selectorul de an, calendarul anual interactiv cu sumar | 1 |
+| 2.2 | Celelalte nomenclatoare de bază | Clădiri, tipuri de săli, săli; cicluri, ani de studiu, profiluri, specializări; discipline și tipuri de activitate; profesori și discipline predate | 1 |
 | 3 | Schimburi și intervale; clase și grupe | Generarea intervalelor; generarea automată a claselor; grupe | 2 |
 | 4 | Planuri de învățământ și încadrare | Planuri, override-uri, încadrare cu validări și totaluri | 3 |
 | 5 | Disponibilități și reguli | `AvailabilityRules`, `TeacherYearSettings`, `ConstraintDefinitions` (seed) și `ScheduleRules` | 4 |
@@ -946,7 +965,7 @@ UI „Generare” ──► GenerationService.Enqueue() ──► GenerationRuns
 | 8 | Generare integrată | `GenerationRuns`, worker, generare integrală/parțială, diagnostic | 6, 7 |
 | 9 | Versiuni și publicare | Clonare, comparare, publicare, arhivare | 6 |
 | 10 | ~~Integrare Jurnal~~ (amânată prin decizie) | `TimetableExceptions` și suplinirile rămân în etapa 9; `LessonSessions` și materializarea sunt dezvoltare viitoare | 9 |
-| 11 | Preluare din anul anterior | Wizard de copiere | 2–5 |
+| 11 | Preluare din anul anterior | Wizard de copiere (folosește `CopiedFromSchoolYearId`); opțional import din catalogul național al structurii anului școlar | 2–5 |
 | 12 | Rapoarte și export | PDF/Excel, rapoarte de încărcare (rapoartele de realizare depind de modulul viitor de catalog) | 9 |
 
 Fiecare etapă vine cu migrația EF proprie, testele de serviciu (proiect de teste nou, xUnit) și resursele ro/en.

@@ -1,0 +1,202 @@
+@model DocumentPortal.ViewModels.SchoolYears.SchoolCalendarPageModel
+@using DocumentPortal.Models.SchoolYears
+@using DocumentPortal.Services.SchoolYears
+@using DocumentPortal.ViewModels.SchoolYears
+@{
+    var year = Model.Year!;
+    var calendar = Model.Calendar!;
+    var summary = calendar.GetSummary();
+    var alternating = year.WeekMode == WeekMode.AlternatingAB;
+}
+
+@* ---- Summary (recomputed after every change; one kind per day, no double counting) ---- *@
+<section class="sc-summary" aria-label="@Localizer["Summary"]">
+    <div class="sc-stat sc-stat--classes">
+        <span class="sc-stat__value">@summary.RegularTimetableDays</span>
+        <span class="sc-stat__label">@Localizer["days with regular timetable"]</span>
+    </div>
+    <div class="sc-stat">
+        <span class="sc-stat__value">@summary.TeachingWeeks</span>
+        <span class="sc-stat__label">@Localizer["weeks with classes"]</span>
+    </div>
+    <div class="sc-stat sc-stat--vacation">
+        <span class="sc-stat__value">@summary.VacationDays</span>
+        <span class="sc-stat__label">@Localizer["vacation days"]</span>
+    </div>
+    <div class="sc-stat sc-stat--special">
+        <span class="sc-stat__value">@summary.SpecialActivityDays</span>
+        <span class="sc-stat__label">@Localizer["special activity days"]</span>
+    </div>
+    <div class="sc-stat sc-stat--recovery">
+        <span class="sc-stat__value">@summary.RecoveryDays</span>
+        <span class="sc-stat__label">@Localizer["recovery days"]</span>
+    </div>
+    <div class="sc-stat sc-stat--weekdays">
+        <span class="sc-stat__label">@Localizer["Classes by day of the week"]</span>
+        <table class="sc-weekdist">
+            <tr>
+                @for (var i = 0; i < 7; i++)
+                {
+                    var day = WorkingDays.Week[i];
+                    if (WorkingDays.Contains(year.WorkingDaysMask, day) || summary.RegularDaysByWeekday[i] > 0)
+                    {
+                        <th scope="col" title="@CalendarDisplay.DayName(day)">@CalendarDisplay.ShortDayName(day)</th>
+                    }
+                }
+            </tr>
+            <tr>
+                @for (var i = 0; i < 7; i++)
+                {
+                    var day = WorkingDays.Week[i];
+                    if (WorkingDays.Contains(year.WorkingDaysMask, day) || summary.RegularDaysByWeekday[i] > 0)
+                    {
+                        <td>@summary.RegularDaysByWeekday[i]</td>
+                    }
+                }
+            </tr>
+        </table>
+    </div>
+</section>
+@if (!calendar.Periods.Any(p => p.Type == CalendarPeriodType.LearningModule))
+{
+    <p class="small text-muted">@Localizer["No learning module is defined: every working day of the school year counts as a day with classes."]</p>
+}
+
+@* ---- Legend ---- *@
+<ul class="sc-legend" aria-label="@Localizer["Legend"]">
+    @foreach (var kind in CalendarDisplay.LegendKinds)
+    {
+        <li><span class="sc-swatch sc-day--@CalendarDisplay.Css(kind)" aria-hidden="true"></span>@(kind == CalendarDayKind.Exams ? Localizer["Exams and simulations"] : Localizer[CalendarDisplay.Key(kind)])</li>
+    }
+    <li><span class="sc-swatch sc-swatch--today" aria-hidden="true"></span>@Localizer["Today"]</li>
+</ul>
+
+@* ---- Months ---- *@
+<div class="sc-months" data-sc-grid>
+    @foreach (var (y, m) in CalendarDisplay.Months(year.StartDate, year.EndDate))
+    {
+        var first = new DateOnly(y, m, 1);
+        var gridStart = SchoolCalendar.MondayOf(first);
+        var last = first.AddMonths(1).AddDays(-1);
+        <section class="sc-month" aria-label="@CalendarDisplay.MonthTitle(y, m)">
+            <h3 class="sc-month__title">@CalendarDisplay.MonthTitle(y, m)</h3>
+            <div class="sc-month__grid @(alternating ? "sc-month__grid--ab" : null)">
+                <div class="sc-row sc-row--head">
+                    @if (alternating)
+                    {
+                        <span class="sc-ab sc-ab--head" title="@Localizer["Week"]"></span>
+                    }
+                    @foreach (var day in WorkingDays.Week)
+                    {
+                        <span class="sc-head" title="@CalendarDisplay.DayName(day)">@CalendarDisplay.ShortDayName(day)</span>
+                    }
+                </div>
+                @for (var week = gridStart; week <= last; week = week.AddDays(7))
+                {
+                    <div class="sc-row">
+                        @if (alternating)
+                        {
+                            var ab = SchoolCalendar.GetWeekType(calendar.Year, week);
+                            <span class="sc-ab" title="@Localizer["Week"] @ab">@ab</span>
+                        }
+                        @for (var d = week; d < week.AddDays(7); d = d.AddDays(1))
+                        {
+                            if (d.Month != m)
+                            {
+                                <span class="sc-day sc-day--blank"></span>
+                                continue;
+                            }
+                            var info = calendar.GetDay(d);
+                            var css = "sc-day sc-day--" + CalendarDisplay.Css(info.Kind) + (d == Model.Today ? " is-today" : "");
+                            if (!info.IsInSchoolYear)
+                            {
+                                <span class="@css" title="@CalendarDisplay.LongDate(d) · @Localizer["Outside the school year"]">@d.Day</span>
+                                continue;
+                            }
+                            var tip = new List<string> { CalendarDisplay.LongDate(d), Localizer[CalendarDisplay.Key(info.Kind)].Value };
+                            tip.AddRange(info.Periods.Select(p => p.Name).Where(n => !tip.Contains(n)).Distinct());
+                            if (info.HasRegularTimetable)
+                            {
+                                tip.Add(info.EffectiveDayOfWeek != d.DayOfWeek
+                                    ? string.Format(Localizer["Timetable of {0}"].Value, CalendarDisplay.DayNameInText(info.EffectiveDayOfWeek!.Value))
+                                    : Localizer["Regular timetable"].Value);
+                            }
+                            else if (info.IsActivityDay)
+                            {
+                                tip.Add(Localizer["School activity without regular timetable"].Value);
+                            }
+                            if (info.WeekType != null)
+                            {
+                                tip.Add(Localizer["Week"].Value + " " + info.WeekType);
+                            }
+                            <button type="button" class="@css" data-date="@CalendarDisplay.Iso(d)"
+                                    data-periods="@info.Periods.Count" title="@string.Join(" · ", tip)" aria-label="@string.Join(", ", tip)">@d.Day</button>
+                        }
+                    </div>
+                }
+            </div>
+        </section>
+    }
+</div>
+
+@* ---- Periods (also the manual way to edit, e.g. on phones) ---- *@
+<section class="card mt-4" aria-labelledby="sc-periods-title">
+    <div class="card-body p-0">
+        <h2 id="sc-periods-title" class="h5 p-3 m-0 border-bottom">@Localizer["Calendar periods"] <span class="pt-count pt-count--muted">@calendar.Periods.Count</span></h2>
+        @if (calendar.Periods.Count == 0)
+        {
+            <p class="pt-card__empty p-4 m-0">@Localizer["No periods yet. Start with the learning modules and the vacations."]</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>@Localizer["Period type"]</th>
+                            <th>@Localizer["Name"]</th>
+                            <th>@Localizer["Interval"]</th>
+                            <th class="text-center">@Localizer["Days"]</th>
+                            <th>@Localizer["Regular timetable"]</th>
+                            @if (Model.CanEdit)
+                            {
+                                <th class="text-end">@Localizer["Actions"]</th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var p in calendar.Periods)
+                        {
+                            <tr>
+                                <td class="text-nowrap"><span class="sc-swatch sc-day--@CalendarDisplay.Css(p.Type)" aria-hidden="true"></span>@Localizer[CalendarDisplay.Key(p.Type)]</td>
+                                <td>@p.Name</td>
+                                <td class="text-nowrap">@CalendarDisplay.Range(p.StartDate, p.EndDate)</td>
+                                <td class="text-center">@p.Days</td>
+                                <td>
+                                    @if (p.ActsAsDayOfWeek != null)
+                                    {
+                                        @string.Format(Localizer["Timetable of {0}"].Value, CalendarDisplay.DayNameInText(WorkingDays.FromIsoNumber(p.ActsAsDayOfWeek.Value)))
+                                    }
+                                    else
+                                    {
+                                        @(p.HasRegularClasses ? Localizer["Yes"] : Localizer["No"])
+                                    }
+                                </td>
+                                @if (Model.CanEdit)
+                                {
+                                    <td class="text-end text-nowrap">
+                                        <button type="button" class="btn btn-sm btn-primary" data-pt-modal="@Url.Action("EditPeriod", "SchoolCalendar", new { id = p.Id })">@Localizer["Edit"]</button>
+                                        <form asp-controller="SchoolCalendar" asp-action="DeletePeriod" method="post" class="d-inline" data-sc-ajax>
+                                            <input type="hidden" name="id" value="@p.Id" />
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" data-pt-confirm="@Localizer["Delete this period?"]">@Localizer["Delete"]</button>
+                                        </form>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</section>

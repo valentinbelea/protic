@@ -708,4 +708,424 @@
   <data name="Manage section quizzes." xml:space="preserve">
     <value>Manage section quizzes.</value>
   </data>
+  <data name="A closed school year cannot be changed." xml:space="preserve">
+    <value>A closed school year cannot be changed.</value>
+  </data>
+  <data name="A closed school year cannot be the current year." xml:space="preserve">
+    <value>A closed school year cannot be the current year.</value>
+  </data>
+  <data name="A learning module cannot overlap a vacation." xml:space="preserve">
+    <value>A learning module cannot overlap a vacation.</value>
+  </data>
+  <data name="A recovery day cannot fall on a public holiday, a class suspension or a special activity." xml:space="preserve">
+    <value>A recovery day cannot fall on a public holiday, a class suspension or a special activity.</value>
+  </data>
+  <data name="A recovery day follows the timetable of a day that would no longer be a working day." xml:space="preserve">
+    <value>A recovery day follows the timetable of a day that would no longer be a working day.</value>
+  </data>
+  <data name="A recovery day must be a single day." xml:space="preserve">
+    <value>A recovery day must be a single day.</value>
+  </data>
+  <data name="A school year cannot be longer than one year." xml:space="preserve">
+    <value>A school year cannot be longer than one year.</value>
+  </data>
+  <data name="A school year with this name already exists." xml:space="preserve">
+    <value>A school year with this name already exists.</value>
+  </data>
+  <data name="A special activity with regular classes cannot overlap a vacation." xml:space="preserve">
+    <value>A special activity with regular classes cannot overlap a vacation.</value>
+  </data>
+  <data name="Alternating weeks need the date of a Monday in a week A." xml:space="preserve">
+    <value>Alternating weeks need the date of a Monday in a week A.</value>
+  </data>
+  <data name="Choose the day of the week whose timetable is followed." xml:space="preserve">
+    <value>Choose the day of the week whose timetable is followed.</value>
+  </data>
+  <data name="Choose the period type." xml:space="preserve">
+    <value>Choose the period type.</value>
+  </data>
+  <data name="Enter the name of the period." xml:space="preserve">
+    <value>Enter the name of the period.</value>
+  </data>
+  <data name="Enter the start and end dates." xml:space="preserve">
+    <value>Enter the start and end dates.</value>
+  </data>
+  <data name="Only active school years can be closed." xml:space="preserve">
+    <value>Only active school years can be closed.</value>
+  </data>
+  <data name="Only closed school years can be reopened." xml:space="preserve">
+    <value>Only closed school years can be reopened.</value>
+  </data>
+  <data name="Only recovery days follow the timetable of another day." xml:space="preserve">
+    <value>Only recovery days follow the timetable of another day.</value>
+  </data>
+  <data name="Only school years being configured can be activated." xml:space="preserve">
+    <value>Only school years being configured can be activated.</value>
+  </data>
+  <data name="Select at least one working day." xml:space="preserve">
+    <value>Select at least one working day.</value>
+  </data>
+  <data name="Some calendar periods are outside the new interval. Change or delete them first." xml:space="preserve">
+    <value>Some calendar periods are outside the new interval. Change or delete them first.</value>
+  </data>
+  <data name="Special activities cannot overlap each other." xml:space="preserve">
+    <value>Special activities cannot overlap each other.</value>
+  </data>
+  <data name="The current school year cannot be closed. Make another year current first." xml:space="preserve">
+    <value>The current school year cannot be closed. Make another year current first.</value>
+  </data>
+  <data name="The current school year cannot be deleted." xml:space="preserve">
+    <value>The current school year cannot be deleted.</value>
+  </data>
+  <data name="The current school year was changed." xml:space="preserve">
+    <value>The current school year was changed.</value>
+  </data>
+  <data name="The end date must be after the start date." xml:space="preserve">
+    <value>The end date must be after the start date.</value>
+  </data>
+  <data name="The end date must not be before the start date." xml:space="preserve">
+    <value>The end date must not be before the start date.</value>
+  </data>
+  <data name="The interval overlaps another school year of the institution." xml:space="preserve">
+    <value>The interval overlaps another school year of the institution.</value>
+  </data>
+  <data name="The period must be inside the school year." xml:space="preserve">
+    <value>The period must be inside the school year.</value>
+  </data>
+  <data name="The period overlaps another period of the same type." xml:space="preserve">
+    <value>The period overlaps another period of the same type.</value>
+  </data>
+  <data name="The period was added." xml:space="preserve">
+    <value>The period was added.</value>
+  </data>
+  <data name="The period was changed by someone else. Reload the page and try again." xml:space="preserve">
+    <value>The period was changed by someone else. Reload the page and try again.</value>
+  </data>
+  <data name="The period was deleted." xml:space="preserve">
+    <value>The period was deleted.</value>
+  </data>
+  <data name="The period was saved." xml:space="preserve">
+    <value>The period was saved.</value>
+  </data>
+  <data name="The recovered day of the week must be a working day of the school year." xml:space="preserve">
+    <value>The recovered day of the week must be a working day of the school year.</value>
+  </data>
+  <data name="The reference date of week A must be a Monday." xml:space="preserve">
+    <value>The reference date of week A must be a Monday.</value>
+  </data>
+  <data name="The school year has associated data and cannot be deleted." xml:space="preserve">
+    <value>The school year has associated data and cannot be deleted.</value>
+  </data>
+  <data name="The school year was activated." xml:space="preserve">
+    <value>The school year was activated.</value>
+  </data>
+  <data name="The school year was added." xml:space="preserve">
+    <value>The school year was added.</value>
+  </data>
+  <data name="The school year was changed by someone else. Reload the page and try again." xml:space="preserve">
+    <value>The school year was changed by someone else. Reload the page and try again.</value>
+  </data>
+  <data name="The school year was closed." xml:space="preserve">
+    <value>The school year was closed.</value>
+  </data>
+  <data name="The school year was deleted." xml:space="preserve">
+    <value>The school year was deleted.</value>
+  </data>
+  <data name="The school year was reopened." xml:space="preserve">
+    <value>The school year was reopened.</value>
+  </data>
+  <data name="The school year was saved." xml:space="preserve">
+    <value>The school year was saved.</value>
+  </data>
+  <data name="This type of period always has regular classes." xml:space="preserve">
+    <value>This type of period always has regular classes.</value>
+  </data>
+  <data name="This type of period cannot have regular classes." xml:space="preserve">
+    <value>This type of period cannot have regular classes.</value>
+  </data>
+  <data name="A Monday of a week A. Weeks alternate by the calendar, vacations included." xml:space="preserve">
+    <value>A Monday of a week A. Weeks alternate by the calendar, vacations included.</value>
+  </data>
+  <data name="Add period" xml:space="preserve">
+    <value>Add period</value>
+  </data>
+  <data name="Add school year" xml:space="preserve">
+    <value>Add school year</value>
+  </data>
+  <data name="Calendar" xml:space="preserve">
+    <value>Calendar</value>
+  </data>
+  <data name="Calendar periods" xml:space="preserve">
+    <value>Calendar periods</value>
+  </data>
+  <data name="Choose..." xml:space="preserve">
+    <value>Choose...</value>
+  </data>
+  <data name="Classes by day of the week" xml:space="preserve">
+    <value>Classes by day of the week</value>
+  </data>
+  <data name="Click a day to add or edit a period. Drag over several days, also across months, to add a period for the whole interval." xml:space="preserve">
+    <value>Click a day to add or edit a period. Drag over several days, also across months, to add a period for the whole interval.</value>
+  </data>
+  <data name="Configuration" xml:space="preserve">
+    <value>Configuration</value>
+  </data>
+  <data name="Current year" xml:space="preserve">
+    <value>Current year</value>
+  </data>
+  <data name="Days" xml:space="preserve">
+    <value>Days</value>
+  </data>
+  <data name="Delete this period?" xml:space="preserve">
+    <value>Delete this period?</value>
+  </data>
+  <data name="Edit period" xml:space="preserve">
+    <value>Edit period</value>
+  </data>
+  <data name="Edit school year" xml:space="preserve">
+    <value>Edit school year</value>
+  </data>
+  <data name="End date" xml:space="preserve">
+    <value>End date</value>
+  </data>
+  <data name="Exams and simulations" xml:space="preserve">
+    <value>Exams and mock exams</value>
+  </data>
+  <data name="Follows the timetable of" xml:space="preserve">
+    <value>Follows the timetable of</value>
+  </data>
+  <data name="For example, a Saturday that recovers a Friday follows the Friday timetable." xml:space="preserve">
+    <value>For example, a Saturday that recovers a Friday follows the Friday timetable.</value>
+  </data>
+  <data name="Interval" xml:space="preserve">
+    <value>Interval</value>
+  </data>
+  <data name="Legend" xml:space="preserve">
+    <value>Legend</value>
+  </data>
+  <data name="Modules and recovery days always have classes; vacations, public holidays and suspensions never do." xml:space="preserve">
+    <value>Modules and recovery days always have classes; vacations, public holidays and suspensions never do.</value>
+  </data>
+  <data name="More" xml:space="preserve">
+    <value>More</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="No learning module is defined: every working day of the school year counts as a day with classes." xml:space="preserve">
+    <value>No learning module is defined: every working day of the school year counts as a day with classes.</value>
+  </data>
+  <data name="No periods yet. Start with the learning modules and the vacations." xml:space="preserve">
+    <value>No periods yet. Start with the learning modules and the vacations.</value>
+  </data>
+  <data name="No school activity" xml:space="preserve">
+    <value>No school activity</value>
+  </data>
+  <data name="No school years yet." xml:space="preserve">
+    <value>No school years yet.</value>
+  </data>
+  <data name="Notes" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="Outside the school year" xml:space="preserve">
+    <value>Outside the school year</value>
+  </data>
+  <data name="Period type" xml:space="preserve">
+    <value>Period type</value>
+  </data>
+  <data name="Periods on this day" xml:space="preserve">
+    <value>Periods on this day</value>
+  </data>
+  <data name="Proposed from the dates, for example 2026–2027." xml:space="preserve">
+    <value>Proposed from the dates, for example 2026–2027.</value>
+  </data>
+  <data name="Reference Monday of a week A" xml:space="preserve">
+    <value>Reference Monday of a week A</value>
+  </data>
+  <data name="Regular timetable" xml:space="preserve">
+    <value>Regular timetable</value>
+  </data>
+  <data name="Regular timetable classes are held" xml:space="preserve">
+    <value>Regular timetable classes are held</value>
+  </data>
+  <data name="School activity without regular timetable" xml:space="preserve">
+    <value>School activity without regular timetable</value>
+  </data>
+  <data name="School calendar" xml:space="preserve">
+    <value>School calendar</value>
+  </data>
+  <data name="School year" xml:space="preserve">
+    <value>School year</value>
+  </data>
+  <data name="School years" xml:space="preserve">
+    <value>School years</value>
+  </data>
+  <data name="Show" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="Start date" xml:space="preserve">
+    <value>Start date</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Summary</value>
+  </data>
+  <data name="Temporary selection" xml:space="preserve">
+    <value>Temporary selection</value>
+  </data>
+  <data name="The current year of the institution is not changed." xml:space="preserve">
+    <value>The current year of the institution is not changed.</value>
+  </data>
+  <data name="The institution has no school year yet." xml:space="preserve">
+    <value>The institution has no school year yet.</value>
+  </data>
+  <data name="This school year is closed. Its calendar is read only." xml:space="preserve">
+    <value>This school year is closed. Its calendar is read only.</value>
+  </data>
+  <data name="Timetable" xml:space="preserve">
+    <value>Timetable</value>
+  </data>
+  <data name="Timetable of {0}" xml:space="preserve">
+    <value>{0} timetable</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="Week" xml:space="preserve">
+    <value>Week</value>
+  </data>
+  <data name="Week A from" xml:space="preserve">
+    <value>Week A from</value>
+  </data>
+  <data name="Week type" xml:space="preserve">
+    <value>Week type</value>
+  </data>
+  <data name="Working days" xml:space="preserve">
+    <value>Working days</value>
+  </data>
+  <data name="current" xml:space="preserve">
+    <value>current</value>
+  </data>
+  <data name="days with regular timetable" xml:space="preserve">
+    <value>days with regular timetable</value>
+  </data>
+  <data name="recovery days" xml:space="preserve">
+    <value>recovery days</value>
+  </data>
+  <data name="special activity days" xml:space="preserve">
+    <value>special activity days</value>
+  </data>
+  <data name="vacation days" xml:space="preserve">
+    <value>vacation days</value>
+  </data>
+  <data name="weeks with classes" xml:space="preserve">
+    <value>weeks with classes</value>
+  </data>
+  <data name="Activate this school year?" xml:space="preserve">
+    <value>Activate this school year?</value>
+  </data>
+  <data name="Close this school year? It becomes read only." xml:space="preserve">
+    <value>Close this school year? It becomes read only.</value>
+  </data>
+  <data name="Delete this school year permanently?" xml:space="preserve">
+    <value>Delete this school year permanently?</value>
+  </data>
+  <data name="Reopen this school year? It can be changed again." xml:space="preserve">
+    <value>Reopen this school year? It can be changed again.</value>
+  </data>
+  <data name="Make this the current school year of the institution?" xml:space="preserve">
+    <value>Make this the current school year of the institution?</value>
+  </data>
+  <data name="Reopen" xml:space="preserve">
+    <value>Reopen</value>
+  </data>
+  <data name="Set as current year" xml:space="preserve">
+    <value>Set as current year</value>
+  </data>
+  <data name="WeekMode.Single" xml:space="preserve">
+    <value>Single week</value>
+  </data>
+  <data name="WeekMode.AlternatingAB" xml:space="preserve">
+    <value>Alternating A/B weeks</value>
+  </data>
+  <data name="YearStatus.Draft" xml:space="preserve">
+    <value>Being configured</value>
+  </data>
+  <data name="YearStatus.Active" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="YearStatus.Closed" xml:space="preserve">
+    <value>Closed</value>
+  </data>
+  <data name="PeriodType.LearningModule" xml:space="preserve">
+    <value>Learning module</value>
+  </data>
+  <data name="PeriodType.Vacation" xml:space="preserve">
+    <value>Vacation</value>
+  </data>
+  <data name="PeriodType.PublicHoliday" xml:space="preserve">
+    <value>Public holiday</value>
+  </data>
+  <data name="PeriodType.SchoolDifferent" xml:space="preserve">
+    <value>“Școala altfel” (school differently)</value>
+  </data>
+  <data name="PeriodType.GreenWeek" xml:space="preserve">
+    <value>Green week</value>
+  </data>
+  <data name="PeriodType.Exams" xml:space="preserve">
+    <value>Exams</value>
+  </data>
+  <data name="PeriodType.Simulations" xml:space="preserve">
+    <value>Mock exams</value>
+  </data>
+  <data name="PeriodType.RecoveryDay" xml:space="preserve">
+    <value>Recovery day</value>
+  </data>
+  <data name="PeriodType.OtherActivities" xml:space="preserve">
+    <value>Other activities</value>
+  </data>
+  <data name="PeriodType.ClassSuspension" xml:space="preserve">
+    <value>Class suspension</value>
+  </data>
+  <data name="DayKind.OutsideYear" xml:space="preserve">
+    <value>Outside the school year</value>
+  </data>
+  <data name="DayKind.Classes" xml:space="preserve">
+    <value>Regular classes</value>
+  </data>
+  <data name="DayKind.NoClasses" xml:space="preserve">
+    <value>Working day without classes (outside modules)</value>
+  </data>
+  <data name="DayKind.Weekend" xml:space="preserve">
+    <value>Non-working day</value>
+  </data>
+  <data name="DayKind.Vacation" xml:space="preserve">
+    <value>Vacation</value>
+  </data>
+  <data name="DayKind.PublicHoliday" xml:space="preserve">
+    <value>Public holiday</value>
+  </data>
+  <data name="DayKind.ClassSuspension" xml:space="preserve">
+    <value>Class suspension</value>
+  </data>
+  <data name="DayKind.SchoolDifferent" xml:space="preserve">
+    <value>“Școala altfel”</value>
+  </data>
+  <data name="DayKind.GreenWeek" xml:space="preserve">
+    <value>Green week</value>
+  </data>
+  <data name="DayKind.Exams" xml:space="preserve">
+    <value>Exams</value>
+  </data>
+  <data name="DayKind.Simulations" xml:space="preserve">
+    <value>Mock exams</value>
+  </data>
+  <data name="DayKind.OtherActivities" xml:space="preserve">
+    <value>Other activities</value>
+  </data>
+  <data name="DayKind.RecoveryDay" xml:space="preserve">
+    <value>Recovery day</value>
+  </data>
 </root>

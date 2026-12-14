@@ -1,0 +1,128 @@
+@model DocumentPortal.ViewModels.SchoolYears.SchoolYearsIndexModel
+@using DocumentPortal.Models.SchoolYears
+@using DocumentPortal.ViewModels.SchoolYears
+@{
+    ViewData["Title"] = Localizer["School years"];
+    var p = Model.Permissions;
+}
+
+<div class="pt-pagehead">
+    <div>
+        <span class="pt-hand pt-title__eyebrow">@Localizer["Timetable"] · @Localizer["Configuration"]</span>
+        <h1>@Localizer["School years"]</h1>
+    </div>
+    <div class="pt-pagehead__actions">
+        <partial name="_SchoolYearSelector" model="Model.Selection" />
+        @if (p.CanManage)
+        {
+            <button type="button" class="btn btn-primary" data-pt-modal="@Url.Action("Create")">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i> @Localizer["Add school year"]
+            </button>
+        }
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        @if (Model.Items.Count == 0)
+        {
+            <p class="pt-card__empty p-4 m-0">@Localizer["No school years yet."]</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>@Localizer["School year"]</th>
+                            <th>@Localizer["Interval"]</th>
+                            <th>@Localizer["Working days"]</th>
+                            <th>@Localizer["Week type"]</th>
+                            <th>@Localizer["Status"]</th>
+                            <th class="text-end">@Localizer["Actions"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Items)
+                        {
+                            var closed = item.Status == SchoolYearStatus.Closed;
+                            <tr class="@(Model.Selection.Selected?.Id == item.Id ? "sc-row--selected" : null)">
+                                <td class="text-nowrap">
+                                    <strong>@item.Name</strong>
+                                    @if (item.IsCurrent)
+                                    {
+                                        <span class="pt-tag pt-tag--green ms-1">@Localizer["Current year"]</span>
+                                    }
+                                </td>
+                                <td class="text-nowrap">@CalendarDisplay.Range(item.StartDate, item.EndDate)</td>
+                                <td>
+                                    <span class="sc-weekdays" aria-label="@Localizer["Working days"]">
+                                        @foreach (var day in WorkingDays.Week)
+                                        {
+                                            var on = WorkingDays.Contains(item.WorkingDaysMask, day);
+                                            <span class="sc-weekdays__day @(on ? "is-on" : null)" title="@CalendarDisplay.DayName(day)">@CalendarDisplay.ShortDayName(day)</span>
+                                        }
+                                    </span>
+                                </td>
+                                <td>
+                                    @Localizer[CalendarDisplay.Key(item.WeekMode)]
+                                    @if (item.WeekAReferenceDate != null)
+                                    {
+                                        <div class="small text-muted">@Localizer["Week A from"] @CalendarDisplay.Date(item.WeekAReferenceDate.Value)</div>
+                                    }
+                                </td>
+                                <td><partial name="_YearStatusBadge" model="item.Status" /></td>
+                                <td class="text-end text-nowrap">
+                                    <a class="btn btn-sm btn-outline-primary" asp-controller="SchoolCalendar" asp-action="Index" asp-route-year="@item.Id">
+                                        <i class="bi bi-calendar3" aria-hidden="true"></i> @Localizer["Calendar"]
+                                    </a>
+                                    @if (p.CanManage && !closed)
+                                    {
+                                        <button type="button" class="btn btn-sm btn-primary" data-pt-modal="@Url.Action("Edit", new { id = item.Id })">@Localizer["Edit"]</button>
+                                    }
+                                    @if (p.CanManage || p.CanActivate || p.CanCloseOrReopen)
+                                    {
+                                        <div class="dropdown d-inline-block">
+                                            <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false">@Localizer["More"]</button>
+                                            <ul class="dropdown-menu dropdown-menu-end">
+                                                @if (p.CanManage && !item.IsCurrent && !closed)
+                                                {
+                                                    <li><partial name="_YearAction" model="@(new YearAction(item.Id, "SetCurrent", "Set as current year", "Make this the current school year of the institution?"))" /></li>
+                                                }
+                                                @if (p.CanActivate && item.Status == SchoolYearStatus.Draft)
+                                                {
+                                                    <li><partial name="_YearAction" model="@(new YearAction(item.Id, "Activate", "Activate", "Activate this school year?"))" /></li>
+                                                }
+                                                @if (p.CanCloseOrReopen && item.Status == SchoolYearStatus.Active && !item.IsCurrent)
+                                                {
+                                                    <li><partial name="_YearAction" model="@(new YearAction(item.Id, "Close", "Close", "Close this school year? It becomes read only."))" /></li>
+                                                }
+                                                @if (p.CanCloseOrReopen && closed)
+                                                {
+                                                    <li><partial name="_YearAction" model="@(new YearAction(item.Id, "Reopen", "Reopen", "Reopen this school year? It can be changed again."))" /></li>
+                                                }
+                                                @if (p.CanManage && item.CanDelete && !closed)
+                                                {
+                                                    <li><hr class="dropdown-divider"></li>
+                                                    <li><partial name="_YearAction" model="@(new YearAction(item.Id, "Delete", "Delete", "Delete this school year permanently?", true))" /></li>
+                                                }
+                                            </ul>
+                                        </div>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
+@if (p.CanManage && Model.Items.Any(i => i.Status == SchoolYearStatus.Active && i.IsCurrent))
+{
+    <p class="small text-muted mt-2">@Localizer["The current school year cannot be closed. Make another year current first."]</p>
+}
+
+@section Scripts {
+    <script src="~/js/school-calendar.js" asp-append-version="true"></script>
+}

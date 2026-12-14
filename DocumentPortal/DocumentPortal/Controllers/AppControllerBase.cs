@@ -37,6 +37,18 @@ namespace DocumentPortal.Controllers
             return IsAjax ? Json(new { redirect = redirectUrl }) : Redirect(redirectUrl);
         }
 
+        /// <summary>
+        /// Successful form post that does not reload the page: the dialog closes and the browser event
+        /// is raised so the page refreshes its own content (see site.js). Without JavaScript: redirect.
+        /// </summary>
+        protected IActionResult ModalEvent(string eventName, string messageKey, string fallbackUrl)
+        {
+            var message = L[messageKey].Value;
+            if (IsAjax) return Json(new { @event = eventName, message });
+            TempData[SuccessKey] = message;
+            return Redirect(fallbackUrl);
+        }
+
         /// <summary>Adds a service error to ModelState (field-level when the service names the field).</summary>
         protected void AddError(ServiceResult result, string? fieldPrefix = null)
         {

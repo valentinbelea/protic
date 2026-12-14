@@ -33,7 +33,15 @@
         var type = response.headers.get('Content-Type') || '';
         if (type.indexOf('application/json') !== -1) {
             return response.json().then(function (data) {
-                if (data && data.redirect) window.location.assign(data.redirect);
+                if (data && data.error) {
+                    showError(data.error);
+                }
+                else if (data && data.event) {
+                    // The page updates itself (e.g. the school calendar), no reload.
+                    modal.hide();
+                    document.dispatchEvent(new CustomEvent(data.event, { detail: data }));
+                }
+                else if (data && data.redirect) window.location.assign(data.redirect);
                 else window.location.reload();
             });
         }
@@ -94,6 +102,9 @@
                 showError();
             });
     });
+
+    // Used by page scripts (school calendar) to open a dialog for a URL they build.
+    window.ptModal = { open: open, hide: function () { modal.hide(); } };
 
     // Open a dialog on page load (e.g. "Request an institution" link from the header).
     var auto = document.querySelector('[data-pt-modal][data-pt-autoopen="true"]');

@@ -1,0 +1,94 @@
+@model DocumentPortal.ViewModels.SchoolYears.CalendarPeriodFormModel
+@using DocumentPortal.Models.SchoolYears
+@using DocumentPortal.Services.SchoolYears
+@using DocumentPortal.ViewModels.SchoolYears
+@{
+    var isNew = Model.Id == null;
+    var year = Model.Year!;
+    var readOnly = year.Status == SchoolYearStatus.Closed;
+    var title = isNew ? Localizer["Add period"] : Localizer["Edit period"];
+}
+<form asp-controller="SchoolCalendar" asp-action="@(isNew ? "CreatePeriod" : "EditPeriod")" asp-route-id="@Model.Id" method="post" data-pt-ajax data-sc-periodform>
+    <div class="modal-header">
+        <h2 class="modal-title h5">@title <span class="text-muted fw-normal">· @year.Name</span></h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <input type="hidden" asp-for="SchoolYearId" />
+        <input type="hidden" asp-for="RowVersion" />
+        <fieldset disabled="@readOnly">
+            <div class="row g-3">
+                <div class="col-sm-6">
+                    <label asp-for="Input.Type" class="form-label pt-required"></label>
+                    <select asp-for="Input.Type" class="form-select" required data-sc-type>
+                        <option value="">@Localizer["Choose..."]</option>
+                        @foreach (var type in CalendarDisplay.PeriodTypes)
+                        {
+                            <option value="@type" selected="@(Model.Input.Type == type)"
+                                    data-fixed="@(SchoolCalendar.HasFixedRegularClasses(type) ? "true" : "false")"
+                                    data-default="@(SchoolCalendar.DefaultHasRegularClasses(type) ? "true" : "false")"
+                                    data-recovery="@(type == CalendarPeriodType.RecoveryDay ? "true" : "false")">@Localizer[CalendarDisplay.Key(type)]</option>
+                        }
+                    </select>
+                    <span asp-validation-for="Input.Type" class="text-danger small"></span>
+                </div>
+                <div class="col-sm-6">
+                    <label asp-for="Input.Name" class="form-label pt-required"></label>
+                    <input asp-for="Input.Name" class="form-control" required maxlength="150" data-sc-name />
+                    <span asp-validation-for="Input.Name" class="text-danger small"></span>
+                </div>
+                <div class="col-sm-6">
+                    <label asp-for="Input.StartDate" class="form-label pt-required"></label>
+                    <input asp-for="Input.StartDate" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" required
+                           min="@CalendarDisplay.Iso(year.StartDate)" max="@CalendarDisplay.Iso(year.EndDate)" data-sc-start />
+                    <span asp-validation-for="Input.StartDate" class="text-danger small"></span>
+                </div>
+                <div class="col-sm-6" data-sc-endwrap>
+                    <label asp-for="Input.EndDate" class="form-label pt-required"></label>
+                    <input asp-for="Input.EndDate" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" required
+                           min="@CalendarDisplay.Iso(year.StartDate)" max="@CalendarDisplay.Iso(year.EndDate)" data-sc-end />
+                    <span asp-validation-for="Input.EndDate" class="text-danger small"></span>
+                </div>
+                <div class="col-sm-6" data-sc-recoverywrap>
+                    <label asp-for="Input.ActsAsDayOfWeek" class="form-label pt-required"></label>
+                    <select asp-for="Input.ActsAsDayOfWeek" class="form-select" aria-describedby="recoveryHelp">
+                        <option value="">@Localizer["Choose..."]</option>
+                        @foreach (var day in WorkingDays.Week.Where(d => WorkingDays.Contains(year.WorkingDaysMask, d)))
+                        {
+                            var n = WorkingDays.IsoNumber(day);
+                            <option value="@n" selected="@(Model.Input.ActsAsDayOfWeek == n)">@CalendarDisplay.DayName(day)</option>
+                        }
+                    </select>
+                    <div id="recoveryHelp" class="form-text">@Localizer["For example, a Saturday that recovers a Friday follows the Friday timetable."]</div>
+                    <span asp-validation-for="Input.ActsAsDayOfWeek" class="text-danger small"></span>
+                </div>
+                <div class="col-12" data-sc-classeswrap>
+                    <div class="form-check form-switch">
+                        <input asp-for="Input.HasRegularClasses" class="form-check-input" type="checkbox" role="switch" data-sc-classes />
+                        <label asp-for="Input.HasRegularClasses" class="form-check-label"></label>
+                    </div>
+                    <div class="form-text">@Localizer["Modules and recovery days always have classes; vacations, public holidays and suspensions never do."]</div>
+                    <span asp-validation-for="Input.HasRegularClasses" class="text-danger small"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Input.Notes" class="form-label"></label>
+                    <textarea asp-for="Input.Notes" class="form-control" rows="2" maxlength="1000"></textarea>
+                    <span asp-validation-for="Input.Notes" class="text-danger small"></span>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+    <div class="modal-footer">
+        @if (!isNew && !readOnly)
+        {
+            <button type="submit" class="btn btn-outline-danger me-auto" formaction="@Url.Action("DeletePeriod", new { id = Model.Id })"
+                    formnovalidate data-pt-confirm="@Localizer["Delete this period?"]">@Localizer["Delete"]</button>
+        }
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        @if (!readOnly)
+        {
+            <button type="submit" class="btn btn-primary">@Localizer["Save"]</button>
+        }
+    </div>
+</form>
