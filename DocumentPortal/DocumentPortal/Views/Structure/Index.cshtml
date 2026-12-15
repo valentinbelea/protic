@@ -1,0 +1,50 @@
+@model DocumentPortal.ViewModels.Structure.StructurePageModel
+@using DocumentPortal.ViewModels.Structure
+@{
+    ViewData["Title"] = Localizer["Education structure"];
+    var tabs = new[]
+    {
+        (Key: StructureTabs.Cycles, Label: "Cycles and levels", Icon: "bi-diagram-3"),
+        (Key: StructureTabs.Tracks, Label: "Tracks", Icon: "bi-signpost-split"),
+        (Key: StructureTabs.Profiles, Label: "Profiles", Icon: "bi-bookmarks"),
+        (Key: StructureTabs.Specializations, Label: "Specializations", Icon: "bi-mortarboard"),
+        (Key: StructureTabs.Regimes, Label: "Study regimes", Icon: "bi-sliders")
+    };
+}
+
+<div class="pt-pagehead">
+    <div>
+        <span class="pt-hand pt-title__eyebrow">@Localizer["Timetable"] · @Localizer["Configuration"]</span>
+        <h1>@Localizer["Education structure"]</h1>
+    </div>
+    @if (Model.Permissions.CanManage)
+    {
+        <div class="pt-pagehead__actions">
+            <button type="button" class="btn btn-outline-primary" data-pt-modal="@Url.Action("Index", "StructureQuickSetup")">
+                <i class="bi bi-magic" aria-hidden="true"></i> @Localizer["Quick setup"]
+            </button>
+        </div>
+    }
+</div>
+
+<nav class="pt-tabs" aria-label="@Localizer["Education structure"]">
+    @foreach (var tab in tabs)
+    {
+        var isCurrent = tab.Key == Model.Tab;
+        <a class="pt-tabs__link @(isCurrent ? "is-active" : null)" aria-current="@(isCurrent ? "page" : null)"
+           asp-action="Index" asp-route-tab="@tab.Key" data-pt-live-tab="@Url.Action("Content", new { tab = tab.Key })">
+            <i class="bi @tab.Icon" aria-hidden="true"></i> @Localizer[tab.Label]
+        </a>
+    }
+</nav>
+
+@* Content of the tab, refreshed with fetch() after every change (filters and tab are kept). *@
+<div id="structure-content" data-pt-live data-error-title="@Localizer["The operation is not possible"]" data-src="@Url.Action("Content")@Context.Request.QueryString">
+    <partial name="_TabContent" model="Model" />
+</div>
+
+<div class="visually-hidden" role="status" aria-live="polite" data-pt-live-status></div>
+
+@section Scripts {
+    <script src="~/js/infrastructure.js" asp-append-version="true"></script>
+}

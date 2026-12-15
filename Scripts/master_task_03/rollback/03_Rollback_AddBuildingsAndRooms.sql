@@ -2,6 +2,7 @@
    ROLLBACK etapa 2.2 – ATENȚIE: ȘTERGE tabelele Buildings, BuildingDistances, RoomTypes și Rooms
    cu toate datele lor (clădiri, timpi de deplasare, tipuri de săli proprii și de sistem, săli).
    Rulați doar dacă trebuie anulată instalarea și după backup.
+   Precondiție: rollback-ul etapei 2.3 a fost rulat mai întâi.
    Readuce baza la migrația 20261214165333_AddSchoolYearsAndCalendar.
    ============================================================================= */
 SET NOCOUNT ON;
@@ -18,6 +19,13 @@ GO
 IF OBJECT_ID(N'[dbo].[__EFMigrationsHistory]', N'U') IS NULL
 BEGIN
     RAISERROR(N'Precondiție neîndeplinită: tabela __EFMigrationsHistory nu există. Rulați mai întâi 00_BaselineMigrationsHistory.sql.', 16, 1);
+    SET NOEXEC ON;   -- nu se mai execută nimic din script
+END;
+GO
+
+IF EXISTS (SELECT 1 FROM [dbo].[__EFMigrationsHistory] WHERE [MigrationId] = N'20261215124942_AddEducationStructure')
+BEGIN
+    RAISERROR(N'Rulați mai întâi rollback/04_Rollback_AddEducationStructure.sql (migrația 20261215124942_AddEducationStructure este încă aplicată).', 16, 1);
     SET NOEXEC ON;   -- nu se mai execută nimic din script
 END;
 GO

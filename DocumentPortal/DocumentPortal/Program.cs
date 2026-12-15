@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using DocumentPortal.Data;
 using DocumentPortal.Authorization;
 using DocumentPortal.Services.Infrastructure;
+using DocumentPortal.Services.Structure;
 using DocumentPortal.Services.SchoolYears;
 using DocumentPortal.Services.Institutions;
 using DocumentPortal.Services.Tenancy;
@@ -49,6 +50,12 @@ builder.Services.AddScoped<ISchoolYearSelection, SchoolYearSelection>();
 builder.Services.AddScoped<IBuildingService, BuildingService>();
 builder.Services.AddScoped<IRoomTypeService, RoomTypeService>();
 builder.Services.AddScoped<IRoomService, RoomService>();
+builder.Services.AddScoped<IEducationCycleService, EducationCycleService>();
+builder.Services.AddScoped<IEducationTrackService, EducationTrackService>();
+builder.Services.AddScoped<IProfileService, ProfileService>();
+builder.Services.AddScoped<ISpecializationService, SpecializationService>();
+builder.Services.AddScoped<IStudyRegimeService, StudyRegimeService>();
+builder.Services.AddScoped<IStructureQuickSetupService, StructureQuickSetupService>();
 
 var app = builder.Build();
 

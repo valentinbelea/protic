@@ -1,0 +1,20 @@
+@model DocumentPortal.ViewModels.Structure.StructurePageModel
+@using DocumentPortal.ViewModels.Structure
+@switch (Model.Tab)
+{
+    case StructureTabs.Tracks:
+        <partial name="_Tracks" model="Model" />
+        break;
+    case StructureTabs.Profiles:
+        <partial name="_Profiles" model="Model" />
+        break;
+    case StructureTabs.Specializations:
+        <partial name="_Specializations" model="Model" />
+        break;
+    case StructureTabs.Regimes:
+        <partial name="_Regimes" model="Model" />
+        break;
+    default:
+        <partial name="_Cycles" model="Model" />
+        break;
+}

@@ -92,7 +92,7 @@ namespace DocumentPortal.Services.Infrastructure
         {
             if (!Permissions.CanManageRooms) return ServiceResult<int>.Forbidden();
             input.Normalize();
-            return await InfrastructureTx.RunAsync(_db, _tenant.InstitutionId!.Value, async () =>
+            return await InstitutionTx.RunAsync(_db, _tenant.InstitutionId!.Value, async () =>
             {
                 var conflict = await CheckUniqueAsync(null, input);
                 if (conflict != null) return ServiceResult<int>.From(conflict);
@@ -106,18 +106,18 @@ namespace DocumentPortal.Services.Infrastructure
                 _db.Buildings.Add(building);
                 await _db.SaveChangesAsync();
                 return ServiceResult<int>.Ok(building.Id);
-            }, InfrastructureTx.Conflict<int>);
+            }, InstitutionTx.Conflict<int>);
         }
 
         public async Task<ServiceResult> UpdateAsync(int id, BuildingInput input, byte[]? rowVersion)
         {
             if (!Permissions.CanManageRooms) return ServiceResult.Forbidden();
             input.Normalize();
-            return await InfrastructureTx.RunAsync(_db, _tenant.InstitutionId!.Value, async () =>
+            return await InstitutionTx.RunAsync(_db, _tenant.InstitutionId!.Value, async () =>
             {
                 var building = await _db.Buildings.FirstOrDefaultAsync(b => b.Id == id);
                 if (building == null) return ServiceResult.NotFound();
-                if (rowVersion != null && !rowVersion.SequenceEqual(building.RowVersion)) return InfrastructureTx.Conflict();
+                if (rowVersion != null && !rowVersion.SequenceEqual(building.RowVersion)) return InstitutionTx.Conflict();
                 var conflict = await CheckUniqueAsync(id, input);
                 if (conflict != null) return conflict;
                 Apply(input, building);
@@ -125,7 +125,7 @@ namespace DocumentPortal.Services.Infrastructure
                 building.UpdatedByUserId = _tenant.UserId;
                 await _db.SaveChangesAsync();
                 return ServiceResult.Ok();
-            }, InfrastructureTx.Conflict);
+            }, InstitutionTx.Conflict);
         }
 
         public async Task<ServiceResult> ActivateAsync(int id)
@@ -141,7 +141,7 @@ namespace DocumentPortal.Services.Infrastructure
         public async Task<ServiceResult> DeactivateAsync(int id, DependentRoomsAction action, int? targetBuildingId)
         {
             if (!Permissions.CanManageRooms) return ServiceResult.Forbidden();
-            return await InfrastructureTx.RunAsync(_db, _tenant.InstitutionId!.Value, async () =>
+            return await InstitutionTx.RunAsync(_db, _tenant.InstitutionId!.Value, async () =>
             {
                 var building = await _db.Buildings.AsNoTracking().FirstOrDefaultAsync(b => b.Id == id);
                 if (building == null) return ServiceResult.NotFound();
@@ -174,13 +174,13 @@ namespace DocumentPortal.Services.Infrastructure
                 await _db.Buildings.Where(b => b.Id == id).ExecuteUpdateAsync(s => s.SetProperty(b => b.IsActive, false)
                     .SetProperty(b => b.UpdatedAt, now).SetProperty(b => b.UpdatedByUserId, userId));
                 return ServiceResult.Ok();
-            }, InfrastructureTx.Conflict);
+            }, InstitutionTx.Conflict);
         }
 
         public async Task<ServiceResult> DeleteAsync(int id)
         {
             if (!Permissions.CanManageRooms) return ServiceResult.Forbidden();
-            return await InfrastructureTx.RunAsync(_db, _tenant.InstitutionId!.Value, async () =>
+            return await InstitutionTx.RunAsync(_db, _tenant.InstitutionId!.Value, async () =>
             {
                 if (!await _db.Buildings.AnyAsync(b => b.Id == id)) return ServiceResult.NotFound();
                 if (await _db.Rooms.AnyAsync(r => r.BuildingId == id))
@@ -189,7 +189,7 @@ namespace DocumentPortal.Services.Infrastructure
                 await _db.BuildingDistances.Where(d => d.BuildingAId == id || d.BuildingBId == id).ExecuteDeleteAsync();
                 await _db.Buildings.Where(b => b.Id == id).ExecuteDeleteAsync();
                 return ServiceResult.Ok();
-            }, InfrastructureTx.Conflict);
+            }, InstitutionTx.Conflict);
         }
 
         public async Task<ServiceResult<TravelTimeMatrix>> GetTravelTimesAsync()
@@ -213,7 +213,7 @@ namespace DocumentPortal.Services.Infrastructure
             }
 
             var institutionId = _tenant.InstitutionId!.Value;
-            return await InfrastructureTx.RunAsync(_db, institutionId, async () =>
+            return await InstitutionTx.RunAsync(_db, institutionId, async () =>
             {
                 // Only buildings of the active institution (filter); a posted id of another institution is refused.
                 var known = (await _db.Buildings.Select(b => b.Id).ToListAsync()).ToHashSet();
@@ -247,7 +247,7 @@ namespace DocumentPortal.Services.Infrastructure
                 }
                 await _db.SaveChangesAsync();
                 return ServiceResult.Ok();
-            }, InfrastructureTx.Conflict);
+            }, InstitutionTx.Conflict);
         }
 
         private async Task<ServiceResult?> CheckUniqueAsync(int? id, BuildingInput input)
@@ -265,44 +265,6 @@ namespace DocumentPortal.Services.Infrastructure
             building.Name = input.Name;
             building.Address = input.Address;
             building.Notes = input.Notes;
-        }
-    }
-
-    /// <summary>
-    /// Transactions of the infrastructure services. The institution row is locked (UPDLOCK, HOLDLOCK) so that
-    /// uniqueness checks, bulk generation and deactivation rules run one after another inside an institution;
-    /// unique indexes remain the final guard.
-    /// </summary>
-    internal static class InfrastructureTx
-    {
-        public const string ChangedMeanwhile = "The data was changed by someone else. Reload the page and try again.";
-
-        public static ServiceResult Conflict() => ServiceResult.Fail(ServiceErrorKind.Conflict, ChangedMeanwhile);
-        public static ServiceResult<T> Conflict<T>() => ServiceResult<T>.Fail(ServiceErrorKind.Conflict, ChangedMeanwhile);
-
-        public static async Task<T> RunAsync<T>(ApplicationDbContext db, int institutionId, Func<Task<T>> work, Func<T> conflict)
-            where T : ServiceResult
-        {
-            await using var tx = await db.Database.BeginTransactionAsync(IsolationLevel.ReadCommitted);
-            try
-            {
-                await db.Database.ExecuteSqlInterpolatedAsync(
-                    $"SELECT 1 FROM [Institutions] WITH (UPDLOCK, HOLDLOCK) WHERE [Id] = {institutionId}");
-                var result = await work();
-                if (result.Succeeded) await tx.CommitAsync();
-                else
-                {
-                    await tx.RollbackAsync();
-                    db.ChangeTracker.Clear();
-                }
-                return result;
-            }
-            catch (Exception ex) when (DbErrors.IsUniqueViolation(ex) || DbErrors.IsConcurrencyConflict(ex))
-            {
-                try { await tx.RollbackAsync(); } catch (InvalidOperationException) { }
-                db.ChangeTracker.Clear();
-                return conflict();
-            }
         }
     }
 }

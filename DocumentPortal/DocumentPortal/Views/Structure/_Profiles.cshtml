@@ -1,0 +1,85 @@
+@model DocumentPortal.ViewModels.Structure.StructurePageModel
+@using DocumentPortal.ViewModels.Structure
+@{
+    var canManage = Model.Permissions.CanManage;
+    var f = Model.Filter;
+}
+
+<div class="pt-infra-toolbar">
+    <form method="get" asp-controller="Structure" asp-action="Index" class="pt-filters pt-filters--structure" role="search" data-pt-live-filter>
+        <input type="hidden" name="tab" value="@StructureTabs.Profiles" />
+        <select name="TrackId" class="form-select" aria-label="@Localizer["Track"]">
+            <option value="">@Localizer["All tracks"]</option>
+            @foreach (var t in Model.Tracks!)
+            {
+                <option value="@t.Id" selected="@(f.TrackId == t.Id)">@t.Name</option>
+            }
+        </select>
+        <noscript><button type="submit" class="btn btn-outline-secondary">@Localizer["Filter"]</button></noscript>
+    </form>
+    @if (canManage)
+    {
+        <div class="pt-infra-toolbar__actions">
+            <button type="button" class="btn btn-primary" data-pt-modal="@Url.Action("Create", "Profiles", new { trackId = f.TrackId })" @(Model.Tracks!.Count == 0 ? "disabled" : null)>
+                <i class="bi bi-plus-lg" aria-hidden="true"></i> @Localizer["Add profile"]
+            </button>
+        </div>
+    }
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 pt-infra-table">
+                <thead>
+                    <tr>
+                        <th>@Localizer["Track"]</th>
+                        <th>@Localizer["Code"]</th>
+                        <th>@Localizer["Name"]</th>
+                        <th class="text-end">@Localizer["Active specializations"]</th>
+                        <th class="text-end">@Localizer["Order"]</th>
+                        <th>@Localizer["Status"]</th>
+                        @if (canManage)
+                        {
+                            <th class="text-end">@Localizer["Actions"]</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Profiles!.Count == 0)
+                    {
+                        <tr><td colspan="7" class="text-center text-muted py-4">@(Model.Tracks!.Count == 0 ? Localizer["Add a track first, then its profiles."] : Localizer["No profile is configured."])</td></tr>
+                    }
+                    @foreach (var p in Model.Profiles!)
+                    {
+                        <tr class="@(p.IsActive ? null : "pt-row--inactive")">
+                            <td class="text-nowrap">@p.TrackName</td>
+                            <td class="text-nowrap"><strong>@p.Code</strong></td>
+                            <td>@p.Name<div class="text-muted small">@p.Description</div></td>
+                            <td class="text-end">
+                                <a asp-action="Index" asp-route-tab="@StructureTabs.Specializations" asp-route-profileId="@p.Id" data-pt-live-reset>@p.ActiveSpecializations</a>
+                            </td>
+                            <td class="text-end text-muted">@p.DisplayOrder</td>
+                            <td>
+                                <partial name="~/Views/Structure/_State.cshtml" model="p.IsActive" />
+                                @if (!p.TrackActive)
+                                {
+                                    <span class="badge text-bg-warning">@Localizer["Inactive track"]</span>
+                                }
+                            </td>
+                            @if (canManage)
+                            {
+                                var confirm = p.ActiveSpecializations == 0
+                                    ? Localizer["Deactivate this profile?"].Value
+                                    : string.Format(Localizer["Deactivate this profile? Its {0} active specializations are deactivated too."].Value, p.ActiveSpecializations);
+                                <td class="text-end text-nowrap">
+                                    <partial name="_RowActions" model="@(new StructureRowActions("Profiles", p.Id, p.IsActive, p.Specializations == 0, confirm, "Delete this profile?", "Has specializations: cannot be deleted"))" />
+                                </td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,44 @@
+@model DocumentPortal.ViewModels.Structure.SpecializationFormModel
+@{
+    var isNew = Model.Id == null;
+}
+<form asp-controller="Specializations" asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@Model.Id" method="post" data-pt-ajax>
+    <div class="modal-header">
+        <h2 class="modal-title h5">@(isNew ? Localizer["Add specialization"] : Localizer["Edit specialization"])</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <input type="hidden" asp-for="RowVersion" />
+        <div class="row g-3">
+            <div class="col-12">
+                <label asp-for="Input.ProfileId" class="form-label pt-required"></label>
+                <select asp-for="Input.ProfileId" class="form-select" required>
+                    <option value="">@Localizer["Choose…"]</option>
+                    @foreach (var group in Model.Profiles.GroupBy(p => (p.TrackId, p.TrackName)))
+                    {
+                        <optgroup label="@group.Key.TrackName">
+                            @foreach (var p in group)
+                            {
+                                <option value="@p.Id" selected="@(Model.Input.ProfileId == p.Id)">@p.Name@(p.IsActive ? null : " " + Localizer["(inactive)"].Value)</option>
+                            }
+                        </optgroup>
+                    }
+                </select>
+                <div class="form-text">@Localizer["The track is the one of the profile."]</div>
+                <span asp-validation-for="Input.ProfileId" class="text-danger small"></span>
+            </div>
+            <partial name="~/Views/Structure/Forms/_NomenclatureFields.cshtml" for="Input" />
+            <div class="col-sm-8">
+                <label asp-for="Input.ShortName" class="form-label"></label>
+                <input asp-for="Input.ShortName" class="form-control" maxlength="20" />
+                <div class="form-text">@Localizer["Used where space is short (timetable, reports)."]</div>
+                <span asp-validation-for="Input.ShortName" class="text-danger small"></span>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        <button type="submit" class="btn btn-primary">@Localizer["Save"]</button>
+    </div>
+</form>

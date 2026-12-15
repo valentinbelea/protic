@@ -86,7 +86,7 @@ namespace DocumentPortal.Services.Infrastructure
             if (!Permissions.CanManageRoomTypes) return ServiceResult<int>.Forbidden();
             input.Normalize();
             var institutionId = _tenant.InstitutionId!.Value;
-            return await InfrastructureTx.RunAsync(_db, institutionId, async () =>
+            return await InstitutionTx.RunAsync(_db, institutionId, async () =>
             {
                 var conflict = await CheckOwnCodeAsync(null, input.Code);
                 if (conflict != null) return ServiceResult<int>.From(conflict);
@@ -101,19 +101,19 @@ namespace DocumentPortal.Services.Infrastructure
                 _db.RoomTypes.Add(type);
                 await _db.SaveChangesAsync();
                 return ServiceResult<int>.Ok(type.Id);
-            }, InfrastructureTx.Conflict<int>);
+            }, InstitutionTx.Conflict<int>);
         }
 
         public async Task<ServiceResult> UpdateAsync(int id, RoomTypeInput input, byte[]? rowVersion)
         {
             if (!Permissions.CanManageRoomTypes) return ServiceResult.Forbidden();
             input.Normalize();
-            return await InfrastructureTx.RunAsync(_db, _tenant.InstitutionId!.Value, async () =>
+            return await InstitutionTx.RunAsync(_db, _tenant.InstitutionId!.Value, async () =>
             {
                 var type = await _db.RoomTypes.FirstOrDefaultAsync(t => t.Id == id);
                 if (type == null) return ServiceResult.NotFound();
                 if (type.IsSystem) return SystemReadOnly();
-                if (rowVersion != null && !rowVersion.SequenceEqual(type.RowVersion)) return InfrastructureTx.Conflict();
+                if (rowVersion != null && !rowVersion.SequenceEqual(type.RowVersion)) return InstitutionTx.Conflict();
                 var conflict = await CheckOwnCodeAsync(id, input.Code);
                 if (conflict != null) return conflict;
                 Apply(input, type);
@@ -121,7 +121,7 @@ namespace DocumentPortal.Services.Infrastructure
                 type.UpdatedByUserId = _tenant.UserId;
                 await _db.SaveChangesAsync();
                 return ServiceResult.Ok();
-            }, InfrastructureTx.Conflict);
+            }, InstitutionTx.Conflict);
         }
 
         public async Task<ServiceResult> ActivateAsync(int id)
@@ -139,7 +139,7 @@ namespace DocumentPortal.Services.Infrastructure
         public async Task<ServiceResult> DeactivateAsync(int id, DependentRoomsAction action, int? targetTypeId)
         {
             if (!Permissions.CanManageRoomTypes) return ServiceResult.Forbidden();
-            return await InfrastructureTx.RunAsync(_db, _tenant.InstitutionId!.Value, async () =>
+            return await InstitutionTx.RunAsync(_db, _tenant.InstitutionId!.Value, async () =>
             {
                 var type = await _db.RoomTypes.AsNoTracking().FirstOrDefaultAsync(t => t.Id == id);
                 if (type == null) return ServiceResult.NotFound();
@@ -172,7 +172,7 @@ namespace DocumentPortal.Services.Infrastructure
                     .ExecuteUpdateAsync(s => s.SetProperty(t => t.IsActive, false)
                         .SetProperty(t => t.UpdatedAt, now).SetProperty(t => t.UpdatedByUserId, userId));
                 return ServiceResult.Ok();
-            }, InfrastructureTx.Conflict);
+            }, InstitutionTx.Conflict);
         }
 
         public async Task<ServiceResult> DeleteAsync(int id)
@@ -237,7 +237,7 @@ namespace DocumentPortal.Services.Infrastructure
             input.Normalize();
             var type = await _db.RoomTypes.IgnoreQueryFilters().FirstOrDefaultAsync(t => t.Id == id && t.IsSystem);
             if (type == null) return ServiceResult.NotFound();
-            if (rowVersion != null && !rowVersion.SequenceEqual(type.RowVersion)) return InfrastructureTx.Conflict();
+            if (rowVersion != null && !rowVersion.SequenceEqual(type.RowVersion)) return InstitutionTx.Conflict();
             var conflict = await CheckSystemCodeAsync(id, input.Code);
             if (conflict != null) return conflict;
 
@@ -249,7 +249,7 @@ namespace DocumentPortal.Services.Infrastructure
                 try { await _db.SaveChangesAsync(); }
                 catch (DbUpdateException ex) when (DbErrors.IsUniqueViolation(ex) || DbErrors.IsConcurrencyConflict(ex))
                 {
-                    return InfrastructureTx.Conflict();
+                    return InstitutionTx.Conflict();
                 }
             }
             return ServiceResult.Ok();

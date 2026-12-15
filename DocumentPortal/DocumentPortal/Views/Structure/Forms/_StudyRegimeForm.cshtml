@@ -1,0 +1,21 @@
+@model DocumentPortal.ViewModels.Structure.StudyRegimeFormModel
+@{
+    var isNew = Model.Id == null;
+}
+<form asp-controller="StudyRegimes" asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@Model.Id" method="post" data-pt-ajax>
+    <div class="modal-header">
+        <h2 class="modal-title h5">@(isNew ? Localizer["Add study regime"] : Localizer["Edit study regime"])</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <input type="hidden" asp-for="RowVersion" />
+        <div class="row g-3">
+            <partial name="~/Views/Structure/Forms/_NomenclatureFields.cshtml" for="Input" />
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        <button type="submit" class="btn btn-primary">@Localizer["Save"]</button>
+    </div>
+</form>

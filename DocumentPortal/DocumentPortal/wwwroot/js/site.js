@@ -115,10 +115,12 @@
     if (auto) open(auto.getAttribute('data-pt-modal'), auto);
 })();
 
-// Confirmation for buttons with data-pt-confirm="question".
+// Confirmation for buttons with data-pt-confirm="question" (an empty value asks nothing:
+// Razor keeps data-* attributes whose value is null).
 document.addEventListener('click', function (event) {
     var button = event.target.closest('[data-pt-confirm]');
-    if (button && !window.confirm(button.getAttribute('data-pt-confirm'))) {
+    var question = button && button.getAttribute('data-pt-confirm');
+    if (question && !window.confirm(question)) {
         event.preventDefault();
     }
 });

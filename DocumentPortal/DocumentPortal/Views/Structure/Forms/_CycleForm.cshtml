@@ -1,0 +1,104 @@
+@model DocumentPortal.ViewModels.Structure.EducationCycleFormModel
+@using DocumentPortal.Models.Structure
+@{
+    var isNew = Model.Id == null;
+    var preview = Model.Preview;
+    string Grade(int g) => $"{GradeNames.ShortName(g)} ({g})";
+}
+<form asp-controller="EducationCycles" asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@Model.Id" method="post" data-pt-ajax>
+    <div class="modal-header">
+        <h2 class="modal-title h5">@(isNew ? Localizer["Add cycle"] : Localizer["Edit cycle"])</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <input type="hidden" asp-for="RowVersion" />
+        <input type="hidden" asp-for="ConfirmedRange" />
+        <div class="row g-3">
+            <div class="col-sm-4">
+                <label asp-for="Input.Code" class="form-label pt-required"></label>
+                <input asp-for="Input.Code" class="form-control text-uppercase" required maxlength="20" autocomplete="off" pattern="[A-Za-z0-9_\-]+" />
+                <span asp-validation-for="Input.Code" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-8">
+                <label asp-for="Input.Name" class="form-label pt-required"></label>
+                <input asp-for="Input.Name" class="form-control" required maxlength="100" />
+                <span asp-validation-for="Input.Name" class="text-danger small"></span>
+            </div>
+            <div class="col-6 col-sm-4">
+                <label asp-for="Input.GradeFrom" class="form-label pt-required"></label>
+                <select asp-for="Input.GradeFrom" class="form-select" required>
+                    <option value="">@Localizer["Choose…"]</option>
+                    @for (var g = GradeNames.MinGrade; g <= GradeNames.MaxGrade; g++)
+                    {
+                        <option value="@g" selected="@(Model.Input.GradeFrom == g)">@Grade(g)</option>
+                    }
+                </select>
+                <span asp-validation-for="Input.GradeFrom" class="text-danger small"></span>
+            </div>
+            <div class="col-6 col-sm-4">
+                <label asp-for="Input.GradeTo" class="form-label pt-required"></label>
+                <select asp-for="Input.GradeTo" class="form-select" required>
+                    <option value="">@Localizer["Choose…"]</option>
+                    @for (var g = GradeNames.MinGrade; g <= GradeNames.MaxGrade; g++)
+                    {
+                        <option value="@g" selected="@(Model.Input.GradeTo == g)">@Grade(g)</option>
+                    }
+                </select>
+                <span asp-validation-for="Input.GradeTo" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-4">
+                <label asp-for="Input.DisplayOrder" class="form-label"></label>
+                <input asp-for="Input.DisplayOrder" type="number" class="form-control" min="0" max="9999" />
+                <span asp-validation-for="Input.DisplayOrder" class="text-danger small"></span>
+            </div>
+            <div class="col-12 form-text mt-1">
+                @(isNew ? Localizer["0 = preparatory class. The levels of the interval are generated automatically (e.g. 5 – Clasa a V-a – V)."] : Localizer["0 = preparatory class. Changing the interval adds the missing levels; existing levels are kept and never deleted automatically."])
+            </div>
+            <div class="col-sm-6">
+                <label asp-for="Input.Color" class="form-label pt-required"></label>
+                <div class="input-group" data-pt-color>
+                    <input type="color" class="form-control form-control-color" value="@Model.Input.Color" aria-label="@Localizer["Color"]" data-pt-color-picker />
+                    <input asp-for="Input.Color" class="form-control text-uppercase" required maxlength="7" pattern="#[0-9A-Fa-f]{6}" data-pt-color-text />
+                </div>
+                <span asp-validation-for="Input.Color" class="text-danger small"></span>
+            </div>
+            @if (!isNew)
+            {
+                <div class="col-12">
+                    <div class="form-check">
+                        <input asp-for="Input.DeactivateOutside" class="form-check-input" />
+                        <label asp-for="Input.DeactivateOutside" class="form-check-label">@Localizer["Deactivate the levels left outside the interval"]</label>
+                    </div>
+                </div>
+            }
+        </div>
+
+        @if (preview != null)
+        {
+            <section class="alert alert-info mt-3 mb-0 pt-rangepreview" role="status" aria-label="@Localizer["Effect on the levels"]">
+                <h3 class="h6">@Localizer["Effect on the levels"] (@Grade(preview.GradeFrom) – @Grade(preview.GradeTo))</h3>
+                <ul class="mb-2">
+                    @if (preview.Added.Count > 0)
+                    {
+                        <li>@Localizer["Levels added"]: <strong>@string.Join(", ", preview.Added.Select(g => GradeNames.ShortName(g)))</strong></li>
+                    }
+                    @if (preview.Reactivated.Count > 0)
+                    {
+                        <li>@Localizer["Levels reactivated"]: <strong>@string.Join(", ", preview.Reactivated.Select(l => l.ShortName))</strong></li>
+                    }
+                    @if (preview.Outside.Count > 0)
+                    {
+                        <li>@Localizer["Levels left outside the interval (kept, not deleted)"]: <strong>@string.Join(", ", preview.Outside.Select(l => l.ShortName))</strong>
+                            — @(Model.Input.DeactivateOutside ? Localizer["they will be deactivated"] : Localizer["they stay as they are"])</li>
+                    }
+                </ul>
+                <p class="small mb-0">@Localizer["Existing levels keep their names and identity. Press Save again to confirm."]</p>
+            </section>
+        }
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        <button type="submit" class="btn btn-primary">@(preview != null ? Localizer["Confirm and save"] : Localizer["Save"])</button>
+    </div>
+</form>

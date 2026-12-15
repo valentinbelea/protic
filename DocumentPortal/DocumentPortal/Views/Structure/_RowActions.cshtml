@@ -1,0 +1,25 @@
+@model DocumentPortal.ViewModels.Structure.StructureRowActions
+@using DocumentPortal.ViewModels.Infrastructure
+<button type="button" class="btn btn-sm btn-primary" data-pt-modal="@Url.Action("Edit", Model.Controller, new { id = Model.Id })">@Localizer["Edit"]</button>
+<div class="dropdown d-inline-block">
+    <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false">@Localizer["More"]</button>
+    <ul class="dropdown-menu dropdown-menu-end">
+        @if (Model.IsActive)
+        {
+            <li><partial name="_LiveButton" model="@(new LiveButton(Url.Action("Deactivate", Model.Controller, new { id = Model.Id })!, "Deactivate", "dropdown-item", Model.DeactivateConfirm))" /></li>
+        }
+        else
+        {
+            <li><partial name="_LiveButton" model="@(new LiveButton(Url.Action("Activate", Model.Controller, new { id = Model.Id })!, "Activate", "dropdown-item"))" /></li>
+        }
+        <li><hr class="dropdown-divider" /></li>
+        @if (Model.CanDelete)
+        {
+            <li><partial name="_LiveButton" model="@(new LiveButton(Url.Action("Delete", Model.Controller, new { id = Model.Id })!, "Delete", "dropdown-item text-danger", Model.DeleteConfirm))" /></li>
+        }
+        else
+        {
+            <li><span class="dropdown-item-text small text-muted">@Localizer[Model.DeleteBlocked ?? "Cannot be deleted"]</span></li>
+        }
+    </ul>
+</div>

@@ -1,0 +1,61 @@
+@model DocumentPortal.ViewModels.Structure.StructurePageModel
+@using DocumentPortal.ViewModels.Structure
+@{
+    var canManage = Model.Permissions.CanManage;
+}
+
+<div class="pt-infra-toolbar">
+    <p class="text-muted small m-0">@Localizer["The study regime (normal, intensive, bilingual) is not part of the specialization name. The intensive subject and the teaching language are chosen later, for each class."]</p>
+    @if (canManage)
+    {
+        <div class="pt-infra-toolbar__actions">
+            <button type="button" class="btn btn-primary" data-pt-modal="@Url.Action("Create", "StudyRegimes")">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i> @Localizer["Add study regime"]
+            </button>
+        </div>
+    }
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 pt-infra-table">
+                <thead>
+                    <tr>
+                        <th>@Localizer["Code"]</th>
+                        <th>@Localizer["Name"]</th>
+                        <th>@Localizer["Description"]</th>
+                        <th class="text-end">@Localizer["Order"]</th>
+                        <th>@Localizer["Status"]</th>
+                        @if (canManage)
+                        {
+                            <th class="text-end">@Localizer["Actions"]</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Regimes!.Count == 0)
+                    {
+                        <tr><td colspan="6" class="text-center text-muted py-4">@Localizer["No study regime is configured."]</td></tr>
+                    }
+                    @foreach (var r in Model.Regimes!)
+                    {
+                        <tr class="@(r.IsActive ? null : "pt-row--inactive")">
+                            <td class="text-nowrap"><strong>@r.Code</strong></td>
+                            <td>@r.Name</td>
+                            <td class="text-muted small">@r.Description</td>
+                            <td class="text-end text-muted">@r.DisplayOrder</td>
+                            <td><partial name="~/Views/Structure/_State.cshtml" model="r.IsActive" /></td>
+                            @if (canManage)
+                            {
+                                <td class="text-end text-nowrap">
+                                    <partial name="_RowActions" model="@(new StructureRowActions("StudyRegimes", r.Id, r.IsActive, true, "Deactivate this study regime?", "Delete this study regime?"))" />
+                                </td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

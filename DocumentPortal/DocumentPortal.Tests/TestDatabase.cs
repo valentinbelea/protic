@@ -3,6 +3,7 @@ using DocumentPortal.Data;
 using DocumentPortal.Models;
 using DocumentPortal.Models.Institutions;
 using DocumentPortal.Services.Infrastructure;
+using DocumentPortal.Services.Structure;
 using DocumentPortal.Services.Institutions;
 using DocumentPortal.Services.SchoolYears;
 using DocumentPortal.Services.Tenancy;
@@ -73,6 +74,12 @@ namespace DocumentPortal.Tests
             services.AddScoped<IBuildingService, BuildingService>();
             services.AddScoped<IRoomTypeService, RoomTypeService>();
             services.AddScoped<IRoomService, RoomService>();
+            services.AddScoped<IEducationCycleService, EducationCycleService>();
+            services.AddScoped<IEducationTrackService, EducationTrackService>();
+            services.AddScoped<IProfileService, ProfileService>();
+            services.AddScoped<ISpecializationService, SpecializationService>();
+            services.AddScoped<IStudyRegimeService, StudyRegimeService>();
+            services.AddScoped<IStructureQuickSetupService, StructureQuickSetupService>();
             return services.BuildServiceProvider();
         }
 
@@ -106,6 +113,12 @@ namespace DocumentPortal.Tests
         public IBuildingService Buildings => Services.GetRequiredService<IBuildingService>();
         public IRoomTypeService RoomTypes => Services.GetRequiredService<IRoomTypeService>();
         public IRoomService Rooms => Services.GetRequiredService<IRoomService>();
+        public IEducationCycleService Cycles => Services.GetRequiredService<IEducationCycleService>();
+        public IEducationTrackService Tracks => Services.GetRequiredService<IEducationTrackService>();
+        public IProfileService Profiles => Services.GetRequiredService<IProfileService>();
+        public ISpecializationService Specializations => Services.GetRequiredService<ISpecializationService>();
+        public IStudyRegimeService Regimes => Services.GetRequiredService<IStudyRegimeService>();
+        public IStructureQuickSetupService QuickSetup => Services.GetRequiredService<IStructureQuickSetupService>();
 
         public static async Task<UserScope> CreateAsync(ServiceProvider provider, User user, int? activeInstitutionId = null)
         {

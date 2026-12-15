@@ -1,0 +1,33 @@
+@model DocumentPortal.ViewModels.Structure.GradeLevelFormModel
+<form asp-controller="GradeLevels" asp-action="Edit" asp-route-id="@Model.Id" method="post" data-pt-ajax>
+    <div class="modal-header">
+        <h2 class="modal-title h5">@Localizer["Edit level"] · @Model.CycleName</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <input type="hidden" asp-for="RowVersion" />
+        <p class="form-text mt-0">@Localizer["Grade"] @Model.GradeNumber. @Localizer["The grade number is fixed; only the names and the order can be changed."]</p>
+        <div class="row g-3">
+            <div class="col-sm-8">
+                <label asp-for="Input.DisplayName" class="form-label pt-required"></label>
+                <input asp-for="Input.DisplayName" class="form-control" required maxlength="50" />
+                <span asp-validation-for="Input.DisplayName" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-4">
+                <label asp-for="Input.ShortName" class="form-label pt-required"></label>
+                <input asp-for="Input.ShortName" class="form-control" required maxlength="10" />
+                <span asp-validation-for="Input.ShortName" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-4">
+                <label asp-for="Input.DisplayOrder" class="form-label pt-required"></label>
+                <input asp-for="Input.DisplayOrder" type="number" class="form-control" min="0" max="9999" required />
+                <span asp-validation-for="Input.DisplayOrder" class="text-danger small"></span>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        <button type="submit" class="btn btn-primary">@Localizer["Save"]</button>
+    </div>
+</form>

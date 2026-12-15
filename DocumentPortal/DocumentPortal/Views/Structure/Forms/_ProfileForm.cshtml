@@ -1,0 +1,32 @@
+@model DocumentPortal.ViewModels.Structure.ProfileFormModel
+@{
+    var isNew = Model.Id == null;
+}
+<form asp-controller="Profiles" asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@Model.Id" method="post" data-pt-ajax>
+    <div class="modal-header">
+        <h2 class="modal-title h5">@(isNew ? Localizer["Add profile"] : Localizer["Edit profile"])</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <input type="hidden" asp-for="RowVersion" />
+        <div class="row g-3">
+            <div class="col-12">
+                <label asp-for="Input.EducationTrackId" class="form-label pt-required"></label>
+                <select asp-for="Input.EducationTrackId" class="form-select" required>
+                    <option value="">@Localizer["Choose…"]</option>
+                    @foreach (var t in Model.Tracks)
+                    {
+                        <option value="@t.Id" selected="@(Model.Input.EducationTrackId == t.Id)">@t.Name@(t.IsActive ? null : " " + Localizer["(inactive)"].Value)</option>
+                    }
+                </select>
+                <span asp-validation-for="Input.EducationTrackId" class="text-danger small"></span>
+            </div>
+            <partial name="~/Views/Structure/Forms/_NomenclatureFields.cshtml" for="Input" />
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        <button type="submit" class="btn btn-primary">@Localizer["Save"]</button>
+    </div>
+</form>

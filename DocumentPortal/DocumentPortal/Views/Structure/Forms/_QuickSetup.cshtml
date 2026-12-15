@@ -1,0 +1,79 @@
+@model DocumentPortal.ViewModels.Structure.QuickSetupModel
+@using DocumentPortal.Services.Structure
+@{
+    var preview = Model.Preview;
+    var options = new[]
+    {
+        (Name: "Primary", Label: "Primary education", Hint: "Primar · P–IV (0–4)", Value: Model.Input.Primary),
+        (Name: "LowerSecondary", Label: "Lower secondary education", Hint: "Gimnazial · V–VIII (5–8)", Value: Model.Input.LowerSecondary),
+        (Name: "HighSchool", Label: "High school education", Hint: "Liceal · IX–XII (9–12)", Value: Model.Input.HighSchool),
+        (Name: "TheoreticalTrack", Label: "Theoretical track", Hint: "Real (MI, SN), Umanist (FIL, SS)", Value: Model.Input.TheoreticalTrack),
+        (Name: "TechnologicalTrack", Label: "Technological track", Hint: "Tehnic, Servicii, Resurse naturale și protecția mediului", Value: Model.Input.TechnologicalTrack),
+        (Name: "VocationalTrack", Label: "Vocational track", Hint: "Artistic, Sportiv, Pedagogic, Teologic, Militar", Value: Model.Input.VocationalTrack),
+        (Name: "StudyRegimes", Label: "Study regimes", Hint: "Normal, Intensiv, Bilingv", Value: Model.Input.StudyRegimes)
+    };
+    string Kind(QuickSetupKind kind) => kind switch
+    {
+        QuickSetupKind.Cycle => Localizer["Cycle"].Value,
+        QuickSetupKind.Track => Localizer["Track"].Value,
+        QuickSetupKind.Profile => Localizer["Profile"].Value,
+        QuickSetupKind.Specialization => Localizer["Specialization"].Value,
+        _ => Localizer["Study regime"].Value
+    };
+}
+<form asp-controller="StructureQuickSetup" asp-action="Index" method="post" data-pt-ajax data-pt-preview-first>
+    <div class="modal-header">
+        <h2 class="modal-title h5">@Localizer["Quick setup"]</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <p class="form-text mt-0">@Localizer["Creates the usual structure of the Romanian education system. Items whose code or name already exists are kept as they are; you can change or deactivate everything afterwards."]</p>
+        <fieldset>
+            <legend class="visually-hidden">@Localizer["Predefined structure"]</legend>
+            <div class="pt-checkgrid pt-checkgrid--wide">
+                @foreach (var o in options)
+                {
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="Input.@o.Name" value="true" id="qs-@o.Name" checked="@o.Value" />
+                        <input type="hidden" name="Input.@o.Name" value="false" />
+                        <label class="form-check-label" for="qs-@o.Name">@Localizer[o.Label]<span class="d-block small text-muted">@o.Hint</span></label>
+                    </div>
+                }
+            </div>
+            <div class="form-text">@Localizer["New tracks are tied to the high-school cycle."]</div>
+        </fieldset>
+
+        @if (preview != null)
+        {
+            <section class="mt-3" aria-label="@Localizer["Preview"]">
+                <h3 class="h6">@string.Format(Localizer["{0} items will be created, {1} already exist."].Value, preview.ToCreate, preview.Existing)</h3>
+                <div class="pt-genpreview">
+                    <table class="table table-sm mb-0">
+                        <thead><tr><th>@Localizer["Type"]</th><th>@Localizer["Code"]</th><th>@Localizer["Name"]</th><th>@Localizer["Under"]</th><th></th></tr></thead>
+                        <tbody>
+                            @foreach (var i in preview.Items)
+                            {
+                                <tr class="@(i.Exists ? "text-muted" : null)">
+                                    <td>@Kind(i.Kind)</td>
+                                    <td><strong>@i.Code</strong></td>
+                                    <td>@i.Name</td>
+                                    <td class="small">@i.Parent</td>
+                                    <td>@(i.Exists ? Localizer["exists, skipped"] : Localizer["new"])</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        }
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        <button type="submit" class="btn btn-outline-primary" name="mode" value="preview">@Localizer["Preview"]</button>
+        @if (preview != null)
+        {
+            <button type="submit" class="btn btn-primary" name="mode" value="apply" @(preview.ToCreate == 0 ? "disabled" : null)>@Localizer["Create the structure"]</button>
+        }
+    </div>
+</form>

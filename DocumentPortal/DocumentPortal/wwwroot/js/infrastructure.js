@@ -1,6 +1,7 @@
 // ---------------------------------------------------------------------------
-// Timetable › Rooms and infrastructure. The tab content lives in
-// #infra-content (data-src = URL of the content alone). After every change
+// Pages with live tabs (Timetable › Rooms and infrastructure, Education
+// structure). The tab content lives in [data-pt-live] (data-src = URL of
+// the content alone). After every change
 // (dialog saved, activate, delete) it is fetched again with the same tab and
 // filters, without reloading the page. Filters and tabs update the address
 // bar, so a reload or a shared link shows the same view.
@@ -9,7 +10,7 @@
     'use strict';
 
     var root = document.querySelector('[data-pt-live]');
-    var live = document.getElementById('infra-live');
+    var live = document.querySelector('[data-pt-live-status]') || document.getElementById('infra-live');
     var headers = { 'X-Requested-With': 'XMLHttpRequest' };
     var timer = null;
 
@@ -50,11 +51,25 @@
             .then(function (html) {
                 root.innerHTML = html;
                 root.dataset.src = src;
-                if (pushUrl) history.replaceState(null, '', pushUrl);
+                if (pushUrl) {
+                    history.replaceState(null, '', pushUrl);
+                    syncTabs(pushUrl);
+                }
                 announce(message);
             })
             .catch(function () { window.location.assign(pushUrl || window.location.href); })
             .finally(function () { root.removeAttribute('aria-busy'); });
+    }
+
+    // A link inside the content may lead to another tab (e.g. the profiles of a track): mark it as current.
+    function syncTabs(pageUrl) {
+        var tab = new URL(pageUrl, window.location.href).searchParams.get('tab');
+        if (!tab) return;
+        document.querySelectorAll('[data-pt-live-tab]').forEach(function (link) {
+            var current = new URL(link.href, window.location.href).searchParams.get('tab') === tab;
+            link.classList.toggle('is-active', current);
+            if (current) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
+        });
     }
 
     if (root) {
@@ -88,6 +103,9 @@
         root.addEventListener('input', function (event) {
             var form = event.target.closest('form[data-pt-live-filter]');
             if (!form) return;
+            // A dependent filter (profile of a track) is cleared when its parent changes.
+            var dependent = event.target.getAttribute('data-pt-filter-reset');
+            if (dependent && form.elements[dependent]) form.elements[dependent].value = '';
             clearTimeout(timer);
             timer = setTimeout(function () { applyFilters(form); }, event.target.type === 'search' || event.target.type === 'number' ? 350 : 0);
         });
@@ -161,6 +179,11 @@
             if (all) { all.checked = checked > 0 && checked === boxes.length; all.indeterminate = checked > 0 && checked < boxes.length; }
             var save = modal.querySelector('button[name=mode][value=save]');
             if (save) save.disabled = checked === 0;
+        }
+        // Quick setup: a changed choice must be previewed again before it is applied.
+        if (input.closest('form[data-pt-preview-first]')) {
+            var apply = modal.querySelector('button[name=mode][value=apply]');
+            if (apply) apply.disabled = true;
         }
         // Deactivation: the target list is used only with "move".
         var deactivate = input.closest('[data-pt-deactivate]');

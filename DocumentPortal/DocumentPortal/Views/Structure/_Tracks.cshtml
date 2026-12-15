@@ -1,0 +1,77 @@
+@model DocumentPortal.ViewModels.Structure.StructurePageModel
+@using DocumentPortal.ViewModels.Structure
+@{
+    var canManage = Model.Permissions.CanManage;
+}
+
+<div class="pt-infra-toolbar">
+    <p class="text-muted small m-0">@Localizer["Tracks group the profiles (theoretical, technological, vocational). Tie a track to the cycles that use it; cycles without tracks (primary, lower secondary) need none."]</p>
+    @if (canManage)
+    {
+        <div class="pt-infra-toolbar__actions">
+            <button type="button" class="btn btn-primary" data-pt-modal="@Url.Action("Create", "EducationTracks")">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i> @Localizer["Add track"]
+            </button>
+        </div>
+    }
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 pt-infra-table">
+                <thead>
+                    <tr>
+                        <th>@Localizer["Code"]</th>
+                        <th>@Localizer["Name"]</th>
+                        <th>@Localizer["Cycles"]</th>
+                        <th class="text-end">@Localizer["Active profiles"]</th>
+                        <th class="text-end">@Localizer["Order"]</th>
+                        <th>@Localizer["Status"]</th>
+                        @if (canManage)
+                        {
+                            <th class="text-end">@Localizer["Actions"]</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Tracks!.Count == 0)
+                    {
+                        <tr><td colspan="7" class="text-center text-muted py-4">@Localizer["No track is configured."]</td></tr>
+                    }
+                    @foreach (var t in Model.Tracks!)
+                    {
+                        <tr class="@(t.IsActive ? null : "pt-row--inactive")">
+                            <td class="text-nowrap"><strong>@t.Code</strong></td>
+                            <td>@t.Name<div class="text-muted small">@t.Description</div></td>
+                            <td>
+                                @if (t.Cycles.Count == 0)
+                                {
+                                    <span class="text-muted small">@Localizer["No cycle"]</span>
+                                }
+                                @foreach (var c in t.Cycles)
+                                {
+                                    <span class="badge text-bg-light border">@c</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <a asp-action="Index" asp-route-tab="@StructureTabs.Profiles" asp-route-trackId="@t.Id" data-pt-live-reset>@t.ActiveProfiles</a>
+                            </td>
+                            <td class="text-end text-muted">@t.DisplayOrder</td>
+                            <td><partial name="~/Views/Structure/_State.cshtml" model="t.IsActive" /></td>
+                            @if (canManage)
+                            {
+                                var confirm = t.ActiveProfiles + t.ActiveSpecializations == 0
+                                    ? Localizer["Deactivate this track?"].Value
+                                    : string.Format(Localizer["Deactivate this track? Its {0} active profiles and {1} active specializations are deactivated too."].Value, t.ActiveProfiles, t.ActiveSpecializations);
+                                <td class="text-end text-nowrap">
+                                    <partial name="_RowActions" model="@(new StructureRowActions("EducationTracks", t.Id, t.IsActive, t.Profiles == 0, confirm, "Delete this track?", "Has profiles: cannot be deleted"))" />
+                                </td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -963,3 +963,25 @@ button.sc-day:focus-visible { outline: 2px solid var(--pt-accent); outline-offse
 .pt-travel th, .pt-travel td { min-width: 64px; }
 .pt-travel__diag { background: var(--pt-locked); color: var(--pt-ink-muted); }
 .pt-travel__input { width: 72px; margin: 0 auto; text-align: center; }
+
+/* Timetable › Education structure */
+.pt-filters--structure .form-select { flex: 0 1 280px; }
+.pt-infra-table td form.d-inline { margin-left: 4px; }
+.pt-cycles { display: grid; gap: 16px; }
+.pt-cycle { overflow: hidden; border-left: 6px solid var(--pt-cycle, var(--pt-line)); }
+.pt-cycle__head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+  padding: 12px 16px; background: color-mix(in srgb, var(--pt-cycle, #FFFFFF) 45%, #FFFFFF);
+  border-bottom: 1px solid var(--pt-line);
+}
+.pt-cycle__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.pt-cycle.pt-row--inactive .pt-cycle__head { opacity: .7; }
+.pt-cycle .table > :not(caption) > * > :first-child { padding-left: 16px; }
+.pt-cycle .table > :not(caption) > * > :last-child { padding-right: 16px; }
+.pt-gradechip {
+  display: inline-block; min-width: 2.2em; padding: 1px 8px; border-radius: 999px; text-align: center;
+  font-weight: 600; font-size: .8rem; background: var(--pt-cycle, var(--pt-line)); border: 1px solid rgba(31, 42, 90, .12);
+}
+.pt-checkgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 4px 16px; }
+.pt-checkgrid--wide { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px 16px; }
+.pt-rangepreview ul { padding-left: 1.2rem; }

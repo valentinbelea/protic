@@ -342,15 +342,47 @@ Tipuri de sistem inserate prin migrație (idempotent, `HasData`), fiecare cu o c
 
 Restricțiile de disponibilitate ale sălilor se definesc ulterior în `AvailabilityRules` (§4.7); asocierea disciplină ↔ tip de sală se face odată cu disciplinele.
 
-### 4.4 Niveluri, profiluri, clase, grupe
+### 4.4 Structura de învățământ, clase, grupe *(structura: implementată în etapa 2.3)*
 
-**EducationCycles**: Id, InstitutionId FK, Name („Gimnaziu”, „Liceu”), GradeFrom tinyint, GradeTo tinyint. **CHECK (GradeFrom <= GradeTo)**, **UNIQUE (InstitutionId, Name)**.
+Structura de învățământ aparține instituției și **nu depinde de anul școlar** (ca sălile). Tabelele au coloanele comune `InstitutionId` (FK Restrict), `DisplayOrder` (**CHECK 0–9999**), `IsActive`, audit (`CreatedAt/By`, `UpdatedAt/By`) și `RowVersion`, plus cheia alternativă **(Id, InstitutionId)**, ținta cheilor străine compuse care garantează în bază că părintele și copilul aparțin aceleiași instituții. Codurile se salvează cu majuscule.
 
-**GradeLevels**: Id, EducationCycleId FK, GradeNumber tinyint (0–13), DisplayName nvarchar(10) („IX”). **UNIQUE (EducationCycleId, GradeNumber)**. Se generează automat din intervalul ciclului.
+**EducationCycles** (`IInstitutionScoped`) – ciclu de învățământ cu interval configurabil de clase
 
-**Profiles**: Id, InstitutionId FK, Name. **UNIQUE (InstitutionId, Name)**.
+| Coloană | Tip | Note |
+|---|---|---|
+| Code | nvarchar(20) NOT NULL | **UNIQUE (InstitutionId, Code)** |
+| Name | nvarchar(100) NOT NULL | **UNIQUE (InstitutionId, Name)** |
+| GradeFrom, GradeTo | tinyint NOT NULL | **CHECK (GradeFrom <= GradeTo AND GradeTo <= 14)**; 0 = clasa pregătitoare. Exemple: Primar 0–4, Gimnazial 5–8, Liceal 9–12, Liceal extins 9–13, particular 5–12. Intervalele ciclurilor se pot suprapune |
+| Color | char(7) NOT NULL | HEX pastel (**CHECK**) |
 
-**Specializations**: Id, ProfileId FK, Name, Code NULL. **UNIQUE (ProfileId, Name)**.
+**GradeLevels** (`IInstitutionScoped`) – an de studiu al ciclului (V, IX…), **nu** clasă concretă (V A, IX C)
+
+| Coloană | Tip | Note |
+|---|---|---|
+| EducationCycleId | int NOT NULL | **FK compus (EducationCycleId, InstitutionId) → EducationCycles**, Cascade |
+| GradeNumber | tinyint NOT NULL | **CHECK 0–14**; **UNIQUE (EducationCycleId, GradeNumber)** |
+| DisplayName | nvarchar(50) NOT NULL | „Clasa a V-a”, „Clasa pregătitoare”; editabil |
+| ShortName | nvarchar(10) NOT NULL | „V”, „P”; editabil |
+
+Nivelurile se **generează automat** la crearea ciclului (5 – Clasa a V-a – V). La **schimbarea intervalului**: se afișează întâi efectul (niveluri adăugate, reactivate, rămase în afara intervalului) și se salvează după confirmare; se adaugă doar nivelurile lipsă, cele existente își păstrează `Id`-ul și denumirile, iar cele rămase în afară **nu se șterg niciodată automat** (implicit se dezactivează, opțional rămân active). Un nivel din afara intervalului nu se poate reactiva, dar se poate șterge explicit; un nivel din interval doar se dezactivează. Ștergerea va fi blocată de clase prin FK Restrict (`StudentClasses`, etapa 3), iar regula de dezactivare cu clase active se adaugă odată cu clasele. Un nivel este utilizabil doar dacă el și ciclul lui sunt active.
+
+**EducationTracks** (`IInstitutionScoped`) – filiere: Teoretică, Tehnologică, Vocațională. Code (**UNIQUE (InstitutionId, Code)**), Name (**UNIQUE (InstitutionId, Name)**), Description nvarchar(500) NULL.
+
+**EducationTrackCycles** (`IInstitutionScoped`) – ciclurile în care se folosește filiera (mai multe-la-mai multe, opțional: ciclurile fără filiere nu au rânduri). PK (EducationTrackId, EducationCycleId); **FK compuse** către ambele, Cascade.
+
+**Profiles** (`IInstitutionScoped`) – EducationTrackId (**FK compus (EducationTrackId, InstitutionId)**, Restrict), Code (**UNIQUE (InstitutionId, Code)**), Name (**UNIQUE (EducationTrackId, Name)**), Description. Exemple: Teoretică – Real, Umanist; Tehnologică – Tehnic, Servicii, Resurse naturale și protecția mediului; Vocațională – Artistic, Sportiv, Pedagogic, Teologic, Militar.
+
+**Specializations** (`IInstitutionScoped`) – ProfileId (**FK compus (ProfileId, InstitutionId)**, Restrict), Code (**UNIQUE (InstitutionId, Code)**), Name (**UNIQUE (ProfileId, Name)**), ShortName nvarchar(20) NULL, Description. Exemple: Real – MI Matematică-informatică, SN Științe ale naturii; Umanist – FIL Filologie, SS Științe sociale. Instituțiile își definesc propriile specializări. **Filiera nu se stochează**: se deduce din profil.
+
+**StudyRegimes** (`IInstitutionScoped`) – Normal, Intensiv, Bilingv: Code, Name (unice în instituție), Description. Regimul **nu face parte din denumirea specializării**; disciplina de intensiv și limba de predare se configurează ulterior (pe clasă / planul de învățământ), fără FK către discipline inexistente acum.
+
+**Reguli de activare** (ierarhia filieră → profil → specializare): un copil nu se poate activa cât timp părintele este inactiv; dezactivarea unui părinte dezactivează și copiii activi (cu confirmare care afișează numărul lor); activarea nu se propagă. Ștergerea fizică doar fără copii (filieră fără profiluri, profil fără specializări); dependențele viitoare (clase) vor fi FK Restrict, iar eroarea bazei se transformă în mesajul „dezactivați-l”. Toate scrierile sunt serializate pe instituție (`UPDLOCK, HOLDLOCK` pe rândul instituției), iar unicitatea este verificată în serviciu și garantată de indecșii unici.
+
+**Configurare rapidă**: dialog cu bife pentru Învățământ primar (PRI 0–4), Învățământ gimnazial (GIM 5–8), Învățământ liceal (LIC 9–12), Filiera teoretică / tehnologică / vocațională (cu profilurile de mai sus; filiera teoretică și specializările MI, SN, FIL, SS) și Regimuri de studiu (NORMAL, INTENSIV, BILINGV). Previzualizarea arată ce se creează și ce există deja; aplicarea este tranzacțională, **nu suprascrie nimic** (elementele cu același cod sau aceeași denumire sunt sărite) și poate fi repetată. Filierele noi se asociază ciclului liceal.
+
+**Interfața** (Orar › Configurare › Structura de învățământ): tab-urile Cicluri și niveluri (un card pe ciclu, cu nivelurile lui), Filiere, Profiluri (filtru după filieră), Specializări (filtre după filieră și profil; afișează filiera dedusă), Regimuri de studiu; butonul „Configurare rapidă”. Dialoguri pentru adăugare și editare; operațiile se salvează asincron, păstrând tab-ul și filtrele.
+
+**Drepturi**: InstitutionAdmin și TimetableManager – gestionare; Director, Secretariat, Teacher, Viewer – vizualizare.
 
 **StudentClasses**
 
@@ -359,8 +391,9 @@ Restricțiile de disponibilitate ale sălilor se definesc ulterior în `Availabi
 | Id | int PK | |
 | InstitutionId | int FK NOT NULL | Denormalizat pentru filtrare |
 | SchoolYearId | int FK NOT NULL | |
-| GradeLevelId | int FK NOT NULL | |
-| SpecializationId | int FK NULL | Profilul se deduce din specializare |
+| GradeLevelId | int NOT NULL | FK compus (GradeLevelId, InstitutionId) → GradeLevels, Restrict |
+| SpecializationId | int NULL | FK compus → Specializations, Restrict; profilul și filiera se deduc din specializare |
+| StudyRegimeId | int NULL | FK compus → StudyRegimes; detaliile regimului (disciplina de intensiv, limba de predare) se adaugă cu disciplinele |
 | Suffix | nvarchar(10) NOT NULL | „A”, „B”…; **UNIQUE (SchoolYearId, GradeLevelId, Suffix)** |
 | DisplayName | nvarchar(30) | Calculat și persistat („IX A”) |
 | StudentCount | smallint NOT NULL | **CHECK (StudentCount >= 0)** |
@@ -759,7 +792,8 @@ erDiagram
     Institutions ||--o{ Rooms : ""
     Institutions ||--o{ RoomTypes : "tipuri proprii"
     Institutions ||--o{ EducationCycles : ""
-    Institutions ||--o{ Profiles : ""
+    Institutions ||--o{ EducationTracks : ""
+    Institutions ||--o{ StudyRegimes : ""
     Institutions ||--o{ Subjects : ""
     Institutions ||--o{ Teachers : ""
 
@@ -778,9 +812,13 @@ erDiagram
     RoomTypes ||--o{ Rooms : ""
 
     EducationCycles ||--o{ GradeLevels : ""
+    EducationTracks ||--o{ EducationTrackCycles : ""
+    EducationCycles ||--o{ EducationTrackCycles : ""
+    EducationTracks ||--o{ Profiles : ""
     Profiles ||--o{ Specializations : ""
     GradeLevels ||--o{ StudentClasses : ""
     Specializations |o--o{ StudentClasses : ""
+    StudyRegimes |o--o{ StudentClasses : ""
     Shifts ||--o{ StudentClasses : "schimbul clasei"
     Rooms |o--o{ StudentClasses : "sala implicita"
     StudentClasses ||--o{ StudentGroupSets : ""
@@ -991,8 +1029,9 @@ UI „Generare” ──► GenerationService.Enqueue() ──► GenerationRuns
 | 1 | Multi-instituție și autorizare **(implementată)** | `Institutions`, `InstitutionRequests`, `InstitutionRoles`, `UserInstitutions`, `UserInstitutionRoles`, `ITenantContext`, filtre globale, politici, selector de instituție | 0 |
 | 2.1 | An școlar și calendar școlar **(implementată)** | `SchoolYears`, `CalendarPeriods`, `ISchoolCalendarService`, meniul Orar › Configurare (Ani școlari, Calendar școlar), selectorul de an, calendarul anual interactiv cu sumar | 1 |
 | 2.2 | Clădiri, săli și nomenclatoare de infrastructură **(implementată)** | `Buildings`, `BuildingDistances` (matricea timpilor de deplasare), `RoomTypes` (10 tipuri de sistem + tipuri proprii), `Rooms` (inclusiv generare în serie); Orar › Configurare › Săli și infrastructură; Administrare › Tipuri de săli de sistem | 1 |
-| 2.3 | Celelalte nomenclatoare de bază | Cicluri, ani de studiu, profiluri, specializări; discipline și tipuri de activitate (cu cerințele de tip de sală); profesori și discipline predate | 1 |
-| 3 | Schimburi și intervale; clase și grupe | Generarea intervalelor; generarea automată a claselor; grupe | 2.1–2.3 |
+| 2.3 | Structura de învățământ **(implementată)** | `EducationCycles`, `GradeLevels` (generate din interval), `EducationTracks` + `EducationTrackCycles`, `Profiles`, `Specializations`, `StudyRegimes`; Orar › Configurare › Structura de învățământ, cu „Configurare rapidă” | 1 |
+| 2.4 | Discipline și profesori | Discipline și tipuri de activitate (cu cerințele de tip de sală); profesori și discipline predate | 1 |
+| 3 | Schimburi și intervale; clase și grupe | Generarea intervalelor; generarea automată a claselor; grupe | 2.1–2.4 |
 | 4 | Planuri de învățământ și încadrare | Planuri, override-uri, încadrare cu validări și totaluri | 3 |
 | 5 | Disponibilități și reguli | `AvailabilityRules`, `TeacherYearSettings`, `ConstraintDefinitions` (seed) și `ScheduleRules` | 4 |
 | 6 | Orar manual și validator | `Timetables`, `TimetableEntries`, `TimetableValidator`, grile de vizualizare, editare manuală, blocare | 5 |

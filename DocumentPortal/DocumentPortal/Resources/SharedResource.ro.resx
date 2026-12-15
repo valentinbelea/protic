@@ -1536,4 +1536,439 @@
   <data name="seats (summary)" xml:space="preserve">
     <value>locuri</value>
   </data>
+  <data name="(inactive)" xml:space="preserve">
+    <value>(inactiv)</value>
+  </data>
+  <data name="0 = preparatory class. Changing the interval adds the missing levels; existing levels are kept and never deleted automatically." xml:space="preserve">
+    <value>0 = clasa pregătitoare. Schimbarea intervalului adaugă nivelurile lipsă; nivelurile existente se păstrează și nu se șterg niciodată automat.</value>
+  </data>
+  <data name="0 = preparatory class. The levels of the interval are generated automatically (e.g. 5 – Clasa a V-a – V)." xml:space="preserve">
+    <value>0 = clasa pregătitoare. Nivelurile intervalului se generează automat (de ex. 5 – Clasa a V-a – V).</value>
+  </data>
+  <data name="A cycle groups the years of study between two grades (0 = preparatory class). The levels are generated from the interval; their names can be changed." xml:space="preserve">
+    <value>Un ciclu grupează anii de studiu dintre două clase (0 = clasa pregătitoare). Nivelurile se generează din interval; denumirile lor se pot modifica.</value>
+  </data>
+  <data name="Active (structure)" xml:space="preserve">
+    <value>Activ</value>
+  </data>
+  <data name="Inactive (structure)" xml:space="preserve">
+    <value>Inactiv</value>
+  </data>
+  <data name="Active profiles" xml:space="preserve">
+    <value>Profiluri active</value>
+  </data>
+  <data name="Active specializations" xml:space="preserve">
+    <value>Specializări active</value>
+  </data>
+  <data name="Add a track first, then its profiles." xml:space="preserve">
+    <value>Adăugați întâi o filieră, apoi profilurile ei.</value>
+  </data>
+  <data name="Add cycle" xml:space="preserve">
+    <value>Adaugă ciclu</value>
+  </data>
+  <data name="Add profile" xml:space="preserve">
+    <value>Adaugă profil</value>
+  </data>
+  <data name="Add specialization" xml:space="preserve">
+    <value>Adaugă specializare</value>
+  </data>
+  <data name="Add study regime" xml:space="preserve">
+    <value>Adaugă regim de studiu</value>
+  </data>
+  <data name="Add track" xml:space="preserve">
+    <value>Adaugă filieră</value>
+  </data>
+  <data name="All profiles" xml:space="preserve">
+    <value>Toate profilurile</value>
+  </data>
+  <data name="All tracks" xml:space="preserve">
+    <value>Toate filierele</value>
+  </data>
+  <data name="An item with this code already exists." xml:space="preserve">
+    <value>Există deja un element cu acest cod.</value>
+  </data>
+  <data name="An item with this name already exists." xml:space="preserve">
+    <value>Există deja un element cu această denumire.</value>
+  </data>
+  <data name="Choose at least one item of the structure." xml:space="preserve">
+    <value>Alegeți cel puțin un element al structurii.</value>
+  </data>
+  <data name="Choose the cycles from the list." xml:space="preserve">
+    <value>Alegeți ciclurile din listă.</value>
+  </data>
+  <data name="Choose the profile from the list." xml:space="preserve">
+    <value>Alegeți profilul din listă.</value>
+  </data>
+  <data name="Choose the track from the list." xml:space="preserve">
+    <value>Alegeți filiera din listă.</value>
+  </data>
+  <data name="Confirm and save" xml:space="preserve">
+    <value>Confirmă și salvează</value>
+  </data>
+  <data name="Create the structure" xml:space="preserve">
+    <value>Creează structura</value>
+  </data>
+  <data name="Creates the usual structure of the Romanian education system. Items whose code or name already exists are kept as they are; you can change or deactivate everything afterwards." xml:space="preserve">
+    <value>Creează structura uzuală a învățământului românesc. Elementele al căror cod sau denumire există deja rămân neschimbate; ulterior puteți modifica sau dezactiva orice.</value>
+  </data>
+  <data name="Cycle" xml:space="preserve">
+    <value>Ciclu</value>
+  </data>
+  <data name="Cycles" xml:space="preserve">
+    <value>Cicluri</value>
+  </data>
+  <data name="Cycles and levels" xml:space="preserve">
+    <value>Cicluri și niveluri</value>
+  </data>
+  <data name="Cycles that use the track" xml:space="preserve">
+    <value>Ciclurile care folosesc filiera</value>
+  </data>
+  <data name="Deactivate the levels left outside the interval" xml:space="preserve">
+    <value>Dezactivează nivelurile rămase în afara intervalului</value>
+  </data>
+  <data name="Deactivate this cycle? Its levels can no longer be used until it is activated again." xml:space="preserve">
+    <value>Dezactivați acest ciclu? Nivelurile lui nu mai pot fi folosite până la reactivare.</value>
+  </data>
+  <data name="Delete this cycle and its levels? This is possible only while no class uses them." xml:space="preserve">
+    <value>Ștergeți acest ciclu și nivelurile lui? Este posibil doar cât timp nicio clasă nu le folosește.</value>
+  </data>
+  <data name="Delete this level? This is possible only while no class uses it." xml:space="preserve">
+    <value>Ștergeți acest nivel? Este posibil doar cât timp nicio clasă nu îl folosește.</value>
+  </data>
+  <data name="Deactivate this profile?" xml:space="preserve">
+    <value>Dezactivați acest profil?</value>
+  </data>
+  <data name="Deactivate this profile? Its {0} active specializations are deactivated too." xml:space="preserve">
+    <value>Dezactivați acest profil? Se dezactivează și cele {0} specializări active ale lui.</value>
+  </data>
+  <data name="Deactivate this specialization?" xml:space="preserve">
+    <value>Dezactivați această specializare?</value>
+  </data>
+  <data name="Deactivate this study regime?" xml:space="preserve">
+    <value>Dezactivați acest regim de studiu?</value>
+  </data>
+  <data name="Deactivate this track?" xml:space="preserve">
+    <value>Dezactivați această filieră?</value>
+  </data>
+  <data name="Deactivate this track? Its {0} active profiles and {1} active specializations are deactivated too." xml:space="preserve">
+    <value>Dezactivați această filieră? Se dezactivează și cele {0} profiluri active și {1} specializări active ale ei.</value>
+  </data>
+  <data name="Delete this profile?" xml:space="preserve">
+    <value>Ștergeți acest profil?</value>
+  </data>
+  <data name="Delete this specialization?" xml:space="preserve">
+    <value>Ștergeți această specializare?</value>
+  </data>
+  <data name="Delete this study regime?" xml:space="preserve">
+    <value>Ștergeți acest regim de studiu?</value>
+  </data>
+  <data name="Delete this track?" xml:space="preserve">
+    <value>Ștergeți această filieră?</value>
+  </data>
+  <data name="Display order" xml:space="preserve">
+    <value>Ordine de afișare</value>
+  </data>
+  <data name="Edit cycle" xml:space="preserve">
+    <value>Editare ciclu</value>
+  </data>
+  <data name="Edit level" xml:space="preserve">
+    <value>Editare nivel</value>
+  </data>
+  <data name="Edit profile" xml:space="preserve">
+    <value>Editare profil</value>
+  </data>
+  <data name="Edit specialization" xml:space="preserve">
+    <value>Editare specializare</value>
+  </data>
+  <data name="Edit study regime" xml:space="preserve">
+    <value>Editare regim de studiu</value>
+  </data>
+  <data name="Edit track" xml:space="preserve">
+    <value>Editare filieră</value>
+  </data>
+  <data name="Education structure" xml:space="preserve">
+    <value>Structura de învățământ</value>
+  </data>
+  <data name="Effect on the levels" xml:space="preserve">
+    <value>Efectul asupra nivelurilor</value>
+  </data>
+  <data name="Empty = after the last one." xml:space="preserve">
+    <value>Gol = după ultimul.</value>
+  </data>
+  <data name="Existing levels keep their names and identity. Press Save again to confirm." xml:space="preserve">
+    <value>Nivelurile existente își păstrează denumirile și identitatea. Apăsați din nou pentru confirmare.</value>
+  </data>
+  <data name="From grade" xml:space="preserve">
+    <value>De la clasa</value>
+  </data>
+  <data name="To grade" xml:space="preserve">
+    <value>Până la clasa</value>
+  </data>
+  <data name="Grade" xml:space="preserve">
+    <value>Clasa</value>
+  </data>
+  <data name="grades" xml:space="preserve">
+    <value>clasele</value>
+  </data>
+  <data name="Has profiles: cannot be deleted" xml:space="preserve">
+    <value>Are profiluri: nu se poate șterge</value>
+  </data>
+  <data name="Has specializations: cannot be deleted" xml:space="preserve">
+    <value>Are specializări: nu se poate șterge</value>
+  </data>
+  <data name="Primary education" xml:space="preserve">
+    <value>Învățământ primar</value>
+  </data>
+  <data name="Lower secondary education" xml:space="preserve">
+    <value>Învățământ gimnazial</value>
+  </data>
+  <data name="High school education" xml:space="preserve">
+    <value>Învățământ liceal</value>
+  </data>
+  <data name="Theoretical track" xml:space="preserve">
+    <value>Filiera teoretică</value>
+  </data>
+  <data name="Technological track" xml:space="preserve">
+    <value>Filiera tehnologică</value>
+  </data>
+  <data name="Vocational track" xml:space="preserve">
+    <value>Filiera vocațională</value>
+  </data>
+  <data name="Inactive profile" xml:space="preserve">
+    <value>Profil inactiv</value>
+  </data>
+  <data name="Inactive track" xml:space="preserve">
+    <value>Filieră inactivă</value>
+  </data>
+  <data name="Levels added" xml:space="preserve">
+    <value>Niveluri adăugate</value>
+  </data>
+  <data name="Levels left outside the interval (kept, not deleted)" xml:space="preserve">
+    <value>Niveluri rămase în afara intervalului (păstrate, nu se șterg)</value>
+  </data>
+  <data name="Levels reactivated" xml:space="preserve">
+    <value>Niveluri reactivate</value>
+  </data>
+  <data name="New tracks are tied to the high-school cycle." xml:space="preserve">
+    <value>Filierele noi se asociază ciclului liceal.</value>
+  </data>
+  <data name="No cycle" xml:space="preserve">
+    <value>Niciun ciclu</value>
+  </data>
+  <data name="No education cycle is configured yet." xml:space="preserve">
+    <value>Nu este configurat încă niciun ciclu de învățământ.</value>
+  </data>
+  <data name="No profile is configured." xml:space="preserve">
+    <value>Nu este configurat niciun profil.</value>
+  </data>
+  <data name="No specialization is configured." xml:space="preserve">
+    <value>Nu este configurată nicio specializare.</value>
+  </data>
+  <data name="No study regime is configured." xml:space="preserve">
+    <value>Nu este configurat niciun regim de studiu.</value>
+  </data>
+  <data name="No track is configured." xml:space="preserve">
+    <value>Nu este configurată nicio filieră.</value>
+  </data>
+  <data name="Only the levels outside the interval of the cycle can be deleted. Deactivate the level instead." xml:space="preserve">
+    <value>Se pot șterge doar nivelurile din afara intervalului ciclului. Dezactivați nivelul.</value>
+  </data>
+  <data name="Optional: leave all unchecked for a track not tied to a cycle yet." xml:space="preserve">
+    <value>Opțional: lăsați totul nebifat pentru o filieră încă neasociată unui ciclu.</value>
+  </data>
+  <data name="Outside the interval" xml:space="preserve">
+    <value>În afara intervalului</value>
+  </data>
+  <data name="Predefined structure" xml:space="preserve">
+    <value>Structură predefinită</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="Profiles" xml:space="preserve">
+    <value>Profiluri</value>
+  </data>
+  <data name="Quick setup" xml:space="preserve">
+    <value>Configurare rapidă</value>
+  </data>
+  <data name="Specialization" xml:space="preserve">
+    <value>Specializare</value>
+  </data>
+  <data name="Specializations" xml:space="preserve">
+    <value>Specializări</value>
+  </data>
+  <data name="Start from the usual structure (primary, lower secondary, high school, tracks, profiles and study regimes) and adapt it, or add the cycles one by one." xml:space="preserve">
+    <value>Porniți de la structura uzuală (primar, gimnazial, liceal, filiere, profiluri și regimuri de studiu) și adaptați-o, sau adăugați ciclurile pe rând.</value>
+  </data>
+  <data name="Study regime" xml:space="preserve">
+    <value>Regim de studiu</value>
+  </data>
+  <data name="Study regimes" xml:space="preserve">
+    <value>Regimuri de studiu</value>
+  </data>
+  <data name="The cycle was activated." xml:space="preserve">
+    <value>Ciclul a fost activat.</value>
+  </data>
+  <data name="The cycle was added and its levels were generated." xml:space="preserve">
+    <value>Ciclul a fost adăugat și nivelurile lui au fost generate.</value>
+  </data>
+  <data name="The cycle was deactivated." xml:space="preserve">
+    <value>Ciclul a fost dezactivat.</value>
+  </data>
+  <data name="The cycle was deleted." xml:space="preserve">
+    <value>Ciclul a fost șters.</value>
+  </data>
+  <data name="The cycle was saved." xml:space="preserve">
+    <value>Ciclul a fost salvat.</value>
+  </data>
+  <data name="The grade is outside the interval of the cycle." xml:space="preserve">
+    <value>Clasa este în afara intervalului ciclului.</value>
+  </data>
+  <data name="The grade must be between 0 and 14." xml:space="preserve">
+    <value>Clasa trebuie să fie între 0 și 14.</value>
+  </data>
+  <data name="The grade number is fixed; only the names and the order can be changed." xml:space="preserve">
+    <value>Numărul clasei este fix; se pot modifica doar denumirile și ordinea.</value>
+  </data>
+  <data name="The item is used and cannot be deleted. Deactivate it instead." xml:space="preserve">
+    <value>Elementul este folosit și nu poate fi șters. Dezactivați-l.</value>
+  </data>
+  <data name="The last grade cannot be lower than the first one." xml:space="preserve">
+    <value>Ultima clasă nu poate fi mai mică decât prima.</value>
+  </data>
+  <data name="The level is outside the interval of its cycle. Extend the interval of the cycle to use it again." xml:space="preserve">
+    <value>Nivelul este în afara intervalului ciclului. Extindeți intervalul ciclului pentru a-l folosi din nou.</value>
+  </data>
+  <data name="The level was activated." xml:space="preserve">
+    <value>Nivelul a fost activat.</value>
+  </data>
+  <data name="The level was deactivated." xml:space="preserve">
+    <value>Nivelul a fost dezactivat.</value>
+  </data>
+  <data name="The level was deleted." xml:space="preserve">
+    <value>Nivelul a fost șters.</value>
+  </data>
+  <data name="The level was saved." xml:space="preserve">
+    <value>Nivelul a fost salvat.</value>
+  </data>
+  <data name="The predefined structure was added." xml:space="preserve">
+    <value>Structura predefinită a fost adăugată.</value>
+  </data>
+  <data name="The profile has specializations and cannot be deleted. Deactivate it instead." xml:space="preserve">
+    <value>Profilul are specializări și nu poate fi șters. Dezactivați-l.</value>
+  </data>
+  <data name="The profile is inactive. Choose an active profile." xml:space="preserve">
+    <value>Profilul este inactiv. Alegeți un profil activ.</value>
+  </data>
+  <data name="The profile of the specialization is inactive. Activate the profile first." xml:space="preserve">
+    <value>Profilul specializării este inactiv. Activați întâi profilul.</value>
+  </data>
+  <data name="The profile was activated." xml:space="preserve">
+    <value>Profilul a fost activat.</value>
+  </data>
+  <data name="The profile was added." xml:space="preserve">
+    <value>Profilul a fost adăugat.</value>
+  </data>
+  <data name="The profile was deactivated." xml:space="preserve">
+    <value>Profilul a fost dezactivat.</value>
+  </data>
+  <data name="The profile was deleted." xml:space="preserve">
+    <value>Profilul a fost șters.</value>
+  </data>
+  <data name="The profile was saved." xml:space="preserve">
+    <value>Profilul a fost salvat.</value>
+  </data>
+  <data name="The specialization was activated." xml:space="preserve">
+    <value>Specializarea a fost activată.</value>
+  </data>
+  <data name="The specialization was added." xml:space="preserve">
+    <value>Specializarea a fost adăugată.</value>
+  </data>
+  <data name="The specialization was deactivated." xml:space="preserve">
+    <value>Specializarea a fost dezactivată.</value>
+  </data>
+  <data name="The specialization was deleted." xml:space="preserve">
+    <value>Specializarea a fost ștearsă.</value>
+  </data>
+  <data name="The specialization was saved." xml:space="preserve">
+    <value>Specializarea a fost salvată.</value>
+  </data>
+  <data name="The structure was already configured; nothing was added." xml:space="preserve">
+    <value>Structura era deja configurată; nu s-a adăugat nimic.</value>
+  </data>
+  <data name="The study regime (normal, intensive, bilingual) is not part of the specialization name. The intensive subject and the teaching language are chosen later, for each class." xml:space="preserve">
+    <value>Regimul de studiu (normal, intensiv, bilingv) nu face parte din denumirea specializării. Disciplina de intensiv și limba de predare se aleg ulterior, pentru fiecare clasă.</value>
+  </data>
+  <data name="The study regime was activated." xml:space="preserve">
+    <value>Regimul de studiu a fost activat.</value>
+  </data>
+  <data name="The study regime was added." xml:space="preserve">
+    <value>Regimul de studiu a fost adăugat.</value>
+  </data>
+  <data name="The study regime was deactivated." xml:space="preserve">
+    <value>Regimul de studiu a fost dezactivat.</value>
+  </data>
+  <data name="The study regime was deleted." xml:space="preserve">
+    <value>Regimul de studiu a fost șters.</value>
+  </data>
+  <data name="The study regime was saved." xml:space="preserve">
+    <value>Regimul de studiu a fost salvat.</value>
+  </data>
+  <data name="The track has profiles and cannot be deleted. Deactivate it instead." xml:space="preserve">
+    <value>Filiera are profiluri și nu poate fi ștearsă. Dezactivați-o.</value>
+  </data>
+  <data name="The track is inactive. Choose an active track." xml:space="preserve">
+    <value>Filiera este inactivă. Alegeți o filieră activă.</value>
+  </data>
+  <data name="The track is the one of the profile." xml:space="preserve">
+    <value>Filiera este cea a profilului.</value>
+  </data>
+  <data name="The track of the profile is inactive. Activate the track first." xml:space="preserve">
+    <value>Filiera profilului este inactivă. Activați întâi filiera.</value>
+  </data>
+  <data name="The track was activated." xml:space="preserve">
+    <value>Filiera a fost activată.</value>
+  </data>
+  <data name="The track was added." xml:space="preserve">
+    <value>Filiera a fost adăugată.</value>
+  </data>
+  <data name="The track was deactivated." xml:space="preserve">
+    <value>Filiera a fost dezactivată.</value>
+  </data>
+  <data name="The track was deleted." xml:space="preserve">
+    <value>Filiera a fost ștearsă.</value>
+  </data>
+  <data name="The track was saved." xml:space="preserve">
+    <value>Filiera a fost salvată.</value>
+  </data>
+  <data name="Track" xml:space="preserve">
+    <value>Filieră</value>
+  </data>
+  <data name="Tracks" xml:space="preserve">
+    <value>Filiere</value>
+  </data>
+  <data name="Tracks group the profiles (theoretical, technological, vocational). Tie a track to the cycles that use it; cycles without tracks (primary, lower secondary) need none." xml:space="preserve">
+    <value>Filierele grupează profilurile (teoretică, tehnologică, vocațională). Asociați filiera ciclurilor care o folosesc; ciclurile fără filiere (primar, gimnazial) nu au nevoie de ea.</value>
+  </data>
+  <data name="Under" xml:space="preserve">
+    <value>Aparține de</value>
+  </data>
+  <data name="Used where space is short (timetable, reports)." xml:space="preserve">
+    <value>Folosită unde spațiul este redus (orar, rapoarte).</value>
+  </data>
+  <data name="exists, skipped" xml:space="preserve">
+    <value>există, se omite</value>
+  </data>
+  <data name="new" xml:space="preserve">
+    <value>nou</value>
+  </data>
+  <data name="they stay as they are" xml:space="preserve">
+    <value>rămân neschimbate</value>
+  </data>
+  <data name="they will be deactivated" xml:space="preserve">
+    <value>vor fi dezactivate</value>
+  </data>
+  <data name="{0} items will be created, {1} already exist." xml:space="preserve">
+    <value>Se vor crea {0} elemente; {1} există deja.</value>
+  </data>
 </root>

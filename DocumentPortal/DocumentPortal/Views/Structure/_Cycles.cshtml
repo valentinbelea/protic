@@ -1,0 +1,129 @@
+@model DocumentPortal.ViewModels.Structure.StructurePageModel
+@using DocumentPortal.Models.Structure
+@using DocumentPortal.ViewModels.Infrastructure
+@{
+    var canManage = Model.Permissions.CanManage;
+    var cycles = Model.Cycles!;
+}
+
+<div class="pt-infra-toolbar">
+    <p class="text-muted small m-0">@Localizer["A cycle groups the years of study between two grades (0 = preparatory class). The levels are generated from the interval; their names can be changed."]</p>
+    @if (canManage)
+    {
+        <div class="pt-infra-toolbar__actions">
+            <button type="button" class="btn btn-primary" data-pt-modal="@Url.Action("Create", "EducationCycles")">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i> @Localizer["Add cycle"]
+            </button>
+        </div>
+    }
+</div>
+
+@if (cycles.Count == 0)
+{
+    <div class="card"><div class="card-body text-center py-5">
+        <p class="mb-2">@Localizer["No education cycle is configured yet."]</p>
+        @if (canManage)
+        {
+            <p class="text-muted small mb-3">@Localizer["Start from the usual structure (primary, lower secondary, high school, tracks, profiles and study regimes) and adapt it, or add the cycles one by one."]</p>
+            <button type="button" class="btn btn-outline-primary" data-pt-modal="@Url.Action("Index", "StructureQuickSetup")">
+                <i class="bi bi-magic" aria-hidden="true"></i> @Localizer["Quick setup"]
+            </button>
+        }
+    </div></div>
+}
+
+<div class="pt-cycles">
+@foreach (var c in cycles)
+{
+    <section class="card pt-cycle @(c.IsActive ? null : "pt-row--inactive")" style="--pt-cycle: @c.Color" aria-labelledby="cycle-@c.Id">
+        <header class="pt-cycle__head">
+            <div class="pt-cycle__title">
+                <h2 class="h5 m-0" id="cycle-@c.Id">@c.Name</h2>
+                <span class="text-muted small">@c.Code · @Localizer["grades"] @GradeNames.ShortName(c.GradeFrom)–@GradeNames.ShortName(c.GradeTo) (@c.GradeFrom–@c.GradeTo)</span>
+                @if (!c.IsActive)
+                {
+                    <partial name="~/Views/Structure/_State.cshtml" model="false" />
+                }
+                @if (c.Tracks.Count > 0)
+                {
+                    <span class="small text-muted"><i class="bi bi-signpost-split" aria-hidden="true"></i> @string.Join(", ", c.Tracks)</span>
+                }
+            </div>
+            @if (canManage)
+            {
+                <div class="text-nowrap">
+                    <button type="button" class="btn btn-sm btn-primary" data-pt-modal="@Url.Action("Edit", "EducationCycles", new { id = c.Id })">@Localizer["Edit"]</button>
+                    <div class="dropdown d-inline-block">
+                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false">@Localizer["More"]</button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            @if (c.IsActive)
+                            {
+                                <li><partial name="_LiveButton" model="@(new LiveButton(Url.Action("Deactivate", "EducationCycles", new { id = c.Id })!, "Deactivate", "dropdown-item", "Deactivate this cycle? Its levels can no longer be used until it is activated again."))" /></li>
+                            }
+                            else
+                            {
+                                <li><partial name="_LiveButton" model="@(new LiveButton(Url.Action("Activate", "EducationCycles", new { id = c.Id })!, "Activate", "dropdown-item"))" /></li>
+                            }
+                            <li><hr class="dropdown-divider" /></li>
+                            <li><partial name="_LiveButton" model="@(new LiveButton(Url.Action("Delete", "EducationCycles", new { id = c.Id })!, "Delete", "dropdown-item text-danger", "Delete this cycle and its levels? This is possible only while no class uses them."))" /></li>
+                        </ul>
+                    </div>
+                </div>
+            }
+        </header>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 pt-infra-table">
+                <thead>
+                    <tr>
+                        <th class="text-end" style="width: 5rem">@Localizer["Grade"]</th>
+                        <th>@Localizer["Name"]</th>
+                        <th>@Localizer["Short name"]</th>
+                        <th class="text-end">@Localizer["Order"]</th>
+                        <th>@Localizer["Status"]</th>
+                        @if (canManage)
+                        {
+                            <th class="text-end">@Localizer["Actions"]</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var l in c.Levels)
+                    {
+                        <tr class="@(l.IsActive && c.IsActive ? null : "pt-row--inactive")">
+                            <td class="text-end">@l.GradeNumber</td>
+                            <td>@l.DisplayName</td>
+                            <td><span class="pt-gradechip">@l.ShortName</span></td>
+                            <td class="text-end text-muted">@l.DisplayOrder</td>
+                            <td>
+                                <partial name="~/Views/Structure/_State.cshtml" model="l.IsActive" />
+                                @if (!l.InRange)
+                                {
+                                    <span class="badge text-bg-warning" title="@Localizer["The grade is outside the interval of the cycle."]">@Localizer["Outside the interval"]</span>
+                                }
+                            </td>
+                            @if (canManage)
+                            {
+                                <td class="text-end text-nowrap">
+                                    <button type="button" class="btn btn-sm btn-outline-primary" data-pt-modal="@Url.Action("Edit", "GradeLevels", new { id = l.Id })">@Localizer["Edit"]</button>
+                                    @if (l.IsActive)
+                                    {
+                                        <partial name="_LiveButton" model="@(new LiveButton(Url.Action("Deactivate", "GradeLevels", new { id = l.Id })!, "Deactivate"))" />
+                                    }
+                                    else if (l.InRange)
+                                    {
+                                        <partial name="_LiveButton" model="@(new LiveButton(Url.Action("Activate", "GradeLevels", new { id = l.Id })!, "Activate"))" />
+                                    }
+                                    @if (!l.InRange)
+                                    {
+                                        <partial name="_LiveButton" model="@(new LiveButton(Url.Action("Delete", "GradeLevels", new { id = l.Id })!, "Delete", "btn-outline-danger", "Delete this level? This is possible only while no class uses it."))" />
+                                    }
+                                </td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+}
+</div>

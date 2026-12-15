@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using DocumentPortal.Models;
 using DocumentPortal.Models.Infrastructure;
+using DocumentPortal.Models.Structure;
 using DocumentPortal.Models.Institutions;
 using DocumentPortal.Models.SchoolYears;
 using DocumentPortal.Services.Tenancy;
@@ -48,6 +49,15 @@ namespace DocumentPortal.Data
         public DbSet<BuildingDistance> BuildingDistances { get; set; }
         public DbSet<RoomType> RoomTypes { get; set; }
         public DbSet<Room> Rooms { get; set; }
+
+        // Timetable – education structure (stage 2.3)
+        public DbSet<EducationCycle> EducationCycles { get; set; }
+        public DbSet<GradeLevel> GradeLevels { get; set; }
+        public DbSet<EducationTrack> EducationTracks { get; set; }
+        public DbSet<EducationTrackCycle> EducationTrackCycles { get; set; }
+        public DbSet<Profile> Profiles { get; set; }
+        public DbSet<Specialization> Specializations { get; set; }
+        public DbSet<StudyRegime> StudyRegimes { get; set; }
 
         /// <summary>Active institution of the request; used by the global query filters.</summary>
         public int? CurrentInstitutionId => _tenantState.InstitutionId;

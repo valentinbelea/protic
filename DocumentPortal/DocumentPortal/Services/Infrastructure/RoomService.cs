@@ -113,7 +113,7 @@ namespace DocumentPortal.Services.Infrastructure
             var invalid = await ValidateAsync(input, null);
             if (invalid != null) return ServiceResult<int>.From(invalid);
 
-            return await InfrastructureTx.RunAsync(_db, _tenant.InstitutionId!.Value, async () =>
+            return await InstitutionTx.RunAsync(_db, _tenant.InstitutionId!.Value, async () =>
             {
                 if (await _db.Rooms.AnyAsync(r => r.Code == input.Code))
                     return ServiceResult<int>.Fail(ServiceErrorKind.Validation, "A room with this code already exists.", "Code");
@@ -127,7 +127,7 @@ namespace DocumentPortal.Services.Infrastructure
                 _db.Rooms.Add(room);
                 await _db.SaveChangesAsync();
                 return ServiceResult<int>.Ok(room.Id);
-            }, InfrastructureTx.Conflict<int>);
+            }, InstitutionTx.Conflict<int>);
         }
 
         public async Task<ServiceResult> UpdateAsync(int id, RoomInput input, byte[]? rowVersion)
@@ -135,11 +135,11 @@ namespace DocumentPortal.Services.Infrastructure
             if (!Permissions.CanManageRooms) return ServiceResult.Forbidden();
             input.Normalize();
 
-            return await InfrastructureTx.RunAsync(_db, _tenant.InstitutionId!.Value, async () =>
+            return await InstitutionTx.RunAsync(_db, _tenant.InstitutionId!.Value, async () =>
             {
                 var room = await _db.Rooms.FirstOrDefaultAsync(r => r.Id == id);
                 if (room == null) return ServiceResult.NotFound();
-                if (rowVersion != null && !rowVersion.SequenceEqual(room.RowVersion)) return InfrastructureTx.Conflict();
+                if (rowVersion != null && !rowVersion.SequenceEqual(room.RowVersion)) return InstitutionTx.Conflict();
                 var invalid = await ValidateAsync(input, room);
                 if (invalid != null) return invalid;
                 if (await _db.Rooms.AnyAsync(r => r.Id != id && r.Code == input.Code))
@@ -150,7 +150,7 @@ namespace DocumentPortal.Services.Infrastructure
                 room.UpdatedByUserId = _tenant.UserId;
                 await _db.SaveChangesAsync();
                 return ServiceResult.Ok();
-            }, InfrastructureTx.Conflict);
+            }, InstitutionTx.Conflict);
         }
 
         public async Task<ServiceResult> SetActiveAsync(int id, bool isActive)
@@ -158,7 +158,7 @@ namespace DocumentPortal.Services.Infrastructure
             if (!Permissions.CanManageRooms) return ServiceResult.Forbidden();
             // Same lock as the deactivation of a building or type, so a room is never activated
             // while its building or type is being deactivated.
-            return await InfrastructureTx.RunAsync(_db, _tenant.InstitutionId!.Value, async () =>
+            return await InstitutionTx.RunAsync(_db, _tenant.InstitutionId!.Value, async () =>
             {
                 var room = await _db.Rooms.AsNoTracking()
                     .Select(r => new { r.Id, TypeActive = r.RoomType!.IsActive, BuildingActive = r.Building == null || r.Building.IsActive })
@@ -173,7 +173,7 @@ namespace DocumentPortal.Services.Infrastructure
                     .ExecuteUpdateAsync(s => s.SetProperty(r => r.IsActive, isActive)
                         .SetProperty(r => r.UpdatedAt, DateTime.UtcNow).SetProperty(r => r.UpdatedByUserId, _tenant.UserId));
                 return ServiceResult.Ok();
-            }, InfrastructureTx.Conflict);
+            }, InstitutionTx.Conflict);
         }
 
         public async Task<ServiceResult> DeleteAsync(int id)
@@ -224,7 +224,7 @@ namespace DocumentPortal.Services.Infrastructure
                 return ServiceResult<RoomGenerationResult>.Fail(ServiceErrorKind.Validation, "Select at least one room to create.");
 
             var range = Candidates(input).Select(c => c.Code).ToList();
-            return await InfrastructureTx.RunAsync(_db, _tenant.InstitutionId!.Value, async () =>
+            return await InstitutionTx.RunAsync(_db, _tenant.InstitutionId!.Value, async () =>
             {
                 // Existing codes of the whole range are reported as skipped (selected or not).
                 var codes = range;
@@ -253,7 +253,7 @@ namespace DocumentPortal.Services.Infrastructure
                 }
                 await _db.SaveChangesAsync();
                 return ServiceResult<RoomGenerationResult>.Ok(new RoomGenerationResult(created, existing.Count));
-            }, InfrastructureTx.Conflict<RoomGenerationResult>);
+            }, InstitutionTx.Conflict<RoomGenerationResult>);
         }
 
         private static List<GeneratedRoom> Candidates(RoomGenerationInput input)

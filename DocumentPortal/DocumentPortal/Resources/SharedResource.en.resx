@@ -1536,4 +1536,439 @@
   <data name="seats (summary)" xml:space="preserve">
     <value>seats</value>
   </data>
+  <data name="(inactive)" xml:space="preserve">
+    <value>(inactive)</value>
+  </data>
+  <data name="0 = preparatory class. Changing the interval adds the missing levels; existing levels are kept and never deleted automatically." xml:space="preserve">
+    <value>0 = preparatory class. Changing the interval adds the missing levels; existing levels are kept and never deleted automatically.</value>
+  </data>
+  <data name="0 = preparatory class. The levels of the interval are generated automatically (e.g. 5 – Clasa a V-a – V)." xml:space="preserve">
+    <value>0 = preparatory class. The levels of the interval are generated automatically (e.g. 5 – Clasa a V-a – V).</value>
+  </data>
+  <data name="A cycle groups the years of study between two grades (0 = preparatory class). The levels are generated from the interval; their names can be changed." xml:space="preserve">
+    <value>A cycle groups the years of study between two grades (0 = preparatory class). The levels are generated from the interval; their names can be changed.</value>
+  </data>
+  <data name="Active (structure)" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Inactive (structure)" xml:space="preserve">
+    <value>Inactive</value>
+  </data>
+  <data name="Active profiles" xml:space="preserve">
+    <value>Active profiles</value>
+  </data>
+  <data name="Active specializations" xml:space="preserve">
+    <value>Active specializations</value>
+  </data>
+  <data name="Add a track first, then its profiles." xml:space="preserve">
+    <value>Add a track first, then its profiles.</value>
+  </data>
+  <data name="Add cycle" xml:space="preserve">
+    <value>Add cycle</value>
+  </data>
+  <data name="Add profile" xml:space="preserve">
+    <value>Add profile</value>
+  </data>
+  <data name="Add specialization" xml:space="preserve">
+    <value>Add specialization</value>
+  </data>
+  <data name="Add study regime" xml:space="preserve">
+    <value>Add study regime</value>
+  </data>
+  <data name="Add track" xml:space="preserve">
+    <value>Add track</value>
+  </data>
+  <data name="All profiles" xml:space="preserve">
+    <value>All profiles</value>
+  </data>
+  <data name="All tracks" xml:space="preserve">
+    <value>All tracks</value>
+  </data>
+  <data name="An item with this code already exists." xml:space="preserve">
+    <value>An item with this code already exists.</value>
+  </data>
+  <data name="An item with this name already exists." xml:space="preserve">
+    <value>An item with this name already exists.</value>
+  </data>
+  <data name="Choose at least one item of the structure." xml:space="preserve">
+    <value>Choose at least one item of the structure.</value>
+  </data>
+  <data name="Choose the cycles from the list." xml:space="preserve">
+    <value>Choose the cycles from the list.</value>
+  </data>
+  <data name="Choose the profile from the list." xml:space="preserve">
+    <value>Choose the profile from the list.</value>
+  </data>
+  <data name="Choose the track from the list." xml:space="preserve">
+    <value>Choose the track from the list.</value>
+  </data>
+  <data name="Confirm and save" xml:space="preserve">
+    <value>Confirm and save</value>
+  </data>
+  <data name="Create the structure" xml:space="preserve">
+    <value>Create the structure</value>
+  </data>
+  <data name="Creates the usual structure of the Romanian education system. Items whose code or name already exists are kept as they are; you can change or deactivate everything afterwards." xml:space="preserve">
+    <value>Creates the usual structure of the Romanian education system. Items whose code or name already exists are kept as they are; you can change or deactivate everything afterwards.</value>
+  </data>
+  <data name="Cycle" xml:space="preserve">
+    <value>Cycle</value>
+  </data>
+  <data name="Cycles" xml:space="preserve">
+    <value>Cycles</value>
+  </data>
+  <data name="Cycles and levels" xml:space="preserve">
+    <value>Cycles and levels</value>
+  </data>
+  <data name="Cycles that use the track" xml:space="preserve">
+    <value>Cycles that use the track</value>
+  </data>
+  <data name="Deactivate the levels left outside the interval" xml:space="preserve">
+    <value>Deactivate the levels left outside the interval</value>
+  </data>
+  <data name="Deactivate this cycle? Its levels can no longer be used until it is activated again." xml:space="preserve">
+    <value>Deactivate this cycle? Its levels can no longer be used until it is activated again.</value>
+  </data>
+  <data name="Delete this cycle and its levels? This is possible only while no class uses them." xml:space="preserve">
+    <value>Delete this cycle and its levels? This is possible only while no class uses them.</value>
+  </data>
+  <data name="Delete this level? This is possible only while no class uses it." xml:space="preserve">
+    <value>Delete this level? This is possible only while no class uses it.</value>
+  </data>
+  <data name="Deactivate this profile?" xml:space="preserve">
+    <value>Deactivate this profile?</value>
+  </data>
+  <data name="Deactivate this profile? Its {0} active specializations are deactivated too." xml:space="preserve">
+    <value>Deactivate this profile? Its {0} active specializations are deactivated too.</value>
+  </data>
+  <data name="Deactivate this specialization?" xml:space="preserve">
+    <value>Deactivate this specialization?</value>
+  </data>
+  <data name="Deactivate this study regime?" xml:space="preserve">
+    <value>Deactivate this study regime?</value>
+  </data>
+  <data name="Deactivate this track?" xml:space="preserve">
+    <value>Deactivate this track?</value>
+  </data>
+  <data name="Deactivate this track? Its {0} active profiles and {1} active specializations are deactivated too." xml:space="preserve">
+    <value>Deactivate this track? Its {0} active profiles and {1} active specializations are deactivated too.</value>
+  </data>
+  <data name="Delete this profile?" xml:space="preserve">
+    <value>Delete this profile?</value>
+  </data>
+  <data name="Delete this specialization?" xml:space="preserve">
+    <value>Delete this specialization?</value>
+  </data>
+  <data name="Delete this study regime?" xml:space="preserve">
+    <value>Delete this study regime?</value>
+  </data>
+  <data name="Delete this track?" xml:space="preserve">
+    <value>Delete this track?</value>
+  </data>
+  <data name="Display order" xml:space="preserve">
+    <value>Display order</value>
+  </data>
+  <data name="Edit cycle" xml:space="preserve">
+    <value>Edit cycle</value>
+  </data>
+  <data name="Edit level" xml:space="preserve">
+    <value>Edit level</value>
+  </data>
+  <data name="Edit profile" xml:space="preserve">
+    <value>Edit profile</value>
+  </data>
+  <data name="Edit specialization" xml:space="preserve">
+    <value>Edit specialization</value>
+  </data>
+  <data name="Edit study regime" xml:space="preserve">
+    <value>Edit study regime</value>
+  </data>
+  <data name="Edit track" xml:space="preserve">
+    <value>Edit track</value>
+  </data>
+  <data name="Education structure" xml:space="preserve">
+    <value>Education structure</value>
+  </data>
+  <data name="Effect on the levels" xml:space="preserve">
+    <value>Effect on the levels</value>
+  </data>
+  <data name="Empty = after the last one." xml:space="preserve">
+    <value>Empty = after the last one.</value>
+  </data>
+  <data name="Existing levels keep their names and identity. Press Save again to confirm." xml:space="preserve">
+    <value>Existing levels keep their names and identity. Press Save again to confirm.</value>
+  </data>
+  <data name="From grade" xml:space="preserve">
+    <value>From grade</value>
+  </data>
+  <data name="To grade" xml:space="preserve">
+    <value>To grade</value>
+  </data>
+  <data name="Grade" xml:space="preserve">
+    <value>Grade</value>
+  </data>
+  <data name="grades" xml:space="preserve">
+    <value>grades</value>
+  </data>
+  <data name="Has profiles: cannot be deleted" xml:space="preserve">
+    <value>Has profiles: cannot be deleted</value>
+  </data>
+  <data name="Has specializations: cannot be deleted" xml:space="preserve">
+    <value>Has specializations: cannot be deleted</value>
+  </data>
+  <data name="Primary education" xml:space="preserve">
+    <value>Primary education</value>
+  </data>
+  <data name="Lower secondary education" xml:space="preserve">
+    <value>Lower secondary education</value>
+  </data>
+  <data name="High school education" xml:space="preserve">
+    <value>High school education</value>
+  </data>
+  <data name="Theoretical track" xml:space="preserve">
+    <value>Theoretical track</value>
+  </data>
+  <data name="Technological track" xml:space="preserve">
+    <value>Technological track</value>
+  </data>
+  <data name="Vocational track" xml:space="preserve">
+    <value>Vocational track</value>
+  </data>
+  <data name="Inactive profile" xml:space="preserve">
+    <value>Inactive profile</value>
+  </data>
+  <data name="Inactive track" xml:space="preserve">
+    <value>Inactive track</value>
+  </data>
+  <data name="Levels added" xml:space="preserve">
+    <value>Levels added</value>
+  </data>
+  <data name="Levels left outside the interval (kept, not deleted)" xml:space="preserve">
+    <value>Levels left outside the interval (kept, not deleted)</value>
+  </data>
+  <data name="Levels reactivated" xml:space="preserve">
+    <value>Levels reactivated</value>
+  </data>
+  <data name="New tracks are tied to the high-school cycle." xml:space="preserve">
+    <value>New tracks are tied to the high-school cycle.</value>
+  </data>
+  <data name="No cycle" xml:space="preserve">
+    <value>No cycle</value>
+  </data>
+  <data name="No education cycle is configured yet." xml:space="preserve">
+    <value>No education cycle is configured yet.</value>
+  </data>
+  <data name="No profile is configured." xml:space="preserve">
+    <value>No profile is configured.</value>
+  </data>
+  <data name="No specialization is configured." xml:space="preserve">
+    <value>No specialization is configured.</value>
+  </data>
+  <data name="No study regime is configured." xml:space="preserve">
+    <value>No study regime is configured.</value>
+  </data>
+  <data name="No track is configured." xml:space="preserve">
+    <value>No track is configured.</value>
+  </data>
+  <data name="Only the levels outside the interval of the cycle can be deleted. Deactivate the level instead." xml:space="preserve">
+    <value>Only the levels outside the interval of the cycle can be deleted. Deactivate the level instead.</value>
+  </data>
+  <data name="Optional: leave all unchecked for a track not tied to a cycle yet." xml:space="preserve">
+    <value>Optional: leave all unchecked for a track not tied to a cycle yet.</value>
+  </data>
+  <data name="Outside the interval" xml:space="preserve">
+    <value>Outside the interval</value>
+  </data>
+  <data name="Predefined structure" xml:space="preserve">
+    <value>Predefined structure</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="Profiles" xml:space="preserve">
+    <value>Profiles</value>
+  </data>
+  <data name="Quick setup" xml:space="preserve">
+    <value>Quick setup</value>
+  </data>
+  <data name="Specialization" xml:space="preserve">
+    <value>Specialization</value>
+  </data>
+  <data name="Specializations" xml:space="preserve">
+    <value>Specializations</value>
+  </data>
+  <data name="Start from the usual structure (primary, lower secondary, high school, tracks, profiles and study regimes) and adapt it, or add the cycles one by one." xml:space="preserve">
+    <value>Start from the usual structure (primary, lower secondary, high school, tracks, profiles and study regimes) and adapt it, or add the cycles one by one.</value>
+  </data>
+  <data name="Study regime" xml:space="preserve">
+    <value>Study regime</value>
+  </data>
+  <data name="Study regimes" xml:space="preserve">
+    <value>Study regimes</value>
+  </data>
+  <data name="The cycle was activated." xml:space="preserve">
+    <value>The cycle was activated.</value>
+  </data>
+  <data name="The cycle was added and its levels were generated." xml:space="preserve">
+    <value>The cycle was added and its levels were generated.</value>
+  </data>
+  <data name="The cycle was deactivated." xml:space="preserve">
+    <value>The cycle was deactivated.</value>
+  </data>
+  <data name="The cycle was deleted." xml:space="preserve">
+    <value>The cycle was deleted.</value>
+  </data>
+  <data name="The cycle was saved." xml:space="preserve">
+    <value>The cycle was saved.</value>
+  </data>
+  <data name="The grade is outside the interval of the cycle." xml:space="preserve">
+    <value>The grade is outside the interval of the cycle.</value>
+  </data>
+  <data name="The grade must be between 0 and 14." xml:space="preserve">
+    <value>The grade must be between 0 and 14.</value>
+  </data>
+  <data name="The grade number is fixed; only the names and the order can be changed." xml:space="preserve">
+    <value>The grade number is fixed; only the names and the order can be changed.</value>
+  </data>
+  <data name="The item is used and cannot be deleted. Deactivate it instead." xml:space="preserve">
+    <value>The item is used and cannot be deleted. Deactivate it instead.</value>
+  </data>
+  <data name="The last grade cannot be lower than the first one." xml:space="preserve">
+    <value>The last grade cannot be lower than the first one.</value>
+  </data>
+  <data name="The level is outside the interval of its cycle. Extend the interval of the cycle to use it again." xml:space="preserve">
+    <value>The level is outside the interval of its cycle. Extend the interval of the cycle to use it again.</value>
+  </data>
+  <data name="The level was activated." xml:space="preserve">
+    <value>The level was activated.</value>
+  </data>
+  <data name="The level was deactivated." xml:space="preserve">
+    <value>The level was deactivated.</value>
+  </data>
+  <data name="The level was deleted." xml:space="preserve">
+    <value>The level was deleted.</value>
+  </data>
+  <data name="The level was saved." xml:space="preserve">
+    <value>The level was saved.</value>
+  </data>
+  <data name="The predefined structure was added." xml:space="preserve">
+    <value>The predefined structure was added.</value>
+  </data>
+  <data name="The profile has specializations and cannot be deleted. Deactivate it instead." xml:space="preserve">
+    <value>The profile has specializations and cannot be deleted. Deactivate it instead.</value>
+  </data>
+  <data name="The profile is inactive. Choose an active profile." xml:space="preserve">
+    <value>The profile is inactive. Choose an active profile.</value>
+  </data>
+  <data name="The profile of the specialization is inactive. Activate the profile first." xml:space="preserve">
+    <value>The profile of the specialization is inactive. Activate the profile first.</value>
+  </data>
+  <data name="The profile was activated." xml:space="preserve">
+    <value>The profile was activated.</value>
+  </data>
+  <data name="The profile was added." xml:space="preserve">
+    <value>The profile was added.</value>
+  </data>
+  <data name="The profile was deactivated." xml:space="preserve">
+    <value>The profile was deactivated.</value>
+  </data>
+  <data name="The profile was deleted." xml:space="preserve">
+    <value>The profile was deleted.</value>
+  </data>
+  <data name="The profile was saved." xml:space="preserve">
+    <value>The profile was saved.</value>
+  </data>
+  <data name="The specialization was activated." xml:space="preserve">
+    <value>The specialization was activated.</value>
+  </data>
+  <data name="The specialization was added." xml:space="preserve">
+    <value>The specialization was added.</value>
+  </data>
+  <data name="The specialization was deactivated." xml:space="preserve">
+    <value>The specialization was deactivated.</value>
+  </data>
+  <data name="The specialization was deleted." xml:space="preserve">
+    <value>The specialization was deleted.</value>
+  </data>
+  <data name="The specialization was saved." xml:space="preserve">
+    <value>The specialization was saved.</value>
+  </data>
+  <data name="The structure was already configured; nothing was added." xml:space="preserve">
+    <value>The structure was already configured; nothing was added.</value>
+  </data>
+  <data name="The study regime (normal, intensive, bilingual) is not part of the specialization name. The intensive subject and the teaching language are chosen later, for each class." xml:space="preserve">
+    <value>The study regime (normal, intensive, bilingual) is not part of the specialization name. The intensive subject and the teaching language are chosen later, for each class.</value>
+  </data>
+  <data name="The study regime was activated." xml:space="preserve">
+    <value>The study regime was activated.</value>
+  </data>
+  <data name="The study regime was added." xml:space="preserve">
+    <value>The study regime was added.</value>
+  </data>
+  <data name="The study regime was deactivated." xml:space="preserve">
+    <value>The study regime was deactivated.</value>
+  </data>
+  <data name="The study regime was deleted." xml:space="preserve">
+    <value>The study regime was deleted.</value>
+  </data>
+  <data name="The study regime was saved." xml:space="preserve">
+    <value>The study regime was saved.</value>
+  </data>
+  <data name="The track has profiles and cannot be deleted. Deactivate it instead." xml:space="preserve">
+    <value>The track has profiles and cannot be deleted. Deactivate it instead.</value>
+  </data>
+  <data name="The track is inactive. Choose an active track." xml:space="preserve">
+    <value>The track is inactive. Choose an active track.</value>
+  </data>
+  <data name="The track is the one of the profile." xml:space="preserve">
+    <value>The track is the one of the profile.</value>
+  </data>
+  <data name="The track of the profile is inactive. Activate the track first." xml:space="preserve">
+    <value>The track of the profile is inactive. Activate the track first.</value>
+  </data>
+  <data name="The track was activated." xml:space="preserve">
+    <value>The track was activated.</value>
+  </data>
+  <data name="The track was added." xml:space="preserve">
+    <value>The track was added.</value>
+  </data>
+  <data name="The track was deactivated." xml:space="preserve">
+    <value>The track was deactivated.</value>
+  </data>
+  <data name="The track was deleted." xml:space="preserve">
+    <value>The track was deleted.</value>
+  </data>
+  <data name="The track was saved." xml:space="preserve">
+    <value>The track was saved.</value>
+  </data>
+  <data name="Track" xml:space="preserve">
+    <value>Track</value>
+  </data>
+  <data name="Tracks" xml:space="preserve">
+    <value>Tracks</value>
+  </data>
+  <data name="Tracks group the profiles (theoretical, technological, vocational). Tie a track to the cycles that use it; cycles without tracks (primary, lower secondary) need none." xml:space="preserve">
+    <value>Tracks group the profiles (theoretical, technological, vocational). Tie a track to the cycles that use it; cycles without tracks (primary, lower secondary) need none.</value>
+  </data>
+  <data name="Under" xml:space="preserve">
+    <value>Under</value>
+  </data>
+  <data name="Used where space is short (timetable, reports)." xml:space="preserve">
+    <value>Used where space is short (timetable, reports).</value>
+  </data>
+  <data name="exists, skipped" xml:space="preserve">
+    <value>exists, skipped</value>
+  </data>
+  <data name="new" xml:space="preserve">
+    <value>new</value>
+  </data>
+  <data name="they stay as they are" xml:space="preserve">
+    <value>they stay as they are</value>
+  </data>
+  <data name="they will be deactivated" xml:space="preserve">
+    <value>they will be deactivated</value>
+  </data>
+  <data name="{0} items will be created, {1} already exist." xml:space="preserve">
+    <value>{0} items will be created, {1} already exist.</value>
+  </data>
 </root>
