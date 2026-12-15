@@ -1,6 +1,7 @@
 ﻿/* =============================================================================
    ROLLBACK etapa 2.1 – ATENȚIE: ȘTERGE tabelele SchoolYears și CalendarPeriods
    cu toate datele lor. Rulați doar dacă trebuie anulată instalarea și după backup.
+   Precondiție: rollback-ul etapei 2.2 a fost rulat mai întâi.
    Readuce baza la migrația 20261214162402_AddInstitutions.
    ============================================================================= */
 SET NOCOUNT ON;
@@ -14,6 +15,13 @@ SET CONCAT_NULL_YIELDS_NULL ON;
 SET NUMERIC_ROUNDABORT OFF;
 GO
 
+IF OBJECT_ID(N'[dbo].[__EFMigrationsHistory]') IS NULL
+   OR EXISTS (SELECT 1 FROM [dbo].[__EFMigrationsHistory] WHERE [MigrationId] = N'20261215114508_AddBuildingsAndRooms')
+BEGIN
+    RAISERROR(N'Rulați mai întâi rollback/03_Rollback_AddBuildingsAndRooms.sql (migrația 20261215114508_AddBuildingsAndRooms este încă aplicată).', 16, 1);
+    SET NOEXEC ON;   -- nu se mai execută nimic din script
+END;
+GO
 
 BEGIN TRANSACTION;
 IF EXISTS (
