@@ -5,7 +5,8 @@
             UserInstitutions, UserInstitutionRoles.
    Nu modifică și nu șterge tabele sau date existente.
 
-   Precondiție: baza este la migrația 20260326075724_AddQuizSubmissions.
+   Precondiție: baza este la migrația 20260326075724_AddQuizSubmissions
+   (pe o bază fără __EFMigrationsHistory rulați mai întâi 00_BaselineMigrationsHistory.sql).
    Idempotent: poate fi rulat de mai multe ori (pașii deja aplicați sunt săriți).
    Tranzacțional: la orice eroare nu rămâne nimic aplicat.
    ============================================================================= */
@@ -20,8 +21,14 @@ SET CONCAT_NULL_YIELDS_NULL ON;
 SET NUMERIC_ROUNDABORT OFF;
 GO
 
-IF OBJECT_ID(N'[dbo].[__EFMigrationsHistory]') IS NULL
-   OR NOT EXISTS (SELECT 1 FROM [dbo].[__EFMigrationsHistory] WHERE [MigrationId] = N'20260326075724_AddQuizSubmissions')
+IF OBJECT_ID(N'[dbo].[__EFMigrationsHistory]', N'U') IS NULL
+BEGIN
+    RAISERROR(N'Precondiție neîndeplinită: tabela __EFMigrationsHistory nu există. Rulați mai întâi 00_BaselineMigrationsHistory.sql.', 16, 1);
+    SET NOEXEC ON;   -- nu se mai execută nimic din script
+END;
+GO
+
+IF NOT EXISTS (SELECT 1 FROM [dbo].[__EFMigrationsHistory] WHERE [MigrationId] = N'20260326075724_AddQuizSubmissions')
 BEGIN
     RAISERROR(N'Precondiție neîndeplinită: migrația 20260326075724_AddQuizSubmissions nu este aplicată. Scriptul a fost oprit.', 16, 1);
     SET NOEXEC ON;   -- nu se mai execută nimic din script
@@ -263,5 +270,6 @@ GO
 
 SET NOEXEC OFF;
 GO
-SELECT [MigrationId], [ProductVersion] FROM [dbo].[__EFMigrationsHistory] ORDER BY [MigrationId];
+IF OBJECT_ID(N'[dbo].[__EFMigrationsHistory]', N'U') IS NOT NULL
+    SELECT [MigrationId], [ProductVersion] FROM [dbo].[__EFMigrationsHistory] ORDER BY [MigrationId];
 GO

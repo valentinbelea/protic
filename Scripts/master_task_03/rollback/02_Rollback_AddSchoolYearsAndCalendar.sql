@@ -15,8 +15,14 @@ SET CONCAT_NULL_YIELDS_NULL ON;
 SET NUMERIC_ROUNDABORT OFF;
 GO
 
-IF OBJECT_ID(N'[dbo].[__EFMigrationsHistory]') IS NULL
-   OR EXISTS (SELECT 1 FROM [dbo].[__EFMigrationsHistory] WHERE [MigrationId] = N'20261215114508_AddBuildingsAndRooms')
+IF OBJECT_ID(N'[dbo].[__EFMigrationsHistory]', N'U') IS NULL
+BEGIN
+    RAISERROR(N'Precondiție neîndeplinită: tabela __EFMigrationsHistory nu există. Rulați mai întâi 00_BaselineMigrationsHistory.sql.', 16, 1);
+    SET NOEXEC ON;   -- nu se mai execută nimic din script
+END;
+GO
+
+IF EXISTS (SELECT 1 FROM [dbo].[__EFMigrationsHistory] WHERE [MigrationId] = N'20261215114508_AddBuildingsAndRooms')
 BEGIN
     RAISERROR(N'Rulați mai întâi rollback/03_Rollback_AddBuildingsAndRooms.sql (migrația 20261215114508_AddBuildingsAndRooms este încă aplicată).', 16, 1);
     SET NOEXEC ON;   -- nu se mai execută nimic din script
@@ -54,5 +60,6 @@ GO
 
 SET NOEXEC OFF;
 GO
-SELECT [MigrationId], [ProductVersion] FROM [dbo].[__EFMigrationsHistory] ORDER BY [MigrationId];
+IF OBJECT_ID(N'[dbo].[__EFMigrationsHistory]', N'U') IS NOT NULL
+    SELECT [MigrationId], [ProductVersion] FROM [dbo].[__EFMigrationsHistory] ORDER BY [MigrationId];
 GO

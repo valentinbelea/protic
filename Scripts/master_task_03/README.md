@@ -1,25 +1,38 @@
 # Scripturi SQL – branch `master_task_03` (modulul Orar, etapele 1, 2.1 și 2.2)
 
-Scripturile sunt generate din migrațiile EF Core ale proiectului (`dotnet ef migrations script --idempotent`)
+Scripturile `01`–`03` sunt generate din migrațiile EF Core ale proiectului (`dotnet ef migrations script --idempotent`)
 și completate cu verificări de siguranță. Aplicația **nu** aplică migrații la pornire, deci baza de producție
 trebuie actualizată cu aceste scripturi **înainte** de publicarea versiunii noi.
 
 | Ordine | Script | Migrația EF | Ce face |
 |---|---|---|---|
+| 0 | `00_BaselineMigrationsHistory.sql` | – (cele 6 migrații existente) | O singură dată, pe o bază creată fără migrații EF: creează `__EFMigrationsHistory` și înregistrează migrațiile `InitialCreate` … `AddQuizSubmissions` |
 | 1 | `01_AddInstitutions.sql` | `20261214162402_AddInstitutions` | Creează `Institutions`, `InstitutionRequests`, `InstitutionRoles` (cu cele 6 roluri), `UserInstitutions`, `UserInstitutionRoles` |
 | 2 | `02_AddSchoolYearsAndCalendar.sql` | `20261214165333_AddSchoolYearsAndCalendar` | Creează `SchoolYears`, `CalendarPeriods` |
 | 3 | `03_AddBuildingsAndRooms.sql` | `20261215114508_AddBuildingsAndRooms` | Creează `Buildings`, `BuildingDistances`, `RoomTypes` (cu cele 10 tipuri de sală de sistem), `Rooms` |
 
-Folderul cuprinde toate migrațiile care nu sunt încă pe producție. Dacă `01` și `02` au fost deja rulate
-pe producție, rulați doar `03` (precondiția lui verifică starea bazei).
-
 Scripturile **doar adaugă** tabele noi; nu modifică și nu șterg tabele sau date existente.
+
+## De ce există scriptul 00 (baseline)
+
+Baza de producție a fost creată fără migrații EF, deci nu are tabela `__EFMigrationsHistory`, în care EF
+ține evidența migrațiilor aplicate. Scripturile `01`–`03` se bazează pe această evidență. Scriptul `00`:
+
+1. verifică întâi că schema existentă corespunde exact migrației `20260326075724_AddQuizSubmissions`
+   (toate tabelele și coloanele, cu tipul, lungimea și nulabilitatea așteptate; cheia primară `Users.Id`)
+   și că tabelele etapelor noi nu există încă. La orice diferență afișează lista diferențelor, se oprește
+   și **nu modifică nimic**: trimiteți lista echipei de dezvoltare;
+2. abia apoi creează `__EFMigrationsHistory` (identică cu cea creată de EF) și înregistrează cele 6 migrații.
+
+Dacă tabela există deja și conține migrațiile de bază (de ex. o bază creată cu `dotnet ef database update`),
+scriptul afișează un mesaj și nu face nimic. Tabelele sau coloanele în plus față de model nu sunt verificate.
 
 ## Proprietăți
 
-- **Precondiții:** `01` rulează doar dacă baza este la `20260326075724_AddQuizSubmissions`, `02` doar după `01`,
-  iar `03` doar după `02`.
-  Altfel scriptul afișează un mesaj și nu execută nimic.
+- **Precondiții:** fără `__EFMigrationsHistory`, `01`–`03` și rollback-urile se opresc cu mesajul
+  „rulați mai întâi 00_BaselineMigrationsHistory.sql”. `01` rulează doar dacă baza este la
+  `20260326075724_AddQuizSubmissions`, `02` doar după `01`, iar `03` doar după `02`.
+  Când o precondiție nu este îndeplinită, scriptul afișează un mesaj și nu execută nimic.
 - **Idempotente:** pot fi rulate de mai multe ori; pașii deja aplicați sunt săriți.
 - **Tranzacționale** (`XACT_ABORT ON`): la orice eroare nu rămâne nimic aplicat.
 - Setările necesare indecșilor filtrați (`QUOTED_IDENTIFIER ON` etc.) sunt incluse în script, deci rulează corect
@@ -29,15 +42,23 @@ Scripturile **doar adaugă** tabele noi; nu modifică și nu șterg tabele sau d
 ## Pași pe serverul de producție
 
 1. **Backup complet** al bazei de date.
-2. Verificați starea curentă (ultima linie arată de unde porniți: `20260326075724_AddQuizSubmissions` → rulați
-   toate scripturile; `20261214165333_AddSchoolYearsAndCalendar` → rulați doar `03`):
+2. Verificați starea curentă:
    ```sql
-   SELECT [MigrationId] FROM [dbo].[__EFMigrationsHistory] ORDER BY [MigrationId];
+   SELECT OBJECT_ID(N'[dbo].[__EFMigrationsHistory]', N'U') AS [HistoryTable];
    ```
+   - `NULL` (tabela nu există, cazul producției actuale) → rulați `00`, apoi `01`, `02`, `03`;
+   - altfel, vedeți ultima migrație aplicată și continuați cu scriptul următor:
+     ```sql
+     SELECT [MigrationId] FROM [dbo].[__EFMigrationsHistory] ORDER BY [MigrationId];
+     ```
 3. Rulați scripturile în ordine, pe baza aplicației:
    - **SSMS / Azure Data Studio:** deschideți fișierul, selectați baza corectă și apăsați *Execute*.
-     Fișierele sunt UTF-8 (cu BOM), deci diacriticele se citesc corect.
+     Fișierele sunt UTF-8 (cu BOM), deci diacriticele se citesc corect. După fiecare script verificați
+     în *Messages* că nu există erori înainte de a trece la următorul.
    - **sqlcmd** (opțiunea `-b` oprește la prima eroare):
+     ```bash
+     sqlcmd -S <server> -d <baza> -U <utilizator> -P <parola> -b -i 00_BaselineMigrationsHistory.sql
+     ```
      ```bash
      sqlcmd -S <server> -d <baza> -U <utilizator> -P <parola> -b -i 01_AddInstitutions.sql
      ```
@@ -58,30 +79,37 @@ Utilizatorul SQL folosit trebuie să aibă drept de creare a tabelelor (de ex. `
 ## Revenire (rollback)
 
 În `rollback/`, de rulat **în ordine inversă** și doar după backup. Rollback-urile **șterg** tabelele noi
-împreună cu datele lor:
+împreună cu datele lor; fiecare refuză să ruleze dacă o etapă ulterioară este încă aplicată:
 
 1. `rollback/03_Rollback_AddBuildingsAndRooms.sql` – șterge `BuildingDistances`, `Rooms`, `Buildings`, `RoomTypes`
    (clădirile, timpii de deplasare, sălile și tipurile de sală, inclusiv cele de sistem).
-2. `rollback/02_Rollback_AddSchoolYearsAndCalendar.sql` – șterge `CalendarPeriods`, `SchoolYears` (refuză să ruleze dacă etapa 2.2 este încă aplicată).
-3. `rollback/01_Rollback_AddInstitutions.sql` – șterge tabelele etapei 1 (refuză să ruleze dacă etapa 2.1 este încă aplicată).
+2. `rollback/02_Rollback_AddSchoolYearsAndCalendar.sql` – șterge `CalendarPeriods`, `SchoolYears`.
+3. `rollback/01_Rollback_AddInstitutions.sql` – șterge tabelele etapei 1.
+4. `rollback/00_Rollback_BaselineMigrationsHistory.sql` – șterge doar tabela `__EFMigrationsHistory`
+   (de regulă nu este nevoie; o păstrați pentru scripturile viitoare).
 
 Pentru a anula doar etapa 2.2 rulați numai `rollback/03_Rollback_AddBuildingsAndRooms.sql`.
-
 După rollback trebuie republicată versiunea anterioară a aplicației.
 
 ## Verificare
 
-Scripturile au fost testate pe SQL Server 2022, pe o bază adusă la `AddQuizSubmissions`:
-- ordinea greșită este refuzată;
-- rularea repetată nu schimbă nimic;
-- schema rezultată (coloane, indecși și coloanele lor, constrângeri CHECK, chei străine și coloanele lor,
-  rolurile și tipurile de sală de sistem inserate) este identică cu cea creată de `dotnet ef database update`;
-- rollback-ul (complet sau doar al etapei 2.2) și reaplicarea funcționează; rollback-urile în ordine greșită sunt refuzate;
-- EF nu mai raportează migrații în așteptare.
+Scripturile au fost testate pe SQL Server 2022, în trei situații:
+
+- **ca pe producție** (schema de la `AddQuizSubmissions`, fără `__EFMigrationsHistory`):
+  - `01`–`03` și rollback-urile se opresc curat, cu mesaj, fără nicio eroare „Invalid object name”;
+  - `00` urmat de `01`–`03` produce o schemă identică cu cea creată de `dotnet ef database update`
+    (coloane, indecși și coloanele lor, constrângeri CHECK, chei străine și coloanele lor, rolurile și
+    tipurile de sală de sistem inserate, lista migrațiilor);
+  - rularea repetată nu schimbă nimic; ordinea greșită (scripturi și rollback-uri) este refuzată;
+  - rollback-ul complet readuce baza exact la starea inițială, iar reaplicarea funcționează;
+  - EF nu mai raportează migrații în așteptare;
+- **schemă diferită** (o coloană lipsă, o lungime diferită, o tabelă nouă deja existentă): `00` listează
+  diferențele și nu modifică nimic;
+- **bază creată cu migrații** (are deja `__EFMigrationsHistory`): `00` nu face nimic, `01`–`03` funcționează.
 
 ## Regenerare
 
-Dacă migrațiile se schimbă, scripturile EF de bază se pot regenera din `DocumentPortal/DocumentPortal`:
+Scripturile EF de bază se pot regenera din `DocumentPortal/DocumentPortal`:
 ```bash
 dotnet ef migrations script AddQuizSubmissions AddInstitutions --idempotent -o 01.sql
 ```
@@ -91,6 +119,4 @@ dotnet ef migrations script AddInstitutions AddSchoolYearsAndCalendar --idempote
 ```bash
 dotnet ef migrations script AddSchoolYearsAndCalendar AddBuildingsAndRooms --idempotent -o 03.sql
 ```
-```bash
-dotnet ef migrations script AddBuildingsAndRooms AddSchoolYearsAndCalendar --idempotent -o 03_down.sql
-```
+Rollback-urile se generează în sens invers (de ex. `AddBuildingsAndRooms AddSchoolYearsAndCalendar`).

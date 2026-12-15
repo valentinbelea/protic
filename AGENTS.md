@@ -40,18 +40,33 @@ nu se modifică manual; peste ele se adaugă doar elementele de mai jos.
    `SET NOCOUNT ON; SET XACT_ABORT ON; SET ANSI_NULLS ON; SET QUOTED_IDENTIFIER ON; SET ANSI_PADDING ON;
    SET ANSI_WARNINGS ON; SET ARITHABORT ON; SET CONCAT_NULL_YIELDS_NULL ON; SET NUMERIC_ROUNDABORT OFF;`
    (necesare indecșilor filtrați și la rularea cu `sqlcmd` fără `-I`).
-3. **Verificarea precondiției:** dacă migrația anterioară nu este în `__EFMigrationsHistory`
-   (sau, la rollback, dacă o migrație ulterioară este încă aplicată), `RAISERROR` cu un mesaj clar în română
-   și `SET NOEXEC ON`, pentru ca nimic din script să nu se execute.
+3. **Verificarea precondiției**, cu `RAISERROR` (mesaj clar în română) și `SET NOEXEC ON`, pentru ca nimic
+   din script să nu se execute, în **două loturi separate prin `GO`**:
+   - întâi existența tabelei: `IF OBJECT_ID(N'[dbo].[__EFMigrationsHistory]', N'U') IS NULL` (mesaj: rulați
+     scriptul de baseline). Nu se combină cu `OR EXISTS (SELECT … FROM __EFMigrationsHistory)`: SQL Server
+     evaluează și a doua condiție, iar pe o bază fără tabelă scriptul cade cu eroarea 208 „Invalid object name”;
+   - apoi migrația anterioară lipsă din `__EFMigrationsHistory` (sau, la rollback, o migrație ulterioară încă aplicată).
 4. **Corpul generat de EF** (idempotent, într-o tranzacție).
-5. **Final:** `SET NOEXEC OFF; GO` și afișarea migrațiilor aplicate
-   (`SELECT [MigrationId], [ProductVersion] FROM [dbo].[__EFMigrationsHistory] ORDER BY [MigrationId];`).
+5. **Final:** `SET NOEXEC OFF; GO` și afișarea migrațiilor aplicate, doar dacă tabela există
+   (`IF OBJECT_ID(N'[dbo].[__EFMigrationsHistory]', N'U') IS NOT NULL SELECT [MigrationId], [ProductVersion] FROM [dbo].[__EFMigrationsHistory] ORDER BY [MigrationId];`).
+
+### Baza de producție și `__EFMigrationsHistory`
+
+Baza de producție a fost creată fără migrații EF. Evidența migrațiilor se creează pe producție o singură dată, cu
+scriptul de baseline (`00_BaselineMigrationsHistory.sql`, introdus în `Scripts/master_task_03/`). Scriptul verifică
+întâi că schema existentă corespunde migrației de bază și abia apoi creează tabela și înregistrează migrațiile.
+Cât timp baseline-ul nu a fost rulat pe producție, folderul fiecărui branch include și scriptul de baseline,
+ca prim script.
 
 Fișierele se salvează în **UTF-8 cu BOM** (diacriticele se afișează corect în SSMS), cu terminații de linie CRLF.
 
 ### Verificare obligatorie înainte de commit
 
-Pe un SQL Server local sau de test (niciodată pe producție), pe o bază adusă la starea producției:
+Pe un SQL Server local sau de test (niciodată pe producție), pe o bază adusă la starea producției
+(schema ultimei migrații aplicate pe producție; **fără** `__EFMigrationsHistory` cât timp baseline-ul
+nu a fost rulat acolo), precum și pe o bază creată cu `dotnet ef database update`:
+
+- fără `__EFMigrationsHistory`, scripturile se opresc curat, cu mesaj, fără eroarea 208 „Invalid object name”;
 
 - rularea în ordine greșită este refuzată;
 - fiecare script rulează fără erori cu `sqlcmd -b` **fără** opțiunea `-I`;
