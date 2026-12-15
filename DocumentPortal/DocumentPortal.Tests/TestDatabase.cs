@@ -2,6 +2,7 @@ using System.Security.Claims;
 using DocumentPortal.Data;
 using DocumentPortal.Models;
 using DocumentPortal.Models.Institutions;
+using DocumentPortal.Services.Infrastructure;
 using DocumentPortal.Services.Institutions;
 using DocumentPortal.Services.SchoolYears;
 using DocumentPortal.Services.Tenancy;
@@ -69,6 +70,9 @@ namespace DocumentPortal.Tests
             services.AddScoped<ICalendarPeriodService, CalendarPeriodService>();
             services.AddScoped<ISchoolCalendarService, SchoolCalendarService>();
             services.AddScoped<ISchoolYearSelection, SchoolYearSelection>();
+            services.AddScoped<IBuildingService, BuildingService>();
+            services.AddScoped<IRoomTypeService, RoomTypeService>();
+            services.AddScoped<IRoomService, RoomService>();
             return services.BuildServiceProvider();
         }
 
@@ -99,6 +103,9 @@ namespace DocumentPortal.Tests
         public ISchoolYearService Years => Services.GetRequiredService<ISchoolYearService>();
         public ICalendarPeriodService Periods => Services.GetRequiredService<ICalendarPeriodService>();
         public ISchoolCalendarService Calendar => Services.GetRequiredService<ISchoolCalendarService>();
+        public IBuildingService Buildings => Services.GetRequiredService<IBuildingService>();
+        public IRoomTypeService RoomTypes => Services.GetRequiredService<IRoomTypeService>();
+        public IRoomService Rooms => Services.GetRequiredService<IRoomService>();
 
         public static async Task<UserScope> CreateAsync(ServiceProvider provider, User user, int? activeInstitutionId = null)
         {

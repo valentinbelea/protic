@@ -1,0 +1,40 @@
+@model DocumentPortal.ViewModels.Infrastructure.InfrastructurePageModel
+@using DocumentPortal.ViewModels.Infrastructure
+@{
+    ViewData["Title"] = Localizer["Rooms and infrastructure"];
+    var tabs = new[]
+    {
+        (Key: InfrastructureTabs.Rooms, Label: "Rooms", Icon: "bi-door-open"),
+        (Key: InfrastructureTabs.Types, Label: "Room types", Icon: "bi-tags"),
+        (Key: InfrastructureTabs.Buildings, Label: "Buildings", Icon: "bi-buildings")
+    };
+}
+
+<div class="pt-pagehead">
+    <div>
+        <span class="pt-hand pt-title__eyebrow">@Localizer["Timetable"] · @Localizer["Configuration"]</span>
+        <h1>@Localizer["Rooms and infrastructure"]</h1>
+    </div>
+</div>
+
+<nav class="pt-tabs" aria-label="@Localizer["Rooms and infrastructure"]">
+    @foreach (var tab in tabs)
+    {
+        var isCurrent = tab.Key == Model.Tab;
+        <a class="pt-tabs__link @(isCurrent ? "is-active" : null)" aria-current="@(isCurrent ? "page" : null)"
+           asp-action="Index" asp-route-tab="@tab.Key" data-pt-live-tab="@Url.Action("Content", new { tab = tab.Key })">
+            <i class="bi @tab.Icon" aria-hidden="true"></i> @Localizer[tab.Label]
+        </a>
+    }
+</nav>
+
+@* Content of the tab, refreshed with fetch() after every change (filters and tab are kept). *@
+<div id="infra-content" data-pt-live data-error-title="@Localizer["The operation is not possible"]" data-src="@Url.Action("Content")@Context.Request.QueryString">
+    <partial name="_TabContent" model="Model" />
+</div>
+
+<div id="infra-live" class="visually-hidden" role="status" aria-live="polite"></div>
+
+@section Scripts {
+    <script src="~/js/infrastructure.js" asp-append-version="true"></script>
+}

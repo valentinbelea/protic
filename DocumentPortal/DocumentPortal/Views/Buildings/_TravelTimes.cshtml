@@ -1,0 +1,89 @@
+@model DocumentPortal.ViewModels.Infrastructure.TravelTimesModel
+@using DocumentPortal.Services.Infrastructure
+@{
+    var buildings = Model.Matrix.Buildings;
+    string Key(int x, int y) { var p = InfrastructureKeys.Pair(x, y); return p.A + "-" + p.B; }
+    string? Value(int x, int y)
+    {
+        var key = Key(x, y);
+        if (Model.Minutes.TryGetValue(key, out var posted)) return posted;
+        return Model.Matrix.Get(x, y)?.ToString();
+    }
+}
+<form asp-controller="Buildings" asp-action="TravelTimes" method="post" data-pt-ajax>
+    <div class="modal-header">
+        <h2 class="modal-title h5">@Localizer["Travel times between buildings"]</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <p class="form-text mt-0">@Localizer["Minutes needed to go from one building to the other. The matrix is symmetric: changing a cell also changes its pair. An empty cell means the time is not known (it is not zero)."]</p>
+        @if (buildings.Count < 2)
+        {
+            <p class="pt-card__empty m-0">@Localizer["At least two active buildings are needed."]</p>
+        }
+        else
+        {
+            <div class="table-responsive pt-travel">
+                <table class="table table-bordered table-sm align-middle text-center mb-0" data-pt-travel>
+                    <thead>
+                        <tr>
+                            <th scope="col"><span class="visually-hidden">@Localizer["Building"]</span></th>
+                            @foreach (var col in buildings)
+                            {
+                                <th scope="col" title="@col.Name">@col.Code</th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var row in buildings)
+                        {
+                            <tr>
+                                <th scope="row" class="text-start text-nowrap" title="@row.Name">@row.Code</th>
+                                @foreach (var col in buildings)
+                                {
+                                    if (row.Id == col.Id)
+                                    {
+                                        <td class="pt-travel__diag" aria-label="@Localizer["Same building"]">—</td>
+                                        continue;
+                                    }
+                                    var key = Key(row.Id, col.Id);
+                                    var owner = row.Id < col.Id; // the upper triangle is posted, the lower one mirrors it
+                                    var error = ViewData.ModelState.TryGetValue($"Minutes[{key}]", out var entry) && entry.Errors.Count > 0;
+                                    <td>
+                                        @if (Model.CanEdit)
+                                        {
+                                            <input type="number" min="0" max="240" step="1" inputmode="numeric"
+                                                   class="form-control form-control-sm pt-travel__input @(error ? "is-invalid" : null)"
+                                                   name="@(owner ? $"Minutes[{key}]" : null)" value="@Value(row.Id, col.Id)"
+                                                   data-pair="@key" aria-label="@Localizer["Minutes from {0} to {1}", row.Name, col.Name]" />
+                                        }
+                                        else
+                                        {
+                                            @(Value(row.Id, col.Id) ?? "?")
+                                        }
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            @foreach (var b in buildings)
+            {
+                <span class="small text-muted me-3"><strong>@b.Code</strong> = @b.Name</span>
+            }
+        }
+    </div>
+    <div class="modal-footer">
+        @if (Model.CanEdit && buildings.Count >= 2)
+        {
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+            <button type="submit" class="btn btn-primary">@Localizer["Save"]</button>
+        }
+        else
+        {
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Close"]</button>
+        }
+    </div>
+</form>

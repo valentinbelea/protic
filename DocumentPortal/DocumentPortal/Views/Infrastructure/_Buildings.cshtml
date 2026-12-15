@@ -1,0 +1,97 @@
+﻿@model DocumentPortal.ViewModels.Infrastructure.InfrastructurePageModel
+@using DocumentPortal.ViewModels.Infrastructure
+@{
+    var canManage = Model.Permissions.CanManageRooms;
+    var buildings = Model.Buildings!;
+}
+
+<div class="pt-infra-toolbar">
+    <p class="text-muted small m-0">@Localizer["Buildings are optional: a room may have no building."]</p>
+    <div class="pt-infra-toolbar__actions">
+        @if (buildings.Count(b => b.IsActive) >= 2)
+        {
+            <button type="button" class="btn btn-outline-primary" data-pt-modal="@Url.Action("TravelTimes", "Buildings")">
+                <i class="bi bi-signpost-split" aria-hidden="true"></i> @Localizer["Travel times"]
+            </button>
+        }
+        @if (canManage)
+        {
+            <button type="button" class="btn btn-primary" data-pt-modal="@Url.Action("Create", "Buildings")">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i> @Localizer["Add building"]
+            </button>
+        }
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        @if (buildings.Count == 0)
+        {
+            <p class="pt-card__empty p-4 m-0">@Localizer["No buildings yet."]</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 pt-infra-table">
+                    <thead>
+                        <tr>
+                            <th>@Localizer["Code"]</th>
+                            <th>@Localizer["Name"]</th>
+                            <th>@Localizer["Address"]</th>
+                            <th class="text-end">@Localizer["Active rooms"]</th>
+                            <th class="text-end">@Localizer["Capacity"]</th>
+                            <th>@Localizer["Status"]</th>
+                            @if (canManage)
+                            {
+                                <th class="text-end">@Localizer["Actions"]</th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var b in buildings)
+                        {
+                            <tr class="@(b.IsActive ? null : "pt-row--inactive")">
+                                <td class="text-nowrap"><strong>@b.Code</strong></td>
+                                <td>
+                                    @b.Name
+                                    @if (!string.IsNullOrEmpty(b.Notes))
+                                    {
+                                        <i class="bi bi-chat-left-text text-muted ms-1" title="@b.Notes" aria-label="@b.Notes"></i>
+                                    }
+                                </td>
+                                <td class="text-muted small">@b.Address</td>
+                                <td class="text-end">@b.ActiveRooms</td>
+                                <td class="text-end">@b.ActiveCapacity</td>
+                                <td><partial name="_ActiveBadge" model="b.IsActive" /></td>
+                                @if (canManage)
+                                {
+                                    <td class="text-end text-nowrap">
+                                        <button type="button" class="btn btn-sm btn-primary" data-pt-modal="@Url.Action("Edit", "Buildings", new { id = b.Id })">@Localizer["Edit"]</button>
+                                        <div class="dropdown d-inline-block">
+                                            <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false">@Localizer["More"]</button>
+                                            <ul class="dropdown-menu dropdown-menu-end">
+                                                @if (b.IsActive)
+                                                {
+                                                    <li><button type="button" class="dropdown-item" data-pt-modal="@Url.Action("Deactivate", "Buildings", new { id = b.Id })">@Localizer["Deactivate"]…</button></li>
+                                                }
+                                                else
+                                                {
+                                                    <li><partial name="_LiveButton" model="@(new LiveButton(Url.Action("Activate", "Buildings", new { id = b.Id })!, "Activate", "dropdown-item"))" /></li>
+                                                }
+                                                @if (b.AllRooms == 0)
+                                                {
+                                                    <li><hr class="dropdown-divider" /></li>
+                                                    <li><partial name="_LiveButton" model="@(new LiveButton(Url.Action("Delete", "Buildings", new { id = b.Id })!, "Delete", "dropdown-item text-danger", "Delete this building? Its travel times are deleted too."))" /></li>
+                                                }
+                                            </ul>
+                                        </div>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

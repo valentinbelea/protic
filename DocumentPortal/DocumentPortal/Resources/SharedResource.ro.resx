@@ -1128,4 +1128,412 @@
   <data name="DayKind.RecoveryDay" xml:space="preserve">
     <value>Zi de recuperare</value>
   </data>
+  <data name="A building has no travel time to itself." xml:space="preserve">
+    <value>O clădire nu are timp de deplasare față de ea însăși.</value>
+  </data>
+  <data name="A building with this code already exists." xml:space="preserve">
+    <value>Există deja o clădire cu acest cod.</value>
+  </data>
+  <data name="A building with this name already exists." xml:space="preserve">
+    <value>Există deja o clădire cu această denumire.</value>
+  </data>
+  <data name="A light (pastel) color keeps the text readable." xml:space="preserve">
+    <value>O culoare deschisă (pastel) păstrează textul lizibil.</value>
+  </data>
+  <data name="A room type with this code already exists." xml:space="preserve">
+    <value>Există deja un tip de sală cu acest cod.</value>
+  </data>
+  <data name="A room with this code already exists." xml:space="preserve">
+    <value>Există deja o sală cu acest cod.</value>
+  </data>
+  <data name="Active (type)" xml:space="preserve">
+    <value>Activ</value>
+  </data>
+  <data name="Inactive (type)" xml:space="preserve">
+    <value>Inactiv</value>
+  </data>
+  <data name="Active and inactive" xml:space="preserve">
+    <value>Active și inactive</value>
+  </data>
+  <data name="Active only" xml:space="preserve">
+    <value>Doar active</value>
+  </data>
+  <data name="Inactive only" xml:space="preserve">
+    <value>Doar inactive</value>
+  </data>
+  <data name="Active rooms" xml:space="preserve">
+    <value>Săli active</value>
+  </data>
+  <data name="Active rooms are assigned to it. Choose what happens to them first." xml:space="preserve">
+    <value>Are săli active asociate. Alegeți mai întâi ce se întâmplă cu ele.</value>
+  </data>
+  <data name="Add building" xml:space="preserve">
+    <value>Adaugă clădire</value>
+  </data>
+  <data name="Add room" xml:space="preserve">
+    <value>Adaugă sală</value>
+  </data>
+  <data name="Add room type" xml:space="preserve">
+    <value>Adaugă tip de sală</value>
+  </data>
+  <data name="Add system room type" xml:space="preserve">
+    <value>Adaugă tip de sală de sistem</value>
+  </data>
+  <data name="All buildings" xml:space="preserve">
+    <value>Toate clădirile</value>
+  </data>
+  <data name="All floors" xml:space="preserve">
+    <value>Toate etajele</value>
+  </data>
+  <data name="All types" xml:space="preserve">
+    <value>Toate tipurile</value>
+  </data>
+  <data name="At least one activity must be possible at a time." xml:space="preserve">
+    <value>Trebuie să fie posibilă cel puțin o activitate simultan.</value>
+  </data>
+  <data name="At least two active buildings are needed." xml:space="preserve">
+    <value>Sunt necesare cel puțin două clădiri active.</value>
+  </data>
+  <data name="At most 200 rooms can be generated at once." xml:space="preserve">
+    <value>Se pot genera cel mult 200 de săli odată.</value>
+  </data>
+  <data name="Basement {0}" xml:space="preserve">
+    <value>Subsol {0}</value>
+  </data>
+  <data name="Building" xml:space="preserve">
+    <value>Clădire</value>
+  </data>
+  <data name="Buildings" xml:space="preserve">
+    <value>Clădiri</value>
+  </data>
+  <data name="Buildings are optional: a room may have no building." xml:space="preserve">
+    <value>Clădirile sunt opționale: o sală poate să nu aparțină niciunei clădiri.</value>
+  </data>
+  <data name="Capacity" xml:space="preserve">
+    <value>Capacitate</value>
+  </data>
+  <data name="Change the type of the rooms" xml:space="preserve">
+    <value>Schimbă tipul sălilor</value>
+  </data>
+  <data name="Choose an active building of the institution." xml:space="preserve">
+    <value>Alegeți o clădire activă a instituției.</value>
+  </data>
+  <data name="Choose an active room type." xml:space="preserve">
+    <value>Alegeți un tip de sală activ.</value>
+  </data>
+  <data name="Choose another active room type." xml:space="preserve">
+    <value>Alegeți alt tip de sală activ.</value>
+  </data>
+  <data name="Choose another building." xml:space="preserve">
+    <value>Alegeți altă clădire.</value>
+  </data>
+  <data name="Choose…" xml:space="preserve">
+    <value>Alegeți…</value>
+  </data>
+  <data name="Code exists – skipped" xml:space="preserve">
+    <value>Cod existent – omisă</value>
+  </data>
+  <data name="Code prefix" xml:space="preserve">
+    <value>Prefix cod</value>
+  </data>
+  <data name="Color" xml:space="preserve">
+    <value>Culoare</value>
+  </data>
+  <data name="Concurrent activities" xml:space="preserve">
+    <value>Activități simultane</value>
+  </data>
+  <data name="Create selected rooms" xml:space="preserve">
+    <value>Creează sălile selectate</value>
+  </data>
+  <data name="Creates a series of rooms with consecutive numbers, for example 101–110. Existing codes are never overwritten." xml:space="preserve">
+    <value>Creează o serie de săli cu numere consecutive, de exemplu 101–110. Codurile existente nu sunt niciodată suprascrise.</value>
+  </data>
+  <data name="Deactivate the rooms too" xml:space="preserve">
+    <value>Dezactivează și sălile</value>
+  </data>
+  <data name="Deactivate {0}" xml:space="preserve">
+    <value>Dezactivare: {0}</value>
+  </data>
+  <data name="Delete this room type?" xml:space="preserve">
+    <value>Ștergeți acest tip de sală?</value>
+  </data>
+  <data name="Delete this room?" xml:space="preserve">
+    <value>Ștergeți această sală?</value>
+  </data>
+  <data name="Delete this building? Its travel times are deleted too." xml:space="preserve">
+    <value>Ștergeți această clădire? Se șterg și timpii ei de deplasare.</value>
+  </data>
+  <data name="Duplicate" xml:space="preserve">
+    <value>Duplică</value>
+  </data>
+  <data name="Duplicate room {0}" xml:space="preserve">
+    <value>Duplicare sala {0}</value>
+  </data>
+  <data name="Edit building" xml:space="preserve">
+    <value>Editare clădire</value>
+  </data>
+  <data name="Edit room" xml:space="preserve">
+    <value>Editare sală</value>
+  </data>
+  <data name="Edit room type" xml:space="preserve">
+    <value>Editare tip de sală</value>
+  </data>
+  <data name="Edit system room type" xml:space="preserve">
+    <value>Editare tip de sală de sistem</value>
+  </data>
+  <data name="Enter the name prefix." xml:space="preserve">
+    <value>Introduceți prefixul denumirii.</value>
+  </data>
+  <data name="Enter the room code." xml:space="preserve">
+    <value>Introduceți codul sălii.</value>
+  </data>
+  <data name="Enter the room name." xml:space="preserve">
+    <value>Introduceți denumirea sălii.</value>
+  </data>
+  <data name="Equipped seats" xml:space="preserve">
+    <value>Locuri echipate</value>
+  </data>
+  <data name="Equipped seats must be between 0 and the capacity." xml:space="preserve">
+    <value>Locurile echipate trebuie să fie între 0 și capacitate.</value>
+  </data>
+  <data name="Floor" xml:space="preserve">
+    <value>Etaj</value>
+  </data>
+  <data name="Floor {0}" xml:space="preserve">
+    <value>Etaj {0}</value>
+  </data>
+  <data name="Floor: 0 = ground floor, negative values = basement. Equipped seats: for example computers in a laboratory, at most the capacity." xml:space="preserve">
+    <value>Etaj: 0 = parter, valori negative = subsol. Locuri echipate: de exemplu calculatoarele dintr-un laborator, cel mult capacitatea.</value>
+  </data>
+  <data name="From number" xml:space="preserve">
+    <value>De la numărul</value>
+  </data>
+  <data name="Generate rooms" xml:space="preserve">
+    <value>Generează săli</value>
+  </data>
+  <data name="Ground floor" xml:space="preserve">
+    <value>Parter</value>
+  </data>
+  <data name="Min. capacity" xml:space="preserve">
+    <value>Capacitate min.</value>
+  </data>
+  <data name="Minimum digits" xml:space="preserve">
+    <value>Număr minim de cifre</value>
+  </data>
+  <data name="Minutes from {0} to {1}" xml:space="preserve">
+    <value>Minute de la {0} la {1}</value>
+  </data>
+  <data name="Minutes needed to go from one building to the other. The matrix is symmetric: changing a cell also changes its pair. An empty cell means the time is not known (it is not zero)." xml:space="preserve">
+    <value>Minutele necesare pentru deplasarea dintr-o clădire în alta. Matricea este simetrică: modificarea unei celule modifică și perechea ei. O celulă goală înseamnă timp necunoscut (nu zero).</value>
+  </data>
+  <data name="Move the rooms to another building" xml:space="preserve">
+    <value>Mută sălile în altă clădire</value>
+  </data>
+  <data name="Name prefix" xml:space="preserve">
+    <value>Prefix denumire</value>
+  </data>
+  <data name="No buildings yet." xml:space="preserve">
+    <value>Nu există încă nicio clădire.</value>
+  </data>
+  <data name="No room matches the filters." xml:space="preserve">
+    <value>Nicio sală nu corespunde filtrelor.</value>
+  </data>
+  <data name="No rooms yet." xml:space="preserve">
+    <value>Nu există încă nicio sală.</value>
+  </data>
+  <data name="Origin" xml:space="preserve">
+    <value>Origine</value>
+  </data>
+  <data name="Own" xml:space="preserve">
+    <value>Propriu</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Previzualizare</value>
+  </data>
+  <data name="Read only" xml:space="preserve">
+    <value>Doar citire</value>
+  </data>
+  <data name="Reset filters" xml:space="preserve">
+    <value>Resetează filtrele</value>
+  </data>
+  <data name="Room" xml:space="preserve">
+    <value>Sala</value>
+  </data>
+  <data name="Room type" xml:space="preserve">
+    <value>Tip de sală</value>
+  </data>
+  <data name="Room types" xml:space="preserve">
+    <value>Tipuri de săli</value>
+  </data>
+  <data name="Room types offered to every institution." xml:space="preserve">
+    <value>Tipuri de săli oferite tuturor instituțiilor.</value>
+  </data>
+  <data name="Rooms" xml:space="preserve">
+    <value>Săli</value>
+  </data>
+  <data name="Rooms and infrastructure" xml:space="preserve">
+    <value>Săli și infrastructură</value>
+  </data>
+  <data name="Same building" xml:space="preserve">
+    <value>Aceeași clădire</value>
+  </data>
+  <data name="Search by code or name" xml:space="preserve">
+    <value>Căutare după cod sau denumire</value>
+  </data>
+  <data name="Select all" xml:space="preserve">
+    <value>Selectează tot</value>
+  </data>
+  <data name="Select at least one room to create." xml:space="preserve">
+    <value>Selectați cel puțin o sală de creat.</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="System room types" xml:space="preserve">
+    <value>Tipuri de săli de sistem</value>
+  </data>
+  <data name="System room types are offered to every institution, which cannot change them. Room counts include all institutions." xml:space="preserve">
+    <value>Tipurile de săli de sistem sunt oferite tuturor instituțiilor, care nu le pot modifica. Numărul de săli include toate instituțiile.</value>
+  </data>
+  <data name="System room types can only be changed by the platform administrator." xml:space="preserve">
+    <value>Tipurile de săli de sistem pot fi modificate doar de administratorul platformei.</value>
+  </data>
+  <data name="System types are common to all institutions and cannot be changed here. Add own types for the needs of your institution." xml:space="preserve">
+    <value>Tipurile de sistem sunt comune tuturor instituțiilor și nu pot fi modificate aici. Adăugați tipuri proprii pentru nevoile instituției.</value>
+  </data>
+  <data name="The building has no active rooms. It will no longer be offered for new rooms; the history is kept." xml:space="preserve">
+    <value>Clădirea nu are săli active. Nu va mai fi propusă pentru săli noi; istoricul se păstrează.</value>
+  </data>
+  <data name="The building has rooms and cannot be deleted. Deactivate it instead." xml:space="preserve">
+    <value>Clădirea are săli și nu poate fi ștearsă. Dezactivați-o.</value>
+  </data>
+  <data name="The building still has {0} active rooms. Choose what happens to them:" xml:space="preserve">
+    <value>Clădirea are încă {0} săli active. Alegeți ce se întâmplă cu ele:</value>
+  </data>
+  <data name="The building was activated." xml:space="preserve">
+    <value>Clădirea a fost activată.</value>
+  </data>
+  <data name="The building was added." xml:space="preserve">
+    <value>Clădirea a fost adăugată.</value>
+  </data>
+  <data name="The building was deactivated." xml:space="preserve">
+    <value>Clădirea a fost dezactivată.</value>
+  </data>
+  <data name="The building was deleted." xml:space="preserve">
+    <value>Clădirea a fost ștearsă.</value>
+  </data>
+  <data name="The building was saved." xml:space="preserve">
+    <value>Clădirea a fost salvată.</value>
+  </data>
+  <data name="The capacity must be greater than zero." xml:space="preserve">
+    <value>Capacitatea trebuie să fie mai mare decât zero.</value>
+  </data>
+  <data name="The code may contain only letters, digits, &#x27;-&#x27; and &#x27;_&#x27;." xml:space="preserve">
+    <value>Codul poate conține doar litere, cifre, „-” și „_”.</value>
+  </data>
+  <data name="The color must be a hex code such as #DCE8FB." xml:space="preserve">
+    <value>Culoarea trebuie să fie un cod hexazecimal, de exemplu #DCE8FB.</value>
+  </data>
+  <data name="The data was changed by someone else. Reload the page and try again." xml:space="preserve">
+    <value>Datele au fost modificate de altcineva. Reîncărcați pagina și încercați din nou.</value>
+  </data>
+  <data name="The end number must not be smaller than the start number." xml:space="preserve">
+    <value>Numărul final nu poate fi mai mic decât numărul de început.</value>
+  </data>
+  <data name="The floor is out of range." xml:space="preserve">
+    <value>Etajul este în afara intervalului permis.</value>
+  </data>
+  <data name="The generated codes would be longer than 20 characters." xml:space="preserve">
+    <value>Codurile generate ar depăși 20 de caractere.</value>
+  </data>
+  <data name="The operation is not possible" xml:space="preserve">
+    <value>Operația nu este posibilă</value>
+  </data>
+  <data name="The room is used and cannot be deleted. Deactivate it instead." xml:space="preserve">
+    <value>Sala este folosită și nu poate fi ștearsă. Dezactivați-o.</value>
+  </data>
+  <data name="The room type has no active rooms. It will no longer be offered for new rooms; the history is kept." xml:space="preserve">
+    <value>Tipul de sală nu are săli active. Nu va mai fi propus pentru săli noi; istoricul se păstrează.</value>
+  </data>
+  <data name="The room type is used by rooms and cannot be deleted. Deactivate it instead." xml:space="preserve">
+    <value>Tipul de sală este folosit de săli și nu poate fi șters. Dezactivați-l.</value>
+  </data>
+  <data name="The room type was activated." xml:space="preserve">
+    <value>Tipul de sală a fost activat.</value>
+  </data>
+  <data name="The room type was added." xml:space="preserve">
+    <value>Tipul de sală a fost adăugat.</value>
+  </data>
+  <data name="The room type was deactivated." xml:space="preserve">
+    <value>Tipul de sală a fost dezactivat.</value>
+  </data>
+  <data name="The room type was deleted." xml:space="preserve">
+    <value>Tipul de sală a fost șters.</value>
+  </data>
+  <data name="The room type was saved." xml:space="preserve">
+    <value>Tipul de sală a fost salvat.</value>
+  </data>
+  <data name="The room was activated." xml:space="preserve">
+    <value>Sala a fost activată.</value>
+  </data>
+  <data name="The room was added." xml:space="preserve">
+    <value>Sala a fost adăugată.</value>
+  </data>
+  <data name="The room was deactivated." xml:space="preserve">
+    <value>Sala a fost dezactivată.</value>
+  </data>
+  <data name="The room was deleted." xml:space="preserve">
+    <value>Sala a fost ștearsă.</value>
+  </data>
+  <data name="The room was saved." xml:space="preserve">
+    <value>Sala a fost salvată.</value>
+  </data>
+  <data name="The room&#x27;s type or building is inactive. Change the room or activate them first." xml:space="preserve">
+    <value>Tipul sau clădirea sălii este inactivă. Modificați sala sau activați-le mai întâi.</value>
+  </data>
+  <data name="The system room type is used by active rooms of some institutions and cannot be deactivated." xml:space="preserve">
+    <value>Tipul de sală de sistem este folosit de săli active ale unor instituții și nu poate fi dezactivat.</value>
+  </data>
+  <data name="The travel times were saved." xml:space="preserve">
+    <value>Timpii de deplasare au fost salvați.</value>
+  </data>
+  <data name="The {0} field must be between {1} and {2}." xml:space="preserve">
+    <value>Câmpul {0} trebuie să fie între {1} și {2}.</value>
+  </data>
+  <data name="This code belongs to a system room type. Choose another code." xml:space="preserve">
+    <value>Acest cod aparține unui tip de sală de sistem. Alegeți alt cod.</value>
+  </data>
+  <data name="To number" xml:space="preserve">
+    <value>Până la numărul</value>
+  </data>
+  <data name="Travel times" xml:space="preserve">
+    <value>Timpi de deplasare</value>
+  </data>
+  <data name="Travel times between buildings" xml:space="preserve">
+    <value>Timpi de deplasare între clădiri</value>
+  </data>
+  <data name="Travel times must be between 0 and 240 minutes." xml:space="preserve">
+    <value>Timpii de deplasare trebuie să fie între 0 și 240 de minute.</value>
+  </data>
+  <data name="Without building" xml:space="preserve">
+    <value>Fără clădire</value>
+  </data>
+  <data name="{0} active rooms still use this type. Choose what happens to them:" xml:space="preserve">
+    <value>{0} săli active folosesc încă acest tip. Alegeți ce se întâmplă cu ele:</value>
+  </data>
+  <data name="{0} new, {1} existing" xml:space="preserve">
+    <value>{0} noi, {1} existente</value>
+  </data>
+  <data name="{0} rooms were created, {1} skipped (existing codes)." xml:space="preserve">
+    <value>Au fost create {0} săli, {1} omise (coduri existente).</value>
+  </data>
+  <data name="active rooms (summary)" xml:space="preserve">
+    <value>săli active</value>
+  </data>
+  <data name="equipped seats (summary)" xml:space="preserve">
+    <value>locuri echipate</value>
+  </data>
+  <data name="seats (summary)" xml:space="preserve">
+    <value>locuri</value>
+  </data>
 </root>

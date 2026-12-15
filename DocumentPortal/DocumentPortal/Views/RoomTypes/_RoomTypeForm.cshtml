@@ -1,0 +1,48 @@
+@model DocumentPortal.ViewModels.Infrastructure.RoomTypeFormModel
+@{
+    var isNew = Model.Id == null;
+    var controller = Model.System ? "SystemRoomTypes" : "RoomTypes";
+    var title = isNew
+        ? (Model.System ? Localizer["Add system room type"] : Localizer["Add room type"])
+        : (Model.System ? Localizer["Edit system room type"] : Localizer["Edit room type"]);
+}
+<form asp-controller="@controller" asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@Model.Id" method="post" data-pt-ajax>
+    <div class="modal-header">
+        <h2 class="modal-title h5">@title</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <input type="hidden" asp-for="RowVersion" />
+        <div class="row g-3">
+            <div class="col-sm-4">
+                <label asp-for="Input.Code" class="form-label pt-required"></label>
+                <input asp-for="Input.Code" class="form-control text-uppercase" required maxlength="30" autocomplete="off" pattern="[A-Za-z0-9_\-]+" />
+                <span asp-validation-for="Input.Code" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-8">
+                <label asp-for="Input.Name" class="form-label pt-required"></label>
+                <input asp-for="Input.Name" class="form-control" required maxlength="100" />
+                <span asp-validation-for="Input.Name" class="text-danger small"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="Input.Description" class="form-label"></label>
+                <input asp-for="Input.Description" class="form-control" maxlength="300" />
+                <span asp-validation-for="Input.Description" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-6">
+                <label asp-for="Input.Color" class="form-label pt-required"></label>
+                <div class="input-group" data-pt-color>
+                    <input type="color" class="form-control form-control-color" value="@Model.Input.Color" aria-label="@Localizer["Color"]" data-pt-color-picker />
+                    <input asp-for="Input.Color" class="form-control text-uppercase" required maxlength="7" pattern="#[0-9A-Fa-f]{6}" data-pt-color-text />
+                </div>
+                <div class="form-text">@Localizer["A light (pastel) color keeps the text readable."]</div>
+                <span asp-validation-for="Input.Color" class="text-danger small"></span>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        <button type="submit" class="btn btn-primary">@Localizer["Save"]</button>
+    </div>
+</form>

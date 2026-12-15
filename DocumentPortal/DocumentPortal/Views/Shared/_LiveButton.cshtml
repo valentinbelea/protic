@@ -1,0 +1,10 @@
+@model DocumentPortal.ViewModels.Infrastructure.LiveButton
+@* POST form handled with fetch() by infrastructure.js (data-pt-live-post); the tab content is refreshed afterwards.
+   Css "dropdown-item…" renders an item of a "More" menu. *@
+@{
+    var item = Model.Css.StartsWith("dropdown-item");
+}
+<form action="@Model.Url" method="post" class="@(item ? null : "d-inline")" data-pt-live-post>
+    @Html.AntiForgeryToken()
+    <button type="submit" class="@(item ? Model.Css : "btn btn-sm " + Model.Css)" data-pt-confirm="@(Model.Confirm == null ? null : Localizer[Model.Confirm].Value)">@Localizer[Model.Label]</button>
+</form>

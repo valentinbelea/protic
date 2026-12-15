@@ -1128,4 +1128,412 @@
   <data name="DayKind.RecoveryDay" xml:space="preserve">
     <value>Recovery day</value>
   </data>
+  <data name="A building has no travel time to itself." xml:space="preserve">
+    <value>A building has no travel time to itself.</value>
+  </data>
+  <data name="A building with this code already exists." xml:space="preserve">
+    <value>A building with this code already exists.</value>
+  </data>
+  <data name="A building with this name already exists." xml:space="preserve">
+    <value>A building with this name already exists.</value>
+  </data>
+  <data name="A light (pastel) color keeps the text readable." xml:space="preserve">
+    <value>A light (pastel) color keeps the text readable.</value>
+  </data>
+  <data name="A room type with this code already exists." xml:space="preserve">
+    <value>A room type with this code already exists.</value>
+  </data>
+  <data name="A room with this code already exists." xml:space="preserve">
+    <value>A room with this code already exists.</value>
+  </data>
+  <data name="Active (type)" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Inactive (type)" xml:space="preserve">
+    <value>Inactive</value>
+  </data>
+  <data name="Active and inactive" xml:space="preserve">
+    <value>Active and inactive</value>
+  </data>
+  <data name="Active only" xml:space="preserve">
+    <value>Active only</value>
+  </data>
+  <data name="Inactive only" xml:space="preserve">
+    <value>Inactive only</value>
+  </data>
+  <data name="Active rooms" xml:space="preserve">
+    <value>Active rooms</value>
+  </data>
+  <data name="Active rooms are assigned to it. Choose what happens to them first." xml:space="preserve">
+    <value>Active rooms are assigned to it. Choose what happens to them first.</value>
+  </data>
+  <data name="Add building" xml:space="preserve">
+    <value>Add building</value>
+  </data>
+  <data name="Add room" xml:space="preserve">
+    <value>Add room</value>
+  </data>
+  <data name="Add room type" xml:space="preserve">
+    <value>Add room type</value>
+  </data>
+  <data name="Add system room type" xml:space="preserve">
+    <value>Add system room type</value>
+  </data>
+  <data name="All buildings" xml:space="preserve">
+    <value>All buildings</value>
+  </data>
+  <data name="All floors" xml:space="preserve">
+    <value>All floors</value>
+  </data>
+  <data name="All types" xml:space="preserve">
+    <value>All types</value>
+  </data>
+  <data name="At least one activity must be possible at a time." xml:space="preserve">
+    <value>At least one activity must be possible at a time.</value>
+  </data>
+  <data name="At least two active buildings are needed." xml:space="preserve">
+    <value>At least two active buildings are needed.</value>
+  </data>
+  <data name="At most 200 rooms can be generated at once." xml:space="preserve">
+    <value>At most 200 rooms can be generated at once.</value>
+  </data>
+  <data name="Basement {0}" xml:space="preserve">
+    <value>Basement {0}</value>
+  </data>
+  <data name="Building" xml:space="preserve">
+    <value>Building</value>
+  </data>
+  <data name="Buildings" xml:space="preserve">
+    <value>Buildings</value>
+  </data>
+  <data name="Buildings are optional: a room may have no building." xml:space="preserve">
+    <value>Buildings are optional: a room may have no building.</value>
+  </data>
+  <data name="Capacity" xml:space="preserve">
+    <value>Capacity</value>
+  </data>
+  <data name="Change the type of the rooms" xml:space="preserve">
+    <value>Change the type of the rooms</value>
+  </data>
+  <data name="Choose an active building of the institution." xml:space="preserve">
+    <value>Choose an active building of the institution.</value>
+  </data>
+  <data name="Choose an active room type." xml:space="preserve">
+    <value>Choose an active room type.</value>
+  </data>
+  <data name="Choose another active room type." xml:space="preserve">
+    <value>Choose another active room type.</value>
+  </data>
+  <data name="Choose another building." xml:space="preserve">
+    <value>Choose another building.</value>
+  </data>
+  <data name="Choose…" xml:space="preserve">
+    <value>Choose…</value>
+  </data>
+  <data name="Code exists – skipped" xml:space="preserve">
+    <value>Code exists – skipped</value>
+  </data>
+  <data name="Code prefix" xml:space="preserve">
+    <value>Code prefix</value>
+  </data>
+  <data name="Color" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="Concurrent activities" xml:space="preserve">
+    <value>Concurrent activities</value>
+  </data>
+  <data name="Create selected rooms" xml:space="preserve">
+    <value>Create selected rooms</value>
+  </data>
+  <data name="Creates a series of rooms with consecutive numbers, for example 101–110. Existing codes are never overwritten." xml:space="preserve">
+    <value>Creates a series of rooms with consecutive numbers, for example 101–110. Existing codes are never overwritten.</value>
+  </data>
+  <data name="Deactivate the rooms too" xml:space="preserve">
+    <value>Deactivate the rooms too</value>
+  </data>
+  <data name="Deactivate {0}" xml:space="preserve">
+    <value>Deactivate {0}</value>
+  </data>
+  <data name="Delete this room type?" xml:space="preserve">
+    <value>Delete this room type?</value>
+  </data>
+  <data name="Delete this room?" xml:space="preserve">
+    <value>Delete this room?</value>
+  </data>
+  <data name="Delete this building? Its travel times are deleted too." xml:space="preserve">
+    <value>Delete this building? Its travel times are deleted too.</value>
+  </data>
+  <data name="Duplicate" xml:space="preserve">
+    <value>Duplicate</value>
+  </data>
+  <data name="Duplicate room {0}" xml:space="preserve">
+    <value>Duplicate room {0}</value>
+  </data>
+  <data name="Edit building" xml:space="preserve">
+    <value>Edit building</value>
+  </data>
+  <data name="Edit room" xml:space="preserve">
+    <value>Edit room</value>
+  </data>
+  <data name="Edit room type" xml:space="preserve">
+    <value>Edit room type</value>
+  </data>
+  <data name="Edit system room type" xml:space="preserve">
+    <value>Edit system room type</value>
+  </data>
+  <data name="Enter the name prefix." xml:space="preserve">
+    <value>Enter the name prefix.</value>
+  </data>
+  <data name="Enter the room code." xml:space="preserve">
+    <value>Enter the room code.</value>
+  </data>
+  <data name="Enter the room name." xml:space="preserve">
+    <value>Enter the room name.</value>
+  </data>
+  <data name="Equipped seats" xml:space="preserve">
+    <value>Equipped seats</value>
+  </data>
+  <data name="Equipped seats must be between 0 and the capacity." xml:space="preserve">
+    <value>Equipped seats must be between 0 and the capacity.</value>
+  </data>
+  <data name="Floor" xml:space="preserve">
+    <value>Floor</value>
+  </data>
+  <data name="Floor {0}" xml:space="preserve">
+    <value>Floor {0}</value>
+  </data>
+  <data name="Floor: 0 = ground floor, negative values = basement. Equipped seats: for example computers in a laboratory, at most the capacity." xml:space="preserve">
+    <value>Floor: 0 = ground floor, negative values = basement. Equipped seats: for example computers in a laboratory, at most the capacity.</value>
+  </data>
+  <data name="From number" xml:space="preserve">
+    <value>From number</value>
+  </data>
+  <data name="Generate rooms" xml:space="preserve">
+    <value>Generate rooms</value>
+  </data>
+  <data name="Ground floor" xml:space="preserve">
+    <value>Ground floor</value>
+  </data>
+  <data name="Min. capacity" xml:space="preserve">
+    <value>Min. capacity</value>
+  </data>
+  <data name="Minimum digits" xml:space="preserve">
+    <value>Minimum digits</value>
+  </data>
+  <data name="Minutes from {0} to {1}" xml:space="preserve">
+    <value>Minutes from {0} to {1}</value>
+  </data>
+  <data name="Minutes needed to go from one building to the other. The matrix is symmetric: changing a cell also changes its pair. An empty cell means the time is not known (it is not zero)." xml:space="preserve">
+    <value>Minutes needed to go from one building to the other. The matrix is symmetric: changing a cell also changes its pair. An empty cell means the time is not known (it is not zero).</value>
+  </data>
+  <data name="Move the rooms to another building" xml:space="preserve">
+    <value>Move the rooms to another building</value>
+  </data>
+  <data name="Name prefix" xml:space="preserve">
+    <value>Name prefix</value>
+  </data>
+  <data name="No buildings yet." xml:space="preserve">
+    <value>No buildings yet.</value>
+  </data>
+  <data name="No room matches the filters." xml:space="preserve">
+    <value>No room matches the filters.</value>
+  </data>
+  <data name="No rooms yet." xml:space="preserve">
+    <value>No rooms yet.</value>
+  </data>
+  <data name="Origin" xml:space="preserve">
+    <value>Origin</value>
+  </data>
+  <data name="Own" xml:space="preserve">
+    <value>Own</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="Read only" xml:space="preserve">
+    <value>Read only</value>
+  </data>
+  <data name="Reset filters" xml:space="preserve">
+    <value>Reset filters</value>
+  </data>
+  <data name="Room" xml:space="preserve">
+    <value>Room</value>
+  </data>
+  <data name="Room type" xml:space="preserve">
+    <value>Room type</value>
+  </data>
+  <data name="Room types" xml:space="preserve">
+    <value>Room types</value>
+  </data>
+  <data name="Room types offered to every institution." xml:space="preserve">
+    <value>Room types offered to every institution.</value>
+  </data>
+  <data name="Rooms" xml:space="preserve">
+    <value>Rooms</value>
+  </data>
+  <data name="Rooms and infrastructure" xml:space="preserve">
+    <value>Rooms and infrastructure</value>
+  </data>
+  <data name="Same building" xml:space="preserve">
+    <value>Same building</value>
+  </data>
+  <data name="Search by code or name" xml:space="preserve">
+    <value>Search by code or name</value>
+  </data>
+  <data name="Select all" xml:space="preserve">
+    <value>Select all</value>
+  </data>
+  <data name="Select at least one room to create." xml:space="preserve">
+    <value>Select at least one room to create.</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="System room types" xml:space="preserve">
+    <value>System room types</value>
+  </data>
+  <data name="System room types are offered to every institution, which cannot change them. Room counts include all institutions." xml:space="preserve">
+    <value>System room types are offered to every institution, which cannot change them. Room counts include all institutions.</value>
+  </data>
+  <data name="System room types can only be changed by the platform administrator." xml:space="preserve">
+    <value>System room types can only be changed by the platform administrator.</value>
+  </data>
+  <data name="System types are common to all institutions and cannot be changed here. Add own types for the needs of your institution." xml:space="preserve">
+    <value>System types are common to all institutions and cannot be changed here. Add own types for the needs of your institution.</value>
+  </data>
+  <data name="The building has no active rooms. It will no longer be offered for new rooms; the history is kept." xml:space="preserve">
+    <value>The building has no active rooms. It will no longer be offered for new rooms; the history is kept.</value>
+  </data>
+  <data name="The building has rooms and cannot be deleted. Deactivate it instead." xml:space="preserve">
+    <value>The building has rooms and cannot be deleted. Deactivate it instead.</value>
+  </data>
+  <data name="The building still has {0} active rooms. Choose what happens to them:" xml:space="preserve">
+    <value>The building still has {0} active rooms. Choose what happens to them:</value>
+  </data>
+  <data name="The building was activated." xml:space="preserve">
+    <value>The building was activated.</value>
+  </data>
+  <data name="The building was added." xml:space="preserve">
+    <value>The building was added.</value>
+  </data>
+  <data name="The building was deactivated." xml:space="preserve">
+    <value>The building was deactivated.</value>
+  </data>
+  <data name="The building was deleted." xml:space="preserve">
+    <value>The building was deleted.</value>
+  </data>
+  <data name="The building was saved." xml:space="preserve">
+    <value>The building was saved.</value>
+  </data>
+  <data name="The capacity must be greater than zero." xml:space="preserve">
+    <value>The capacity must be greater than zero.</value>
+  </data>
+  <data name="The code may contain only letters, digits, &#x27;-&#x27; and &#x27;_&#x27;." xml:space="preserve">
+    <value>The code may contain only letters, digits, '-' and '_'.</value>
+  </data>
+  <data name="The color must be a hex code such as #DCE8FB." xml:space="preserve">
+    <value>The color must be a hex code such as #DCE8FB.</value>
+  </data>
+  <data name="The data was changed by someone else. Reload the page and try again." xml:space="preserve">
+    <value>The data was changed by someone else. Reload the page and try again.</value>
+  </data>
+  <data name="The end number must not be smaller than the start number." xml:space="preserve">
+    <value>The end number must not be smaller than the start number.</value>
+  </data>
+  <data name="The floor is out of range." xml:space="preserve">
+    <value>The floor is out of range.</value>
+  </data>
+  <data name="The generated codes would be longer than 20 characters." xml:space="preserve">
+    <value>The generated codes would be longer than 20 characters.</value>
+  </data>
+  <data name="The operation is not possible" xml:space="preserve">
+    <value>The operation is not possible</value>
+  </data>
+  <data name="The room is used and cannot be deleted. Deactivate it instead." xml:space="preserve">
+    <value>The room is used and cannot be deleted. Deactivate it instead.</value>
+  </data>
+  <data name="The room type has no active rooms. It will no longer be offered for new rooms; the history is kept." xml:space="preserve">
+    <value>The room type has no active rooms. It will no longer be offered for new rooms; the history is kept.</value>
+  </data>
+  <data name="The room type is used by rooms and cannot be deleted. Deactivate it instead." xml:space="preserve">
+    <value>The room type is used by rooms and cannot be deleted. Deactivate it instead.</value>
+  </data>
+  <data name="The room type was activated." xml:space="preserve">
+    <value>The room type was activated.</value>
+  </data>
+  <data name="The room type was added." xml:space="preserve">
+    <value>The room type was added.</value>
+  </data>
+  <data name="The room type was deactivated." xml:space="preserve">
+    <value>The room type was deactivated.</value>
+  </data>
+  <data name="The room type was deleted." xml:space="preserve">
+    <value>The room type was deleted.</value>
+  </data>
+  <data name="The room type was saved." xml:space="preserve">
+    <value>The room type was saved.</value>
+  </data>
+  <data name="The room was activated." xml:space="preserve">
+    <value>The room was activated.</value>
+  </data>
+  <data name="The room was added." xml:space="preserve">
+    <value>The room was added.</value>
+  </data>
+  <data name="The room was deactivated." xml:space="preserve">
+    <value>The room was deactivated.</value>
+  </data>
+  <data name="The room was deleted." xml:space="preserve">
+    <value>The room was deleted.</value>
+  </data>
+  <data name="The room was saved." xml:space="preserve">
+    <value>The room was saved.</value>
+  </data>
+  <data name="The room&#x27;s type or building is inactive. Change the room or activate them first." xml:space="preserve">
+    <value>The room's type or building is inactive. Change the room or activate them first.</value>
+  </data>
+  <data name="The system room type is used by active rooms of some institutions and cannot be deactivated." xml:space="preserve">
+    <value>The system room type is used by active rooms of some institutions and cannot be deactivated.</value>
+  </data>
+  <data name="The travel times were saved." xml:space="preserve">
+    <value>The travel times were saved.</value>
+  </data>
+  <data name="The {0} field must be between {1} and {2}." xml:space="preserve">
+    <value>The {0} field must be between {1} and {2}.</value>
+  </data>
+  <data name="This code belongs to a system room type. Choose another code." xml:space="preserve">
+    <value>This code belongs to a system room type. Choose another code.</value>
+  </data>
+  <data name="To number" xml:space="preserve">
+    <value>To number</value>
+  </data>
+  <data name="Travel times" xml:space="preserve">
+    <value>Travel times</value>
+  </data>
+  <data name="Travel times between buildings" xml:space="preserve">
+    <value>Travel times between buildings</value>
+  </data>
+  <data name="Travel times must be between 0 and 240 minutes." xml:space="preserve">
+    <value>Travel times must be between 0 and 240 minutes.</value>
+  </data>
+  <data name="Without building" xml:space="preserve">
+    <value>Without building</value>
+  </data>
+  <data name="{0} active rooms still use this type. Choose what happens to them:" xml:space="preserve">
+    <value>{0} active rooms still use this type. Choose what happens to them:</value>
+  </data>
+  <data name="{0} new, {1} existing" xml:space="preserve">
+    <value>{0} new, {1} existing</value>
+  </data>
+  <data name="{0} rooms were created, {1} skipped (existing codes)." xml:space="preserve">
+    <value>{0} rooms were created, {1} skipped (existing codes).</value>
+  </data>
+  <data name="active rooms (summary)" xml:space="preserve">
+    <value>active rooms</value>
+  </data>
+  <data name="equipped seats (summary)" xml:space="preserve">
+    <value>equipped seats</value>
+  </data>
+  <data name="seats (summary)" xml:space="preserve">
+    <value>seats</value>
+  </data>
 </root>

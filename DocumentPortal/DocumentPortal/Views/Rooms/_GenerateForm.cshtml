@@ -1,0 +1,137 @@
+@model DocumentPortal.ViewModels.Infrastructure.RoomGenerationModel
+@using DocumentPortal.ViewModels.Infrastructure
+@{
+    var preview = Model.Preview;
+    var newCount = preview?.Count(p => !p.Exists) ?? 0;
+}
+<form asp-controller="Rooms" asp-action="Generate" method="post" data-pt-ajax>
+    <div class="modal-header">
+        <h2 class="modal-title h5">@Localizer["Generate rooms"]</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <p class="form-text mt-0">@Localizer["Creates a series of rooms with consecutive numbers, for example 101–110. Existing codes are never overwritten."]</p>
+        <div class="row g-3">
+            <div class="col-6 col-sm-3">
+                <label asp-for="Input.CodePrefix" class="form-label"></label>
+                <input asp-for="Input.CodePrefix" class="form-control text-uppercase" maxlength="10" autocomplete="off" />
+                <span asp-validation-for="Input.CodePrefix" class="text-danger small"></span>
+            </div>
+            <div class="col-6 col-sm-3">
+                <label asp-for="Input.From" class="form-label pt-required"></label>
+                <input asp-for="Input.From" type="number" class="form-control" min="0" required />
+                <span asp-validation-for="Input.From" class="text-danger small"></span>
+            </div>
+            <div class="col-6 col-sm-3">
+                <label asp-for="Input.To" class="form-label pt-required"></label>
+                <input asp-for="Input.To" type="number" class="form-control" min="0" required />
+                <span asp-validation-for="Input.To" class="text-danger small"></span>
+            </div>
+            <div class="col-6 col-sm-3">
+                <label asp-for="Input.Digits" class="form-label"></label>
+                <input asp-for="Input.Digits" type="number" class="form-control" min="1" max="6" />
+                <span asp-validation-for="Input.Digits" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-6">
+                <label asp-for="Input.NamePrefix" class="form-label pt-required"></label>
+                <input asp-for="Input.NamePrefix" class="form-control" maxlength="80" required placeholder="@Localizer["Room"]" />
+                <span asp-validation-for="Input.NamePrefix" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-6">
+                <label asp-for="Input.RoomTypeId" class="form-label pt-required"></label>
+                <select asp-for="Input.RoomTypeId" class="form-select" required>
+                    <option value="">@Localizer["Choose…"]</option>
+                    @foreach (var t in Model.Types)
+                    {
+                        <option value="@t.Id" selected="@(Model.Input.RoomTypeId == t.Id)">@t.Name</option>
+                    }
+                </select>
+                <span asp-validation-for="Input.RoomTypeId" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-6">
+                <label asp-for="Input.BuildingId" class="form-label"></label>
+                <select asp-for="Input.BuildingId" class="form-select">
+                    <option value="">@Localizer["Without building"]</option>
+                    @foreach (var b in Model.Buildings)
+                    {
+                        <option value="@b.Id" selected="@(Model.Input.BuildingId == b.Id)">@b.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="col-6 col-sm-3">
+                <label asp-for="Input.Floor" class="form-label"></label>
+                <input asp-for="Input.Floor" type="number" class="form-control" min="-10" max="200" />
+                <span asp-validation-for="Input.Floor" class="text-danger small"></span>
+            </div>
+            <div class="col-6 col-sm-3">
+                <label asp-for="Input.Capacity" class="form-label pt-required"></label>
+                <input asp-for="Input.Capacity" type="number" class="form-control" min="1" max="2000" required />
+                <span asp-validation-for="Input.Capacity" class="text-danger small"></span>
+            </div>
+            <div class="col-6 col-sm-3">
+                <label asp-for="Input.EquippedSeats" class="form-label"></label>
+                <input asp-for="Input.EquippedSeats" type="number" class="form-control" min="0" max="2000" />
+                <span asp-validation-for="Input.EquippedSeats" class="text-danger small"></span>
+            </div>
+            <div class="col-6 col-sm-3">
+                <label asp-for="Input.MaxConcurrentActivities" class="form-label pt-required"></label>
+                <input asp-for="Input.MaxConcurrentActivities" type="number" class="form-control" min="1" max="50" required />
+                <span asp-validation-for="Input.MaxConcurrentActivities" class="text-danger small"></span>
+            </div>
+        </div>
+
+        @if (preview != null)
+        {
+            <h3 class="h6 mt-4">@Localizer["Preview"] <span class="text-muted fw-normal">· @Localizer["{0} new, {1} existing", newCount, preview.Count - newCount]</span></h3>
+            <div class="pt-genpreview" data-pt-genpreview>
+                <table class="table table-sm align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="pt-genpreview__check">
+                                <input type="checkbox" class="form-check-input" checked="@(newCount > 0 && Model.Input.Selected.Count == newCount)" data-pt-checkall aria-label="@Localizer["Select all"]" />
+                            </th>
+                            <th scope="col">@Localizer["Code"]</th>
+                            <th scope="col">@Localizer["Name"]</th>
+                            <th scope="col"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var p in preview)
+                        {
+                            var id = "gen_" + p.Code;
+                            <tr class="@(p.Exists ? "pt-genpreview__exists" : null)">
+                                <td class="pt-genpreview__check">
+                                    @if (p.Exists)
+                                    {
+                                        <input type="checkbox" class="form-check-input" id="@id" disabled aria-label="@p.Code" />
+                                    }
+                                    else
+                                    {
+                                        <input type="checkbox" class="form-check-input" id="@id" name="Input.Selected" value="@p.Code" checked="@Model.Input.Selected.Contains(p.Code)" />
+                                    }
+                                </td>
+                                <td><label for="@id" class="fw-semibold">@p.Code</label></td>
+                                <td>@p.Name</td>
+                                <td class="text-end">
+                                    @if (p.Exists)
+                                    {
+                                        <span class="badge bg-warning text-dark">@Localizer["Code exists – skipped"]</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        <button type="submit" name="mode" value="preview" class="btn @(preview == null ? "btn-primary" : "btn-outline-primary")">@Localizer["Preview"]</button>
+        @if (preview != null)
+        {
+            <button type="submit" name="mode" value="save" class="btn btn-primary" disabled="@(newCount == 0)">@Localizer["Create selected rooms"]</button>
+        }
+    </div>
+</form>

@@ -49,6 +49,22 @@ namespace DocumentPortal.Controllers
             return Redirect(fallbackUrl);
         }
 
+        /// <summary>
+        /// Result of a button (activate, delete...) posted with fetch() from a page that refreshes itself:
+        /// JSON { event, message } or 409 { error }; without JavaScript, a redirect with a status message.
+        /// </summary>
+        protected IActionResult LiveResult(ServiceResult result, string eventName, string messageKey, string fallbackUrl)
+        {
+            if (result.Succeeded) return ModalEvent(eventName, messageKey, fallbackUrl);
+            if (IsAjax && result.ErrorKind is ServiceErrorKind.Conflict or ServiceErrorKind.Validation
+                || IsAjax && result.ErrorKind == ServiceErrorKind.Forbidden && result.MessageKey != ServiceResult.Forbidden().MessageKey)
+            {
+                Response.StatusCode = StatusCodes.Status409Conflict;
+                return Json(new { error = L[result.MessageKey ?? "The operation failed."].Value });
+            }
+            return ActionFailure(result, fallbackUrl);
+        }
+
         /// <summary>Adds a service error to ModelState (field-level when the service names the field).</summary>
         protected void AddError(ServiceResult result, string? fieldPrefix = null)
         {

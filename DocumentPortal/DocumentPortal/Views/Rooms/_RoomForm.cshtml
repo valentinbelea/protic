@@ -1,0 +1,84 @@
+@model DocumentPortal.ViewModels.Infrastructure.RoomFormModel
+@using DocumentPortal.ViewModels.Infrastructure
+@{
+    var isNew = Model.Id == null;
+    var title = Model.DuplicateOf != null ? Localizer["Duplicate room {0}", Model.DuplicateOf]
+        : isNew ? Localizer["Add room"] : Localizer["Edit room"];
+}
+<form asp-controller="Rooms" asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@Model.Id" method="post" data-pt-ajax>
+    <div class="modal-header">
+        <h2 class="modal-title h5">@title</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <input type="hidden" asp-for="RowVersion" />
+        <input type="hidden" asp-for="DuplicateOf" />
+        <div class="row g-3">
+            <div class="col-sm-4">
+                <label asp-for="Input.Code" class="form-label pt-required"></label>
+                <input asp-for="Input.Code" class="form-control text-uppercase" required maxlength="20" autocomplete="off" />
+                <span asp-validation-for="Input.Code" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-8">
+                <label asp-for="Input.Name" class="form-label pt-required"></label>
+                <input asp-for="Input.Name" class="form-control" required maxlength="100" />
+                <span asp-validation-for="Input.Name" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-6">
+                <label asp-for="Input.RoomTypeId" class="form-label pt-required"></label>
+                <select asp-for="Input.RoomTypeId" class="form-select" required>
+                    <option value="">@Localizer["Choose…"]</option>
+                    @foreach (var t in Model.Types)
+                    {
+                        <option value="@t.Id" selected="@(Model.Input.RoomTypeId == t.Id)">@t.Name</option>
+                    }
+                </select>
+                <span asp-validation-for="Input.RoomTypeId" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-6">
+                <label asp-for="Input.BuildingId" class="form-label"></label>
+                <select asp-for="Input.BuildingId" class="form-select">
+                    <option value="">@Localizer["Without building"]</option>
+                    @foreach (var b in Model.Buildings)
+                    {
+                        <option value="@b.Id" selected="@(Model.Input.BuildingId == b.Id)">@b.Name</option>
+                    }
+                </select>
+                <span asp-validation-for="Input.BuildingId" class="text-danger small"></span>
+            </div>
+            <div class="col-6 col-sm-3">
+                <label asp-for="Input.Floor" class="form-label"></label>
+                <input asp-for="Input.Floor" type="number" class="form-control" min="-10" max="200" aria-describedby="floorHelp" />
+                <span asp-validation-for="Input.Floor" class="text-danger small"></span>
+            </div>
+            <div class="col-6 col-sm-3">
+                <label asp-for="Input.Capacity" class="form-label pt-required"></label>
+                <input asp-for="Input.Capacity" type="number" class="form-control" min="1" max="2000" required />
+                <span asp-validation-for="Input.Capacity" class="text-danger small"></span>
+            </div>
+            <div class="col-6 col-sm-3">
+                <label asp-for="Input.EquippedSeats" class="form-label"></label>
+                <input asp-for="Input.EquippedSeats" type="number" class="form-control" min="0" max="2000" />
+                <span asp-validation-for="Input.EquippedSeats" class="text-danger small"></span>
+            </div>
+            <div class="col-6 col-sm-3">
+                <label asp-for="Input.MaxConcurrentActivities" class="form-label pt-required"></label>
+                <input asp-for="Input.MaxConcurrentActivities" type="number" class="form-control" min="1" max="50" required />
+                <span asp-validation-for="Input.MaxConcurrentActivities" class="text-danger small"></span>
+            </div>
+            <div class="col-12">
+                <div id="floorHelp" class="form-text mt-0">@Localizer["Floor: 0 = ground floor, negative values = basement. Equipped seats: for example computers in a laboratory, at most the capacity."]</div>
+            </div>
+            <div class="col-12">
+                <label asp-for="Input.Notes" class="form-label"></label>
+                <textarea asp-for="Input.Notes" class="form-control" rows="2" maxlength="500"></textarea>
+                <span asp-validation-for="Input.Notes" class="text-danger small"></span>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        <button type="submit" class="btn btn-primary">@Localizer["Save"]</button>
+    </div>
+</form>

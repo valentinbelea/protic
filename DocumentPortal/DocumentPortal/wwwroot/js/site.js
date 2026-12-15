@@ -90,9 +90,13 @@
         var buttons = form.querySelectorAll('button[type=submit]');
         buttons.forEach(function (b) { b.disabled = true; });
 
+        // The clicked button's name/value is part of the post (e.g. mode=preview or mode=save).
+        var body = new FormData(form);
+        if (submitter && submitter.name && !body.has(submitter.name)) body.append(submitter.name, submitter.value);
+
         fetch(action, {
             method: 'POST',
-            body: new FormData(form),
+            body: body,
             headers: { 'X-Requested-With': 'XMLHttpRequest' },
             credentials: 'same-origin'
         })

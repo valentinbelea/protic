@@ -5,6 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using DocumentPortal.Models;
+using DocumentPortal.Models.Infrastructure;
 using DocumentPortal.Models.Institutions;
 using DocumentPortal.Models.SchoolYears;
 using DocumentPortal.Services.Tenancy;
@@ -42,6 +43,12 @@ namespace DocumentPortal.Data
         public DbSet<SchoolYear> SchoolYears { get; set; }
         public DbSet<CalendarPeriod> CalendarPeriods { get; set; }
 
+        // --- Timetable: buildings and rooms (independent of the school year) ---
+        public DbSet<Building> Buildings { get; set; }
+        public DbSet<BuildingDistance> BuildingDistances { get; set; }
+        public DbSet<RoomType> RoomTypes { get; set; }
+        public DbSet<Room> Rooms { get; set; }
+
         /// <summary>Active institution of the request; used by the global query filters.</summary>
         public int? CurrentInstitutionId => _tenantState.InstitutionId;
 
@@ -75,6 +82,10 @@ namespace DocumentPortal.Data
                         .Invoke(this, new object[] { modelBuilder });
                 }
             }
+
+            // Room types: the shared system types plus the types of the active institution.
+            modelBuilder.Entity<RoomType>()
+                .HasQueryFilter(t => t.InstitutionId == null || t.InstitutionId == CurrentInstitutionId);
 
             // Roles are reached through their membership, so they follow the same filter.
             modelBuilder.Entity<UserInstitutionRole>()
@@ -114,6 +125,16 @@ namespace DocumentPortal.Data
                                 && e.Property(nameof(IInstitutionScoped.InstitutionId)).IsModified
                                 && !Equals(e.Property(nameof(IInstitutionScoped.InstitutionId)).OriginalValue, _tenantState.InstitutionId)))
                 .Select(e => e.Entity.GetType().Name)
+                .FirstOrDefault();
+
+            // Room types: system types (no institution) only in a platform scope, own types only for the active institution.
+            offending ??= ChangeTracker.Entries<RoomType>()
+                .Where(e => e.State is EntityState.Added or EntityState.Modified or EntityState.Deleted)
+                .Where(e => e.Entity.InstitutionId == null
+                            || e.Entity.InstitutionId != _tenantState.InstitutionId
+                            || !Equals(e.Property(nameof(RoomType.InstitutionId)).OriginalValue, e.Entity.InstitutionId)
+                               && e.State == EntityState.Modified)
+                .Select(e => nameof(RoomType))
                 .FirstOrDefault();
 
             if (offending != null)

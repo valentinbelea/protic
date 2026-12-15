@@ -1,7 +1,8 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using DocumentPortal.Data;
 using DocumentPortal.Authorization;
+using DocumentPortal.Services.Infrastructure;
 using DocumentPortal.Services.SchoolYears;
 using DocumentPortal.Services.Institutions;
 using DocumentPortal.Services.Tenancy;
@@ -45,6 +46,9 @@ builder.Services.AddScoped<ISchoolYearService, SchoolYearService>();
 builder.Services.AddScoped<ICalendarPeriodService, CalendarPeriodService>();
 builder.Services.AddScoped<ISchoolCalendarService, SchoolCalendarService>();
 builder.Services.AddScoped<ISchoolYearSelection, SchoolYearSelection>();
+builder.Services.AddScoped<IBuildingService, BuildingService>();
+builder.Services.AddScoped<IRoomTypeService, RoomTypeService>();
+builder.Services.AddScoped<IRoomService, RoomService>();
 
 var app = builder.Build();
 

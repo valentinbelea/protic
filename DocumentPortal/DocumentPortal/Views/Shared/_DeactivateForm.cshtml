@@ -1,0 +1,52 @@
+@model DocumentPortal.ViewModels.Infrastructure.DeactivateModel
+@using DocumentPortal.ViewModels.Infrastructure
+@{
+    var isBuilding = Model.Controller == "Buildings";
+}
+<form asp-controller="@Model.Controller" asp-action="Deactivate" method="post" data-pt-ajax>
+    <div class="modal-header">
+        <h2 class="modal-title h5">@Localizer["Deactivate {0}", Model.Name]</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <input type="hidden" asp-for="Id" />
+        @if (Model.ActiveRooms == 0)
+        {
+            <input type="hidden" asp-for="Action" value="@DependentRoomsAction.None" />
+            <p class="mb-0">@(isBuilding ? Localizer["The building has no active rooms. It will no longer be offered for new rooms; the history is kept."] : Localizer["The room type has no active rooms. It will no longer be offered for new rooms; the history is kept."])</p>
+        }
+        else
+        {
+            <p>@(isBuilding ? Localizer["The building still has {0} active rooms. Choose what happens to them:", Model.ActiveRooms] : Localizer["{0} active rooms still use this type. Choose what happens to them:", Model.ActiveRooms])</p>
+            <fieldset class="vstack gap-2" data-pt-deactivate>
+                <legend class="visually-hidden">@Localizer["Active rooms"]</legend>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" id="actMove" name="Action" value="@DependentRoomsAction.MoveRooms" checked="@(Model.Action == DependentRoomsAction.MoveRooms)" />
+                    <label class="form-check-label" for="actMove">@(isBuilding ? Localizer["Move the rooms to another building"] : Localizer["Change the type of the rooms"])</label>
+                </div>
+                <div class="ms-4">
+                    <label for="TargetId" class="visually-hidden">@(isBuilding ? Localizer["Building"] : Localizer["Room type"])</label>
+                    <select id="TargetId" name="TargetId" class="form-select" disabled="@(Model.Action != DependentRoomsAction.MoveRooms)">
+                        @if (Model.AllowNoTarget)
+                        {
+                            <option value="">@Localizer["Without building"]</option>
+                        }
+                        @foreach (var t in Model.Targets)
+                        {
+                            <option value="@t.Key" selected="@(Model.TargetId == t.Key)">@t.Value</option>
+                        }
+                    </select>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" id="actDeactivate" name="Action" value="@DependentRoomsAction.DeactivateRooms" checked="@(Model.Action == DependentRoomsAction.DeactivateRooms)" />
+                    <label class="form-check-label" for="actDeactivate">@Localizer["Deactivate the rooms too"]</label>
+                </div>
+            </fieldset>
+        }
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        <button type="submit" class="btn btn-danger">@Localizer["Deactivate"]</button>
+    </div>
+</form>

@@ -1,0 +1,14 @@
+@model DocumentPortal.ViewModels.Infrastructure.InfrastructurePageModel
+@using DocumentPortal.ViewModels.Infrastructure
+@switch (Model.Tab)
+{
+    case InfrastructureTabs.Types:
+        <partial name="_RoomTypes" model="Model" />
+        break;
+    case InfrastructureTabs.Buildings:
+        <partial name="_Buildings" model="Model" />
+        break;
+    default:
+        <partial name="_Rooms" model="Model" />
+        break;
+}

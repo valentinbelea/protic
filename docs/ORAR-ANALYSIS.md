@@ -271,42 +271,76 @@ Sumarul (zile cu orar regulat, săptămâni cu ore, zile de vacanță, zile cu a
 
 > **Idee de viitor (neimplementată):** un catalog național, la nivel de platformă, al structurii anului școlar (module, vacanțe, sărbători legale, vacanța mobilă pe județe, Școala altfel, Săptămâna verde, simulări, perioade diferite pentru clasele terminale, zile de recuperare), din care instituțiile importă și apoi personalizează calendarul propriu. Aceeași filozofie se poate aplica ulterior disciplinelor și planurilor-cadru.
 
-### 4.3 Clădiri, tipuri de săli, săli
+### 4.3 Clădiri, tipuri de săli, săli *(implementat în etapa 2.2)*
 
-**Buildings**: Id, InstitutionId FK, Name nvarchar(100), Address NULL. **UNIQUE (InstitutionId, Name)**.
+Toate entitățile aparțin instituției și **nu depind de anul școlar** (o sală fizică nu se schimbă anual și nu se duplică pe ani); excepție: tipurile de sală de sistem, comune tuturor instituțiilor. Integritatea „aceeași instituție” este garantată în bază prin **chei străine compuse** către cheia alternativă `(Id, InstitutionId)` a clădirilor.
 
-**BuildingDistances** (opțional, pentru preferința de deplasare): (FromBuildingId, ToBuildingId) PK, TravelMinutes tinyint. **CHECK (FromBuildingId <> ToBuildingId)**.
+**Buildings** (`IInstitutionScoped`)
+
+| Coloană | Tip | Note |
+|---|---|---|
+| Id | int PK | **AK (Id, InstitutionId)** – ținta FK compuse din `Rooms` și `BuildingDistances` |
+| InstitutionId | int FK → Institutions NOT NULL | Restrict |
+| Code | nvarchar(20) NOT NULL | **UNIQUE (InstitutionId, Code)**; majuscule |
+| Name | nvarchar(100) NOT NULL | **UNIQUE (InstitutionId, Name)** |
+| Address | nvarchar(250) NULL | |
+| IsActive | bit NOT NULL | |
+| Notes | nvarchar(500) NULL | |
+| CreatedAt/By, UpdatedAt/By, RowVersion | | Audit + concurență optimistă |
+
+Clădirile sunt opționale pentru săli. Lista afișează numărul sălilor active și capacitatea lor totală. Ștergerea fizică doar fără săli (se șterg și timpii de deplasare); dezactivarea unei clădiri cu săli active cere o rezolvare explicită: mutarea sălilor în altă clădire activă (sau fără clădire) ori dezactivarea lor.
+
+**BuildingDistances** (`IInstitutionScoped`) – timpi de deplasare, un singur rând pe pereche
+
+| Coloană | Tip | Note |
+|---|---|---|
+| BuildingAId, BuildingBId | int, PK compus | **CHECK (BuildingAId < BuildingBId)**: perechea este stocată o singură dată, matricea este simetrică |
+| InstitutionId | int NOT NULL | **FK compuse (BuildingAId, InstitutionId)** (Cascade) și **(BuildingBId, InstitutionId)** → Buildings (Id, InstitutionId) |
+| TravelMinutes | smallint NOT NULL | **CHECK 0–240**; zero este o valoare reală; **lipsa rândului = timp necunoscut** |
+| UpdatedAt/By | | |
+
+Editarea se face într-o matrice (clădirile active pe rânduri și coloane, diagonala needitabilă); modificarea unei celule actualizează și celula simetrică, iar celula golită șterge rândul.
 
 **RoomTypes**
 
 | Coloană | Tip | Note |
 |---|---|---|
 | Id | int PK | |
-| InstitutionId | int FK NULL | NULL = tip de sistem (Generală, Lab. informatică, Lab. chimie, Lab. fizică, Lab. biologie, Sală de sport) |
-| Code | nvarchar(30) NOT NULL | **UNIQUE (InstitutionId, Code)**. Pentru NULL se folosește un index filtrat separat |
+| InstitutionId | int FK NULL | NULL = tip de sistem; **CHECK (IsSystem = 1 AND InstitutionId IS NULL) OR (IsSystem = 0 AND InstitutionId IS NOT NULL)** |
+| Code | nvarchar(30) NOT NULL | **UNIQUE (Code) WHERE InstitutionId IS NULL** și **UNIQUE (InstitutionId, Code) WHERE InstitutionId IS NOT NULL**; un tip propriu nu poate folosi codul unui tip de sistem (serviciu) |
 | Name | nvarchar(100) NOT NULL | |
-| IsSystem | bit | Tipurile de sistem nu pot fi șterse |
+| Description | nvarchar(300) NULL | |
+| Color | char(7) NOT NULL | HEX, **CHECK LIKE '#[0-9A-Fa-f]×6'**; afișată ca insignă (pastel) |
+| IsSystem, IsActive | bit NOT NULL | |
+| CreatedAt/By, UpdatedAt/By, RowVersion | | |
 
-**Rooms**
+Tipuri de sistem inserate prin migrație (idempotent, `HasData`), fiecare cu o culoare pastel distinctă: GENERAL – Sală de clasă, INFO – Laborator informatică, CHIM – Laborator chimie, FIZ – Laborator fizică, BIO – Laborator biologie, SPORT – Sală de sport, TEREN – Teren de sport, MULTI – Sală multifuncțională, ATELIER – Atelier, AMF – Amfiteatru. Sunt **doar citire** pentru instituții (serviciu + verificare în `SaveChanges`); le gestionează administratorul platformei (Administrare › Tipuri de săli de sistem). Filtrul global arată tipurile de sistem și pe cele ale instituției active.
+
+**Rooms** (`IInstitutionScoped`)
 
 | Coloană | Tip | Note |
 |---|---|---|
 | Id | int PK | |
-| InstitutionId | int FK NOT NULL | |
+| InstitutionId | int FK NOT NULL | Restrict |
 | Code | nvarchar(20) NOT NULL | **UNIQUE (InstitutionId, Code)** |
 | Name | nvarchar(100) NOT NULL | |
-| RoomTypeId | int FK NOT NULL | |
-| Capacity | smallint NOT NULL | **CHECK (Capacity > 0)** |
-| EquippedSeats | smallint NULL | **CHECK (EquippedSeats IS NULL OR EquippedSeats <= Capacity)** (de ex. nr. de calculatoare) |
-| BuildingId | int FK NULL | |
-| Floor | smallint NULL | |
-| MaxConcurrentActivities | tinyint NOT NULL DEFAULT 1 | >1 pentru sala de sport sau terenuri care găzduiesc mai multe clase (vezi Q7) |
-| IsActive | bit | |
-| Notes | nvarchar(500) | Restricții descriptive |
+| RoomTypeId | int FK → RoomTypes NOT NULL | Restrict; tip de sistem sau propriu al instituției (serviciu) |
+| Capacity | smallint NOT NULL | **CHECK 1–2000** |
+| EquippedSeats | smallint NULL | **CHECK NULL sau 0 ≤ EquippedSeats ≤ Capacity** (de ex. nr. de calculatoare) |
+| BuildingId | int NULL | **FK compus (BuildingId, InstitutionId) → Buildings (Id, InstitutionId)**, Restrict |
+| Floor | smallint NULL | 0 = parter, negativ = subsol; **CHECK −10…200** |
+| MaxConcurrentActivities | tinyint NOT NULL DEFAULT 1 | **CHECK 1–50**; >1 pentru sala de sport sau terenuri care găzduiesc mai multe clase (vezi Q7) |
+| IsActive | bit NOT NULL | Dezactivarea nu afectează istoricul; o sală nu se poate reactiva cât timp tipul sau clădirea ei este inactivă |
+| Notes | nvarchar(500) NULL | |
+| CreatedAt/By, UpdatedAt/By, RowVersion | | |
 
-Restricțiile de disponibilitate ale sălilor se definesc în `AvailabilityRules` (§4.7).
+Ștergerea fizică doar fără dependențe (deocamdată nu există; FK-urile viitoare vor fi Restrict). **Generarea în serie**: prefix cod + interval numeric + număr minim de cifre (de ex. A101–A110), prefix denumire și valorile comune; previzualizare cu deselectare individuală, codurile existente evidențiate și excluse, maximum 200 de săli, salvare tranzacțională fără suprascriere. Modificările sunt serializate prin `UPDLOCK, HOLDLOCK` pe rândul instituției.
 
-Sălile sunt **persistente între ani**: nu au `SchoolYearId`, pentru că o sală fizică nu se schimbă anual.
+**Interfața** (Orar › Configurare › Săli și infrastructură): tab-urile Săli (implicit; sumar compact cu sălile active, locurile, locurile echipate și distribuția pe tipuri; filtre după cod/denumire, clădire, etaj, tip, capacitate minimă, stare), Tipuri de săli, Clădiri (cu „Timpi de deplasare”). Adăugarea și editarea se fac în dialoguri; operațiile se salvează asincron, păstrând tab-ul și filtrele.
+
+**Drepturi**: InstitutionAdmin și TimetableManager – tot; Secretariat – săli și clădiri (fără tipuri de săli); Director, Teacher, Viewer – vizualizare; administratorul platformei – tipurile de sistem.
+
+Restricțiile de disponibilitate ale sălilor se definesc ulterior în `AvailabilityRules` (§4.7); asocierea disciplină ↔ tip de sală se face odată cu disciplinele.
 
 ### 4.4 Niveluri, profiluri, clase, grupe
 
@@ -956,8 +990,9 @@ UI „Generare” ──► GenerationService.Enqueue() ──► GenerationRuns
 | 0 | Prerechizite | Decizii Q1–Q12; rotirea credențialelor din `appsettings.json` și hash-uirea parolelor (recomandat); publicare `win-x64` | — |
 | 1 | Multi-instituție și autorizare **(implementată)** | `Institutions`, `InstitutionRequests`, `InstitutionRoles`, `UserInstitutions`, `UserInstitutionRoles`, `ITenantContext`, filtre globale, politici, selector de instituție | 0 |
 | 2.1 | An școlar și calendar școlar **(implementată)** | `SchoolYears`, `CalendarPeriods`, `ISchoolCalendarService`, meniul Orar › Configurare (Ani școlari, Calendar școlar), selectorul de an, calendarul anual interactiv cu sumar | 1 |
-| 2.2 | Celelalte nomenclatoare de bază | Clădiri, tipuri de săli, săli; cicluri, ani de studiu, profiluri, specializări; discipline și tipuri de activitate; profesori și discipline predate | 1 |
-| 3 | Schimburi și intervale; clase și grupe | Generarea intervalelor; generarea automată a claselor; grupe | 2 |
+| 2.2 | Clădiri, săli și nomenclatoare de infrastructură **(implementată)** | `Buildings`, `BuildingDistances` (matricea timpilor de deplasare), `RoomTypes` (10 tipuri de sistem + tipuri proprii), `Rooms` (inclusiv generare în serie); Orar › Configurare › Săli și infrastructură; Administrare › Tipuri de săli de sistem | 1 |
+| 2.3 | Celelalte nomenclatoare de bază | Cicluri, ani de studiu, profiluri, specializări; discipline și tipuri de activitate (cu cerințele de tip de sală); profesori și discipline predate | 1 |
+| 3 | Schimburi și intervale; clase și grupe | Generarea intervalelor; generarea automată a claselor; grupe | 2.1–2.3 |
 | 4 | Planuri de învățământ și încadrare | Planuri, override-uri, încadrare cu validări și totaluri | 3 |
 | 5 | Disponibilități și reguli | `AvailabilityRules`, `TeacherYearSettings`, `ConstraintDefinitions` (seed) și `ScheduleRules` | 4 |
 | 6 | Orar manual și validator | `Timetables`, `TimetableEntries`, `TimetableValidator`, grile de vizualizare, editare manuală, blocare | 5 |

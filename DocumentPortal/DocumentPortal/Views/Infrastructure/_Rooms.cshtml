@@ -1,0 +1,143 @@
+﻿@model DocumentPortal.ViewModels.Infrastructure.InfrastructurePageModel
+@using DocumentPortal.ViewModels.Infrastructure
+@{
+    var tab = Model.Rooms!;
+    var f = tab.Filter;
+    var s = tab.Result.Summary;
+    var canManage = Model.Permissions.CanManageRooms;
+    var filtered = !string.IsNullOrWhiteSpace(f.Search) || f.BuildingId != null || f.Floor != null || f.RoomTypeId != null || f.MinCapacity != null || !string.IsNullOrEmpty(f.Status);
+}
+
+@* Compact summary of the active rooms *@
+<section class="pt-infra-summary" aria-label="@Localizer["Summary"]">
+    <div class="pt-infra-summary__stat"><strong>@s.ActiveRooms</strong><span>@Localizer["active rooms (summary)"]</span></div>
+    <div class="pt-infra-summary__stat"><strong>@s.TotalSeats</strong><span>@Localizer["seats (summary)"]</span></div>
+    <div class="pt-infra-summary__stat"><strong>@s.EquippedSeats</strong><span>@Localizer["equipped seats (summary)"]</span></div>
+    <div class="pt-infra-summary__types">
+        @foreach (var t in s.ByType)
+        {
+            <span class="pt-typebadge" style="--pt-typebadge: @t.Color">@t.Name <b>@t.Count</b></span>
+        }
+    </div>
+    @if (canManage)
+    {
+        <div class="pt-infra-toolbar__actions">
+            <button type="button" class="btn btn-outline-primary" data-pt-modal="@Url.Action("Generate", "Rooms")">
+                <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i> @Localizer["Generate rooms"]
+            </button>
+            <button type="button" class="btn btn-primary" data-pt-modal="@Url.Action("Create", "Rooms")">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i> @Localizer["Add room"]
+            </button>
+        </div>
+    }
+</section>
+
+<div class="pt-infra-filters">
+    <form method="get" asp-controller="Infrastructure" asp-action="Index" class="pt-filters pt-filters--rooms" role="search" data-pt-live-filter>
+        <input type="hidden" name="tab" value="@InfrastructureTabs.Rooms" />
+        <input type="search" name="Search" value="@f.Search" class="form-control" placeholder="@Localizer["Search by code or name"]" aria-label="@Localizer["Search by code or name"]" />
+        <select name="BuildingId" class="form-select" aria-label="@Localizer["Building"]">
+            <option value="">@Localizer["All buildings"]</option>
+            <option value="0" selected="@(f.BuildingId == 0)">@Localizer["Without building"]</option>
+            @foreach (var b in tab.Buildings)
+            {
+                <option value="@b.Id" selected="@(f.BuildingId == b.Id)">@b.Name</option>
+            }
+        </select>
+        <select name="Floor" class="form-select" aria-label="@Localizer["Floor"]">
+            <option value="">@Localizer["All floors"]</option>
+            @foreach (var floor in tab.Result.Floors)
+            {
+                <option value="@floor" selected="@(f.Floor == floor)">@InfrastructureDisplay.Floor(floor, Localizer)</option>
+            }
+        </select>
+        <select name="RoomTypeId" class="form-select" aria-label="@Localizer["Room type"]">
+            <option value="">@Localizer["All types"]</option>
+            @foreach (var t in tab.Types)
+            {
+                <option value="@t.Id" selected="@(f.RoomTypeId == t.Id)">@t.Name</option>
+            }
+        </select>
+        <input type="number" name="MinCapacity" value="@f.MinCapacity" min="1" class="form-control pt-filters__narrow" placeholder="@Localizer["Min. capacity"]" aria-label="@Localizer["Min. capacity"]" />
+        <select name="Status" class="form-select" aria-label="@Localizer["Status"]">
+            <option value="">@Localizer["Active and inactive"]</option>
+            <option value="active" selected="@(f.Status == "active")">@Localizer["Active only"]</option>
+            <option value="inactive" selected="@(f.Status == "inactive")">@Localizer["Inactive only"]</option>
+        </select>
+        <noscript><button type="submit" class="btn btn-outline-primary">@Localizer["Filter"]</button></noscript>
+        @if (filtered)
+        {
+            <a class="btn btn-link" asp-action="Index" asp-route-tab="@InfrastructureTabs.Rooms" data-pt-live-reset>@Localizer["Reset filters"]</a>
+        }
+    </form>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        @if (tab.Result.Items.Count == 0)
+        {
+            <p class="pt-card__empty p-4 m-0">@(filtered ? Localizer["No room matches the filters."] : Localizer["No rooms yet."])</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 pt-infra-table">
+                    <thead>
+                        <tr>
+                            <th>@Localizer["Code"]</th>
+                            <th>@Localizer["Name"]</th>
+                            <th>@Localizer["Type"]</th>
+                            <th>@Localizer["Building"]</th>
+                            <th class="text-end">@Localizer["Floor"]</th>
+                            <th class="text-end">@Localizer["Capacity"]</th>
+                            <th class="text-end">@Localizer["Equipped seats"]</th>
+                            <th class="text-end">@Localizer["Concurrent activities"]</th>
+                            <th>@Localizer["Status"]</th>
+                            @if (canManage)
+                            {
+                                <th class="text-end">@Localizer["Actions"]</th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var r in tab.Result.Items)
+                        {
+                            <tr class="@(r.IsActive ? null : "pt-row--inactive")">
+                                <td class="text-nowrap"><strong>@r.Code</strong></td>
+                                <td>
+                                    @r.Name
+                                    @if (!string.IsNullOrEmpty(r.Notes))
+                                    {
+                                        <i class="bi bi-chat-left-text text-muted ms-1" title="@r.Notes" aria-label="@r.Notes"></i>
+                                    }
+                                </td>
+                                <td><partial name="_RoomTypeBadge" model="(r.RoomTypeName, r.RoomTypeColor)" /></td>
+                                <td>@(r.BuildingName ?? "—")</td>
+                                <td class="text-end text-nowrap">@(r.Floor == null ? "—" : InfrastructureDisplay.Floor(r.Floor.Value, Localizer))</td>
+                                <td class="text-end">@r.Capacity</td>
+                                <td class="text-end">@(r.EquippedSeats?.ToString() ?? "—")</td>
+                                <td class="text-end">@r.MaxConcurrentActivities</td>
+                                <td><partial name="_ActiveBadge" model="r.IsActive" /></td>
+                                @if (canManage)
+                                {
+                                    <td class="text-end text-nowrap">
+                                        <button type="button" class="btn btn-sm btn-primary" data-pt-modal="@Url.Action("Edit", "Rooms", new { id = r.Id })">@Localizer["Edit"]</button>
+                                        <div class="dropdown d-inline-block">
+                                            <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false">@Localizer["More"]</button>
+                                            <ul class="dropdown-menu dropdown-menu-end">
+                                                <li><button type="button" class="dropdown-item" data-pt-modal="@Url.Action("Create", "Rooms", new { duplicateFrom = r.Id })">@Localizer["Duplicate"]</button></li>
+                                                <li><partial name="_LiveButton" model="@(new LiveButton(Url.Action("SetActive", "Rooms", new { id = r.Id, isActive = !r.IsActive })!, r.IsActive ? "Deactivate" : "Activate", "dropdown-item"))" /></li>
+                                                <li><hr class="dropdown-divider" /></li>
+                                                <li><partial name="_LiveButton" model="@(new LiveButton(Url.Action("Delete", "Rooms", new { id = r.Id })!, "Delete", "dropdown-item text-danger", "Delete this room?"))" /></li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
