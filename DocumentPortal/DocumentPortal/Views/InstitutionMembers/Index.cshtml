@@ -1,0 +1,95 @@
+@model DocumentPortal.ViewModels.Institutions.InstitutionMembersModel
+@using DocumentPortal.Models.Institutions
+@{
+    ViewData["Title"] = Localizer["Members and roles"];
+    var routeId = Model.RouteInstitutionId;
+}
+<div class="pt-pagehead">
+    <div>
+        <span class="pt-hand pt-title__eyebrow">@(routeId != null ? Localizer["Platform administration"] : Localizer["Institution administration"])</span>
+        <h1>@Localizer["Members and roles"]</h1>
+        <p class="text-muted mb-0">@Model.Institution.Name <code>@Model.Institution.Code</code>
+            @if (!Model.Institution.IsActive) { <span class="badge bg-secondary">@Localizer["Inactive"]</span> }
+        </p>
+    </div>
+    <div class="pt-pagehead__actions">
+        @if (routeId != null)
+        {
+            <a asp-controller="Institutions" asp-action="Index" class="btn btn-outline-secondary">@Localizer["Institutions"]</a>
+        }
+        <button type="button" class="btn btn-primary" data-pt-modal="@Url.Action("Add", new { institutionId = routeId })">
+            <i class="bi bi-person-plus" aria-hidden="true"></i> @Localizer["Add member"]
+        </button>
+    </div>
+</div>
+
+@if (!Model.Members.Any(m => m.IsActive && m.Roles.Contains(InstitutionRoleCodes.InstitutionAdmin)))
+{
+    <div class="alert alert-warning">@Localizer["The institution has no active administrator. Add a member with the role Institution administrator."]</div>
+}
+
+<div class="card">
+    <div class="card-body p-0">
+        @if (Model.Members.Count == 0)
+        {
+            <p class="pt-card__empty p-4 m-0">@Localizer["The institution has no members yet."]</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>@Localizer["User"]</th>
+                            <th>@Localizer["Roles"]</th>
+                            <th>@Localizer["Status"]</th>
+                            <th class="text-end">@Localizer["Actions"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var member in Model.Members)
+                        {
+                            <tr class="@(member.IsActive ? null : "text-muted")">
+                                <td><strong>@member.Username</strong></td>
+                                <td>
+                                    @foreach (var role in member.Roles)
+                                    {
+                                        <span class="pt-tag @(role == InstitutionRoleCodes.InstitutionAdmin ? "pt-tag--green" : "pt-tag--blue")">@Localizer["Role." + role]</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (member.IsActive)
+                                    {
+                                        <span class="badge bg-success">@Localizer["Active"]</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">@Localizer["Inactive"]</span>
+                                    }
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    <button type="button" class="btn btn-sm btn-primary"
+                                            data-pt-modal="@Url.Action("Roles", new { id = member.MembershipId, institutionId = routeId })">@Localizer["Roles"]</button>
+                                    <form asp-action="SetActive" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@member.MembershipId" />
+                                        <input type="hidden" name="institutionId" value="@routeId" />
+                                        <input type="hidden" name="isActive" value="@(member.IsActive ? "false" : "true")" />
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary"
+                                                data-pt-confirm="@(member.IsActive ? Localizer["Deactivate this membership? The user loses access to the institution."] : Localizer["Activate this membership?"])">
+                                            @(member.IsActive ? Localizer["Deactivate"] : Localizer["Activate"])
+                                        </button>
+                                    </form>
+                                    <form asp-action="Remove" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@member.MembershipId" />
+                                        <input type="hidden" name="institutionId" value="@routeId" />
+                                        <button type="submit" class="btn btn-sm btn-danger" data-pt-confirm="@Localizer["Remove this user from the institution?"]">@Localizer["Remove"]</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

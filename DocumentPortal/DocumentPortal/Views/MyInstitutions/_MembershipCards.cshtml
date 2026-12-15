@@ -1,0 +1,50 @@
+@model DocumentPortal.Services.Tenancy.ITenantContext
+@{
+    var returnUrl = ViewData["ReturnUrl"] as string;
+}
+<div class="pt-sections">
+    @foreach (var membership in Model.Memberships)
+    {
+        var isActive = membership.InstitutionId == Model.InstitutionId;
+        <article class="pt-card @(isActive ? "pt-card--current" : null)">
+            <header class="pt-card__head">
+                <h2 class="pt-card__title">@membership.InstitutionName</h2>
+                <div class="d-flex gap-1">
+                    @if (isActive) { <span class="pt-badge">@Localizer["Active"]</span> }
+                    @if (membership.IsDefault) { <span class="pt-badge pt-badge--soft">@Localizer["Default"]</span> }
+                </div>
+            </header>
+            <div class="pt-card__body">
+                <p class="mb-2"><code>@membership.InstitutionCode</code></p>
+                <div class="mb-3">
+                    @foreach (var role in membership.Roles)
+                    {
+                        <span class="pt-tag pt-tag--blue">@Localizer["Role." + role]</span>
+                    }
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    @if (!isActive)
+                    {
+                        <form asp-action="Switch" method="post">
+                            <input type="hidden" name="institutionId" value="@membership.InstitutionId" />
+                            <input type="hidden" name="returnUrl" value="@returnUrl" />
+                            <button type="submit" class="btn btn-sm btn-primary">@Localizer["Work with this institution"]</button>
+                        </form>
+                    }
+                    @if (!membership.IsDefault)
+                    {
+                        <form asp-action="SetDefault" method="post">
+                            <input type="hidden" name="institutionId" value="@membership.InstitutionId" />
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">@Localizer["Set as default"]</button>
+                        </form>
+                    }
+                    @if (isActive && membership.Roles.Contains(DocumentPortal.Models.Institutions.InstitutionRoleCodes.InstitutionAdmin))
+                    {
+                        <a class="btn btn-sm btn-outline-secondary" asp-controller="Institution" asp-action="Index">@Localizer["Institution details"]</a>
+                        <a class="btn btn-sm btn-outline-secondary" asp-controller="InstitutionMembers" asp-action="Index">@Localizer["Members and roles"]</a>
+                    }
+                </div>
+            </div>
+        </article>
+    }
+</div>

@@ -267,4 +267,445 @@
   <data name="Take Quiz" xml:space="preserve">
     <value>Take Quiz</value>
   </data>
+  <data name="A platform administrator will review the request. After approval you become the administrator of the institution." xml:space="preserve">
+    <value>A platform administrator will review the request. After approval you become the administrator of the institution.</value>
+  </data>
+  <data name="Activate" xml:space="preserve">
+    <value>Activate</value>
+  </data>
+  <data name="Activate this institution?" xml:space="preserve">
+    <value>Activate this institution?</value>
+  </data>
+  <data name="Activate this membership?" xml:space="preserve">
+    <value>Activate this membership?</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Active institution" xml:space="preserve">
+    <value>Active institution</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Add institution" xml:space="preserve">
+    <value>Add institution</value>
+  </data>
+  <data name="Add member" xml:space="preserve">
+    <value>Add member</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="An institution with this code already exists." xml:space="preserve">
+    <value>An institution with this code already exists.</value>
+  </data>
+  <data name="An institution with this code already exists. Approving is not possible; reject the request with an explanation." xml:space="preserve">
+    <value>An institution with this code already exists. Approving is not possible; reject the request with an explanation.</value>
+  </data>
+  <data name="An institution with this code already exists. The request was not approved; reject it or ask the requester to correct the code." xml:space="preserve">
+    <value>An institution with this code already exists. The request was not approved; reject it or ask the requester to correct the code.</value>
+  </data>
+  <data name="An institution with this code is already registered. Contact its administrator or the platform administrator." xml:space="preserve">
+    <value>An institution with this code is already registered. Contact its administrator or the platform administrator.</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>Approve</value>
+  </data>
+  <data name="Approve or reject institution registration requests." xml:space="preserve">
+    <value>Approve or reject institution registration requests.</value>
+  </data>
+  <data name="Approved" xml:space="preserve">
+    <value>Approved</value>
+  </data>
+  <data name="Cancel request" xml:space="preserve">
+    <value>Cancel request</value>
+  </data>
+  <data name="Cancel this request?" xml:space="preserve">
+    <value>Cancel this request?</value>
+  </data>
+  <data name="Cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="Choose institution" xml:space="preserve">
+    <value>Choose institution</value>
+  </data>
+  <data name="Choose the institution you want to work with." xml:space="preserve">
+    <value>Choose the institution you want to work with.</value>
+  </data>
+  <data name="City" xml:space="preserve">
+    <value>City</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="Code already registered" xml:space="preserve">
+    <value>Code already registered</value>
+  </data>
+  <data name="County" xml:space="preserve">
+    <value>County</value>
+  </data>
+  <data name="Deactivate" xml:space="preserve">
+    <value>Deactivate</value>
+  </data>
+  <data name="Deactivate this institution? Its members lose access to it." xml:space="preserve">
+    <value>Deactivate this institution? Its members lose access to it.</value>
+  </data>
+  <data name="Deactivate this membership? The user loses access to the institution." xml:space="preserve">
+    <value>Deactivate this membership? The user loses access to the institution.</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="Delete this institution permanently?" xml:space="preserve">
+    <value>Delete this institution permanently?</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="Edit institution" xml:space="preserve">
+    <value>Edit institution</value>
+  </data>
+  <data name="Edit request" xml:space="preserve">
+    <value>Edit request</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Filter by status</value>
+  </data>
+  <data name="Fiscal code" xml:space="preserve">
+    <value>Fiscal code</value>
+  </data>
+  <data name="Inactive" xml:space="preserve">
+    <value>Inactive</value>
+  </data>
+  <data name="Institution" xml:space="preserve">
+    <value>Institution</value>
+  </data>
+  <data name="Institution administration" xml:space="preserve">
+    <value>Institution administration</value>
+  </data>
+  <data name="Institution details" xml:space="preserve">
+    <value>Institution details</value>
+  </data>
+  <data name="Institution name" xml:space="preserve">
+    <value>Institution name</value>
+  </data>
+  <data name="Institution requests" xml:space="preserve">
+    <value>Institution requests</value>
+  </data>
+  <data name="Institutions" xml:space="preserve">
+    <value>Institutions</value>
+  </data>
+  <data name="Location" xml:space="preserve">
+    <value>Location</value>
+  </data>
+  <data name="Members" xml:space="preserve">
+    <value>Members</value>
+  </data>
+  <data name="Members and roles" xml:space="preserve">
+    <value>Members and roles</value>
+  </data>
+  <data name="My institutions" xml:space="preserve">
+    <value>My institutions</value>
+  </data>
+  <data name="My requests" xml:space="preserve">
+    <value>My requests</value>
+  </data>
+  <data name="Name, code or city" xml:space="preserve">
+    <value>Name, code or city</value>
+  </data>
+  <data name="New request from this one" xml:space="preserve">
+    <value>New request from this one</value>
+  </data>
+  <data name="No administrator" xml:space="preserve">
+    <value>No administrator</value>
+  </data>
+  <data name="No institutions found." xml:space="preserve">
+    <value>No institutions found.</value>
+  </data>
+  <data name="No user with this user name exists." xml:space="preserve">
+    <value>No user with this user name exists.</value>
+  </data>
+  <data name="Only pending requests can be cancelled." xml:space="preserve">
+    <value>Only pending requests can be cancelled.</value>
+  </data>
+  <data name="Only pending requests can be changed." xml:space="preserve">
+    <value>Only pending requests can be changed.</value>
+  </data>
+  <data name="Only rejected requests can be used for a new request." xml:space="preserve">
+    <value>Only rejected requests can be used for a new request.</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="Pending institution requests" xml:space="preserve">
+    <value>Pending institution requests</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="Platform administration" xml:space="preserve">
+    <value>Platform administration</value>
+  </data>
+  <data name="Reason for rejection" xml:space="preserve">
+    <value>Reason for rejection</value>
+  </data>
+  <data name="Register, activate and deactivate institutions." xml:space="preserve">
+    <value>Register, activate and deactivate institutions.</value>
+  </data>
+  <data name="Reject" xml:space="preserve">
+    <value>Reject</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>Rejected</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Remove this user from the institution?" xml:space="preserve">
+    <value>Remove this user from the institution?</value>
+  </data>
+  <data name="Request an institution" xml:space="preserve">
+    <value>Request an institution</value>
+  </data>
+  <data name="Request details" xml:space="preserve">
+    <value>Request details</value>
+  </data>
+  <data name="Request the registration of an institution" xml:space="preserve">
+    <value>Request the registration of an institution</value>
+  </data>
+  <data name="Requested at" xml:space="preserve">
+    <value>Requested at</value>
+  </data>
+  <data name="Requested by" xml:space="preserve">
+    <value>Requested by</value>
+  </data>
+  <data name="Required when rejecting: the requester will see this reason." xml:space="preserve">
+    <value>Required when rejecting: the requester will see this reason.</value>
+  </data>
+  <data name="Review" xml:space="preserve">
+    <value>Review</value>
+  </data>
+  <data name="Review notes" xml:space="preserve">
+    <value>Review notes</value>
+  </data>
+  <data name="Review request" xml:space="preserve">
+    <value>Review request</value>
+  </data>
+  <data name="Reviewed at" xml:space="preserve">
+    <value>Reviewed at</value>
+  </data>
+  <data name="Roles" xml:space="preserve">
+    <value>Roles</value>
+  </data>
+  <data name="Roles of" xml:space="preserve">
+    <value>Roles of</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Select at least one valid role." xml:space="preserve">
+    <value>Select at least one valid role.</value>
+  </data>
+  <data name="Send request" xml:space="preserve">
+    <value>Send request</value>
+  </data>
+  <data name="Set as default" xml:space="preserve">
+    <value>Set as default</value>
+  </data>
+  <data name="Short name" xml:space="preserve">
+    <value>Short name</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="The code can only be changed by the platform administrator." xml:space="preserve">
+    <value>The code can only be changed by the platform administrator.</value>
+  </data>
+  <data name="The code may contain only letters, digits, dot, dash and underscore." xml:space="preserve">
+    <value>The code may contain only letters, digits, dot, dash and underscore.</value>
+  </data>
+  <data name="The default institution was saved." xml:space="preserve">
+    <value>The default institution was saved.</value>
+  </data>
+  <data name="The form could not be loaded. Please try again." xml:space="preserve">
+    <value>The form could not be loaded. Please try again.</value>
+  </data>
+  <data name="The institution has associated data and cannot be deleted. Deactivate it instead." xml:space="preserve">
+    <value>The institution has associated data and cannot be deleted. Deactivate it instead.</value>
+  </data>
+  <data name="The institution has no active administrator. Add a member with the role Institution administrator." xml:space="preserve">
+    <value>The institution has no active administrator. Add a member with the role Institution administrator.</value>
+  </data>
+  <data name="The institution has no members yet." xml:space="preserve">
+    <value>The institution has no members yet.</value>
+  </data>
+  <data name="The institution was activated." xml:space="preserve">
+    <value>The institution was activated.</value>
+  </data>
+  <data name="The institution was created and you are its administrator." xml:space="preserve">
+    <value>The institution was created and you are its administrator.</value>
+  </data>
+  <data name="The institution was created. Designate its administrator." xml:space="preserve">
+    <value>The institution was created. Designate its administrator.</value>
+  </data>
+  <data name="The institution was deactivated." xml:space="preserve">
+    <value>The institution was deactivated.</value>
+  </data>
+  <data name="The institution was deleted." xml:space="preserve">
+    <value>The institution was deleted.</value>
+  </data>
+  <data name="The institution was saved." xml:space="preserve">
+    <value>The institution was saved.</value>
+  </data>
+  <data name="The last active administrator of an active institution cannot be removed or deactivated." xml:space="preserve">
+    <value>The last active administrator of an active institution cannot be removed or deactivated.</value>
+  </data>
+  <data name="The member was added." xml:space="preserve">
+    <value>The member was added.</value>
+  </data>
+  <data name="The member was removed from the institution." xml:space="preserve">
+    <value>The member was removed from the institution.</value>
+  </data>
+  <data name="The members were changed at the same time by someone else. Reload the page and try again." xml:space="preserve">
+    <value>The members were changed at the same time by someone else. Reload the page and try again.</value>
+  </data>
+  <data name="The membership was activated." xml:space="preserve">
+    <value>The membership was activated.</value>
+  </data>
+  <data name="The membership was deactivated." xml:space="preserve">
+    <value>The membership was deactivated.</value>
+  </data>
+  <data name="The notes are too long." xml:space="preserve">
+    <value>The notes are too long.</value>
+  </data>
+  <data name="The operation failed." xml:space="preserve">
+    <value>The operation failed.</value>
+  </data>
+  <data name="The previous request was rejected" xml:space="preserve">
+    <value>The previous request was rejected</value>
+  </data>
+  <data name="The reason for rejection is required." xml:space="preserve">
+    <value>The reason for rejection is required.</value>
+  </data>
+  <data name="The request has already been processed." xml:space="preserve">
+    <value>The request has already been processed.</value>
+  </data>
+  <data name="The request was approved and the institution was created." xml:space="preserve">
+    <value>The request was approved and the institution was created.</value>
+  </data>
+  <data name="The request was cancelled." xml:space="preserve">
+    <value>The request was cancelled.</value>
+  </data>
+  <data name="The request was changed in the meantime (for example it was reviewed). Reload the page and try again." xml:space="preserve">
+    <value>The request was changed in the meantime (for example it was reviewed). Reload the page and try again.</value>
+  </data>
+  <data name="The request was rejected." xml:space="preserve">
+    <value>The request was rejected.</value>
+  </data>
+  <data name="The request was saved." xml:space="preserve">
+    <value>The request was saved.</value>
+  </data>
+  <data name="The requested item was not found." xml:space="preserve">
+    <value>The requested item was not found.</value>
+  </data>
+  <data name="The roles were saved." xml:space="preserve">
+    <value>The roles were saved.</value>
+  </data>
+  <data name="The user is already a member of this institution." xml:space="preserve">
+    <value>The user is already a member of this institution.</value>
+  </data>
+  <data name="The user is the last active administrator of an institution and cannot be deleted." xml:space="preserve">
+    <value>The user is the last active administrator of an institution and cannot be deleted.</value>
+  </data>
+  <data name="The user must already have an account in the portal." xml:space="preserve">
+    <value>The user must already have an account in the portal.</value>
+  </data>
+  <data name="The user name is required." xml:space="preserve">
+    <value>The user name is required.</value>
+  </data>
+  <data name="The {0} field is not a valid e-mail address." xml:space="preserve">
+    <value>The {0} field is not a valid e-mail address.</value>
+  </data>
+  <data name="The {0} field is not a valid phone number." xml:space="preserve">
+    <value>The {0} field is not a valid phone number.</value>
+  </data>
+  <data name="The {0} field is required." xml:space="preserve">
+    <value>The {0} field is required.</value>
+  </data>
+  <data name="The {0} field must have at most {1} characters." xml:space="preserve">
+    <value>The {0} field must have at most {1} characters.</value>
+  </data>
+  <data name="There are no requests here." xml:space="preserve">
+    <value>There are no requests here.</value>
+  </data>
+  <data name="Unique code, for example the SIIIR code." xml:space="preserve">
+    <value>Unique code, for example the SIIIR code.</value>
+  </data>
+  <data name="User" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="Website" xml:space="preserve">
+    <value>Website</value>
+  </data>
+  <data name="Work with this institution" xml:space="preserve">
+    <value>Work with this institution</value>
+  </data>
+  <data name="You already have a pending request for this code." xml:space="preserve">
+    <value>You already have a pending request for this code.</value>
+  </data>
+  <data name="You are not allowed to perform this operation." xml:space="preserve">
+    <value>You are not allowed to perform this operation.</value>
+  </data>
+  <data name="You are not an active member of this institution." xml:space="preserve">
+    <value>You are not an active member of this institution.</value>
+  </data>
+  <data name="You belong to several institutions. Choose the one you want to work with; you can switch at any time from the header." xml:space="preserve">
+    <value>You belong to several institutions. Choose the one you want to work with; you can switch at any time from the header.</value>
+  </data>
+  <data name="You do not belong to any institution yet. You can keep using the portal and request the registration of your institution." xml:space="preserve">
+    <value>You do not belong to any institution yet. You can keep using the portal and request the registration of your institution.</value>
+  </data>
+  <data name="You have not requested the registration of any institution yet." xml:space="preserve">
+    <value>You have not requested the registration of any institution yet.</value>
+  </data>
+  <data name="Your request was sent. A platform administrator will review it." xml:space="preserve">
+    <value>Your request was sent. A platform administrator will review it.</value>
+  </data>
+  <data name="Role.InstitutionAdmin" xml:space="preserve">
+    <value>Institution administrator</value>
+  </data>
+  <data name="Role.TimetableManager" xml:space="preserve">
+    <value>Timetable manager</value>
+  </data>
+  <data name="Role.Director" xml:space="preserve">
+    <value>Director</value>
+  </data>
+  <data name="Role.Secretariat" xml:space="preserve">
+    <value>Secretariat</value>
+  </data>
+  <data name="Role.Teacher" xml:space="preserve">
+    <value>Teacher</value>
+  </data>
+  <data name="Role.Viewer" xml:space="preserve">
+    <value>Viewer</value>
+  </data>
+  <data name="Quizzes" xml:space="preserve">
+    <value>Quizzes</value>
+  </data>
+  <data name="Manage section quizzes." xml:space="preserve">
+    <value>Manage section quizzes.</value>
+  </data>
 </root>

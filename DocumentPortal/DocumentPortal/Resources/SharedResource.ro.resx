@@ -267,4 +267,445 @@
   <data name="Take Quiz" xml:space="preserve">
     <value>Începe testul</value>
   </data>
+  <data name="A platform administrator will review the request. After approval you become the administrator of the institution." xml:space="preserve">
+    <value>Un administrator al platformei va analiza solicitarea. După aprobare deveniți administratorul instituției.</value>
+  </data>
+  <data name="Activate" xml:space="preserve">
+    <value>Activează</value>
+  </data>
+  <data name="Activate this institution?" xml:space="preserve">
+    <value>Activați această instituție?</value>
+  </data>
+  <data name="Activate this membership?" xml:space="preserve">
+    <value>Activați această apartenență?</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Activă</value>
+  </data>
+  <data name="Active institution" xml:space="preserve">
+    <value>Instituția activă</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Adaugă</value>
+  </data>
+  <data name="Add institution" xml:space="preserve">
+    <value>Adaugă instituție</value>
+  </data>
+  <data name="Add member" xml:space="preserve">
+    <value>Adaugă membru</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>Adresa</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Toate</value>
+  </data>
+  <data name="An institution with this code already exists." xml:space="preserve">
+    <value>Există deja o instituție cu acest cod.</value>
+  </data>
+  <data name="An institution with this code already exists. Approving is not possible; reject the request with an explanation." xml:space="preserve">
+    <value>Există deja o instituție cu acest cod. Aprobarea nu este posibilă; respingeți solicitarea cu o explicație.</value>
+  </data>
+  <data name="An institution with this code already exists. The request was not approved; reject it or ask the requester to correct the code." xml:space="preserve">
+    <value>Există deja o instituție cu acest cod. Solicitarea nu a fost aprobată; respingeți-o sau cereți solicitantului să corecteze codul.</value>
+  </data>
+  <data name="An institution with this code is already registered. Contact its administrator or the platform administrator." xml:space="preserve">
+    <value>O instituție cu acest cod este deja înregistrată. Contactați administratorul ei sau administratorul platformei.</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>Aprobă</value>
+  </data>
+  <data name="Approve or reject institution registration requests." xml:space="preserve">
+    <value>Aprobați sau respingeți solicitările de înregistrare a instituțiilor.</value>
+  </data>
+  <data name="Approved" xml:space="preserve">
+    <value>Aprobată</value>
+  </data>
+  <data name="Cancel request" xml:space="preserve">
+    <value>Anulează solicitarea</value>
+  </data>
+  <data name="Cancel this request?" xml:space="preserve">
+    <value>Anulați această solicitare?</value>
+  </data>
+  <data name="Cancelled" xml:space="preserve">
+    <value>Anulată</value>
+  </data>
+  <data name="Choose institution" xml:space="preserve">
+    <value>Alegeți instituția</value>
+  </data>
+  <data name="Choose the institution you want to work with." xml:space="preserve">
+    <value>Alegeți instituția cu care doriți să lucrați.</value>
+  </data>
+  <data name="City" xml:space="preserve">
+    <value>Localitatea</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Închide</value>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>Cod</value>
+  </data>
+  <data name="Code already registered" xml:space="preserve">
+    <value>Cod deja înregistrat</value>
+  </data>
+  <data name="County" xml:space="preserve">
+    <value>Județul</value>
+  </data>
+  <data name="Deactivate" xml:space="preserve">
+    <value>Dezactivează</value>
+  </data>
+  <data name="Deactivate this institution? Its members lose access to it." xml:space="preserve">
+    <value>Dezactivați această instituție? Membrii ei pierd accesul.</value>
+  </data>
+  <data name="Deactivate this membership? The user loses access to the institution." xml:space="preserve">
+    <value>Dezactivați această apartenență? Utilizatorul pierde accesul la instituție.</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>Implicită</value>
+  </data>
+  <data name="Delete this institution permanently?" xml:space="preserve">
+    <value>Ștergeți definitiv această instituție?</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Detalii</value>
+  </data>
+  <data name="Edit institution" xml:space="preserve">
+    <value>Editare instituție</value>
+  </data>
+  <data name="Edit request" xml:space="preserve">
+    <value>Editare solicitare</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Filtrare după stare</value>
+  </data>
+  <data name="Fiscal code" xml:space="preserve">
+    <value>Cod fiscal</value>
+  </data>
+  <data name="Inactive" xml:space="preserve">
+    <value>Inactivă</value>
+  </data>
+  <data name="Institution" xml:space="preserve">
+    <value>Instituția</value>
+  </data>
+  <data name="Institution administration" xml:space="preserve">
+    <value>Administrare instituție</value>
+  </data>
+  <data name="Institution details" xml:space="preserve">
+    <value>Date instituție</value>
+  </data>
+  <data name="Institution name" xml:space="preserve">
+    <value>Denumirea instituției</value>
+  </data>
+  <data name="Institution requests" xml:space="preserve">
+    <value>Solicitări instituții</value>
+  </data>
+  <data name="Institutions" xml:space="preserve">
+    <value>Instituții</value>
+  </data>
+  <data name="Location" xml:space="preserve">
+    <value>Localizare</value>
+  </data>
+  <data name="Members" xml:space="preserve">
+    <value>Membri</value>
+  </data>
+  <data name="Members and roles" xml:space="preserve">
+    <value>Membri și roluri</value>
+  </data>
+  <data name="My institutions" xml:space="preserve">
+    <value>Instituțiile mele</value>
+  </data>
+  <data name="My requests" xml:space="preserve">
+    <value>Solicitările mele</value>
+  </data>
+  <data name="Name, code or city" xml:space="preserve">
+    <value>Denumire, cod sau localitate</value>
+  </data>
+  <data name="New request from this one" xml:space="preserve">
+    <value>Solicitare nouă pornind de la aceasta</value>
+  </data>
+  <data name="No administrator" xml:space="preserve">
+    <value>Fără administrator</value>
+  </data>
+  <data name="No institutions found." xml:space="preserve">
+    <value>Nu a fost găsită nicio instituție.</value>
+  </data>
+  <data name="No user with this user name exists." xml:space="preserve">
+    <value>Nu există niciun utilizator cu acest nume de utilizator.</value>
+  </data>
+  <data name="Only pending requests can be cancelled." xml:space="preserve">
+    <value>Doar solicitările în așteptare pot fi anulate.</value>
+  </data>
+  <data name="Only pending requests can be changed." xml:space="preserve">
+    <value>Doar solicitările în așteptare pot fi modificate.</value>
+  </data>
+  <data name="Only rejected requests can be used for a new request." xml:space="preserve">
+    <value>Doar solicitările respinse pot fi folosite pentru o solicitare nouă.</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>În așteptare</value>
+  </data>
+  <data name="Pending institution requests" xml:space="preserve">
+    <value>Solicitări de instituții în așteptare</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="Platform administration" xml:space="preserve">
+    <value>Administrare platformă</value>
+  </data>
+  <data name="Reason for rejection" xml:space="preserve">
+    <value>Motivul respingerii</value>
+  </data>
+  <data name="Register, activate and deactivate institutions." xml:space="preserve">
+    <value>Înregistrați, activați și dezactivați instituții.</value>
+  </data>
+  <data name="Reject" xml:space="preserve">
+    <value>Respinge</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>Respinsă</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Elimină</value>
+  </data>
+  <data name="Remove this user from the institution?" xml:space="preserve">
+    <value>Eliminați acest utilizator din instituție?</value>
+  </data>
+  <data name="Request an institution" xml:space="preserve">
+    <value>Solicită înregistrarea unei instituții</value>
+  </data>
+  <data name="Request details" xml:space="preserve">
+    <value>Detalii solicitare</value>
+  </data>
+  <data name="Request the registration of an institution" xml:space="preserve">
+    <value>Solicitare de înregistrare a unei instituții</value>
+  </data>
+  <data name="Requested at" xml:space="preserve">
+    <value>Solicitată la</value>
+  </data>
+  <data name="Requested by" xml:space="preserve">
+    <value>Solicitant</value>
+  </data>
+  <data name="Required when rejecting: the requester will see this reason." xml:space="preserve">
+    <value>Obligatoriu la respingere: solicitantul va vedea acest motiv.</value>
+  </data>
+  <data name="Review" xml:space="preserve">
+    <value>Analizează</value>
+  </data>
+  <data name="Review notes" xml:space="preserve">
+    <value>Observații</value>
+  </data>
+  <data name="Review request" xml:space="preserve">
+    <value>Analiză solicitare</value>
+  </data>
+  <data name="Reviewed at" xml:space="preserve">
+    <value>Analizată la</value>
+  </data>
+  <data name="Roles" xml:space="preserve">
+    <value>Roluri</value>
+  </data>
+  <data name="Roles of" xml:space="preserve">
+    <value>Rolurile utilizatorului</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Salvează</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Căutare</value>
+  </data>
+  <data name="Select at least one valid role." xml:space="preserve">
+    <value>Selectați cel puțin un rol valid.</value>
+  </data>
+  <data name="Send request" xml:space="preserve">
+    <value>Trimite solicitarea</value>
+  </data>
+  <data name="Set as default" xml:space="preserve">
+    <value>Setează ca implicită</value>
+  </data>
+  <data name="Short name" xml:space="preserve">
+    <value>Denumire prescurtată</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Stare</value>
+  </data>
+  <data name="The code can only be changed by the platform administrator." xml:space="preserve">
+    <value>Codul poate fi modificat doar de administratorul platformei.</value>
+  </data>
+  <data name="The code may contain only letters, digits, dot, dash and underscore." xml:space="preserve">
+    <value>Codul poate conține doar litere, cifre, punct, cratimă și liniuță de subliniere.</value>
+  </data>
+  <data name="The default institution was saved." xml:space="preserve">
+    <value>Instituția implicită a fost salvată.</value>
+  </data>
+  <data name="The form could not be loaded. Please try again." xml:space="preserve">
+    <value>Formularul nu a putut fi încărcat. Vă rugăm să încercați din nou.</value>
+  </data>
+  <data name="The institution has associated data and cannot be deleted. Deactivate it instead." xml:space="preserve">
+    <value>Instituția are date asociate și nu poate fi ștearsă. Dezactivați-o.</value>
+  </data>
+  <data name="The institution has no active administrator. Add a member with the role Institution administrator." xml:space="preserve">
+    <value>Instituția nu are niciun administrator activ. Adăugați un membru cu rolul Administrator instituție.</value>
+  </data>
+  <data name="The institution has no members yet." xml:space="preserve">
+    <value>Instituția nu are încă membri.</value>
+  </data>
+  <data name="The institution was activated." xml:space="preserve">
+    <value>Instituția a fost activată.</value>
+  </data>
+  <data name="The institution was created and you are its administrator." xml:space="preserve">
+    <value>Instituția a fost creată și sunteți administratorul ei.</value>
+  </data>
+  <data name="The institution was created. Designate its administrator." xml:space="preserve">
+    <value>Instituția a fost creată. Desemnați administratorul ei.</value>
+  </data>
+  <data name="The institution was deactivated." xml:space="preserve">
+    <value>Instituția a fost dezactivată.</value>
+  </data>
+  <data name="The institution was deleted." xml:space="preserve">
+    <value>Instituția a fost ștearsă.</value>
+  </data>
+  <data name="The institution was saved." xml:space="preserve">
+    <value>Instituția a fost salvată.</value>
+  </data>
+  <data name="The last active administrator of an active institution cannot be removed or deactivated." xml:space="preserve">
+    <value>Ultimul administrator activ al unei instituții active nu poate fi eliminat sau dezactivat.</value>
+  </data>
+  <data name="The member was added." xml:space="preserve">
+    <value>Membrul a fost adăugat.</value>
+  </data>
+  <data name="The member was removed from the institution." xml:space="preserve">
+    <value>Membrul a fost eliminat din instituție.</value>
+  </data>
+  <data name="The members were changed at the same time by someone else. Reload the page and try again." xml:space="preserve">
+    <value>Membrii au fost modificați simultan de altcineva. Reîncărcați pagina și încercați din nou.</value>
+  </data>
+  <data name="The membership was activated." xml:space="preserve">
+    <value>Apartenența a fost activată.</value>
+  </data>
+  <data name="The membership was deactivated." xml:space="preserve">
+    <value>Apartenența a fost dezactivată.</value>
+  </data>
+  <data name="The notes are too long." xml:space="preserve">
+    <value>Observațiile sunt prea lungi.</value>
+  </data>
+  <data name="The operation failed." xml:space="preserve">
+    <value>Operația a eșuat.</value>
+  </data>
+  <data name="The previous request was rejected" xml:space="preserve">
+    <value>Solicitarea anterioară a fost respinsă</value>
+  </data>
+  <data name="The reason for rejection is required." xml:space="preserve">
+    <value>Motivul respingerii este obligatoriu.</value>
+  </data>
+  <data name="The request has already been processed." xml:space="preserve">
+    <value>Solicitarea a fost deja procesată.</value>
+  </data>
+  <data name="The request was approved and the institution was created." xml:space="preserve">
+    <value>Solicitarea a fost aprobată și instituția a fost creată.</value>
+  </data>
+  <data name="The request was cancelled." xml:space="preserve">
+    <value>Solicitarea a fost anulată.</value>
+  </data>
+  <data name="The request was changed in the meantime (for example it was reviewed). Reload the page and try again." xml:space="preserve">
+    <value>Solicitarea a fost modificată între timp (de exemplu a fost analizată). Reîncărcați pagina și încercați din nou.</value>
+  </data>
+  <data name="The request was rejected." xml:space="preserve">
+    <value>Solicitarea a fost respinsă.</value>
+  </data>
+  <data name="The request was saved." xml:space="preserve">
+    <value>Solicitarea a fost salvată.</value>
+  </data>
+  <data name="The requested item was not found." xml:space="preserve">
+    <value>Elementul solicitat nu a fost găsit.</value>
+  </data>
+  <data name="The roles were saved." xml:space="preserve">
+    <value>Rolurile au fost salvate.</value>
+  </data>
+  <data name="The user is already a member of this institution." xml:space="preserve">
+    <value>Utilizatorul este deja membru al acestei instituții.</value>
+  </data>
+  <data name="The user is the last active administrator of an institution and cannot be deleted." xml:space="preserve">
+    <value>Utilizatorul este ultimul administrator activ al unei instituții și nu poate fi șters.</value>
+  </data>
+  <data name="The user must already have an account in the portal." xml:space="preserve">
+    <value>Utilizatorul trebuie să aibă deja un cont în portal.</value>
+  </data>
+  <data name="The user name is required." xml:space="preserve">
+    <value>Numele de utilizator este obligatoriu.</value>
+  </data>
+  <data name="The {0} field is not a valid e-mail address." xml:space="preserve">
+    <value>Câmpul {0} nu conține o adresă de e-mail validă.</value>
+  </data>
+  <data name="The {0} field is not a valid phone number." xml:space="preserve">
+    <value>Câmpul {0} nu conține un număr de telefon valid.</value>
+  </data>
+  <data name="The {0} field is required." xml:space="preserve">
+    <value>Câmpul {0} este obligatoriu.</value>
+  </data>
+  <data name="The {0} field must have at most {1} characters." xml:space="preserve">
+    <value>Câmpul {0} poate avea cel mult {1} caractere.</value>
+  </data>
+  <data name="There are no requests here." xml:space="preserve">
+    <value>Nu există solicitări aici.</value>
+  </data>
+  <data name="Unique code, for example the SIIIR code." xml:space="preserve">
+    <value>Cod unic, de exemplu codul SIIIR.</value>
+  </data>
+  <data name="User" xml:space="preserve">
+    <value>Utilizator</value>
+  </data>
+  <data name="Website" xml:space="preserve">
+    <value>Site web</value>
+  </data>
+  <data name="Work with this institution" xml:space="preserve">
+    <value>Lucrează cu această instituție</value>
+  </data>
+  <data name="You already have a pending request for this code." xml:space="preserve">
+    <value>Aveți deja o solicitare în așteptare pentru acest cod.</value>
+  </data>
+  <data name="You are not allowed to perform this operation." xml:space="preserve">
+    <value>Nu aveți dreptul să efectuați această operație.</value>
+  </data>
+  <data name="You are not an active member of this institution." xml:space="preserve">
+    <value>Nu sunteți membru activ al acestei instituții.</value>
+  </data>
+  <data name="You belong to several institutions. Choose the one you want to work with; you can switch at any time from the header." xml:space="preserve">
+    <value>Aparțineți mai multor instituții. Alegeți instituția cu care doriți să lucrați; o puteți schimba oricând din antet.</value>
+  </data>
+  <data name="You do not belong to any institution yet. You can keep using the portal and request the registration of your institution." xml:space="preserve">
+    <value>Nu aparțineți încă niciunei instituții. Puteți folosi în continuare portalul și puteți solicita înregistrarea instituției dumneavoastră.</value>
+  </data>
+  <data name="You have not requested the registration of any institution yet." xml:space="preserve">
+    <value>Nu ați solicitat încă înregistrarea niciunei instituții.</value>
+  </data>
+  <data name="Your request was sent. A platform administrator will review it." xml:space="preserve">
+    <value>Solicitarea a fost trimisă. Un administrator al platformei o va analiza.</value>
+  </data>
+  <data name="Role.InstitutionAdmin" xml:space="preserve">
+    <value>Administrator instituție</value>
+  </data>
+  <data name="Role.TimetableManager" xml:space="preserve">
+    <value>Responsabil orar</value>
+  </data>
+  <data name="Role.Director" xml:space="preserve">
+    <value>Director</value>
+  </data>
+  <data name="Role.Secretariat" xml:space="preserve">
+    <value>Secretariat</value>
+  </data>
+  <data name="Role.Teacher" xml:space="preserve">
+    <value>Profesor</value>
+  </data>
+  <data name="Role.Viewer" xml:space="preserve">
+    <value>Vizualizare</value>
+  </data>
+  <data name="Quizzes" xml:space="preserve">
+    <value>Teste</value>
+  </data>
+  <data name="Manage section quizzes." xml:space="preserve">
+    <value>Gestionați testele secțiunilor.</value>
+  </data>
 </root>

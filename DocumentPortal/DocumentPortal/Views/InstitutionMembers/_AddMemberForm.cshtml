@@ -1,0 +1,22 @@
+@model DocumentPortal.ViewModels.Institutions.AddMemberModel
+<form asp-action="Add" method="post" data-pt-ajax>
+    <input type="hidden" asp-for="InstitutionId" />
+    <div class="modal-header">
+        <h2 class="modal-title h5">@Localizer["Add member"]</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <div class="mb-3">
+            <label asp-for="Username" class="form-label pt-required"></label>
+            <input asp-for="Username" class="form-control" required maxlength="256" autocomplete="off" aria-describedby="usernameHelp" />
+            <div id="usernameHelp" class="form-text">@Localizer["The user must already have an account in the portal."]</div>
+            <span asp-validation-for="Username" class="text-danger small"></span>
+        </div>
+        <partial name="_RoleCheckboxes" model="(Model.AvailableRoles, Model.Roles)" />
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        <button type="submit" class="btn btn-primary">@Localizer["Add"]</button>
+    </div>
+</form>

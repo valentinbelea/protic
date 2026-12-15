@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using DocumentPortal.Data;
 using System.Linq;
 using System.Collections.Generic;
+using DocumentPortal.Services.Tenancy;
 
 namespace DocumentPortal.Controllers
 {
@@ -33,9 +34,19 @@ namespace DocumentPortal.Controllers
             {
                 var claims = new List<Claim>
                 {
+                    new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
                     new Claim(ClaimTypes.Name, user.Username),
                     new Claim(ClaimTypes.Role, user.Role)
                 };
+
+                // Active institution: the default one, or the only one. Users without institutions
+                // keep using the existing features; users with several and no default choose after login.
+                var memberships = await TenantMembershipLoader.LoadAsync(_context, user.Id);
+                var active = TenantSelection.Choose(memberships, null);
+                if (active != null)
+                {
+                    claims.Add(new Claim(TenantClaimTypes.ActiveInstitutionId, active.InstitutionId.ToString()));
+                }
 
                 var claimsIdentity = new ClaimsIdentity(
                     claims, CookieAuthenticationDefaults.AuthenticationScheme);
@@ -49,6 +60,12 @@ namespace DocumentPortal.Controllers
                     CookieAuthenticationDefaults.AuthenticationScheme,
                     new ClaimsPrincipal(claimsIdentity),
                     authProperties);
+
+                if (active == null && memberships.Count > 1)
+                {
+                    var target = !string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null;
+                    return RedirectToAction("Select", "MyInstitutions", new { returnUrl = target });
+                }
 
                 if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
                     return Redirect(returnUrl);

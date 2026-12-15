@@ -1,0 +1,7 @@
+@model DocumentPortal.Controllers.ModalPageModel
+@* Fallback without JavaScript: the dialog content shown as a page. *@
+<div class="pt-modal-page">
+    <div class="modal-content card">
+        @await Html.PartialAsync(Model.PartialView, Model.Model)
+    </div>
+</div>

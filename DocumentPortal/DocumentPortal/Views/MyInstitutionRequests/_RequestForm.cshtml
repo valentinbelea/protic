@@ -1,0 +1,32 @@
+@model DocumentPortal.ViewModels.Institutions.InstitutionRequestFormModel
+@{
+    var isNew = Model.Id == null;
+}
+<form asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@Model.Id" method="post" data-pt-ajax>
+    <input type="hidden" asp-for="RowVersion" />
+    <input type="hidden" asp-for="PreviousRequestId" />
+    <input type="hidden" asp-for="PreviousReviewNotes" />
+    <div class="modal-header">
+        <h2 class="modal-title h5">@(isNew ? Localizer["Request the registration of an institution"] : Localizer["Edit request"])</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        @if (!string.IsNullOrEmpty(Model.PreviousReviewNotes))
+        {
+            <div class="alert alert-warning">
+                <strong>@Localizer["The previous request was rejected"]:</strong>
+                <div class="pt-prewrap">@Model.PreviousReviewNotes</div>
+            </div>
+        }
+        else if (isNew)
+        {
+            <p class="text-muted">@Localizer["A platform administrator will review the request. After approval you become the administrator of the institution."]</p>
+        }
+        <partial name="_InstitutionFields" for="Input" />
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Close"]</button>
+        <button type="submit" class="btn btn-primary">@(isNew ? Localizer["Send request"] : Localizer["Save"])</button>
+    </div>
+</form>

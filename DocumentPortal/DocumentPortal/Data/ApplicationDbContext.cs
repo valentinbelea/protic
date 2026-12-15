@@ -1,13 +1,23 @@
+using System;
+using System.Linq;
+using System.Linq.Expressions;
+using System.Threading;
+using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using DocumentPortal.Models;
+using DocumentPortal.Models.Institutions;
+using DocumentPortal.Services.Tenancy;
 
 namespace DocumentPortal.Data
 {
     public class ApplicationDbContext : DbContext
     {
-        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
+        private readonly TenantState _tenantState;
+
+        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options, TenantState? tenantState = null)
             : base(options)
         {
+            _tenantState = tenantState ?? new TenantState();
         }
 
         public DbSet<User> Users { get; set; }
@@ -20,6 +30,21 @@ namespace DocumentPortal.Data
         public DbSet<QuizSubmission> QuizSubmissions { get; set; }
         public DbSet<QuizSubmissionAnswer> QuizSubmissionAnswers { get; set; }
 
+        // --- Educational core: institutions and memberships ---
+        public DbSet<Institution> Institutions { get; set; }
+        public DbSet<InstitutionRequest> InstitutionRequests { get; set; }
+        public DbSet<InstitutionRole> InstitutionRoles { get; set; }
+        public DbSet<UserInstitution> UserInstitutions { get; set; }
+        public DbSet<UserInstitutionRole> UserInstitutionRoles { get; set; }
+
+        /// <summary>Active institution of the request; used by the global query filters.</summary>
+        public int? CurrentInstitutionId => _tenantState.InstitutionId;
+
+        /// <summary>
+        /// Allows writes outside the active institution. Callers must have verified platform-level rights.
+        /// </summary>
+        public IDisposable BeginPlatformScope() => _tenantState.BeginPlatformScope();
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -31,6 +56,71 @@ namespace DocumentPortal.Data
                 Password = "admin", // Clear text as requested
                 Role = "Admin"
             });
+
+            modelBuilder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
+
+            // Institution isolation: every IInstitutionScoped entity only shows rows of the active institution.
+            // Documents, menus and quizzes are not institution scoped and keep their current behavior.
+            foreach (var entityType in modelBuilder.Model.GetEntityTypes())
+            {
+                if (typeof(IInstitutionScoped).IsAssignableFrom(entityType.ClrType) && entityType.BaseType == null)
+                {
+                    GetType().GetMethod(nameof(ApplyInstitutionFilter), System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!
+                        .MakeGenericMethod(entityType.ClrType)
+                        .Invoke(this, new object[] { modelBuilder });
+                }
+            }
+
+            // Roles are reached through their membership, so they follow the same filter.
+            modelBuilder.Entity<UserInstitutionRole>()
+                .HasQueryFilter(r => r.UserInstitution!.InstitutionId == CurrentInstitutionId);
         }
+
+        private void ApplyInstitutionFilter<TEntity>(ModelBuilder modelBuilder) where TEntity : class, IInstitutionScoped
+        {
+            Expression<Func<TEntity, bool>> filter = e => e.InstitutionId == CurrentInstitutionId;
+            modelBuilder.Entity<TEntity>().HasQueryFilter(filter);
+        }
+
+        public override int SaveChanges(bool acceptAllChangesOnSuccess)
+        {
+            GuardInstitutionWrites();
+            return base.SaveChanges(acceptAllChangesOnSuccess);
+        }
+
+        public override Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken cancellationToken = default)
+        {
+            GuardInstitutionWrites();
+            return base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
+        }
+
+        /// <summary>
+        /// Server-side write guard: outside a platform scope, institution-scoped rows can only be
+        /// written for the active institution, whatever InstitutionId a form may have posted.
+        /// </summary>
+        private void GuardInstitutionWrites()
+        {
+            if (_tenantState.IsPlatformScope) return;
+
+            var offending = ChangeTracker.Entries<IInstitutionScoped>()
+                .Where(e => e.State is EntityState.Added or EntityState.Modified or EntityState.Deleted)
+                .Where(e => e.Entity.InstitutionId != _tenantState.InstitutionId
+                            || (e.State == EntityState.Modified
+                                && e.Property(nameof(IInstitutionScoped.InstitutionId)).IsModified
+                                && !Equals(e.Property(nameof(IInstitutionScoped.InstitutionId)).OriginalValue, _tenantState.InstitutionId)))
+                .Select(e => e.Entity.GetType().Name)
+                .FirstOrDefault();
+
+            if (offending != null)
+            {
+                throw new InstitutionAccessException(
+                    $"Write to {offending} outside the active institution was blocked.");
+            }
+        }
+    }
+
+    public class InstitutionAccessException : InvalidOperationException
+    {
+        public InstitutionAccessException(string message) : base(message) { }
     }
 }

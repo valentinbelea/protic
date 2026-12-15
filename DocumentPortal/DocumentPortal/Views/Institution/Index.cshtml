@@ -1,0 +1,46 @@
+@model DocumentPortal.Models.Institutions.Institution
+@{
+    ViewData["Title"] = Localizer["Institution details"];
+}
+<div class="pt-pagehead">
+    <div>
+        <span class="pt-hand pt-title__eyebrow">@Localizer["Institution administration"]</span>
+        <h1>@Model.Name</h1>
+    </div>
+    <div class="pt-pagehead__actions">
+        <a asp-controller="InstitutionMembers" asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-people" aria-hidden="true"></i> @Localizer["Members and roles"]
+        </a>
+        <button type="button" class="btn btn-primary" data-pt-modal="@Url.Action("Edit")">
+            <i class="bi bi-pencil" aria-hidden="true"></i> @Localizer["Edit"]
+        </button>
+    </div>
+</div>
+
+<article class="pt-card pt-card--wide">
+    <header class="pt-card__head">
+        <h2 class="pt-card__title">@Localizer["Institution details"]</h2>
+        @if (Model.IsActive)
+        {
+            <span class="badge bg-success">@Localizer["Active"]</span>
+        }
+        else
+        {
+            <span class="badge bg-secondary">@Localizer["Inactive"]</span>
+        }
+    </header>
+    <div class="pt-card__body">
+        <dl class="pt-details">
+            <dt>@Localizer["Institution name"]</dt><dd>@Model.Name</dd>
+            <dt>@Localizer["Short name"]</dt><dd>@(Model.ShortName ?? "—")</dd>
+            <dt>@Localizer["Code"]</dt><dd><code>@Model.Code</code></dd>
+            <dt>@Localizer["Fiscal code"]</dt><dd>@(Model.FiscalCode ?? "—")</dd>
+            <dt>@Localizer["Address"]</dt><dd>@Model.Address</dd>
+            <dt>@Localizer["City"]</dt><dd>@Model.City</dd>
+            <dt>@Localizer["County"]</dt><dd>@Model.County</dd>
+            <dt>@Localizer["Email"]</dt><dd>@(Model.Email ?? "—")</dd>
+            <dt>@Localizer["Phone"]</dt><dd>@(Model.Phone ?? "—")</dd>
+            <dt>@Localizer["Website"]</dt><dd>@(Model.Website ?? "—")</dd>
+        </dl>
+    </div>
+</article>

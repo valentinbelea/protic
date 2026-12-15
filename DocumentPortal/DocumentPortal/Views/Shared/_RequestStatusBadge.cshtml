@@ -1,0 +1,17 @@
+@model DocumentPortal.Models.Institutions.InstitutionRequestStatus
+@using DocumentPortal.Models.Institutions
+@switch (Model)
+{
+    case InstitutionRequestStatus.Pending:
+        <span class="badge bg-warning">@Localizer["Pending"]</span>
+        break;
+    case InstitutionRequestStatus.Approved:
+        <span class="badge bg-success">@Localizer["Approved"]</span>
+        break;
+    case InstitutionRequestStatus.Rejected:
+        <span class="badge bg-danger">@Localizer["Rejected"]</span>
+        break;
+    default:
+        <span class="badge bg-secondary">@Localizer["Cancelled"]</span>
+        break;
+}

@@ -1,6 +1,11 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using DocumentPortal.Data;
+using DocumentPortal.Authorization;
+using DocumentPortal.Services.Institutions;
+using DocumentPortal.Services.Tenancy;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Localization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,6 +17,11 @@ builder.Services.AddControllersWithViews()
     .AddDataAnnotationsLocalization(options =>
         options.DataAnnotationLocalizerProvider = (type, factory) => factory.Create(typeof(DocumentPortal.SharedResource)));
 
+// Active institution (tenant) of the request; read by ApplicationDbContext for the global filters.
+builder.Services.AddScoped<TenantState>();
+builder.Services.AddScoped<ITenantContext, TenantContext>();
+builder.Services.AddHttpContextAccessor();
+
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
@@ -21,6 +31,15 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.LoginPath = "/Account/Login";
         options.AccessDeniedPath = "/Account/AccessDenied";
     });
+
+builder.Services.AddAuthorization(InstitutionPolicies.Register);
+builder.Services.AddScoped<IAuthorizationHandler, InstitutionRoleHandler>();
+
+// Educational core: institutions, registration requests, memberships
+builder.Services.AddScoped<IInstitutionService, InstitutionService>();
+builder.Services.AddScoped<IInstitutionRequestService, InstitutionRequestService>();
+builder.Services.AddScoped<IInstitutionMembershipService, InstitutionMembershipService>();
+builder.Services.AddScoped<IInstitutionSessionService, InstitutionSessionService>();
 
 var app = builder.Build();
 
@@ -36,13 +55,21 @@ app.UseHttpsRedirection();
 app.UseRouting();
 
 app.UseAuthentication();
+app.UseMiddleware<TenantResolutionMiddleware>();
 app.UseAuthorization();
 
-var supportedCultures = new[] { "en", "ro" };
+// Romanian by default; the language selector (culture cookie) or ?culture= still switch to English.
+// The browser's Accept-Language header is deliberately not used, so the default stays Romanian.
+var supportedCultures = new[] { "ro", "en" };
 var localizationOptions = new RequestLocalizationOptions()
-    .SetDefaultCulture("en")
+    .SetDefaultCulture("ro")
     .AddSupportedCultures(supportedCultures)
     .AddSupportedUICultures(supportedCultures);
+localizationOptions.RequestCultureProviders = new List<IRequestCultureProvider>
+{
+    new QueryStringRequestCultureProvider(),
+    new CookieRequestCultureProvider()
+};
 
 app.UseRequestLocalization(localizationOptions);
 
@@ -55,3 +82,6 @@ app.MapControllerRoute(
 
 
 app.Run();
+
+// Exposed for integration tests (WebApplicationFactory).
+public partial class Program { }

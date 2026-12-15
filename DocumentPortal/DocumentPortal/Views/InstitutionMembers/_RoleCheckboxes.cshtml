@@ -1,0 +1,18 @@
+@model (IReadOnlyList<DocumentPortal.Models.Institutions.InstitutionRole> Available, List<string> Selected)
+<fieldset>
+    <legend class="form-label pt-required fs-6">@Localizer["Roles"]</legend>
+    <div class="row g-2">
+        @foreach (var role in Model.Available)
+        {
+            var id = "role_" + role.Code;
+            <div class="col-sm-6">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="Roles" value="@role.Code" id="@id"
+                           checked="@Model.Selected.Contains(role.Code)" />
+                    <label class="form-check-label" for="@id">@Localizer["Role." + role.Code]</label>
+                </div>
+            </div>
+        }
+    </div>
+    <span class="text-danger small">@Html.ValidationMessage("Roles")</span>
+</fieldset>

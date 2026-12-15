@@ -1,3 +1,8 @@
+@inject DocumentPortal.Services.Tenancy.ITenantContext TenantContext
+@inject DocumentPortal.Services.Institutions.IInstitutionRequestService InstitutionRequests
+@{
+    var pendingInstitutionRequests = User.IsInRole("Admin") ? await InstitutionRequests.CountPendingAsync() : 0;
+}
 <!DOCTYPE html>
 <html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName">
 <head>
@@ -23,6 +28,7 @@
             @await Component.InvokeAsync("Navigation")
 
             <ul class="pt-header__actions">
+                @await Component.InvokeAsync("InstitutionSwitcher")
                 <li class="dropdown">
                     <button class="pt-btn pt-btn--ghost dropdown-toggle" type="button" id="navbarLang" data-bs-toggle="dropdown" aria-expanded="false">
                         <i class="bi bi-translate" aria-hidden="true"></i> @Localizer["Language"]
@@ -50,13 +56,38 @@
                     <li class="dropdown">
                         <button class="pt-btn pt-btn--outline dropdown-toggle" type="button" id="navbarUser" data-bs-toggle="dropdown" aria-expanded="false">
                             <i class="bi bi-person" aria-hidden="true"></i> @User.Identity.Name
+                            @if (pendingInstitutionRequests > 0)
+                            {
+                                <span class="pt-count" aria-label="@Localizer["Pending institution requests"]">@pendingInstitutionRequests</span>
+                            }
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarUser">
                             @if (User.IsInRole("Admin"))
                             {
                                 <li><a class="dropdown-item" asp-controller="Admin" asp-action="Index"><i class="bi bi-gear me-2" aria-hidden="true"></i> @Localizer["Administration"]</a></li>
+                                <li><a class="dropdown-item" asp-controller="Institutions" asp-action="Index"><i class="bi bi-building me-2" aria-hidden="true"></i> @Localizer["Institutions"]</a></li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="InstitutionRequests" asp-action="Index">
+                                        <i class="bi bi-inbox me-2" aria-hidden="true"></i> @Localizer["Institution requests"]
+                                        @if (pendingInstitutionRequests > 0)
+                                        {
+                                            <span class="pt-count" title="@Localizer["Pending"]">@pendingInstitutionRequests</span>
+                                        }
+                                    </a>
+                                </li>
                                 <li><hr class="dropdown-divider"></li>
                             }
+                            @if (TenantContext.InstitutionId != null && TenantContext.HasRole(DocumentPortal.Models.Institutions.InstitutionRoleCodes.InstitutionAdmin))
+                            {
+                                <li><h6 class="dropdown-header">@TenantContext.ActiveMembership!.DisplayName</h6></li>
+                                <li><a class="dropdown-item" asp-controller="Institution" asp-action="Index"><i class="bi bi-card-text me-2" aria-hidden="true"></i> @Localizer["Institution details"]</a></li>
+                                <li><a class="dropdown-item" asp-controller="InstitutionMembers" asp-action="Index"><i class="bi bi-people me-2" aria-hidden="true"></i> @Localizer["Members and roles"]</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                            }
+                            <li><a class="dropdown-item" asp-controller="MyInstitutions" asp-action="Index"><i class="bi bi-buildings me-2" aria-hidden="true"></i> @Localizer["My institutions"]</a></li>
+                            <li><a class="dropdown-item" asp-controller="MyInstitutionRequests" asp-action="Index"><i class="bi bi-envelope-paper me-2" aria-hidden="true"></i> @Localizer["My requests"]</a></li>
+                            <li><a class="dropdown-item" asp-controller="MyInstitutionRequests" asp-action="Index" asp-route-new="true"><i class="bi bi-plus-square me-2" aria-hidden="true"></i> @Localizer["Request an institution"]</a></li>
+                            <li><hr class="dropdown-divider"></li>
                             <li>
                                 <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
                                     <button type="submit" class="dropdown-item">
@@ -79,6 +110,7 @@
 
     <main role="main" class="flex-grow-1">
         <div class="pt-page">
+            <partial name="_StatusMessages" />
             @RenderBody()
         </div>
     </main>
@@ -89,6 +121,13 @@
             <a asp-area="" asp-controller="Home" asp-action="Privacy">@Localizer["Privacy Policy"]</a>
         </div>
     </footer>
+    @* Dialog used by the add/edit forms (content loaded on demand, see site.js) *@
+    <div class="modal fade pt-modal" id="ptModal" tabindex="-1" aria-hidden="true"
+         data-load-error="@Localizer["The form could not be loaded. Please try again."]">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content"></div>
+        </div>
+    </div>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

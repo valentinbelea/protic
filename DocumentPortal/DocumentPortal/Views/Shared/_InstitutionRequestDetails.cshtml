@@ -1,0 +1,23 @@
+@model DocumentPortal.Models.Institutions.InstitutionRequest
+<dl class="pt-details">
+    <dt>@Localizer["Institution name"]</dt><dd>@Model.Name</dd>
+    @if (!string.IsNullOrEmpty(Model.ShortName)) { <dt>@Localizer["Short name"]</dt><dd>@Model.ShortName</dd> }
+    <dt>@Localizer["Code"]</dt><dd><code>@Model.Code</code></dd>
+    @if (!string.IsNullOrEmpty(Model.FiscalCode)) { <dt>@Localizer["Fiscal code"]</dt><dd>@Model.FiscalCode</dd> }
+    <dt>@Localizer["Address"]</dt><dd>@Model.Address, @Model.City, @Model.County</dd>
+    @if (!string.IsNullOrEmpty(Model.Email)) { <dt>@Localizer["Email"]</dt><dd>@Model.Email</dd> }
+    @if (!string.IsNullOrEmpty(Model.Phone)) { <dt>@Localizer["Phone"]</dt><dd>@Model.Phone</dd> }
+    @if (!string.IsNullOrEmpty(Model.Website)) { <dt>@Localizer["Website"]</dt><dd>@Model.Website</dd> }
+    @if (Model.RequestedBy != null) { <dt>@Localizer["Requested by"]</dt><dd>@Model.RequestedBy.Username</dd> }
+    <dt>@Localizer["Requested at"]</dt><dd>@Model.RequestedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</dd>
+    <dt>@Localizer["Status"]</dt><dd><partial name="_RequestStatusBadge" model="Model.Status" /></dd>
+    @if (Model.ReviewedAt != null && Model.Status != DocumentPortal.Models.Institutions.InstitutionRequestStatus.Pending)
+    {
+        <dt>@Localizer["Reviewed at"]</dt><dd>@Model.ReviewedAt.Value.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</dd>
+    }
+    @if (!string.IsNullOrEmpty(Model.ReviewNotes) && Model.Status != DocumentPortal.Models.Institutions.InstitutionRequestStatus.Pending)
+    {
+        <dt>@(Model.Status == DocumentPortal.Models.Institutions.InstitutionRequestStatus.Rejected ? Localizer["Reason for rejection"] : Localizer["Review notes"])</dt>
+        <dd class="pt-prewrap">@Model.ReviewNotes</dd>
+    }
+</dl>

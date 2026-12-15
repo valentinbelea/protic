@@ -1,0 +1,12 @@
+@model DocumentPortal.Services.Tenancy.ITenantContext
+@{
+    ViewData["Title"] = Localizer["Choose institution"];
+}
+<div class="pt-pagehead">
+    <div>
+        <span class="pt-hand pt-title__eyebrow">@Localizer["Welcome"]</span>
+        <h1>@Localizer["Choose institution"]</h1>
+    </div>
+</div>
+<p class="text-muted">@Localizer["You belong to several institutions. Choose the one you want to work with; you can switch at any time from the header."]</p>
+<partial name="_MembershipCards" model="Model" />
