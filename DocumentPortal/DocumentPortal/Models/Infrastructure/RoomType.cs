@@ -8,7 +8,7 @@ namespace DocumentPortal.Models.Infrastructure
     /// the platform administrator; institutions may add their own types with codes distinct from the system ones.
     /// Visibility: system types plus the types of the active institution (global query filter).
     /// </summary>
-    public class RoomType
+    public class RoomType : DocumentPortal.Models.Institutions.ISharedNomenclature
     {
         public int Id { get; set; }
         public int? InstitutionId { get; set; }

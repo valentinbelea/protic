@@ -1,0 +1,118 @@
+@model DocumentPortal.ViewModels.Subjects.SubjectPageModel
+@using DocumentPortal.ViewModels.Subjects
+@{
+    var matrix = Model.Matrix!;
+    var canEdit = Model.Permissions.CanManageCompatibility;
+}
+
+<div class="pt-compat" data-pt-compat data-can-edit="@(canEdit ? "true" : "false")"
+     data-save="@Url.Action("Save", "SubjectCompatibility")"
+     data-l-mandatory="@Localizer["Mandatory"]" data-l-preferred="@Localizer["Preferred"]" data-l-allowed="@Localizer["Allowed"]"
+     data-l-none="@Localizer["Not associated"]" data-l-equipped="@Localizer["Requires an equipped seat"]"
+     data-l-leave="@Localizer["The room compatibilities have unsaved changes. Leave without saving?"]"
+     data-l-saved-error="@Localizer["The changes could not be saved."]"
+     data-l-general="@Localizer["General rule"]">
+    @Html.AntiForgeryToken()
+
+    <div class="pt-compat__help">
+        <p class="text-muted small m-0">
+            @Localizer["Each subject has a general rule; an activity without rules of its own inherits it. Mandatory room types exclude every other type; otherwise preferred and allowed types are eligible, the preferred ones first. Without any rule a general classroom is used."]
+        </p>
+        <ul class="pt-compat__legend" aria-label="@Localizer["Legend"]">
+            <li><span class="pt-cell pt-cell--mandatory"><i class="bi bi-exclamation-octagon-fill" aria-hidden="true"></i></span> @Localizer["Mandatory"]</li>
+            <li><span class="pt-cell pt-cell--preferred"><i class="bi bi-star-fill" aria-hidden="true"></i></span> @Localizer["Preferred"]</li>
+            <li><span class="pt-cell pt-cell--allowed"><i class="bi bi-check-lg" aria-hidden="true"></i></span> @Localizer["Allowed"]</li>
+            <li><span class="pt-cell pt-cell--none"></span> @Localizer["Not associated"]</li>
+            <li><i class="bi bi-pc-display" aria-hidden="true"></i> @Localizer["Requires an equipped seat"]</li>
+            <li><span class="pt-compat__inherited-sample"></span> @Localizer["Inherited from the general rule"]</li>
+        </ul>
+    </div>
+
+    <div class="pt-filters pt-compat__filters" role="search">
+        <input type="search" class="form-control" data-compat-subject placeholder="@Localizer["Filter subjects"]" aria-label="@Localizer["Filter subjects"]" />
+        <select class="form-select" data-compat-roomtype aria-label="@Localizer["Room type"]">
+            <option value="">@Localizer["All room types"]</option>
+            @foreach (var c in matrix.Columns)
+            {
+                <option value="@c.RoomTypeId">@c.Name</option>
+            }
+        </select>
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-compat-expand="true"><i class="bi bi-arrows-expand" aria-hidden="true"></i> @Localizer["Expand all"]</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-compat-expand="false"><i class="bi bi-arrows-collapse" aria-hidden="true"></i> @Localizer["Collapse all"]</button>
+        @if (canEdit)
+        {
+            <div class="pt-compat__save">
+                <span class="pt-compat__dirty" data-compat-dirty hidden><i class="bi bi-pencil-fill" aria-hidden="true"></i> <span data-compat-dirty-count>0</span> @Localizer["rows changed"]</span>
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-compat-discard disabled>@Localizer["Discard changes"]</button>
+                <button type="button" class="btn btn-primary btn-sm" data-compat-save disabled><i class="bi bi-check2" aria-hidden="true"></i> @Localizer["Save"]</button>
+            </div>
+        }
+    </div>
+
+    <div class="alert alert-danger small" data-compat-errors role="alert" hidden></div>
+
+    @if (matrix.Subjects.Count == 0)
+    {
+        <div class="card"><p class="pt-card__empty p-4 m-0">@Localizer["No subjects yet. Add them one by one or take over the predefined subjects."]</p></div>
+    }
+    else
+    {
+        <div class="pt-compat__scroll" tabindex="0" aria-label="@Localizer["Room compatibility"]">
+            <table class="pt-compat__table">
+                <thead>
+                    <tr>
+                        <th scope="col" class="pt-compat__corner">@Localizer["Subject / activity"]</th>
+                        @foreach (var c in matrix.Columns)
+                        {
+                            <th scope="col" data-col="@c.RoomTypeId"><span class="pt-typebadge" style="--pt-typebadge: @c.Color">@c.Name</span></th>
+                        }
+                    </tr>
+                </thead>
+                @foreach (var s in matrix.Subjects)
+                {
+                    <tbody data-subject="@s.Id" data-search="@($"{s.Code} {s.Name} {s.Abbreviation}".ToLowerInvariant())" class="@(s.IsActive ? null : "is-inactive")">
+                        @foreach (var row in s.Rows)
+                        {
+                            var key = row.ActivityTypeId == null ? $"{s.Id}-g" : $"{s.Id}-{row.ActivityTypeId}";
+                            var cells = row.Cells.ToDictionary(c => c.RoomTypeId);
+                            <tr data-row="@key" data-activity="@row.ActivityTypeId" data-inherited="@(row.Inherited ? "true" : "false")"
+                                class="@(row.ActivityTypeId == null ? "pt-compat__general" : "pt-compat__activity")@(row.Inherited ? " is-inherited" : null)">
+                                <th scope="row">
+                                    @if (row.ActivityTypeId == null)
+                                    {
+                                        <div class="pt-compat__subject">
+                                            <button type="button" class="pt-compat__toggle" data-compat-toggle aria-expanded="true" aria-label="@Localizer["Show or hide the activities"]"><i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+                                            <span class="pt-swatch" style="--pt-swatch: @s.Color"></span>
+                                            <span><strong>@s.Code</strong> @s.Name@(s.IsActive ? null : " " + Localizer["(inactive)"].Value)<span class="pt-compat__rowlabel">@Localizer["General rule"]</span></span>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="pt-compat__act">
+                                            <span><i class="bi bi-arrow-return-right" aria-hidden="true"></i> @row.ActivityName@(row.ActivityActive ? null : " " + Localizer["(inactive)"].Value)</span>
+                                            <span class="pt-compat__inherit-badge" data-compat-inherit-badge @(row.Inherited ? null : "hidden")>@Localizer["inherited"]</span>
+                                            @if (canEdit)
+                                            {
+                                                <button type="button" class="btn btn-link btn-sm p-0 pt-compat__revert" data-compat-revert @(row.Inherited ? "hidden" : null) title="@Localizer["Remove the rules of the activity and use the general rule"]">
+                                                    <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> @Localizer["Revert to the general rule"]
+                                                </button>
+                                            }
+                                        </div>
+                                    }
+                                    @if (row.HiddenCells.Count > 0)
+                                    {
+                                        <div class="text-muted small">@string.Format(Localizer["+{0} rules on inactive room types (kept)"].Value, row.HiddenCells.Count)</div>
+                                    }
+                                </th>
+                                @foreach (var c in matrix.Columns)
+                                {
+                                    <partial name="_CompatCell" model="@((c.RoomTypeId, cells.GetValueOrDefault(c.RoomTypeId), canEdit))" />
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                }
+            </table>
+        </div>
+    }
+</div>

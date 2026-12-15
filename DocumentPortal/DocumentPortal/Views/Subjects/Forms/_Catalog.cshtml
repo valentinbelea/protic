@@ -1,0 +1,65 @@
+@model DocumentPortal.ViewModels.Subjects.CatalogFormModel
+@using DocumentPortal.ViewModels.Subjects
+<form asp-controller="SubjectCatalog" asp-action="Index" method="post" data-pt-ajax data-pt-wide>
+    <div class="modal-header">
+        <h2 class="modal-title h5">@Localizer["Add predefined subjects"]</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body" data-pt-genpreview>
+        <partial name="_FormErrors" />
+        <p class="small text-muted">@Localizer["The usual subjects, with a proposed code, abbreviation, color, difficulty level, activity types and room compatibilities. Subjects whose code or name already exists are skipped and never changed. Grades and profiles are configured later, in the curricula."]</p>
+        <div class="table-responsive pt-catalog">
+            <table class="table table-sm align-middle small mb-0">
+                <thead>
+                    <tr>
+                        <th><input class="form-check-input" type="checkbox" data-pt-checkall aria-label="@Localizer["Select all"]" /></th>
+                        <th>@Localizer["Code"]</th>
+                        <th>@Localizer["Name"]</th>
+                        <th>@Localizer["Abbreviation"]</th>
+                        <th>@Localizer["Difficulty level"]</th>
+                        <th>@Localizer["Activities"]</th>
+                        <th>@Localizer["Room compatibility"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var i in Model.Items)
+                    {
+                        var c = i.Subject;
+                        <tr class="@(i.Exists ? "pt-catalog__exists" : null)">
+                            <td>
+                                @if (i.Exists)
+                                {
+                                    <i class="bi bi-check-circle-fill text-success" title="@Localizer["Already exists"]" aria-hidden="true"></i>
+                                }
+                                else
+                                {
+                                    <input class="form-check-input" type="checkbox" name="Input.Selected" value="@c.Code" id="catalog-@c.Code" checked="@Model.Input.Selected.Contains(c.Code)" />
+                                }
+                            </td>
+                            <td class="text-nowrap"><span class="pt-swatch" style="--pt-swatch: @c.Color"></span> <label for="catalog-@c.Code"><strong>@c.Code</strong></label></td>
+                            <td>@c.Name @if (i.Exists) { <span class="badge text-bg-success-subtle text-success-emphasis border">@Localizer["Already exists"]</span> }</td>
+                            <td>@c.Abbreviation</td>
+                            <td class="text-nowrap"><partial name="~/Views/Subjects/_Difficulty.cshtml" model="c.Difficulty" /></td>
+                            <td>
+                                @foreach (var a in i.ActivityNames)
+                                {
+                                    <span class="badge text-bg-light border">@a</span>
+                                }
+                            </td>
+                            <td>
+                                @foreach (var rule in i.Rules)
+                                {
+                                    <span class="pt-levelbadge pt-levelbadge--@SubjectDisplay.LevelCss(rule.Level)" title="@Localizer[SubjectDisplay.Level(rule.Level)]"><i class="bi @SubjectDisplay.LevelIcon(rule.Level)" aria-hidden="true"></i> @(rule.Activity == null ? null : rule.Activity + ": ")@rule.RoomType@if (rule.RequiresEquippedSeat) {<i class="bi bi-pc-display ms-1" aria-hidden="true"></i>}</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        <button type="submit" class="btn btn-primary" name="mode" value="save" disabled="@(!Model.Input.Selected.Any())"><i class="bi bi-journal-plus" aria-hidden="true"></i> @Localizer["Add the selected subjects"]</button>
+    </div>
+</form>

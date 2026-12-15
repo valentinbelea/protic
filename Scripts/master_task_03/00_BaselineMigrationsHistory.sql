@@ -1,6 +1,6 @@
 ﻿/* =============================================================================
    ProTIC – înregistrarea stării actuale a bazei de producție (baseline)
-   Se rulează O SINGURĂ DATĂ, înaintea scripturilor 01–04, pe o bază creată fără migrații EF
+   Se rulează O SINGURĂ DATĂ, înaintea scripturilor 01–05, pe o bază creată fără migrații EF
    (fără tabela __EFMigrationsHistory).
 
    Creează tabela __EFMigrationsHistory (ca EF Core) și înregistrează ca aplicate cele 6 migrații
@@ -11,7 +11,7 @@
    - toate tabelele și coloanele modelului la 20260326075724_AddQuizSubmissions există, cu tipul, lungimea și
      nulabilitatea așteptate (diferențele sunt listate);
    - Users are cheie primară pe Id (referită de tabelele noi);
-   - tabelele etapelor noi (Institutions, SchoolYears, Rooms, EducationCycles, …) nu există încă.
+   - tabelele etapelor noi (Institutions, SchoolYears, Rooms, EducationCycles, Subjects, …) nu există încă.
    Idempotent: dacă tabela există deja și conține migrațiile de bază, nu se schimbă nimic.
    ============================================================================= */
 
@@ -111,9 +111,9 @@ IF NOT EXISTS (
     INSERT INTO @problems (Problem) VALUES (N'Users: lipsește cheia primară pe coloana Id');
 
 INSERT INTO @problems (Problem)
-SELECT N'Tabela ' + t.name + N' există deja (ar trebui creată de scripturile 01–04)'
+SELECT N'Tabela ' + t.name + N' există deja (ar trebui creată de scripturile 01–05)'
 FROM sys.tables t
-WHERE SCHEMA_NAME(t.schema_id) = N'dbo' AND t.name IN (N'Institutions', N'InstitutionRequests', N'InstitutionRoles', N'UserInstitutions', N'UserInstitutionRoles', N'SchoolYears', N'CalendarPeriods', N'Buildings', N'BuildingDistances', N'RoomTypes', N'Rooms', N'EducationCycles', N'GradeLevels', N'EducationTracks', N'EducationTrackCycles', N'Profiles', N'Specializations', N'StudyRegimes');
+WHERE SCHEMA_NAME(t.schema_id) = N'dbo' AND t.name IN (N'Institutions', N'InstitutionRequests', N'InstitutionRoles', N'UserInstitutions', N'UserInstitutionRoles', N'SchoolYears', N'CalendarPeriods', N'Buildings', N'BuildingDistances', N'RoomTypes', N'Rooms', N'EducationCycles', N'GradeLevels', N'EducationTracks', N'EducationTrackCycles', N'Profiles', N'Specializations', N'StudyRegimes', N'Subjects', N'ActivityTypes', N'SubjectActivityTypes', N'SubjectRoomRequirements');
 
 IF EXISTS (SELECT 1 FROM @problems)
 BEGIN

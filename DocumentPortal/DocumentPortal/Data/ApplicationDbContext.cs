@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using DocumentPortal.Models;
 using DocumentPortal.Models.Infrastructure;
 using DocumentPortal.Models.Structure;
+using DocumentPortal.Models.Subjects;
 using DocumentPortal.Models.Institutions;
 using DocumentPortal.Models.SchoolYears;
 using DocumentPortal.Services.Tenancy;
@@ -59,6 +60,12 @@ namespace DocumentPortal.Data
         public DbSet<Specialization> Specializations { get; set; }
         public DbSet<StudyRegime> StudyRegimes { get; set; }
 
+        // Timetable – subjects and activity types (stage 2.4)
+        public DbSet<Subject> Subjects { get; set; }
+        public DbSet<ActivityType> ActivityTypes { get; set; }
+        public DbSet<SubjectActivityType> SubjectActivityTypes { get; set; }
+        public DbSet<SubjectRoomRequirement> SubjectRoomRequirements { get; set; }
+
         /// <summary>Active institution of the request; used by the global query filters.</summary>
         public int? CurrentInstitutionId => _tenantState.InstitutionId;
 
@@ -93,9 +100,16 @@ namespace DocumentPortal.Data
                 }
             }
 
-            // Room types: the shared system types plus the types of the active institution.
-            modelBuilder.Entity<RoomType>()
-                .HasQueryFilter(t => t.InstitutionId == null || t.InstitutionId == CurrentInstitutionId);
+            // Shared nomenclatures (room types, activity types): the system rows plus the rows of the active institution.
+            foreach (var entityType in modelBuilder.Model.GetEntityTypes())
+            {
+                if (typeof(ISharedNomenclature).IsAssignableFrom(entityType.ClrType) && entityType.BaseType == null)
+                {
+                    GetType().GetMethod(nameof(ApplySharedFilter), System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!
+                        .MakeGenericMethod(entityType.ClrType)
+                        .Invoke(this, new object[] { modelBuilder });
+                }
+            }
 
             // Roles are reached through their membership, so they follow the same filter.
             modelBuilder.Entity<UserInstitutionRole>()
@@ -105,6 +119,12 @@ namespace DocumentPortal.Data
         private void ApplyInstitutionFilter<TEntity>(ModelBuilder modelBuilder) where TEntity : class, IInstitutionScoped
         {
             Expression<Func<TEntity, bool>> filter = e => e.InstitutionId == CurrentInstitutionId;
+            modelBuilder.Entity<TEntity>().HasQueryFilter(filter);
+        }
+
+        private void ApplySharedFilter<TEntity>(ModelBuilder modelBuilder) where TEntity : class, ISharedNomenclature
+        {
+            Expression<Func<TEntity, bool>> filter = e => e.InstitutionId == null || e.InstitutionId == CurrentInstitutionId;
             modelBuilder.Entity<TEntity>().HasQueryFilter(filter);
         }
 
@@ -137,14 +157,14 @@ namespace DocumentPortal.Data
                 .Select(e => e.Entity.GetType().Name)
                 .FirstOrDefault();
 
-            // Room types: system types (no institution) only in a platform scope, own types only for the active institution.
-            offending ??= ChangeTracker.Entries<RoomType>()
+            // Room types, activity types: system rows (no institution) only in a platform scope, own rows only for the active institution.
+            offending ??= ChangeTracker.Entries<ISharedNomenclature>()
                 .Where(e => e.State is EntityState.Added or EntityState.Modified or EntityState.Deleted)
                 .Where(e => e.Entity.InstitutionId == null
                             || e.Entity.InstitutionId != _tenantState.InstitutionId
-                            || !Equals(e.Property(nameof(RoomType.InstitutionId)).OriginalValue, e.Entity.InstitutionId)
+                            || !Equals(e.Property(nameof(ISharedNomenclature.InstitutionId)).OriginalValue, e.Entity.InstitutionId)
                                && e.State == EntityState.Modified)
-                .Select(e => nameof(RoomType))
+                .Select(e => e.Entity.GetType().Name)
                 .FirstOrDefault();
 
             if (offending != null)

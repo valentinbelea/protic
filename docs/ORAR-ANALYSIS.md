@@ -458,36 +458,109 @@ Generarea intervalelor: `start(n) = StartTime + (n−1)·(durată + pauză) + Σ
 
 > **Suprapunerile se verifică pe timpul real** (`StartTime`/`EndTime`), nu pe `LessonNo`. Ora a 6-a din schimbul I se poate suprapune cu ora 1 din schimbul II.
 
-### 4.6 Discipline și profesori
+### 4.6 Discipline și profesori *(disciplinele: implementate în etapa 2.4)*
 
-**Subjects**
+Disciplinele, tipurile de activitate și compatibilitatea cu sălile aparțin instituției și **nu depind de anul școlar**
+(Orar › Configurare › Discipline, cu taburile Discipline, Tipuri de activități și Compatibilitate săli). Integritatea
+„aceeași instituție” este garantată în bază prin **chei străine compuse** către cheia alternativă `(Id, InstitutionId)`
+a disciplinelor. Numărul de ore pe săptămână nu se stabilește aici, ci în planurile de învățământ (§4.8).
+
+**Subjects** (`IInstitutionScoped`)
 
 | Coloană | Tip | Note |
 |---|---|---|
-| Id | int PK | |
-| InstitutionId | int FK NOT NULL | |
-| Name | nvarchar(100) NOT NULL | |
-| Code | nvarchar(20) NOT NULL | **UNIQUE (InstitutionId, Code)** |
+| Id | int PK | **AK (Id, InstitutionId)** – ținta FK compuse din `SubjectActivityTypes` și `SubjectRoomRequirements` |
+| InstitutionId | int FK → Institutions NOT NULL | Restrict |
+| Code | nvarchar(20) NOT NULL | **UNIQUE (InstitutionId, Code)**; majuscule |
+| Name | nvarchar(100) NOT NULL | **UNIQUE (InstitutionId, Name)** |
 | Abbreviation | nvarchar(10) NOT NULL | Afișare în grilă |
-| DifficultyLevel | tinyint NOT NULL DEFAULT 1 | 1–3; folosit de preferința „fără concentrarea disciplinelor solicitante” |
-| Color | char(7) NULL | Culoarea în grilă |
-| IsActive | bit | |
+| Description | nvarchar(500) NULL | |
+| DifficultyLevel | tinyint NOT NULL | **CHECK 1–3** (1 Redus, 2 Mediu, 3 Ridicat); folosit de preferința „fără concentrarea disciplinelor solicitante” |
+| Color | char(7) NOT NULL | **CHECK** `#RRGGBB`; la adăugare se propune o culoare pastel nefolosită |
+| DisplayOrder | int NOT NULL | **CHECK 0–9999** |
+| IsActive | bit NOT NULL | |
+| CreatedAt/By, UpdatedAt/By, RowVersion | | Audit + concurență optimistă |
 
-**ActivityTypes**: Id, InstitutionId NULL (NULL = sistem), Code, Name (Teorie, Laborator, Practică, Seminar). Unicitate identică cu `RoomTypes`.
+Ștergerea fizică este permisă doar fără dependențe (se șterg și activitățile și compatibilitățile disciplinei; etapele
+următoare – încadrări, planuri – vor bloca ștergerea prin chei restrictive); altfel disciplina se dezactivează.
 
-**SubjectRoomRequirements**
+**ActivityTypes** (`ISharedNomenclature`, ca `RoomTypes`)
 
 | Coloană | Tip | Note |
 |---|---|---|
 | Id | int PK | |
-| SubjectId | int FK NOT NULL | |
-| ActivityTypeId | int FK NULL | NULL = pentru orice tip de activitate al disciplinei |
-| RoomTypeId | int FK NOT NULL | |
-| Level | tinyint NOT NULL | 1 = Obligatorie, 2 = Preferată, 3 = Permisă |
+| InstitutionId | int FK NULL | NULL = tip de sistem; **CHECK (IsSystem = 1 AND InstitutionId IS NULL) OR (IsSystem = 0 AND InstitutionId IS NOT NULL)** |
+| Code | nvarchar(20) NOT NULL | **UNIQUE filtrat (Code) WHERE InstitutionId IS NULL** și **UNIQUE filtrat (InstitutionId, Code) WHERE InstitutionId IS NOT NULL**; codurile proprii nu pot relua un cod de sistem (verificat în serviciu) |
+| Name, Abbreviation, Description | nvarchar | |
+| IsSystem, IsActive | bit NOT NULL | |
+| DisplayOrder | int NOT NULL | |
+| audit, RowVersion | | |
 
-**UNIQUE (SubjectId, ActivityTypeId, RoomTypeId)**.
+Tipuri de sistem (seed idempotent prin migrație, Id fix): THEORY Teorie, LAB Laborator, PRACTICE Practică, SEMINAR Seminar,
+WORKSHOP Atelier, PROJECT Proiect. Sunt doar de citire pentru instituții și se administrează de administratorul platformei
+(Administrare › Tipuri de activități de sistem). Filtrul global generic pentru `ISharedNomenclature` arată tipurile de sistem
+și pe cele ale instituției active; scrierea unui tip de sistem este permisă doar într-un context de platformă.
+Un tip nu poate fi dezactivat dacă ar lăsa o disciplină activă fără niciun tip de activitate activ; Teorie (tipul implicit)
+nu poate fi dezactivat; un tip propriu se șterge doar dacă nu este folosit.
 
-Regulă: dacă există cel puțin o linie „Obligatorie”, doar tipurile obligatorii sunt admise. Altfel sunt admise tipurile preferate și permise, iar cele preferate primesc bonus. Fără nicio linie, se folosește sala implicită a clasei sau o sală generală.
+**SubjectActivityTypes** (M:N; `IInstitutionScoped`)
+
+| Coloană | Tip | Note |
+|---|---|---|
+| SubjectId, ActivityTypeId | int, PK compus | |
+| InstitutionId | int NOT NULL | **FK compus (SubjectId, InstitutionId) → Subjects** (Cascade); ActivityTypeId → ActivityTypes (Restrict) |
+| CreatedAt/By | | |
+
+Activitățile se aleg cu bife în formularul disciplinei (implicit Teorie). **O disciplină activă are cel puțin un tip de
+activitate activ** (verificat la salvare, la activare și la dezactivarea unui tip).
+
+**SubjectRoomRequirements** (`IInstitutionScoped`)
+
+| Coloană | Tip | Note |
+|---|---|---|
+| Id | int PK | |
+| InstitutionId | int NOT NULL | **FK compus (SubjectId, InstitutionId) → Subjects** (Cascade) |
+| SubjectId | int NOT NULL | |
+| ActivityTypeId | int NULL | NULL = **regula generală** a disciplinei; altfel **FK compus (SubjectId, ActivityTypeId) → SubjectActivityTypes**: regula unei activități există doar pentru o activitate asociată disciplinei |
+| RoomTypeId | int FK → RoomTypes NOT NULL | Restrict |
+| Level | tinyint NOT NULL | **CHECK 1–3**: 1 Obligatorie, 2 Preferată, 3 Permisă |
+| RequiresEquippedSeat | bit NOT NULL | Capacitatea se măsoară în locuri echipate |
+| audit | | |
+
+Unicitate: **UNIQUE filtrat (SubjectId, RoomTypeId) WHERE ActivityTypeId IS NULL** și **UNIQUE filtrat
+(SubjectId, ActivityTypeId, RoomTypeId) WHERE ActivityTypeId IS NOT NULL**. La eliminarea unei activități din disciplină,
+regulile ei sunt șterse de serviciu.
+
+**Regulile de compatibilitate** (interpretate într-un singur loc, `RoomCompatibility` / `IRoomCompatibilityService`,
+reutilizat de verificarea sălilor și, ulterior, de validator și generator; nu sunt duplicate în JavaScript sau controllere):
+
+1. **Moștenire:** regulile unei activități le **înlocuiesc complet** pe cele generale ale disciplinei; o activitate fără reguli
+   proprii moștenește regula generală; fără nicio regulă se folosește sala implicită a clasei (după etapa 3) sau o sală
+   de clasă obișnuită (`GENERAL`), cu respectarea capacității.
+2. **Prioritate:** dacă setul are tipuri **Obligatorii**, doar acestea sunt eligibile (ca alternative); altfel sunt eligibile
+   tipurile **Preferate** și **Permise**, întâi cele preferate.
+3. **Fără ambiguitate:** un set nu poate amesteca tipuri obligatorii cu tipuri preferate sau permise și nu poate conține
+   de două ori același tip de sală (refuzat la salvare, cu mesaj pe rând).
+4. **Locuri echipate:** o regulă cu `RequiresEquippedSeat` măsoară sala după `Rooms.EquippedSeats`; dacă valoarea lipsește,
+   sala nu este eligibilă. Fără această cerință se folosește capacitatea fizică. Nu se face împărțirea automată în grupe.
+
+Verificarea „Verifică sălile disponibile” (disciplină, tip de activitate, număr de elevi) este **statică** (fără ocuparea din
+orar) și grupează sălile instituției în *Săli eligibile preferate*, *Alte săli eligibile* și *Săli neeligibile*, cu motivele:
+tip incompatibil, capacitate insuficientă, locuri echipate insuficiente, sală inactivă.
+
+Matricea de compatibilitate: rânduri = discipline (regula generală + câte un rând pe activitate asociată, cu moștenirea
+afișată distinct și revenire la moștenire), coloane = tipurile de sală active; nivelurile sunt marcate prin culoare pastel
+**și** simbol. Salvarea trimite doar rândurile modificate, într-o singură tranzacție (totul sau nimic, erorile pe rând);
+regulile pe tipuri de sală inactive (necompletate ca coloane) se păstrează.
+
+„Preia discipline predefinite” propune 27 de discipline uzuale (cod, abreviere, culoare, grad de solicitare, activități
+și compatibilități obișnuite – de ex. Informatică: Teorie + Laborator, laboratorul obligatoriu în laboratorul de informatică
+cu loc echipat). Previzualizare cu selecție individuală; disciplinele existente (același cod sau aceeași denumire) sunt
+marcate și omise, fără suprascriere; salvarea este tranzacțională; nu se face nicio legătură cu clase sau profiluri.
+
+**Drepturi:** InstitutionAdmin și TimetableManager – complet; Secretariat – discipline și tipuri de activitate proprii (fără
+editarea matricei de compatibilitate; duplicarea și preluarea predefinitelor copiază însă și compatibilitățile);
+Director, Teacher, Viewer – vizualizare (inclusiv verificarea sălilor); administratorul platformei – tipurile de sistem.
 
 **Teachers**
 
@@ -829,9 +902,11 @@ erDiagram
     Shifts ||--o{ ShiftGradeLevels : ""
     GradeLevels ||--o{ ShiftGradeLevels : ""
 
-    Subjects ||--o{ SubjectRoomRequirements : ""
+    Subjects ||--o{ SubjectActivityTypes : ""
+    ActivityTypes ||--o{ SubjectActivityTypes : ""
+    Subjects ||--o{ SubjectRoomRequirements : "regula generala"
+    SubjectActivityTypes ||--o{ SubjectRoomRequirements : "regula activitatii"
     RoomTypes ||--o{ SubjectRoomRequirements : ""
-    ActivityTypes ||--o{ SubjectRoomRequirements : ""
 
     Users |o--o| Teachers : "cont optional"
     Teachers ||--o{ TeacherSubjects : ""
@@ -1030,8 +1105,9 @@ UI „Generare” ──► GenerationService.Enqueue() ──► GenerationRuns
 | 2.1 | An școlar și calendar școlar **(implementată)** | `SchoolYears`, `CalendarPeriods`, `ISchoolCalendarService`, meniul Orar › Configurare (Ani școlari, Calendar școlar), selectorul de an, calendarul anual interactiv cu sumar | 1 |
 | 2.2 | Clădiri, săli și nomenclatoare de infrastructură **(implementată)** | `Buildings`, `BuildingDistances` (matricea timpilor de deplasare), `RoomTypes` (10 tipuri de sistem + tipuri proprii), `Rooms` (inclusiv generare în serie); Orar › Configurare › Săli și infrastructură; Administrare › Tipuri de săli de sistem | 1 |
 | 2.3 | Structura de învățământ **(implementată)** | `EducationCycles`, `GradeLevels` (generate din interval), `EducationTracks` + `EducationTrackCycles`, `Profiles`, `Specializations`, `StudyRegimes`; Orar › Configurare › Structura de învățământ, cu „Configurare rapidă” | 1 |
-| 2.4 | Discipline și profesori | Discipline și tipuri de activitate (cu cerințele de tip de sală); profesori și discipline predate | 1 |
-| 3 | Schimburi și intervale; clase și grupe | Generarea intervalelor; generarea automată a claselor; grupe | 2.1–2.4 |
+| 2.4 | Discipline **(implementată)** | `Subjects`, `ActivityTypes` (6 tipuri de sistem + tipuri proprii), `SubjectActivityTypes`, `SubjectRoomRequirements` (compatibilitatea cu tipurile de sală, cu moștenire și locuri echipate), `IRoomCompatibilityService` și verificarea statică a sălilor, preluarea a 27 de discipline predefinite; Orar › Configurare › Discipline; Administrare › Tipuri de activități de sistem | 1, 2.2 |
+| 2.5 | Profesori | `Teachers`, `TeacherInstitutions`, `TeacherSubjects` (discipline predate), `TeacherYearSettings` (norme didactice), legarea de conturile de utilizator | 1, 2.1, 2.4 |
+| 3 | Schimburi și intervale; clase și grupe | Generarea intervalelor; generarea automată a claselor; grupe | 2.1–2.5 |
 | 4 | Planuri de învățământ și încadrare | Planuri, override-uri, încadrare cu validări și totaluri | 3 |
 | 5 | Disponibilități și reguli | `AvailabilityRules`, `TeacherYearSettings`, `ConstraintDefinitions` (seed) și `ScheduleRules` | 4 |
 | 6 | Orar manual și validator | `Timetables`, `TimetableEntries`, `TimetableValidator`, grile de vizualizare, editare manuală, blocare | 5 |

@@ -1,0 +1,99 @@
+@model DocumentPortal.ViewModels.Subjects.SubjectPageModel
+@using DocumentPortal.ViewModels.Infrastructure
+@{
+    var canManage = Model.Permissions.CanManageSubjects;
+}
+
+<div class="pt-infra-toolbar">
+    <p class="text-muted small m-0">@Localizer["Activity types describe how a subject is taught (theory, laboratory, practice...). System types are shared by all institutions and cannot be changed here; add your own types when needed."]</p>
+    @if (canManage)
+    {
+        <div class="pt-infra-toolbar__actions">
+            <button type="button" class="btn btn-primary" data-pt-modal="@Url.Action("Create", "ActivityTypes")">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i> @Localizer["Add activity type"]
+            </button>
+        </div>
+    }
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 pt-infra-table">
+                <thead>
+                    <tr>
+                        <th>@Localizer["Code"]</th>
+                        <th>@Localizer["Name"]</th>
+                        <th>@Localizer["Abbreviation"]</th>
+                        <th>@Localizer["Origin"]</th>
+                        <th class="text-end">@Localizer["Subjects"]</th>
+                        <th class="text-end">@Localizer["Order"]</th>
+                        <th>@Localizer["Status"]</th>
+                        @if (canManage)
+                        {
+                            <th class="text-end">@Localizer["Actions"]</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var t in Model.ActivityTypes!)
+                    {
+                        <tr class="@(t.IsActive ? null : "pt-row--inactive")">
+                            <td class="text-nowrap"><strong>@t.Code</strong></td>
+                            <td>@t.Name @if (!string.IsNullOrEmpty(t.Description)) { <div class="text-muted small">@t.Description</div> }</td>
+                            <td>@t.Abbreviation</td>
+                            <td>
+                                @if (t.IsSystem)
+                                {
+                                    <span class="badge text-bg-light border"><i class="bi bi-lock" aria-hidden="true"></i> @Localizer["System"]</span>
+                                }
+                                else
+                                {
+                                    <span class="badge text-bg-info">@Localizer["Own"]</span>
+                                }
+                            </td>
+                            <td class="text-end">@t.Subjects</td>
+                            <td class="text-end text-muted">@t.DisplayOrder</td>
+                            <td><partial name="~/Views/Structure/_State.cshtml" model="t.IsActive" /></td>
+                            @if (canManage)
+                            {
+                                <td class="text-end text-nowrap">
+                                    @if (t.IsSystem)
+                                    {
+                                        <span class="text-muted small">@Localizer["Read only"]</span>
+                                    }
+                                    else
+                                    {
+                                        <button type="button" class="btn btn-sm btn-primary" data-pt-modal="@Url.Action("Edit", "ActivityTypes", new { id = t.Id })">@Localizer["Edit"]</button>
+                                        <div class="dropdown d-inline-block">
+                                            <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false">@Localizer["More"]</button>
+                                            <ul class="dropdown-menu dropdown-menu-end">
+                                                @if (t.IsActive)
+                                                {
+                                                    <li><partial name="_LiveButton" model="@(new LiveButton(Url.Action("Deactivate", "ActivityTypes", new { id = t.Id })!, "Deactivate", "dropdown-item", "Deactivate this activity type?"))" /></li>
+                                                }
+                                                else
+                                                {
+                                                    <li><partial name="_LiveButton" model="@(new LiveButton(Url.Action("Activate", "ActivityTypes", new { id = t.Id })!, "Activate", "dropdown-item"))" /></li>
+                                                }
+                                                <li><hr class="dropdown-divider" /></li>
+                                                @if (t.Subjects == 0)
+                                                {
+                                                    <li><partial name="_LiveButton" model="@(new LiveButton(Url.Action("Delete", "ActivityTypes", new { id = t.Id })!, "Delete", "dropdown-item text-danger", "Delete this activity type?"))" /></li>
+                                                }
+                                                else
+                                                {
+                                                    <li><span class="dropdown-item-text small text-muted">@Localizer["Used by subjects: cannot be deleted"]</span></li>
+                                                }
+                                            </ul>
+                                        </div>
+                                    }
+                                </td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

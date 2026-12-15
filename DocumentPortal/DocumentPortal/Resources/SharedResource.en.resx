@@ -1971,4 +1971,394 @@
   <data name="{0} items will be created, {1} already exist." xml:space="preserve">
     <value>{0} items will be created, {1} already exist.</value>
   </data>
+  <data name="+{0} rules on inactive room types (kept)" xml:space="preserve">
+    <value>+{0} rules on inactive room types (kept)</value>
+  </data>
+  <data name="A general classroom is used." xml:space="preserve">
+    <value>A general classroom is used.</value>
+  </data>
+  <data name="A room type appears twice in the same rule set." xml:space="preserve">
+    <value>A room type appears twice in the same rule set.</value>
+  </data>
+  <data name="A rule set cannot mix mandatory room types with preferred or allowed ones." xml:space="preserve">
+    <value>A rule set cannot mix mandatory room types with preferred or allowed ones.</value>
+  </data>
+  <data name="A subject with this code already exists." xml:space="preserve">
+    <value>A subject with this code already exists.</value>
+  </data>
+  <data name="A subject with this name already exists." xml:space="preserve">
+    <value>A subject with this name already exists.</value>
+  </data>
+  <data name="Abbreviation" xml:space="preserve">
+    <value>Abbreviation</value>
+  </data>
+  <data name="Activities" xml:space="preserve">
+    <value>Activities</value>
+  </data>
+  <data name="Activity type" xml:space="preserve">
+    <value>Activity type</value>
+  </data>
+  <data name="Activity types" xml:space="preserve">
+    <value>Activity types</value>
+  </data>
+  <data name="Activity types describe how a subject is taught (theory, laboratory, practice...). System types are shared by all institutions and cannot be changed here; add your own types when needed." xml:space="preserve">
+    <value>Activity types describe how a subject is taught (theory, laboratory, practice...). System types are shared by all institutions and cannot be changed here; add your own types when needed.</value>
+  </data>
+  <data name="Activity types offered to every institution." xml:space="preserve">
+    <value>Activity types offered to every institution.</value>
+  </data>
+  <data name="Add activity type" xml:space="preserve">
+    <value>Add activity type</value>
+  </data>
+  <data name="Add predefined subjects" xml:space="preserve">
+    <value>Add predefined subjects</value>
+  </data>
+  <data name="Add subject" xml:space="preserve">
+    <value>Add subject</value>
+  </data>
+  <data name="Add system activity type" xml:space="preserve">
+    <value>Add system activity type</value>
+  </data>
+  <data name="Add the selected subjects" xml:space="preserve">
+    <value>Add the selected subjects</value>
+  </data>
+  <data name="All activity types" xml:space="preserve">
+    <value>All activity types</value>
+  </data>
+  <data name="All room types" xml:space="preserve">
+    <value>All room types</value>
+  </data>
+  <data name="Allowed" xml:space="preserve">
+    <value>Allowed</value>
+  </data>
+  <data name="Already exists" xml:space="preserve">
+    <value>Already exists</value>
+  </data>
+  <data name="An active subject needs at least one active activity type. Edit the subject and choose one first." xml:space="preserve">
+    <value>An active subject needs at least one active activity type. Edit the subject and choose one first.</value>
+  </data>
+  <data name="An active subject needs at least one active activity type. Unchecking an activity removes its room rules. Weekly hours are set later, in the curricula." xml:space="preserve">
+    <value>An active subject needs at least one active activity type. Unchecking an activity removes its room rules. Weekly hours are set later, in the curricula.</value>
+  </data>
+  <data name="An activity type with this code already exists." xml:space="preserve">
+    <value>An activity type with this code already exists.</value>
+  </data>
+  <data name="An activity type with this name already exists." xml:space="preserve">
+    <value>An activity type with this name already exists.</value>
+  </data>
+  <data name="Any difficulty" xml:space="preserve">
+    <value>Any difficulty</value>
+  </data>
+  <data name="Check" xml:space="preserve">
+    <value>Check</value>
+  </data>
+  <data name="Check available rooms" xml:space="preserve">
+    <value>Check available rooms</value>
+  </data>
+  <data name="Choose a subject from the list." xml:space="preserve">
+    <value>Choose a subject from the list.</value>
+  </data>
+  <data name="Choose a valid compatibility level." xml:space="preserve">
+    <value>Choose a valid compatibility level.</value>
+  </data>
+  <data name="Choose at least one active activity type." xml:space="preserve">
+    <value>Choose at least one active activity type.</value>
+  </data>
+  <data name="Choose the activity types from the list." xml:space="preserve">
+    <value>Choose the activity types from the list.</value>
+  </data>
+  <data name="Choose the room types from the list." xml:space="preserve">
+    <value>Choose the room types from the list.</value>
+  </data>
+  <data name="Collapse all" xml:space="preserve">
+    <value>Collapse all</value>
+  </data>
+  <data name="Configure the room compatibilities" xml:space="preserve">
+    <value>Configure the room compatibilities</value>
+  </data>
+  <data name="Difficulty level" xml:space="preserve">
+    <value>Difficulty level</value>
+  </data>
+  <data name="Difficulty: low" xml:space="preserve">
+    <value>Low</value>
+  </data>
+  <data name="Difficulty: medium" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Difficulty: high" xml:space="preserve">
+    <value>High</value>
+  </data>
+  <data name="Discard changes" xml:space="preserve">
+    <value>Discard changes</value>
+  </data>
+  <data name="Duplicate subject" xml:space="preserve">
+    <value>Duplicate subject</value>
+  </data>
+  <data name="Each subject has a general rule; an activity without rules of its own inherits it. Mandatory room types exclude every other type; otherwise preferred and allowed types are eligible, the preferred ones first. Without any rule a general classroom is used." xml:space="preserve">
+    <value>Each subject has a general rule; an activity without rules of its own inherits it. Mandatory room types exclude every other type; otherwise preferred and allowed types are eligible, the preferred ones first. Without any rule a general classroom is used.</value>
+  </data>
+  <data name="Edit activity type" xml:space="preserve">
+    <value>Edit activity type</value>
+  </data>
+  <data name="Edit subject" xml:space="preserve">
+    <value>Edit subject</value>
+  </data>
+  <data name="Edit system activity type" xml:space="preserve">
+    <value>Edit system activity type</value>
+  </data>
+  <data name="Expand all" xml:space="preserve">
+    <value>Expand all</value>
+  </data>
+  <data name="Filter subjects" xml:space="preserve">
+    <value>Filter subjects</value>
+  </data>
+  <data name="General classroom (default)" xml:space="preserve">
+    <value>General classroom (default)</value>
+  </data>
+  <data name="General rule" xml:space="preserve">
+    <value>General rule</value>
+  </data>
+  <data name="General rule of the subject" xml:space="preserve">
+    <value>General rule of the subject</value>
+  </data>
+  <data name="Inactive room types cannot receive new rules." xml:space="preserve">
+    <value>Inactive room types cannot receive new rules.</value>
+  </data>
+  <data name="Inherited from the general rule" xml:space="preserve">
+    <value>Inherited from the general rule</value>
+  </data>
+  <data name="Mandatory" xml:space="preserve">
+    <value>Mandatory</value>
+  </data>
+  <data name="No active activity" xml:space="preserve">
+    <value>No active activity</value>
+  </data>
+  <data name="No rule: a general classroom is used" xml:space="preserve">
+    <value>No rule: a general classroom is used</value>
+  </data>
+  <data name="No subject matches the filters." xml:space="preserve">
+    <value>No subject matches the filters.</value>
+  </data>
+  <data name="No subjects yet. Add them one by one or take over the predefined subjects." xml:space="preserve">
+    <value>No subjects yet. Add them one by one or take over the predefined subjects.</value>
+  </data>
+  <data name="None." xml:space="preserve">
+    <value>None.</value>
+  </data>
+  <data name="Not associated" xml:space="preserve">
+    <value>Not associated</value>
+  </data>
+  <data name="Number of students" xml:space="preserve">
+    <value>Number of students</value>
+  </data>
+  <data name="Only the rules of an activity can be inherited." xml:space="preserve">
+    <value>Only the rules of an activity can be inherited.</value>
+  </data>
+  <data name="Preferred" xml:space="preserve">
+    <value>Preferred</value>
+  </data>
+  <data name="Reasons" xml:space="preserve">
+    <value>Reasons</value>
+  </data>
+  <data name="Remove the association" xml:space="preserve">
+    <value>Remove the association</value>
+  </data>
+  <data name="Remove the rules of the activity and use the general rule" xml:space="preserve">
+    <value>Remove the rules of the activity and use the general rule</value>
+  </data>
+  <data name="Requires an equipped seat" xml:space="preserve">
+    <value>Requires an equipped seat</value>
+  </data>
+  <data name="Revert to the general rule" xml:space="preserve">
+    <value>Revert to the general rule</value>
+  </data>
+  <data name="Room compatibility" xml:space="preserve">
+    <value>Room compatibility</value>
+  </data>
+  <data name="Rule" xml:space="preserve">
+    <value>Rule</value>
+  </data>
+  <data name="Rules of the activity" xml:space="preserve">
+    <value>Rules of the activity</value>
+  </data>
+  <data name="Search by code, name or abbreviation" xml:space="preserve">
+    <value>Search by code, name or abbreviation</value>
+  </data>
+  <data name="Select at least one subject." xml:space="preserve">
+    <value>Select at least one subject.</value>
+  </data>
+  <data name="Show or hide the activities" xml:space="preserve">
+    <value>Show or hide the activities</value>
+  </data>
+  <data name="Shown in the timetable cells." xml:space="preserve">
+    <value>Shown in the timetable cells.</value>
+  </data>
+  <data name="Some active subjects have no other active activity type. Give them another activity type or deactivate them first." xml:space="preserve">
+    <value>Some active subjects have no other active activity type. Give them another activity type or deactivate them first.</value>
+  </data>
+  <data name="Some rows could not be saved. Correct the highlighted rows and try again." xml:space="preserve">
+    <value>Some rows could not be saved. Correct the highlighted rows and try again.</value>
+  </data>
+  <data name="Static check: room types, capacity and equipped seats. The occupancy of the rooms in the timetable is not considered." xml:space="preserve">
+    <value>Static check: room types, capacity and equipped seats. The occupancy of the rooms in the timetable is not considered.</value>
+  </data>
+  <data name="Subject" xml:space="preserve">
+    <value>Subject</value>
+  </data>
+  <data name="Subject / activity" xml:space="preserve">
+    <value>Subject / activity</value>
+  </data>
+  <data name="Subjects" xml:space="preserve">
+    <value>Subjects</value>
+  </data>
+  <data name="System activity types" xml:space="preserve">
+    <value>System activity types</value>
+  </data>
+  <data name="System activity types are offered to every institution, which cannot change them. Subject counts include all institutions." xml:space="preserve">
+    <value>System activity types are offered to every institution, which cannot change them. Subject counts include all institutions.</value>
+  </data>
+  <data name="System activity types can only be changed by the platform administrator." xml:space="preserve">
+    <value>System activity types can only be changed by the platform administrator.</value>
+  </data>
+  <data name="The activities and the room compatibilities of {0} are copied. Choose a new code and name." xml:space="preserve">
+    <value>The activities and the room compatibilities of {0} are copied. Choose a new code and name.</value>
+  </data>
+  <data name="The activity type is not associated with the subject." xml:space="preserve">
+    <value>The activity type is not associated with the subject.</value>
+  </data>
+  <data name="The activity type is used by subjects and cannot be deleted. Deactivate it instead." xml:space="preserve">
+    <value>The activity type is used by subjects and cannot be deleted. Deactivate it instead.</value>
+  </data>
+  <data name="The activity type was activated." xml:space="preserve">
+    <value>The activity type was activated.</value>
+  </data>
+  <data name="The activity type was added." xml:space="preserve">
+    <value>The activity type was added.</value>
+  </data>
+  <data name="The activity type was deactivated." xml:space="preserve">
+    <value>The activity type was deactivated.</value>
+  </data>
+  <data name="The activity type was deleted." xml:space="preserve">
+    <value>The activity type was deleted.</value>
+  </data>
+  <data name="The activity type was saved." xml:space="preserve">
+    <value>The activity type was saved.</value>
+  </data>
+  <data name="The changes could not be saved." xml:space="preserve">
+    <value>The changes could not be saved.</value>
+  </data>
+  <data name="The code of this system type cannot be changed." xml:space="preserve">
+    <value>The code of this system type cannot be changed.</value>
+  </data>
+  <data name="The default activity type is not available." xml:space="preserve">
+    <value>The default activity type is not available.</value>
+  </data>
+  <data name="The room compatibilities have unsaved changes. Leave without saving?" xml:space="preserve">
+    <value>The room compatibilities have unsaved changes. Leave without saving?</value>
+  </data>
+  <data name="The room compatibilities were saved." xml:space="preserve">
+    <value>The room compatibilities were saved.</value>
+  </data>
+  <data name="The row was sent twice." xml:space="preserve">
+    <value>The row was sent twice.</value>
+  </data>
+  <data name="The subject is used and cannot be deleted. Deactivate it instead." xml:space="preserve">
+    <value>The subject is used and cannot be deleted. Deactivate it instead.</value>
+  </data>
+  <data name="The subject was activated." xml:space="preserve">
+    <value>The subject was activated.</value>
+  </data>
+  <data name="The subject was added." xml:space="preserve">
+    <value>The subject was added.</value>
+  </data>
+  <data name="The subject was deactivated." xml:space="preserve">
+    <value>The subject was deactivated.</value>
+  </data>
+  <data name="The subject was deleted." xml:space="preserve">
+    <value>The subject was deleted.</value>
+  </data>
+  <data name="The subject was duplicated with its activities and room compatibilities." xml:space="preserve">
+    <value>The subject was duplicated with its activities and room compatibilities.</value>
+  </data>
+  <data name="The subject was saved." xml:space="preserve">
+    <value>The subject was saved.</value>
+  </data>
+  <data name="The usual subjects, with a proposed code, abbreviation, color, difficulty level, activity types and room compatibilities. Subjects whose code or name already exists are skipped and never changed. Grades and profiles are configured later, in the curricula." xml:space="preserve">
+    <value>The usual subjects, with a proposed code, abbreviation, color, difficulty level, activity types and room compatibilities. Subjects whose code or name already exists are skipped and never changed. Grades and profiles are configured later, in the curricula.</value>
+  </data>
+  <data name="This code belongs to a system activity type. Choose another code." xml:space="preserve">
+    <value>This code belongs to a system activity type. Choose another code.</value>
+  </data>
+  <data name="This system type is the default activity type and cannot be deactivated." xml:space="preserve">
+    <value>This system type is the default activity type and cannot be deactivated.</value>
+  </data>
+  <data name="Used by subjects: cannot be deleted" xml:space="preserve">
+    <value>Used by subjects: cannot be deleted</value>
+  </data>
+  <data name="View the room compatibilities" xml:space="preserve">
+    <value>View the room compatibilities</value>
+  </data>
+  <data name="Without room compatibilities" xml:space="preserve">
+    <value>Without room compatibilities</value>
+  </data>
+  <data name="active subjects (summary)" xml:space="preserve">
+    <value>active subjects</value>
+  </data>
+  <data name="equipped seats (rule)" xml:space="preserve">
+    <value>equipped seats</value>
+  </data>
+  <data name="inactive room" xml:space="preserve">
+    <value>inactive room</value>
+  </data>
+  <data name="inactive subjects (summary)" xml:space="preserve">
+    <value>inactive subjects</value>
+  </data>
+  <data name="incompatible room type" xml:space="preserve">
+    <value>incompatible room type</value>
+  </data>
+  <data name="inherited" xml:space="preserve">
+    <value>inherited</value>
+  </data>
+  <data name="insufficient capacity" xml:space="preserve">
+    <value>insufficient capacity</value>
+  </data>
+  <data name="insufficient equipped seats" xml:space="preserve">
+    <value>insufficient equipped seats</value>
+  </data>
+  <data name="rows changed" xml:space="preserve">
+    <value>rows changed</value>
+  </data>
+  <data name="without room compatibilities (summary)" xml:space="preserve">
+    <value>without room compatibilities</value>
+  </data>
+  <data name="{0} active subjects have no active activity type. Edit them and choose one." xml:space="preserve">
+    <value>{0} active subjects have no active activity type. Edit them and choose one.</value>
+  </data>
+  <data name="{0} students" xml:space="preserve">
+    <value>{0} students</value>
+  </data>
+  <data name="{0} subjects were added; {1} already existed and were left unchanged." xml:space="preserve">
+    <value>{0} subjects were added; {1} already existed and were left unchanged.</value>
+  </data>
+  <data name="Preferred eligible rooms" xml:space="preserve">
+    <value>Preferred eligible rooms</value>
+  </data>
+  <data name="Other eligible rooms" xml:space="preserve">
+    <value>Other eligible rooms</value>
+  </data>
+  <data name="Rooms not eligible" xml:space="preserve">
+    <value>Rooms not eligible</value>
+  </data>
+  <data name="Deactivate this subject?" xml:space="preserve">
+    <value>Deactivate this subject?</value>
+  </data>
+  <data name="Delete this subject with its activities and room compatibilities?" xml:space="preserve">
+    <value>Delete this subject with its activities and room compatibilities?</value>
+  </data>
+  <data name="Deactivate this activity type?" xml:space="preserve">
+    <value>Deactivate this activity type?</value>
+  </data>
+  <data name="Delete this activity type?" xml:space="preserve">
+    <value>Delete this activity type?</value>
+  </data>
 </root>

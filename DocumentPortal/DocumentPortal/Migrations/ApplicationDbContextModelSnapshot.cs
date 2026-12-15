@@ -1555,6 +1555,323 @@ namespace DocumentPortal.Migrations
                         });
                 });
 
+            modelBuilder.Entity("DocumentPortal.Models.Subjects.ActivityType", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Abbreviation")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("CreatedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("DisplayOrder")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("InstitutionId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<bool>("IsSystem")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("UpdatedByUserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("UX_ActivityTypes_SystemCode")
+                        .HasFilter("[InstitutionId] IS NULL");
+
+                    b.HasIndex("InstitutionId", "Code")
+                        .IsUnique()
+                        .HasDatabaseName("UX_ActivityTypes_InstitutionId_Code")
+                        .HasFilter("[InstitutionId] IS NOT NULL");
+
+                    b.ToTable("ActivityTypes", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_ActivityTypes_DisplayOrder", "[DisplayOrder] BETWEEN 0 AND 9999");
+
+                            t.HasCheckConstraint("CK_ActivityTypes_Scope", "([IsSystem] = 1 AND [InstitutionId] IS NULL) OR ([IsSystem] = 0 AND [InstitutionId] IS NOT NULL)");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Abbreviation = "T",
+                            Code = "THEORY",
+                            CreatedAt = new DateTime(2026, 12, 15, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 10,
+                            IsActive = true,
+                            IsSystem = true,
+                            Name = "Teorie"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Abbreviation = "Lab",
+                            Code = "LAB",
+                            CreatedAt = new DateTime(2026, 12, 15, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 20,
+                            IsActive = true,
+                            IsSystem = true,
+                            Name = "Laborator"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Abbreviation = "Pr",
+                            Code = "PRACTICE",
+                            CreatedAt = new DateTime(2026, 12, 15, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 30,
+                            IsActive = true,
+                            IsSystem = true,
+                            Name = "Practică"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Abbreviation = "Sem",
+                            Code = "SEMINAR",
+                            CreatedAt = new DateTime(2026, 12, 15, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 40,
+                            IsActive = true,
+                            IsSystem = true,
+                            Name = "Seminar"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Abbreviation = "At",
+                            Code = "WORKSHOP",
+                            CreatedAt = new DateTime(2026, 12, 15, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 50,
+                            IsActive = true,
+                            IsSystem = true,
+                            Name = "Atelier"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Abbreviation = "Proi",
+                            Code = "PROJECT",
+                            CreatedAt = new DateTime(2026, 12, 15, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 60,
+                            IsActive = true,
+                            IsSystem = true,
+                            Name = "Proiect"
+                        });
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Subjects.Subject", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Abbreviation")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("Color")
+                        .IsRequired()
+                        .HasMaxLength(7)
+                        .IsUnicode(false)
+                        .HasColumnType("char(7)")
+                        .IsFixedLength();
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("CreatedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<byte>("DifficultyLevel")
+                        .HasColumnType("tinyint");
+
+                    b.Property<int>("DisplayOrder")
+                        .HasColumnType("int");
+
+                    b.Property<int>("InstitutionId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("UpdatedByUserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InstitutionId", "Code")
+                        .IsUnique();
+
+                    b.HasIndex("InstitutionId", "Name")
+                        .IsUnique();
+
+                    b.ToTable("Subjects", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Subjects_Color", "[Color] LIKE '#[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]'");
+
+                            t.HasCheckConstraint("CK_Subjects_Difficulty", "[DifficultyLevel] BETWEEN 1 AND 3");
+
+                            t.HasCheckConstraint("CK_Subjects_DisplayOrder", "[DisplayOrder] BETWEEN 0 AND 9999");
+                        });
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Subjects.SubjectActivityType", b =>
+                {
+                    b.Property<int>("SubjectId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ActivityTypeId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("CreatedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("InstitutionId")
+                        .HasColumnType("int");
+
+                    b.HasKey("SubjectId", "ActivityTypeId");
+
+                    b.HasIndex("ActivityTypeId");
+
+                    b.HasIndex("SubjectId", "InstitutionId");
+
+                    b.ToTable("SubjectActivityTypes", (string)null);
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Subjects.SubjectRoomRequirement", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("ActivityTypeId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("CreatedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("InstitutionId")
+                        .HasColumnType("int");
+
+                    b.Property<byte>("Level")
+                        .HasColumnType("tinyint");
+
+                    b.Property<bool>("RequiresEquippedSeat")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("RoomTypeId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SubjectId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("UpdatedByUserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RoomTypeId");
+
+                    b.HasIndex("SubjectId", "InstitutionId");
+
+                    b.HasIndex("SubjectId", "RoomTypeId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_SubjectRoomRequirements_General")
+                        .HasFilter("[ActivityTypeId] IS NULL");
+
+                    b.HasIndex("SubjectId", "ActivityTypeId", "RoomTypeId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_SubjectRoomRequirements_Activity")
+                        .HasFilter("[ActivityTypeId] IS NOT NULL");
+
+                    b.ToTable("SubjectRoomRequirements", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_SubjectRoomRequirements_Level", "[Level] BETWEEN 1 AND 3");
+                        });
+                });
+
             modelBuilder.Entity("DocumentPortal.Models.User", b =>
                 {
                     b.Property<int>("Id")
@@ -1930,6 +2247,68 @@ namespace DocumentPortal.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("DocumentPortal.Models.Subjects.ActivityType", b =>
+                {
+                    b.HasOne("DocumentPortal.Models.Institutions.Institution", null)
+                        .WithMany()
+                        .HasForeignKey("InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Subjects.Subject", b =>
+                {
+                    b.HasOne("DocumentPortal.Models.Institutions.Institution", null)
+                        .WithMany()
+                        .HasForeignKey("InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Subjects.SubjectActivityType", b =>
+                {
+                    b.HasOne("DocumentPortal.Models.Subjects.ActivityType", "ActivityType")
+                        .WithMany()
+                        .HasForeignKey("ActivityTypeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("DocumentPortal.Models.Subjects.Subject", "Subject")
+                        .WithMany("ActivityTypes")
+                        .HasForeignKey("SubjectId", "InstitutionId")
+                        .HasPrincipalKey("Id", "InstitutionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ActivityType");
+
+                    b.Navigation("Subject");
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Subjects.SubjectRoomRequirement", b =>
+                {
+                    b.HasOne("DocumentPortal.Models.Infrastructure.RoomType", "RoomType")
+                        .WithMany()
+                        .HasForeignKey("RoomTypeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("DocumentPortal.Models.Subjects.SubjectActivityType", null)
+                        .WithMany()
+                        .HasForeignKey("SubjectId", "ActivityTypeId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.HasOne("DocumentPortal.Models.Subjects.Subject", "Subject")
+                        .WithMany("RoomRequirements")
+                        .HasForeignKey("SubjectId", "InstitutionId")
+                        .HasPrincipalKey("Id", "InstitutionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("RoomType");
+
+                    b.Navigation("Subject");
+                });
+
             modelBuilder.Entity("DocumentPortal.Models.Institutions.Institution", b =>
                 {
                     b.Navigation("Members");
@@ -1982,6 +2361,13 @@ namespace DocumentPortal.Migrations
             modelBuilder.Entity("DocumentPortal.Models.Structure.EducationTrack", b =>
                 {
                     b.Navigation("Cycles");
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Subjects.Subject", b =>
+                {
+                    b.Navigation("ActivityTypes");
+
+                    b.Navigation("RoomRequirements");
                 });
 #pragma warning restore 612, 618
         }

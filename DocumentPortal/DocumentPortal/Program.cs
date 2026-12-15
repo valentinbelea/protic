@@ -4,6 +4,7 @@ using DocumentPortal.Data;
 using DocumentPortal.Authorization;
 using DocumentPortal.Services.Infrastructure;
 using DocumentPortal.Services.Structure;
+using DocumentPortal.Services.Subjects;
 using DocumentPortal.Services.SchoolYears;
 using DocumentPortal.Services.Institutions;
 using DocumentPortal.Services.Tenancy;
@@ -56,6 +57,11 @@ builder.Services.AddScoped<IProfileService, ProfileService>();
 builder.Services.AddScoped<ISpecializationService, SpecializationService>();
 builder.Services.AddScoped<IStudyRegimeService, StudyRegimeService>();
 builder.Services.AddScoped<IStructureQuickSetupService, StructureQuickSetupService>();
+builder.Services.AddScoped<ISubjectService, SubjectService>();
+builder.Services.AddScoped<IActivityTypeService, ActivityTypeService>();
+builder.Services.AddScoped<ISubjectCompatibilityService, SubjectCompatibilityService>();
+builder.Services.AddScoped<IRoomCompatibilityService, RoomCompatibilityService>();
+builder.Services.AddScoped<ISubjectCatalogService, SubjectCatalogService>();
 
 var app = builder.Build();
 

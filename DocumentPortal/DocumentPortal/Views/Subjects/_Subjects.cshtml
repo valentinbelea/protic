@@ -1,0 +1,158 @@
+@model DocumentPortal.ViewModels.Subjects.SubjectPageModel
+@using DocumentPortal.ViewModels.Subjects
+@using DocumentPortal.ViewModels.Infrastructure
+@{
+    var result = Model.Subjects!;
+    var f = Model.Filter;
+    var s = result.Summary;
+    var canManage = Model.Permissions.CanManageSubjects;
+}
+
+<section class="pt-infra-summary" aria-label="@Localizer["Summary"]">
+    <div class="pt-infra-summary__stat"><strong>@s.Active</strong><span>@Localizer["active subjects (summary)"]</span></div>
+    <div class="pt-infra-summary__stat"><strong>@s.Inactive</strong><span>@Localizer["inactive subjects (summary)"]</span></div>
+    <div class="pt-infra-summary__stat"><strong>@s.WithoutRules</strong><span>@Localizer["without room compatibilities (summary)"]</span></div>
+    @if (canManage)
+    {
+        <div class="pt-infra-toolbar__actions">
+            <button type="button" class="btn btn-primary" data-pt-modal="@Url.Action("Create", "Subjects")">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i> @Localizer["Add subject"]
+            </button>
+        </div>
+    }
+</section>
+@if (s.WithoutActiveActivity > 0)
+{
+    <div class="alert alert-warning py-2 small">@string.Format(Localizer["{0} active subjects have no active activity type. Edit them and choose one."].Value, s.WithoutActiveActivity)</div>
+}
+
+<div class="pt-infra-filters">
+    <form method="get" asp-controller="Subjects" asp-action="Index" class="pt-filters pt-filters--subjects" role="search" data-pt-live-filter>
+        <input type="hidden" name="tab" value="@SubjectTabs.Subjects" />
+        <input type="search" name="Search" value="@f.Search" class="form-control" placeholder="@Localizer["Search by code, name or abbreviation"]" aria-label="@Localizer["Search by code, name or abbreviation"]" />
+        <select name="ActivityTypeId" class="form-select" aria-label="@Localizer["Activity type"]">
+            <option value="">@Localizer["All activity types"]</option>
+            @foreach (var t in Model.ActivityTypes!)
+            {
+                <option value="@t.Id" selected="@(f.ActivityTypeId == t.Id)">@t.Name</option>
+            }
+        </select>
+        <select name="RoomTypeId" class="form-select" aria-label="@Localizer["Room type"]">
+            <option value="">@Localizer["All room types"]</option>
+            @foreach (var t in Model.RoomTypes)
+            {
+                <option value="@t.Id" selected="@(f.RoomTypeId == t.Id)">@t.Name</option>
+            }
+        </select>
+        <select name="Difficulty" class="form-select" aria-label="@Localizer["Difficulty level"]">
+            <option value="">@Localizer["Any difficulty"]</option>
+            @for (var d = 1; d <= 3; d++)
+            {
+                <option value="@d" selected="@(f.Difficulty == d)">@Localizer[SubjectDisplay.Difficulty((DocumentPortal.Models.Subjects.DifficultyLevel)d)]</option>
+            }
+        </select>
+        <select name="Status" class="form-select" aria-label="@Localizer["Status"]">
+            <option value="">@Localizer["Active and inactive"]</option>
+            <option value="active" selected="@(f.Status == "active")">@Localizer["Active only"]</option>
+            <option value="inactive" selected="@(f.Status == "inactive")">@Localizer["Inactive only"]</option>
+        </select>
+        <div class="form-check pt-filters__check">
+            <input class="form-check-input" type="checkbox" name="WithoutRules" value="true" id="filter-without-rules" checked="@f.WithoutRules" />
+            <label class="form-check-label" for="filter-without-rules">@Localizer["Without room compatibilities"]</label>
+        </div>
+        <noscript><button type="submit" class="btn btn-outline-primary">@Localizer["Filter"]</button></noscript>
+        @if (f.Any)
+        {
+            <a class="btn btn-link" asp-action="Index" asp-route-tab="@SubjectTabs.Subjects" data-pt-live-reset>@Localizer["Reset filters"]</a>
+        }
+    </form>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        @if (result.Items.Count == 0)
+        {
+            <p class="pt-card__empty p-4 m-0">@(f.Any ? Localizer["No subject matches the filters."] : Localizer["No subjects yet. Add them one by one or take over the predefined subjects."])</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 pt-infra-table pt-subjects-table">
+                    <thead>
+                        <tr>
+                            <th><span class="visually-hidden">@Localizer["Color"]</span></th>
+                            <th>@Localizer["Code"]</th>
+                            <th>@Localizer["Name"]</th>
+                            <th>@Localizer["Abbreviation"]</th>
+                            <th>@Localizer["Difficulty level"]</th>
+                            <th>@Localizer["Activities"]</th>
+                            <th>@Localizer["Room types"]</th>
+                            <th>@Localizer["Status"]</th>
+                            <th class="text-end">@Localizer["Actions"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var i in result.Items)
+                        {
+                            <tr class="@(i.IsActive ? null : "pt-row--inactive")">
+                                <td><span class="pt-swatch" style="--pt-swatch: @i.Color" title="@i.Color"></span></td>
+                                <td class="text-nowrap"><strong>@i.Code</strong></td>
+                                <td>@i.Name @if (!string.IsNullOrEmpty(i.Description)) { <div class="text-muted small">@i.Description</div> }</td>
+                                <td>@i.Abbreviation</td>
+                                <td class="text-nowrap"><partial name="_Difficulty" model="i.Difficulty" /></td>
+                                <td>
+                                    @foreach (var a in i.Activities)
+                                    {
+                                        <span class="badge text-bg-light border @(a.IsActive ? null : "text-decoration-line-through")" title="@a.Name">@a.Abbreviation</span>
+                                    }
+                                    @if (i.IsActive && !i.HasActiveActivity)
+                                    {
+                                        <span class="badge text-bg-warning">@Localizer["No active activity"]</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (i.RoomTypes.Count == 0)
+                                    {
+                                        <span class="text-muted small" title="@Localizer["A general classroom is used."]">@Localizer["General classroom (default)"]</span>
+                                    }
+                                    @foreach (var r in i.RoomTypes)
+                                    {
+                                        <span class="pt-levelbadge pt-levelbadge--@SubjectDisplay.LevelCss(r.Level)" title="@Localizer[SubjectDisplay.Level(r.Level)]@(r.RequiresEquippedSeat ? " · " + Localizer["Requires an equipped seat"].Value : null)"><i class="bi @SubjectDisplay.LevelIcon(r.Level)" aria-hidden="true"></i> @(r.Name)@if (r.RequiresEquippedSeat) {<i class="bi bi-pc-display ms-1" aria-hidden="true"></i>}<span class="visually-hidden"> (@Localizer[SubjectDisplay.Level(r.Level)])</span></span>
+                                    }
+                                </td>
+                                <td><partial name="~/Views/Structure/_State.cshtml" model="i.IsActive" /></td>
+                                <td class="text-end text-nowrap">
+                                    @if (canManage)
+                                    {
+                                        <button type="button" class="btn btn-sm btn-primary" data-pt-modal="@Url.Action("Edit", "Subjects", new { id = i.Id })">@Localizer["Edit"]</button>
+                                    }
+                                    <div class="dropdown d-inline-block">
+                                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false">@Localizer["More"]</button>
+                                        <ul class="dropdown-menu dropdown-menu-end">
+                                            <li><a class="dropdown-item" asp-action="Index" asp-route-tab="@SubjectTabs.Compatibility" asp-route-subject="@i.Code" data-pt-live-reset>@(Model.Permissions.CanManageCompatibility ? Localizer["Configure the room compatibilities"] : Localizer["View the room compatibilities"])</a></li>
+                                            <li><button type="button" class="dropdown-item" data-pt-modal="@Url.Action("Check", "SubjectCompatibility", new { subjectId = i.Id })">@Localizer["Check available rooms"]</button></li>
+                                            @if (canManage)
+                                            {
+                                                <li><button type="button" class="dropdown-item" data-pt-modal="@Url.Action("Duplicate", "Subjects", new { id = i.Id })">@Localizer["Duplicate"]</button></li>
+                                                <li><hr class="dropdown-divider" /></li>
+                                                @if (i.IsActive)
+                                                {
+                                                    <li><partial name="_LiveButton" model="@(new LiveButton(Url.Action("Deactivate", "Subjects", new { id = i.Id })!, "Deactivate", "dropdown-item", "Deactivate this subject?"))" /></li>
+                                                }
+                                                else
+                                                {
+                                                    <li><partial name="_LiveButton" model="@(new LiveButton(Url.Action("Activate", "Subjects", new { id = i.Id })!, "Activate", "dropdown-item"))" /></li>
+                                                }
+                                                <li><partial name="_LiveButton" model="@(new LiveButton(Url.Action("Delete", "Subjects", new { id = i.Id })!, "Delete", "dropdown-item text-danger", "Delete this subject with its activities and room compatibilities?"))" /></li>
+                                            }
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

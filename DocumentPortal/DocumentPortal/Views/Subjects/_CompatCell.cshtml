@@ -1,0 +1,19 @@
+@model (int RoomTypeId, DocumentPortal.Services.Subjects.MatrixCell? Cell, bool CanEdit)
+@using DocumentPortal.ViewModels.Subjects
+@* One cell of the compatibility matrix; subjects.js renders the same markup after a change. *@
+@{
+    var c = Model.Cell;
+    var css = c == null ? "none" : SubjectDisplay.LevelCss(c.Level);
+    var label = c == null ? Localizer["Not associated"].Value
+        : Localizer[SubjectDisplay.Level(c.Level)].Value + (c.RequiresEquippedSeat ? " · " + Localizer["Requires an equipped seat"].Value : null);
+}
+<td data-col="@Model.RoomTypeId" data-level="@(c == null ? "" : ((int)c.Level).ToString())" data-eq="@(c?.RequiresEquippedSeat == true ? "1" : "0")">
+    @if (Model.CanEdit)
+    {
+        <button type="button" class="pt-cell pt-cell--@css" title="@label"><span class="pt-cell__mark">@if (c != null) {<i class="bi @SubjectDisplay.LevelIcon(c.Level)" aria-hidden="true"></i>}@if (c?.RequiresEquippedSeat == true) {<i class="bi bi-pc-display" aria-hidden="true"></i>}</span><span class="visually-hidden">@label</span></button>
+    }
+    else
+    {
+        <span class="pt-cell pt-cell--@css" title="@label"><span class="pt-cell__mark">@if (c != null) {<i class="bi @SubjectDisplay.LevelIcon(c.Level)" aria-hidden="true"></i>}@if (c?.RequiresEquippedSeat == true) {<i class="bi bi-pc-display" aria-hidden="true"></i>}</span><span class="visually-hidden">@label</span></span>
+    }
+</td>

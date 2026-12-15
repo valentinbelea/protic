@@ -1,0 +1,89 @@
+@model DocumentPortal.ViewModels.Subjects.SubjectFormModel
+@using DocumentPortal.ViewModels.Subjects
+@using DocumentPortal.Models.Subjects
+@{
+    var isNew = Model.Id == null;
+    var title = Model.SourceId != null ? Localizer["Duplicate subject"] : isNew ? Localizer["Add subject"] : Localizer["Edit subject"];
+}
+<form asp-controller="Subjects" asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@Model.Id" method="post" data-pt-ajax>
+    <div class="modal-header">
+        <h2 class="modal-title h5">@title</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <input type="hidden" asp-for="RowVersion" />
+        <input type="hidden" asp-for="SourceId" />
+        @if (Model.SourceId != null)
+        {
+            <div class="alert alert-info py-2 small">@string.Format(Localizer["The activities and the room compatibilities of {0} are copied. Choose a new code and name."].Value, Model.SourceName)</div>
+        }
+        <div class="row g-3">
+            <div class="col-sm-4">
+                <label asp-for="Input.Code" class="form-label pt-required"></label>
+                <input asp-for="Input.Code" class="form-control text-uppercase" required maxlength="20" autocomplete="off" pattern="[A-Za-z0-9_\-]+" />
+                <span asp-validation-for="Input.Code" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-8">
+                <label asp-for="Input.Name" class="form-label pt-required"></label>
+                <input asp-for="Input.Name" class="form-control" required maxlength="100" />
+                <span asp-validation-for="Input.Name" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-4">
+                <label asp-for="Input.Abbreviation" class="form-label pt-required"></label>
+                <input asp-for="Input.Abbreviation" class="form-control" required maxlength="10" />
+                <div class="form-text">@Localizer["Shown in the timetable cells."]</div>
+                <span asp-validation-for="Input.Abbreviation" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-4">
+                <label asp-for="Input.DifficultyLevel" class="form-label pt-required"></label>
+                <select asp-for="Input.DifficultyLevel" class="form-select" required>
+                    @for (var d = 1; d <= 3; d++)
+                    {
+                        <option value="@d">@Localizer[SubjectDisplay.Difficulty((DifficultyLevel)d)]</option>
+                    }
+                </select>
+                <span asp-validation-for="Input.DifficultyLevel" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-4">
+                <label asp-for="Input.Color" class="form-label pt-required"></label>
+                <div class="input-group" data-pt-color>
+                    <input type="color" class="form-control form-control-color" value="@Model.Input.Color" aria-label="@Localizer["Color"]" data-pt-color-picker />
+                    <input asp-for="Input.Color" class="form-control text-uppercase" required maxlength="7" pattern="#[0-9A-Fa-f]{6}" data-pt-color-text />
+                </div>
+                <span asp-validation-for="Input.Color" class="text-danger small"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="Input.Description" class="form-label"></label>
+                <textarea asp-for="Input.Description" class="form-control" rows="2" maxlength="500"></textarea>
+                <span asp-validation-for="Input.Description" class="text-danger small"></span>
+            </div>
+            <fieldset class="col-12">
+                <legend class="form-label fs-6 pt-required">@Localizer["Activity types"]</legend>
+                <div class="pt-checkgrid">
+                    @foreach (var t in Model.ActivityTypes)
+                    {
+                        var isChecked = Model.Input.ActivityTypeIds.Contains(t.Id);
+                        if (!t.IsActive && !isChecked) continue;
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="Input.ActivityTypeIds" value="@t.Id" id="subject-activity-@t.Id" checked="@isChecked" />
+                            <label class="form-check-label" for="subject-activity-@t.Id">@t.Name <span class="text-muted small">(@t.Abbreviation)</span>@(t.IsActive ? null : " " + Localizer["(inactive)"].Value)</label>
+                        </div>
+                    }
+                </div>
+                <div class="form-text">@Localizer["An active subject needs at least one active activity type. Unchecking an activity removes its room rules. Weekly hours are set later, in the curricula."]</div>
+                <span asp-validation-for="Input.ActivityTypeIds" class="text-danger small"></span>
+            </fieldset>
+            <div class="col-sm-4">
+                <label asp-for="Input.DisplayOrder" class="form-label"></label>
+                <input asp-for="Input.DisplayOrder" type="number" class="form-control" min="0" max="9999" />
+                <div class="form-text">@Localizer["Empty = after the last one."]</div>
+                <span asp-validation-for="Input.DisplayOrder" class="text-danger small"></span>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        <button type="submit" class="btn btn-primary">@Localizer["Save"]</button>
+    </div>
+</form>

@@ -1,0 +1,50 @@
+@model DocumentPortal.ViewModels.Subjects.ActivityTypeFormModel
+@{
+    var isNew = Model.Id == null;
+    var controller = Model.System ? "SystemActivityTypes" : "ActivityTypes";
+    var title = isNew
+        ? (Model.System ? Localizer["Add system activity type"] : Localizer["Add activity type"])
+        : (Model.System ? Localizer["Edit system activity type"] : Localizer["Edit activity type"]);
+}
+<form asp-controller="@controller" asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@Model.Id" method="post" data-pt-ajax>
+    <div class="modal-header">
+        <h2 class="modal-title h5">@title</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <input type="hidden" asp-for="RowVersion" />
+        <div class="row g-3">
+            <div class="col-sm-4">
+                <label asp-for="Input.Code" class="form-label pt-required"></label>
+                <input asp-for="Input.Code" class="form-control text-uppercase" required maxlength="20" autocomplete="off" pattern="[A-Za-z0-9_\-]+" />
+                <span asp-validation-for="Input.Code" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-8">
+                <label asp-for="Input.Name" class="form-label pt-required"></label>
+                <input asp-for="Input.Name" class="form-control" required maxlength="100" />
+                <span asp-validation-for="Input.Name" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-4">
+                <label asp-for="Input.Abbreviation" class="form-label pt-required"></label>
+                <input asp-for="Input.Abbreviation" class="form-control" required maxlength="10" />
+                <span asp-validation-for="Input.Abbreviation" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-4">
+                <label asp-for="Input.DisplayOrder" class="form-label"></label>
+                <input asp-for="Input.DisplayOrder" type="number" class="form-control" min="0" max="9999" />
+                <div class="form-text">@Localizer["Empty = after the last one."]</div>
+                <span asp-validation-for="Input.DisplayOrder" class="text-danger small"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="Input.Description" class="form-label"></label>
+                <textarea asp-for="Input.Description" class="form-control" rows="2" maxlength="500"></textarea>
+                <span asp-validation-for="Input.Description" class="text-danger small"></span>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        <button type="submit" class="btn btn-primary">@Localizer["Save"]</button>
+    </div>
+</form>

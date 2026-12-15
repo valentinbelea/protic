@@ -1,0 +1,59 @@
+@model DocumentPortal.ViewModels.Subjects.SystemActivityTypesPageModel
+@{
+    ViewData["Title"] = Localizer["System activity types"];
+}
+
+<div class="pt-pagehead">
+    <div>
+        <span class="pt-hand pt-title__eyebrow">@Localizer["Administration"]</span>
+        <h1>@Localizer["System activity types"]</h1>
+    </div>
+    <div class="pt-pagehead__actions">
+        <button type="button" class="btn btn-primary" data-pt-modal="@Url.Action("Create")">
+            <i class="bi bi-plus-lg" aria-hidden="true"></i> @Localizer["Add system activity type"]
+        </button>
+    </div>
+</div>
+
+<p class="text-muted">@Localizer["System activity types are offered to every institution, which cannot change them. Subject counts include all institutions."]</p>
+
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 pt-infra-table">
+                <thead>
+                    <tr>
+                        <th>@Localizer["Code"]</th>
+                        <th>@Localizer["Name"]</th>
+                        <th>@Localizer["Abbreviation"]</th>
+                        <th>@Localizer["Description"]</th>
+                        <th class="text-end">@Localizer["Subjects"]</th>
+                        <th class="text-end">@Localizer["Order"]</th>
+                        <th>@Localizer["Status"]</th>
+                        <th class="text-end">@Localizer["Actions"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var t in Model.Items)
+                    {
+                        <tr class="@(t.IsActive ? null : "pt-row--inactive")">
+                            <td><strong>@t.Code</strong></td>
+                            <td>@t.Name</td>
+                            <td>@t.Abbreviation</td>
+                            <td class="text-muted small">@t.Description</td>
+                            <td class="text-end">@t.Subjects</td>
+                            <td class="text-end text-muted">@t.DisplayOrder</td>
+                            <td><partial name="~/Views/Structure/_State.cshtml" model="t.IsActive" /></td>
+                            <td class="text-end text-nowrap">
+                                <button type="button" class="btn btn-sm btn-outline-primary" data-pt-modal="@Url.Action("Edit", new { id = t.Id })">@Localizer["Edit"]</button>
+                                <form asp-action="SetActive" asp-route-id="@t.Id" asp-route-isActive="@(!t.IsActive)" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-outline-secondary">@(t.IsActive ? Localizer["Deactivate"] : Localizer["Activate"])</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

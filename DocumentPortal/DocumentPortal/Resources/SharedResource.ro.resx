@@ -1971,4 +1971,394 @@
   <data name="{0} items will be created, {1} already exist." xml:space="preserve">
     <value>Se vor crea {0} elemente; {1} există deja.</value>
   </data>
+  <data name="+{0} rules on inactive room types (kept)" xml:space="preserve">
+    <value>+{0} reguli pe tipuri de săli inactive (păstrate)</value>
+  </data>
+  <data name="A general classroom is used." xml:space="preserve">
+    <value>Se folosește o sală de clasă obișnuită.</value>
+  </data>
+  <data name="A room type appears twice in the same rule set." xml:space="preserve">
+    <value>Un tip de sală apare de două ori în același set de reguli.</value>
+  </data>
+  <data name="A rule set cannot mix mandatory room types with preferred or allowed ones." xml:space="preserve">
+    <value>Un set de reguli nu poate amesteca tipuri de săli obligatorii cu tipuri preferate sau permise.</value>
+  </data>
+  <data name="A subject with this code already exists." xml:space="preserve">
+    <value>Există deja o disciplină cu acest cod.</value>
+  </data>
+  <data name="A subject with this name already exists." xml:space="preserve">
+    <value>Există deja o disciplină cu această denumire.</value>
+  </data>
+  <data name="Abbreviation" xml:space="preserve">
+    <value>Abreviere</value>
+  </data>
+  <data name="Activities" xml:space="preserve">
+    <value>Activități</value>
+  </data>
+  <data name="Activity type" xml:space="preserve">
+    <value>Tip de activitate</value>
+  </data>
+  <data name="Activity types" xml:space="preserve">
+    <value>Tipuri de activități</value>
+  </data>
+  <data name="Activity types describe how a subject is taught (theory, laboratory, practice...). System types are shared by all institutions and cannot be changed here; add your own types when needed." xml:space="preserve">
+    <value>Tipurile de activități descriu modul în care se predă o disciplină (teorie, laborator, practică...). Tipurile de sistem sunt comune tuturor instituțiilor și nu pot fi modificate aici; adăugați tipuri proprii când este nevoie.</value>
+  </data>
+  <data name="Activity types offered to every institution." xml:space="preserve">
+    <value>Tipuri de activități oferite tuturor instituțiilor.</value>
+  </data>
+  <data name="Add activity type" xml:space="preserve">
+    <value>Adaugă tip de activitate</value>
+  </data>
+  <data name="Add predefined subjects" xml:space="preserve">
+    <value>Preia discipline predefinite</value>
+  </data>
+  <data name="Add subject" xml:space="preserve">
+    <value>Adaugă disciplină</value>
+  </data>
+  <data name="Add system activity type" xml:space="preserve">
+    <value>Adaugă tip de activitate de sistem</value>
+  </data>
+  <data name="Add the selected subjects" xml:space="preserve">
+    <value>Adaugă disciplinele selectate</value>
+  </data>
+  <data name="All activity types" xml:space="preserve">
+    <value>Toate tipurile de activități</value>
+  </data>
+  <data name="All room types" xml:space="preserve">
+    <value>Toate tipurile de săli</value>
+  </data>
+  <data name="Allowed" xml:space="preserve">
+    <value>Permisă</value>
+  </data>
+  <data name="Already exists" xml:space="preserve">
+    <value>Există deja</value>
+  </data>
+  <data name="An active subject needs at least one active activity type. Edit the subject and choose one first." xml:space="preserve">
+    <value>O disciplină activă are nevoie de cel puțin un tip de activitate activ. Editați disciplina și alegeți unul mai întâi.</value>
+  </data>
+  <data name="An active subject needs at least one active activity type. Unchecking an activity removes its room rules. Weekly hours are set later, in the curricula." xml:space="preserve">
+    <value>O disciplină activă are nevoie de cel puțin un tip de activitate activ. Debifarea unei activități elimină regulile ei de săli. Numărul de ore pe săptămână se stabilește ulterior, în planurile de învățământ.</value>
+  </data>
+  <data name="An activity type with this code already exists." xml:space="preserve">
+    <value>Există deja un tip de activitate cu acest cod.</value>
+  </data>
+  <data name="An activity type with this name already exists." xml:space="preserve">
+    <value>Există deja un tip de activitate cu această denumire.</value>
+  </data>
+  <data name="Any difficulty" xml:space="preserve">
+    <value>Orice grad de solicitare</value>
+  </data>
+  <data name="Check" xml:space="preserve">
+    <value>Verifică</value>
+  </data>
+  <data name="Check available rooms" xml:space="preserve">
+    <value>Verifică sălile disponibile</value>
+  </data>
+  <data name="Choose a subject from the list." xml:space="preserve">
+    <value>Alegeți o disciplină din listă.</value>
+  </data>
+  <data name="Choose a valid compatibility level." xml:space="preserve">
+    <value>Alegeți un nivel de compatibilitate valid.</value>
+  </data>
+  <data name="Choose at least one active activity type." xml:space="preserve">
+    <value>Alegeți cel puțin un tip de activitate activ.</value>
+  </data>
+  <data name="Choose the activity types from the list." xml:space="preserve">
+    <value>Alegeți tipurile de activități din listă.</value>
+  </data>
+  <data name="Choose the room types from the list." xml:space="preserve">
+    <value>Alegeți tipurile de săli din listă.</value>
+  </data>
+  <data name="Collapse all" xml:space="preserve">
+    <value>Restrânge tot</value>
+  </data>
+  <data name="Configure the room compatibilities" xml:space="preserve">
+    <value>Configurează compatibilitățile cu sălile</value>
+  </data>
+  <data name="Difficulty level" xml:space="preserve">
+    <value>Grad de solicitare</value>
+  </data>
+  <data name="Difficulty: low" xml:space="preserve">
+    <value>Redus</value>
+  </data>
+  <data name="Difficulty: medium" xml:space="preserve">
+    <value>Mediu</value>
+  </data>
+  <data name="Difficulty: high" xml:space="preserve">
+    <value>Ridicat</value>
+  </data>
+  <data name="Discard changes" xml:space="preserve">
+    <value>Renunță la modificări</value>
+  </data>
+  <data name="Duplicate subject" xml:space="preserve">
+    <value>Duplică disciplina</value>
+  </data>
+  <data name="Each subject has a general rule; an activity without rules of its own inherits it. Mandatory room types exclude every other type; otherwise preferred and allowed types are eligible, the preferred ones first. Without any rule a general classroom is used." xml:space="preserve">
+    <value>Fiecare disciplină are o regulă generală; o activitate fără reguli proprii o moștenește. Tipurile de săli obligatorii exclud orice alt tip; altfel sunt eligibile tipurile preferate și permise, întâi cele preferate. Fără nicio regulă se folosește o sală de clasă obișnuită.</value>
+  </data>
+  <data name="Edit activity type" xml:space="preserve">
+    <value>Editare tip de activitate</value>
+  </data>
+  <data name="Edit subject" xml:space="preserve">
+    <value>Editare disciplină</value>
+  </data>
+  <data name="Edit system activity type" xml:space="preserve">
+    <value>Editare tip de activitate de sistem</value>
+  </data>
+  <data name="Expand all" xml:space="preserve">
+    <value>Extinde tot</value>
+  </data>
+  <data name="Filter subjects" xml:space="preserve">
+    <value>Filtrează disciplinele</value>
+  </data>
+  <data name="General classroom (default)" xml:space="preserve">
+    <value>Sală de clasă (implicit)</value>
+  </data>
+  <data name="General rule" xml:space="preserve">
+    <value>Regulă generală</value>
+  </data>
+  <data name="General rule of the subject" xml:space="preserve">
+    <value>Regula generală a disciplinei</value>
+  </data>
+  <data name="Inactive room types cannot receive new rules." xml:space="preserve">
+    <value>Tipurile de săli inactive nu pot primi reguli noi.</value>
+  </data>
+  <data name="Inherited from the general rule" xml:space="preserve">
+    <value>Moștenită din regula generală</value>
+  </data>
+  <data name="Mandatory" xml:space="preserve">
+    <value>Obligatorie</value>
+  </data>
+  <data name="No active activity" xml:space="preserve">
+    <value>Nicio activitate activă</value>
+  </data>
+  <data name="No rule: a general classroom is used" xml:space="preserve">
+    <value>Nicio regulă: se folosește o sală de clasă obișnuită</value>
+  </data>
+  <data name="No subject matches the filters." xml:space="preserve">
+    <value>Nicio disciplină nu corespunde filtrelor.</value>
+  </data>
+  <data name="No subjects yet. Add them one by one or take over the predefined subjects." xml:space="preserve">
+    <value>Nu există încă discipline. Adăugați-le pe rând sau preluați disciplinele predefinite.</value>
+  </data>
+  <data name="None." xml:space="preserve">
+    <value>Niciuna.</value>
+  </data>
+  <data name="Not associated" xml:space="preserve">
+    <value>Neasociată</value>
+  </data>
+  <data name="Number of students" xml:space="preserve">
+    <value>Număr de elevi</value>
+  </data>
+  <data name="Only the rules of an activity can be inherited." xml:space="preserve">
+    <value>Doar regulile unei activități pot fi moștenite.</value>
+  </data>
+  <data name="Preferred" xml:space="preserve">
+    <value>Preferată</value>
+  </data>
+  <data name="Reasons" xml:space="preserve">
+    <value>Motive</value>
+  </data>
+  <data name="Remove the association" xml:space="preserve">
+    <value>Elimină asocierea</value>
+  </data>
+  <data name="Remove the rules of the activity and use the general rule" xml:space="preserve">
+    <value>Elimină regulile activității și folosește regula generală</value>
+  </data>
+  <data name="Requires an equipped seat" xml:space="preserve">
+    <value>Necesită loc echipat</value>
+  </data>
+  <data name="Revert to the general rule" xml:space="preserve">
+    <value>Revino la regula generală</value>
+  </data>
+  <data name="Room compatibility" xml:space="preserve">
+    <value>Compatibilitate săli</value>
+  </data>
+  <data name="Rule" xml:space="preserve">
+    <value>Regulă</value>
+  </data>
+  <data name="Rules of the activity" xml:space="preserve">
+    <value>Regulile activității</value>
+  </data>
+  <data name="Search by code, name or abbreviation" xml:space="preserve">
+    <value>Căutare după cod, denumire sau abreviere</value>
+  </data>
+  <data name="Select at least one subject." xml:space="preserve">
+    <value>Selectați cel puțin o disciplină.</value>
+  </data>
+  <data name="Show or hide the activities" xml:space="preserve">
+    <value>Afișează sau ascunde activitățile</value>
+  </data>
+  <data name="Shown in the timetable cells." xml:space="preserve">
+    <value>Afișată în celulele orarului.</value>
+  </data>
+  <data name="Some active subjects have no other active activity type. Give them another activity type or deactivate them first." xml:space="preserve">
+    <value>Unele discipline active nu au alt tip de activitate activ. Atribuiți-le alt tip de activitate sau dezactivați-le mai întâi.</value>
+  </data>
+  <data name="Some rows could not be saved. Correct the highlighted rows and try again." xml:space="preserve">
+    <value>Unele rânduri nu au putut fi salvate. Corectați rândurile evidențiate și încercați din nou.</value>
+  </data>
+  <data name="Static check: room types, capacity and equipped seats. The occupancy of the rooms in the timetable is not considered." xml:space="preserve">
+    <value>Verificare statică: tipuri de săli, capacitate și locuri echipate. Ocuparea sălilor în orar nu este luată în calcul.</value>
+  </data>
+  <data name="Subject" xml:space="preserve">
+    <value>Disciplina</value>
+  </data>
+  <data name="Subject / activity" xml:space="preserve">
+    <value>Disciplină / activitate</value>
+  </data>
+  <data name="Subjects" xml:space="preserve">
+    <value>Discipline</value>
+  </data>
+  <data name="System activity types" xml:space="preserve">
+    <value>Tipuri de activități de sistem</value>
+  </data>
+  <data name="System activity types are offered to every institution, which cannot change them. Subject counts include all institutions." xml:space="preserve">
+    <value>Tipurile de activități de sistem sunt oferite tuturor instituțiilor, care nu le pot modifica. Numărul de discipline include toate instituțiile.</value>
+  </data>
+  <data name="System activity types can only be changed by the platform administrator." xml:space="preserve">
+    <value>Tipurile de activități de sistem pot fi modificate doar de administratorul platformei.</value>
+  </data>
+  <data name="The activities and the room compatibilities of {0} are copied. Choose a new code and name." xml:space="preserve">
+    <value>Se copiază activitățile și compatibilitățile cu sălile ale disciplinei {0}. Alegeți un cod și o denumire noi.</value>
+  </data>
+  <data name="The activity type is not associated with the subject." xml:space="preserve">
+    <value>Tipul de activitate nu este asociat disciplinei.</value>
+  </data>
+  <data name="The activity type is used by subjects and cannot be deleted. Deactivate it instead." xml:space="preserve">
+    <value>Tipul de activitate este folosit de discipline și nu poate fi șters. Dezactivați-l în schimb.</value>
+  </data>
+  <data name="The activity type was activated." xml:space="preserve">
+    <value>Tipul de activitate a fost activat.</value>
+  </data>
+  <data name="The activity type was added." xml:space="preserve">
+    <value>Tipul de activitate a fost adăugat.</value>
+  </data>
+  <data name="The activity type was deactivated." xml:space="preserve">
+    <value>Tipul de activitate a fost dezactivat.</value>
+  </data>
+  <data name="The activity type was deleted." xml:space="preserve">
+    <value>Tipul de activitate a fost șters.</value>
+  </data>
+  <data name="The activity type was saved." xml:space="preserve">
+    <value>Tipul de activitate a fost salvat.</value>
+  </data>
+  <data name="The changes could not be saved." xml:space="preserve">
+    <value>Modificările nu au putut fi salvate.</value>
+  </data>
+  <data name="The code of this system type cannot be changed." xml:space="preserve">
+    <value>Codul acestui tip de sistem nu poate fi modificat.</value>
+  </data>
+  <data name="The default activity type is not available." xml:space="preserve">
+    <value>Tipul de activitate implicit nu este disponibil.</value>
+  </data>
+  <data name="The room compatibilities have unsaved changes. Leave without saving?" xml:space="preserve">
+    <value>Compatibilitățile cu sălile au modificări nesalvate. Părăsiți pagina fără să salvați?</value>
+  </data>
+  <data name="The room compatibilities were saved." xml:space="preserve">
+    <value>Compatibilitățile cu sălile au fost salvate.</value>
+  </data>
+  <data name="The row was sent twice." xml:space="preserve">
+    <value>Rândul a fost trimis de două ori.</value>
+  </data>
+  <data name="The subject is used and cannot be deleted. Deactivate it instead." xml:space="preserve">
+    <value>Disciplina este folosită și nu poate fi ștearsă. Dezactivați-o în schimb.</value>
+  </data>
+  <data name="The subject was activated." xml:space="preserve">
+    <value>Disciplina a fost activată.</value>
+  </data>
+  <data name="The subject was added." xml:space="preserve">
+    <value>Disciplina a fost adăugată.</value>
+  </data>
+  <data name="The subject was deactivated." xml:space="preserve">
+    <value>Disciplina a fost dezactivată.</value>
+  </data>
+  <data name="The subject was deleted." xml:space="preserve">
+    <value>Disciplina a fost ștearsă.</value>
+  </data>
+  <data name="The subject was duplicated with its activities and room compatibilities." xml:space="preserve">
+    <value>Disciplina a fost duplicată, cu activitățile și compatibilitățile ei cu sălile.</value>
+  </data>
+  <data name="The subject was saved." xml:space="preserve">
+    <value>Disciplina a fost salvată.</value>
+  </data>
+  <data name="The usual subjects, with a proposed code, abbreviation, color, difficulty level, activity types and room compatibilities. Subjects whose code or name already exists are skipped and never changed. Grades and profiles are configured later, in the curricula." xml:space="preserve">
+    <value>Disciplinele uzuale, cu cod, abreviere, culoare, grad de solicitare, tipuri de activități și compatibilități cu sălile propuse. Disciplinele al căror cod sau denumire există deja se omit și nu se modifică. Clasele și profilurile se configurează ulterior, în planurile de învățământ.</value>
+  </data>
+  <data name="This code belongs to a system activity type. Choose another code." xml:space="preserve">
+    <value>Acest cod aparține unui tip de activitate de sistem. Alegeți alt cod.</value>
+  </data>
+  <data name="This system type is the default activity type and cannot be deactivated." xml:space="preserve">
+    <value>Acest tip de sistem este tipul de activitate implicit și nu poate fi dezactivat.</value>
+  </data>
+  <data name="Used by subjects: cannot be deleted" xml:space="preserve">
+    <value>Folosit de discipline: nu poate fi șters</value>
+  </data>
+  <data name="View the room compatibilities" xml:space="preserve">
+    <value>Vezi compatibilitățile cu sălile</value>
+  </data>
+  <data name="Without room compatibilities" xml:space="preserve">
+    <value>Fără compatibilități cu sălile</value>
+  </data>
+  <data name="active subjects (summary)" xml:space="preserve">
+    <value>discipline active</value>
+  </data>
+  <data name="equipped seats (rule)" xml:space="preserve">
+    <value>locuri echipate</value>
+  </data>
+  <data name="inactive room" xml:space="preserve">
+    <value>sală inactivă</value>
+  </data>
+  <data name="inactive subjects (summary)" xml:space="preserve">
+    <value>discipline inactive</value>
+  </data>
+  <data name="incompatible room type" xml:space="preserve">
+    <value>tip incompatibil</value>
+  </data>
+  <data name="inherited" xml:space="preserve">
+    <value>moștenită</value>
+  </data>
+  <data name="insufficient capacity" xml:space="preserve">
+    <value>capacitate insuficientă</value>
+  </data>
+  <data name="insufficient equipped seats" xml:space="preserve">
+    <value>locuri echipate insuficiente</value>
+  </data>
+  <data name="rows changed" xml:space="preserve">
+    <value>rânduri modificate</value>
+  </data>
+  <data name="without room compatibilities (summary)" xml:space="preserve">
+    <value>fără compatibilități cu sălile</value>
+  </data>
+  <data name="{0} active subjects have no active activity type. Edit them and choose one." xml:space="preserve">
+    <value>{0} discipline active nu au niciun tip de activitate activ. Editați-le și alegeți unul.</value>
+  </data>
+  <data name="{0} students" xml:space="preserve">
+    <value>{0} elevi</value>
+  </data>
+  <data name="{0} subjects were added; {1} already existed and were left unchanged." xml:space="preserve">
+    <value>Au fost adăugate {0} discipline; {1} existau deja și au rămas neschimbate.</value>
+  </data>
+  <data name="Preferred eligible rooms" xml:space="preserve">
+    <value>Săli eligibile preferate</value>
+  </data>
+  <data name="Other eligible rooms" xml:space="preserve">
+    <value>Alte săli eligibile</value>
+  </data>
+  <data name="Rooms not eligible" xml:space="preserve">
+    <value>Săli neeligibile</value>
+  </data>
+  <data name="Deactivate this subject?" xml:space="preserve">
+    <value>Dezactivați această disciplină?</value>
+  </data>
+  <data name="Delete this subject with its activities and room compatibilities?" xml:space="preserve">
+    <value>Ștergeți această disciplină, cu activitățile și compatibilitățile ei cu sălile?</value>
+  </data>
+  <data name="Deactivate this activity type?" xml:space="preserve">
+    <value>Dezactivați acest tip de activitate?</value>
+  </data>
+  <data name="Delete this activity type?" xml:space="preserve">
+    <value>Ștergeți acest tip de activitate?</value>
+  </data>
 </root>

@@ -4,6 +4,7 @@ using DocumentPortal.Models;
 using DocumentPortal.Models.Institutions;
 using DocumentPortal.Services.Infrastructure;
 using DocumentPortal.Services.Structure;
+using DocumentPortal.Services.Subjects;
 using DocumentPortal.Services.Institutions;
 using DocumentPortal.Services.SchoolYears;
 using DocumentPortal.Services.Tenancy;
@@ -80,6 +81,11 @@ namespace DocumentPortal.Tests
             services.AddScoped<ISpecializationService, SpecializationService>();
             services.AddScoped<IStudyRegimeService, StudyRegimeService>();
             services.AddScoped<IStructureQuickSetupService, StructureQuickSetupService>();
+            services.AddScoped<ISubjectService, SubjectService>();
+            services.AddScoped<IActivityTypeService, ActivityTypeService>();
+            services.AddScoped<ISubjectCompatibilityService, SubjectCompatibilityService>();
+            services.AddScoped<IRoomCompatibilityService, RoomCompatibilityService>();
+            services.AddScoped<ISubjectCatalogService, SubjectCatalogService>();
             return services.BuildServiceProvider();
         }
 
@@ -119,6 +125,11 @@ namespace DocumentPortal.Tests
         public ISpecializationService Specializations => Services.GetRequiredService<ISpecializationService>();
         public IStudyRegimeService Regimes => Services.GetRequiredService<IStudyRegimeService>();
         public IStructureQuickSetupService QuickSetup => Services.GetRequiredService<IStructureQuickSetupService>();
+        public ISubjectService Subjects => Services.GetRequiredService<ISubjectService>();
+        public IActivityTypeService ActivityTypes => Services.GetRequiredService<IActivityTypeService>();
+        public ISubjectCompatibilityService Compatibility => Services.GetRequiredService<ISubjectCompatibilityService>();
+        public IRoomCompatibilityService RoomCheck => Services.GetRequiredService<IRoomCompatibilityService>();
+        public ISubjectCatalogService SubjectCatalog => Services.GetRequiredService<ISubjectCatalogService>();
 
         public static async Task<UserScope> CreateAsync(ServiceProvider provider, User user, int? activeInstitutionId = null)
         {

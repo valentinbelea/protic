@@ -1,0 +1,137 @@
+@model DocumentPortal.ViewModels.Subjects.RoomCheckFormModel
+@using DocumentPortal.Services.Subjects
+@using DocumentPortal.ViewModels.Subjects
+@{
+    var r = Model.Result;
+    var reasons = new[]
+    {
+        (Flag: RoomIneligibility.IncompatibleType, Label: "incompatible room type"),
+        (Flag: RoomIneligibility.InsufficientCapacity, Label: "insufficient capacity"),
+        (Flag: RoomIneligibility.InsufficientEquippedSeats, Label: "insufficient equipped seats"),
+        (Flag: RoomIneligibility.Inactive, Label: "inactive room")
+    };
+    var groups = r == null ? null : new[]
+    {
+        (Title: "Preferred eligible rooms", Items: r.Preferred, Css: "success"),
+        (Title: "Other eligible rooms", Items: r.Eligible, Css: "primary"),
+        (Title: "Rooms not eligible", Items: r.NotEligible, Css: "secondary")
+    };
+}
+<form asp-controller="SubjectCompatibility" asp-action="Check" method="post" data-pt-ajax data-pt-roomcheck data-pt-wide>
+    <div class="modal-header">
+        <h2 class="modal-title h5">@Localizer["Check available rooms"]</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <div class="row g-3 align-items-end">
+            <div class="col-sm-5">
+                <label asp-for="Input.SubjectId" class="form-label pt-required"></label>
+                <select asp-for="Input.SubjectId" class="form-select" required>
+                    <option value="">@Localizer["Choose..."]</option>
+                    @foreach (var s in Model.Subjects)
+                    {
+                        <option value="@s.Id">@s.Code – @s.Name@(s.IsActive ? null : " " + Localizer["(inactive)"].Value)</option>
+                    }
+                </select>
+                <span asp-validation-for="Input.SubjectId" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-4">
+                <label asp-for="Input.ActivityTypeId" class="form-label"></label>
+                @* Plain attributes: asp-for would select every option with the same activity id (one per subject). *@
+                <select id="Input_ActivityTypeId" name="Input.ActivityTypeId" class="form-select">
+                    <option value="">@Localizer["General rule"]</option>
+                    @foreach (var s in Model.Subjects)
+                    {
+                        foreach (var a in s.Activities)
+                        {
+                            <option value="@a.Id" data-subject="@s.Id" selected="@(Model.Input.SubjectId == s.Id && Model.Input.ActivityTypeId == a.Id)">@a.Name</option>
+                        }
+                    }
+                </select>
+                <span asp-validation-for="Input.ActivityTypeId" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-3">
+                <label asp-for="Input.StudentCount" class="form-label pt-required"></label>
+                <input asp-for="Input.StudentCount" type="number" class="form-control" min="1" max="2000" required />
+                <span asp-validation-for="Input.StudentCount" class="text-danger small"></span>
+            </div>
+        </div>
+        <p class="form-text mb-0">@Localizer["Static check: room types, capacity and equipped seats. The occupancy of the rooms in the timetable is not considered."]</p>
+
+        @if (r != null)
+        {
+            <hr />
+            <p class="small mb-2">
+                <strong>@r.Subject</strong>@(r.Activity == null ? null : " · " + r.Activity) · @string.Format(Localizer["{0} students"].Value, r.StudentCount) ·
+                @switch (r.Rules.Source)
+                {
+                    case RuleSource.Specific: <span class="badge text-bg-light border">@Localizer["Rules of the activity"]</span> break;
+                    case RuleSource.General: <span class="badge text-bg-light border">@Localizer["General rule of the subject"]</span> break;
+                    default: <span class="badge text-bg-light border">@Localizer["No rule: a general classroom is used"]</span> break;
+                }
+            </p>
+            @foreach (var g in groups!)
+            {
+                <section class="pt-roomcheck__group">
+                    <h3 class="h6"><span class="badge text-bg-@g.Css">@g.Items.Count</span> @Localizer[g.Title]</h3>
+                    @if (g.Items.Count == 0)
+                    {
+                        <p class="text-muted small">@Localizer["None."]</p>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-sm align-middle small mb-2">
+                                <thead>
+                                    <tr>
+                                        <th>@Localizer["Room"]</th>
+                                        <th>@Localizer["Building"]</th>
+                                        <th>@Localizer["Type"]</th>
+                                        <th class="text-end">@Localizer["Capacity"]</th>
+                                        <th class="text-end">@Localizer["Equipped seats"]</th>
+                                        <th>@(g.Css == "secondary" ? Localizer["Reasons"] : Localizer["Rule"])</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var i in g.Items)
+                                    {
+                                        var e = i.Evaluation;
+                                        <tr>
+                                            <td><strong>@i.Code</strong> @i.Name</td>
+                                            <td>@(i.Building ?? "—")</td>
+                                            <td><partial name="_RoomTypeBadge" model="(i.RoomType, i.RoomTypeColor)" /></td>
+                                            <td class="text-end @(e.UsesEquippedSeats ? "text-muted" : "fw-semibold")">@i.Capacity</td>
+                                            <td class="text-end @(e.UsesEquippedSeats ? "fw-semibold" : "text-muted")">@(i.EquippedSeats?.ToString() ?? "—")</td>
+                                            <td>
+                                                @if (e.Eligibility == RoomEligibility.NotEligible)
+                                                {
+                                                    foreach (var reason in reasons.Where(x => e.Reasons.HasFlag(x.Flag)))
+                                                    {
+                                                        <span class="badge text-bg-light border">@Localizer[reason.Label]</span>
+                                                    }
+                                                }
+                                                else if (e.Rule != null)
+                                                {
+                                                    <span class="pt-levelbadge pt-levelbadge--@SubjectDisplay.LevelCss(e.Rule.Level)"><i class="bi @SubjectDisplay.LevelIcon(e.Rule.Level)" aria-hidden="true"></i> @Localizer[SubjectDisplay.Level(e.Rule.Level)]</span>
+                                                    @if (e.UsesEquippedSeats)
+                                                    {
+                                                        <span class="badge text-bg-light border"><i class="bi bi-pc-display" aria-hidden="true"></i> @Localizer["equipped seats (rule)"]</span>
+                                                    }
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </section>
+            }
+        }
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Close"]</button>
+        <button type="submit" class="btn btn-primary"><i class="bi bi-search" aria-hidden="true"></i> @Localizer["Check"]</button>
+    </div>
+</form>

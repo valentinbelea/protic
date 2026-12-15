@@ -1,0 +1,70 @@
+@model DocumentPortal.ViewModels.Subjects.SubjectPageModel
+@using DocumentPortal.ViewModels.Subjects
+@{
+    ViewData["Title"] = Localizer["Subjects"];
+    var tabs = new[]
+    {
+        (Key: SubjectTabs.Subjects, Label: "Subjects", Icon: "bi-book"),
+        (Key: SubjectTabs.Activities, Label: "Activity types", Icon: "bi-collection"),
+        (Key: SubjectTabs.Compatibility, Label: "Room compatibility", Icon: "bi-grid-3x3")
+    };
+}
+
+<div class="pt-pagehead">
+    <div>
+        <span class="pt-hand pt-title__eyebrow">@Localizer["Timetable"] · @Localizer["Configuration"]</span>
+        <h1>@Localizer["Subjects"]</h1>
+    </div>
+    <div class="pt-pagehead__actions">
+        <button type="button" class="btn btn-outline-primary" data-pt-modal="@Url.Action("Check", "SubjectCompatibility")">
+            <i class="bi bi-door-open" aria-hidden="true"></i> @Localizer["Check available rooms"]
+        </button>
+        @if (Model.Permissions.CanManageSubjects)
+        {
+            <button type="button" class="btn btn-outline-primary" data-pt-modal="@Url.Action("Index", "SubjectCatalog")">
+                <i class="bi bi-journal-plus" aria-hidden="true"></i> @Localizer["Add predefined subjects"]
+            </button>
+        }
+    </div>
+</div>
+
+<nav class="pt-tabs" aria-label="@Localizer["Subjects"]">
+    @foreach (var tab in tabs)
+    {
+        var isCurrent = tab.Key == Model.Tab;
+        <a class="pt-tabs__link @(isCurrent ? "is-active" : null)" aria-current="@(isCurrent ? "page" : null)"
+           asp-action="Index" asp-route-tab="@tab.Key" data-pt-live-tab="@Url.Action("Content", new { tab = tab.Key })">
+            <i class="bi @tab.Icon" aria-hidden="true"></i> @Localizer[tab.Label]
+        </a>
+    }
+</nav>
+
+@* Content of the tab, refreshed with fetch() after every change (filters and tab are kept). *@
+<div id="subjects-content" data-pt-live data-error-title="@Localizer["The operation is not possible"]" data-src="@Url.Action("Content")@Context.Request.QueryString">
+    <partial name="_TabContent" model="Model" />
+</div>
+
+<div class="visually-hidden" role="status" aria-live="polite" data-pt-live-status></div>
+
+@* Compatibility editor (one popover for the whole matrix; outside the refreshed content). *@
+@if (Model.Permissions.CanManageCompatibility)
+{
+    <div class="pt-compat-pop" id="compat-pop" role="dialog" aria-modal="false" aria-labelledby="compat-pop-title" hidden>
+        <div class="pt-compat-pop__title" id="compat-pop-title"></div>
+        <div class="pt-compat-pop__levels" role="group">
+            <button type="button" class="pt-compat-pop__btn is-mandatory" data-level="1"><i class="bi bi-exclamation-octagon-fill" aria-hidden="true"></i> @Localizer["Mandatory"]</button>
+            <button type="button" class="pt-compat-pop__btn is-preferred" data-level="2"><i class="bi bi-star-fill" aria-hidden="true"></i> @Localizer["Preferred"]</button>
+            <button type="button" class="pt-compat-pop__btn is-allowed" data-level="3"><i class="bi bi-check-lg" aria-hidden="true"></i> @Localizer["Allowed"]</button>
+            <button type="button" class="pt-compat-pop__btn" data-level=""><i class="bi bi-x-lg" aria-hidden="true"></i> @Localizer["Remove the association"]</button>
+        </div>
+        <div class="form-check mt-2">
+            <input class="form-check-input" type="checkbox" id="compat-pop-eq" />
+            <label class="form-check-label" for="compat-pop-eq"><i class="bi bi-pc-display" aria-hidden="true"></i> @Localizer["Requires an equipped seat"]</label>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <script src="~/js/infrastructure.js" asp-append-version="true"></script>
+    <script src="~/js/subjects.js" asp-append-version="true"></script>
+}

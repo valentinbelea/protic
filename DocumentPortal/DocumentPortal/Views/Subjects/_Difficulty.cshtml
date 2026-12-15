@@ -1,0 +1,3 @@
+@model DocumentPortal.Models.Subjects.DifficultyLevel
+@using DocumentPortal.ViewModels.Subjects
+<span class="pt-difficulty pt-difficulty--@((int)Model)" title="@Localizer["Difficulty level"]"><span class="pt-difficulty__bars" aria-hidden="true"><i></i><i></i><i></i></span> @Localizer[SubjectDisplay.Difficulty(Model)]</span>

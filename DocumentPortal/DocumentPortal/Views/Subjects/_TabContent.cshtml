@@ -1,0 +1,14 @@
+@model DocumentPortal.ViewModels.Subjects.SubjectPageModel
+@using DocumentPortal.ViewModels.Subjects
+@switch (Model.Tab)
+{
+    case SubjectTabs.Activities:
+        <partial name="_Activities" model="Model" />
+        break;
+    case SubjectTabs.Compatibility:
+        <partial name="_Compatibility" model="Model" />
+        break;
+    default:
+        <partial name="_Subjects" model="Model" />
+        break;
+}
