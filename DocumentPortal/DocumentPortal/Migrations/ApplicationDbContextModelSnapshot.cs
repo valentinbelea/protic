@@ -1109,6 +1109,239 @@ namespace DocumentPortal.Migrations
                     b.ToTable("Sections");
                 });
 
+            modelBuilder.Entity("DocumentPortal.Models.Shifts.Shift", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<byte>("BreakDurationMinutes")
+                        .HasColumnType("tinyint");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<string>("Color")
+                        .IsRequired()
+                        .HasMaxLength(7)
+                        .IsUnicode(false)
+                        .HasColumnType("char(7)")
+                        .IsFixedLength();
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("CreatedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DisplayOrder")
+                        .HasColumnType("int");
+
+                    b.Property<int>("InstitutionId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<byte>("LessonDurationMinutes")
+                        .HasColumnType("tinyint");
+
+                    b.Property<byte>("MaxLessonsPerDay")
+                        .HasColumnType("tinyint");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<int>("SchoolYearId")
+                        .HasColumnType("int");
+
+                    b.Property<TimeOnly>("StartTime")
+                        .HasColumnType("time(0)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("UpdatedByUserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SchoolYearId", "Code")
+                        .IsUnique();
+
+                    b.HasIndex("SchoolYearId", "InstitutionId");
+
+                    b.HasIndex("SchoolYearId", "Name")
+                        .IsUnique();
+
+                    b.ToTable("Shifts", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Shifts_BreakDuration", "[BreakDurationMinutes] <= 180");
+
+                            t.HasCheckConstraint("CK_Shifts_Color", "[Color] LIKE '#[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]'");
+
+                            t.HasCheckConstraint("CK_Shifts_DisplayOrder", "[DisplayOrder] BETWEEN 0 AND 9999");
+
+                            t.HasCheckConstraint("CK_Shifts_LessonDuration", "[LessonDurationMinutes] BETWEEN 1 AND 180");
+
+                            t.HasCheckConstraint("CK_Shifts_MaxLessons", "[MaxLessonsPerDay] BETWEEN 1 AND 14");
+                        });
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Shifts.ShiftBreak", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<byte>("AfterLessonNo")
+                        .HasColumnType("tinyint");
+
+                    b.Property<byte>("DurationMinutes")
+                        .HasColumnType("tinyint");
+
+                    b.Property<int>("InstitutionId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<int>("ShiftId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ShiftId", "AfterLessonNo")
+                        .IsUnique();
+
+                    b.HasIndex("ShiftId", "InstitutionId");
+
+                    b.ToTable("ShiftBreaks", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_ShiftBreaks_AfterLessonNo", "[AfterLessonNo] BETWEEN 1 AND 13");
+
+                            t.HasCheckConstraint("CK_ShiftBreaks_Duration", "[DurationMinutes] <= 180");
+                        });
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Shifts.ShiftGradeLevel", b =>
+                {
+                    b.Property<int>("ShiftId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("GradeLevelId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("CreatedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("InstitutionId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SchoolYearId")
+                        .HasColumnType("int");
+
+                    b.HasKey("ShiftId", "GradeLevelId");
+
+                    b.HasIndex("GradeLevelId", "InstitutionId");
+
+                    b.HasIndex("SchoolYearId", "GradeLevelId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_ShiftGradeLevels_Year_Level");
+
+                    b.HasIndex("ShiftId", "SchoolYearId", "InstitutionId");
+
+                    b.ToTable("ShiftGradeLevels", (string)null);
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Shifts.TimeSlot", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("CreatedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<byte?>("DayOfWeek")
+                        .HasColumnType("tinyint");
+
+                    b.Property<TimeOnly>("EndTime")
+                        .HasColumnType("time(0)");
+
+                    b.Property<int>("InstitutionId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<bool>("IsManuallyEdited")
+                        .HasColumnType("bit");
+
+                    b.Property<byte>("LessonNo")
+                        .HasColumnType("tinyint");
+
+                    b.Property<int>("ShiftId")
+                        .HasColumnType("int");
+
+                    b.Property<TimeOnly>("StartTime")
+                        .HasColumnType("time(0)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("UpdatedByUserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ShiftId", "InstitutionId");
+
+                    b.HasIndex("ShiftId", "DayOfWeek", "LessonNo")
+                        .IsUnique()
+                        .HasDatabaseName("UX_TimeSlots_Shift_Day_Lesson");
+
+                    b.ToTable("TimeSlots", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_TimeSlots_DayOfWeek", "[DayOfWeek] IS NULL OR [DayOfWeek] BETWEEN 1 AND 7");
+
+                            t.HasCheckConstraint("CK_TimeSlots_LessonNo", "[LessonNo] BETWEEN 1 AND 14");
+
+                            t.HasCheckConstraint("CK_TimeSlots_Times", "[EndTime] > [StartTime]");
+                        });
+                });
+
             modelBuilder.Entity("DocumentPortal.Models.Structure.EducationCycle", b =>
                 {
                     b.Property<int>("Id")
@@ -1326,8 +1559,6 @@ namespace DocumentPortal.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
-
-                    b.HasAlternateKey("Id", "InstitutionId");
 
                     b.HasIndex("EducationCycleId", "GradeNumber")
                         .IsUnique();
@@ -2443,6 +2674,63 @@ namespace DocumentPortal.Migrations
                     b.Navigation("Menu");
                 });
 
+            modelBuilder.Entity("DocumentPortal.Models.Shifts.Shift", b =>
+                {
+                    b.HasOne("DocumentPortal.Models.SchoolYears.SchoolYear", "SchoolYear")
+                        .WithMany()
+                        .HasForeignKey("SchoolYearId", "InstitutionId")
+                        .HasPrincipalKey("Id", "InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("SchoolYear");
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Shifts.ShiftBreak", b =>
+                {
+                    b.HasOne("DocumentPortal.Models.Shifts.Shift", "Shift")
+                        .WithMany("Breaks")
+                        .HasForeignKey("ShiftId", "InstitutionId")
+                        .HasPrincipalKey("Id", "InstitutionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Shift");
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Shifts.ShiftGradeLevel", b =>
+                {
+                    b.HasOne("DocumentPortal.Models.Structure.GradeLevel", "GradeLevel")
+                        .WithMany()
+                        .HasForeignKey("GradeLevelId", "InstitutionId")
+                        .HasPrincipalKey("Id", "InstitutionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DocumentPortal.Models.Shifts.Shift", "Shift")
+                        .WithMany("GradeLevels")
+                        .HasForeignKey("ShiftId", "SchoolYearId", "InstitutionId")
+                        .HasPrincipalKey("Id", "SchoolYearId", "InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("GradeLevel");
+
+                    b.Navigation("Shift");
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Shifts.TimeSlot", b =>
+                {
+                    b.HasOne("DocumentPortal.Models.Shifts.Shift", "Shift")
+                        .WithMany("TimeSlots")
+                        .HasForeignKey("ShiftId", "InstitutionId")
+                        .HasPrincipalKey("Id", "InstitutionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Shift");
+                });
+
             modelBuilder.Entity("DocumentPortal.Models.Structure.EducationCycle", b =>
                 {
                     b.HasOne("DocumentPortal.Models.Institutions.Institution", null)
@@ -2700,6 +2988,15 @@ namespace DocumentPortal.Migrations
                     b.Navigation("Documents");
 
                     b.Navigation("Quizzes");
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Shifts.Shift", b =>
+                {
+                    b.Navigation("Breaks");
+
+                    b.Navigation("GradeLevels");
+
+                    b.Navigation("TimeSlots");
                 });
 
             modelBuilder.Entity("DocumentPortal.Models.Structure.EducationCycle", b =>

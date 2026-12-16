@@ -1,0 +1,109 @@
+@model DocumentPortal.ViewModels.Shifts.ShiftCopyFormModel
+@using DocumentPortal.ViewModels.Shifts
+@using DocumentPortal.Services.Shifts
+@{
+    var preview = Model.Preview!;
+    var selected = Model.Input.Selected.ToHashSet();
+}
+<form asp-controller="Shifts" asp-action="Copy" method="post" data-pt-ajax data-pt-wide data-sh-copy
+      data-preview="@Url.Action("Copy", "Shifts", new { year = Model.YearId })">
+    <div class="modal-header">
+        <h2 class="modal-title h5">@string.Format(Localizer["Take over the shifts into {0}"].Value, preview.Target.Name)</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <input type="hidden" asp-for="YearId" />
+        @if (preview.Sources.Count == 0)
+        {
+            <p class="text-muted m-0">@Localizer["The institution has no other school year to copy from."]</p>
+        }
+        else
+        {
+            <div class="row g-2 align-items-end mb-3">
+                <div class="col-sm-5">
+                    <label for="sh-copy-source" class="form-label">@Localizer["Source school year"]</label>
+                    <select id="sh-copy-source" name="Input.SourceYearId" class="form-select" data-sh-copy-source>
+                        @foreach (var s in preview.Sources)
+                        {
+                            <option value="@s.Id" selected="@(preview.Source?.Id == s.Id)">@s.Name</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-sm-7 small text-muted">@Localizer["The selected shifts are copied with their parameters, special breaks, time slots and, if chosen, the custom days and the default shift of the levels. Nothing is duplicated: a shift whose code already exists is skipped unless you choose to replace it."]</div>
+            </div>
+            @if (preview.Rows.Count == 0)
+            {
+                <p class="text-muted">@string.Format(Localizer["The school year {0} has no shifts."].Value, preview.Source?.Name)</p>
+            }
+            else
+            {
+                <div data-pt-genpreview>
+                    <div class="table-responsive">
+                        <table class="table table-sm align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th><input type="checkbox" class="form-check-input" data-pt-checkall aria-label="@Localizer["Select all"]" /></th>
+                                    <th>@Localizer["Shift"]</th>
+                                    <th>@Localizer["Standard program"]</th>
+                                    <th>@Localizer["Custom days"]</th>
+                                    <th>@Localizer["Levels"]</th>
+                                    <th>@Localizer["In the target year"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var r in preview.Rows)
+                                {
+                                    var id = "sh-copy-" + r.SourceId;
+                                    <tr class="@(r.State == ShiftCopyState.New ? null : "pt-genpreview__exists")">
+                                        <td><input type="checkbox" class="form-check-input pt-genpreview__check" name="Input.Selected" value="@r.SourceId" id="@id" checked="@selected.Contains(r.SourceId)" disabled="@(r.State == ShiftCopyState.NameTaken)" /></td>
+                                        <td><label for="@id"><span class="pt-swatch" style="background: @r.Color" aria-hidden="true"></span> <strong>@r.Code</strong> – @r.Name</label></td>
+                                        <td class="small">@(r.Totals.Start == null ? "—" : ShiftDisplay.Range(r.Totals.Start.Value, r.Totals.End!.Value)) · @string.Format(Localizer["{0} lessons"].Value, r.LessonCount)</td>
+                                        <td class="small">
+                                            @(r.CustomDays.Count == 0 ? "—" : string.Join(", ", r.CustomDays.Select(ShiftDisplay.ShortDay)))
+                                            @if (r.DroppedDays.Count > 0)
+                                            {
+                                                <div class="text-warning-emphasis">@string.Format(Localizer["Not working days in the target year (not copied): {0}"].Value, string.Join(", ", r.DroppedDays.Select(ShiftDisplay.ShortDay)))</div>
+                                            }
+                                        </td>
+                                        <td class="small">@(r.Levels.Count == 0 ? "—" : string.Join(", ", r.Levels))</td>
+                                        <td class="small">@Localizer["ShiftCopy." + r.State]</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mt-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" asp-for="Input.CopyCustomDays" />
+                            <label class="form-check-label" asp-for="Input.CopyCustomDays">@Localizer["Copy the custom day programs"]</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" asp-for="Input.CopyLevels" />
+                            <label class="form-check-label" asp-for="Input.CopyLevels">@Localizer["Copy the default shift of the levels (only levels without a default shift)"]</label>
+                        </div>
+                        @if (preview.Rows.Any(r => r.State == ShiftCopyState.Exists))
+                        {
+                            <div class="form-check mt-2">
+                                <input class="form-check-input" type="checkbox" asp-for="Input.Overwrite" data-sh-overwrite />
+                                <label class="form-check-label" asp-for="Input.Overwrite">@Localizer["Replace the shifts that already exist with the same code (parameters, breaks and time slots; also the default shift of their levels)"]</label>
+                            </div>
+                            <div class="form-check ms-4" data-sh-confirm hidden="@(!Model.Input.Overwrite)">
+                                <input class="form-check-input" type="checkbox" asp-for="Input.ConfirmOverwrite" />
+                                <label class="form-check-label text-danger" asp-for="Input.ConfirmOverwrite">@Localizer["I confirm that the existing configuration of those shifts is replaced."]</label>
+                                <span asp-validation-for="Input.ConfirmOverwrite" class="text-danger small d-block"></span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        }
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        @if (preview.Rows.Count > 0 && !preview.Target.IsClosed)
+        {
+            <button type="submit" class="btn btn-primary" name="mode" value="save">@Localizer["Copy"]</button>
+        }
+    </div>
+</form>

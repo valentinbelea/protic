@@ -1,0 +1,23 @@
+@model DocumentPortal.ViewModels.Shifts.ShiftPageModel
+@using DocumentPortal.ViewModels.Shifts
+@if (Model.Year == null)
+{
+    <div class="card"><p class="pt-card__empty p-4 m-0">@Localizer["The institution has no school year yet. Shifts and time slots belong to a school year: add one in Timetable › School years."]</p></div>
+    return;
+}
+@if (Model.Year.IsClosed)
+{
+    <div class="alert alert-secondary py-2 small"><i class="bi bi-lock" aria-hidden="true"></i> @string.Format(Localizer["The school year {0} is closed: its shifts are read only."].Value, Model.Year.Name)</div>
+}
+@switch (Model.Tab)
+{
+    case ShiftTabs.Editor:
+        <partial name="_Editor" model="Model" />
+        break;
+    case ShiftTabs.Levels:
+        <partial name="_Levels" model="Model" />
+        break;
+    default:
+        <partial name="_Shifts" model="Model" />
+        break;
+}

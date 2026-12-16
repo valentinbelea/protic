@@ -1,3 +1,4 @@
+using System.Linq;
 using DocumentPortal.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.DependencyInjection;
@@ -60,7 +61,7 @@ namespace DocumentPortal.Controllers
                 || IsAjax && result.ErrorKind == ServiceErrorKind.Forbidden && result.MessageKey != ServiceResult.Forbidden().MessageKey)
             {
                 Response.StatusCode = StatusCodes.Status409Conflict;
-                return Json(new { error = L[result.MessageKey ?? "The operation failed."].Value });
+                return Json(new { error = Message(result) });
             }
             return ActionFailure(result, fallbackUrl);
         }
@@ -70,7 +71,20 @@ namespace DocumentPortal.Controllers
         {
             var key = result.Field == null ? string.Empty
                 : string.IsNullOrEmpty(fieldPrefix) ? result.Field : $"{fieldPrefix}.{result.Field}";
-            ModelState.AddModelError(key, L[result.MessageKey ?? "The operation failed."]);
+            ModelState.AddModelError(key, Message(result));
+            foreach (var detail in result.Details) ModelState.AddModelError(string.Empty, Format(detail));
+        }
+
+        /// <summary>Localized message of a result, with its arguments (an argument may itself be a message to localize).</summary>
+        protected string Message(ServiceResult result) =>
+            Format(new ServiceMessage(result.MessageKey ?? "The operation failed.", result.Args));
+
+        protected string Format(ServiceMessage message)
+        {
+            var text = L[message.Key].Value;
+            if (message.Args.Length == 0) return text;
+            var args = message.Args.Select(a => a is ServiceMessage m ? Format(m) : a).ToArray();
+            return string.Format(System.Globalization.CultureInfo.CurrentCulture, text, args);
         }
 
         /// <summary>Failure of a non-form action (button): 404/403, or a message and redirect.</summary>
@@ -81,7 +95,7 @@ namespace DocumentPortal.Controllers
                 case ServiceErrorKind.NotFound: return NotFound();
                 case ServiceErrorKind.Forbidden when result.MessageKey == ServiceResult.Forbidden().MessageKey: return Forbid();
                 default:
-                    TempData[ErrorKey] = L[result.MessageKey ?? "The operation failed."].Value;
+                    TempData[ErrorKey] = Message(result);
                     return Redirect(redirectUrl);
             }
         }

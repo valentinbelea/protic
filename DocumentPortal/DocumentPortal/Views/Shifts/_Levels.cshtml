@@ -1,0 +1,109 @@
+@model DocumentPortal.ViewModels.Shifts.ShiftPageModel
+@using DocumentPortal.ViewModels.Shifts
+@{
+    var matrix = Model.Matrix;
+    var year = Model.Year!;
+}
+@if (matrix == null)
+{
+    return;
+}
+@if (matrix.Cycles.Count == 0)
+{
+    <div class="card"><p class="pt-card__empty p-4 m-0">@Localizer["No active level of study exists yet: configure the education cycles in Timetable › Education structure."]</p></div>
+    return;
+}
+@if (matrix.Shifts.Count == 0)
+{
+    <div class="card"><p class="pt-card__empty p-4 m-0">@Localizer["No active shift exists in this school year: add the shifts first (tab Shifts)."]</p></div>
+    return;
+}
+@{
+    var canEdit = matrix.CanEdit;
+}
+<div class="sh-levels" data-sh-levels data-can-edit="@(canEdit ? "true" : "false")" data-year="@year.Id"
+     data-save="@Url.Action("SaveLevels")"
+     data-l-leave="@Localizer["The default shifts have unsaved changes. Leave without saving?"]"
+     data-l-saved-error="@Localizer["The changes could not be saved."]"
+     data-l-missing="@(Localizer["{0} level(s) without a default shift"].Value)">
+    @Html.AntiForgeryToken()
+    <div class="pt-norms__head">
+        <p class="text-muted small m-0">@string.Format(Localizer["Default shift of every level of study in {0}. It is proposed when the classes are created; a class may then have another shift (e.g. IX A in the morning, IX B in the afternoon)."].Value, year.Name)</p>
+        <span class="pt-badge pt-badge--soft @(matrix.Unassigned > 0 ? "sh-levels__missing" : null)" data-sh-missing>@string.Format(Localizer["{0} level(s) without a default shift"].Value, matrix.Unassigned)</span>
+    </div>
+    <div class="table-responsive sh-levels__scroll">
+        <table class="table table-sm align-middle sh-levels__table">
+            <thead>
+                <tr>
+                    <th scope="col">@Localizer["Level of study"]</th>
+                    @foreach (var s in matrix.Shifts)
+                    {
+                        <th scope="col" class="text-center sh-levels__shift" style="--sh-color: @s.Color">
+                            <span class="pt-swatch" style="background: @s.Color" aria-hidden="true"></span> @s.Name
+                            <div class="small text-muted fw-normal">@s.Code@(s.EndMinute == null ? null : " · " + ShiftDisplay.Range(s.StartMinute, s.EndMinute.Value))</div>
+                            @if (!s.IsActive)
+                            {
+                                <div class="small text-warning-emphasis fw-normal">@Localizer["inactive (shift)"]</div>
+                            }
+                        </th>
+                    }
+                    <th scope="col" class="text-center text-muted">@Localizer["No default shift"]</th>
+                </tr>
+            </thead>
+            @foreach (var c in matrix.Cycles)
+            {
+                <tbody data-sh-cycle="@c.Id">
+                    <tr class="sh-levels__cycle" style="--pt-cycle: @c.Color">
+                        <th scope="rowgroup">@c.Name</th>
+                        @foreach (var s in matrix.Shifts)
+                        {
+                            <td class="text-center">
+                                @if (canEdit && s.IsActive)
+                                {
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" data-sh-apply-cycle="@c.Id" data-shift="@s.Id"
+                                            title="@string.Format(Localizer["All the levels of {0}: {1}"].Value, c.Name, s.Name)">@Localizer["All"]</button>
+                                }
+                            </td>
+                        }
+                        <td class="text-center">
+                            @if (canEdit)
+                            {
+                                <button type="button" class="btn btn-sm btn-outline-secondary" data-sh-apply-cycle="@c.Id" data-shift=""
+                                        title="@string.Format(Localizer["All the levels of {0}: no default shift"].Value, c.Name)">@Localizer["All"]</button>
+                            }
+                        </td>
+                    </tr>
+                    @foreach (var l in c.Levels)
+                    {
+                        <tr data-row="@l.Id" data-initial="@l.ShiftId" class="@(l.ShiftId == null ? "is-missing" : null)">
+                            <th scope="row" class="fw-normal">
+                                @l.Name <span class="text-muted small">(@l.ShortName)</span>
+                                <span class="pt-badge pt-badge--soft sh-levels__warn" data-sh-warn hidden="@(l.ShiftId != null)">@Localizer["without a default shift"]</span>
+                            </th>
+                            @foreach (var s in matrix.Shifts)
+                            {
+                                var id = $"sh-l-{l.Id}-{s.Id}";
+                                <td class="text-center sh-levels__cell" style="--sh-color: @s.Color">
+                                    <input class="form-check-input" type="radio" name="level-@l.Id" id="@id" value="@s.Id" checked="@(l.ShiftId == s.Id)"
+                                           disabled="@(!canEdit || (!s.IsActive && l.ShiftId != s.Id))" aria-label="@l.Name – @s.Name" />
+                                </td>
+                            }
+                            <td class="text-center">
+                                <input class="form-check-input" type="radio" name="level-@l.Id" value="" checked="@(l.ShiftId == null)" disabled="@(!canEdit)" aria-label="@l.Name – @Localizer["No default shift"]" />
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            }
+        </table>
+    </div>
+    @if (canEdit)
+    {
+        <div class="pt-compat__save">
+            <span class="small text-muted" data-sh-levels-dirty hidden>@Localizer["Unsaved changes"]: <strong data-sh-levels-dirty-count>0</strong></span>
+            <button type="button" class="btn btn-outline-secondary" data-sh-levels-discard disabled>@Localizer["Discard changes"]</button>
+            <button type="button" class="btn btn-primary" data-sh-levels-save disabled>@Localizer["Save"]</button>
+        </div>
+        <div class="alert alert-danger mt-2" data-sh-levels-errors hidden></div>
+    }
+</div>

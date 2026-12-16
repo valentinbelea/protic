@@ -1,0 +1,169 @@
+@model DocumentPortal.ViewModels.Shifts.ShiftFormModel
+@using DocumentPortal.ViewModels.Shifts
+@using System.Text.Json
+@{
+    var isNew = Model.IsNew;
+    var title = Model.SourceId != null ? Localizer["Duplicate shift"] : isNew ? Localizer["Add shift"] : Localizer["Edit shift"];
+    var reference = Model.Current ?? Model.Source;
+    var referenceJson = reference == null ? "null" : JsonSerializer.Serialize(ShiftDisplay.Data(reference), ShiftDisplay.Json);
+    var breaks = Model.Input.SpecialBreaks;
+    var customDays = Model.CustomDays;
+}
+<form asp-controller="Shifts" asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@Model.Id" method="post" data-pt-ajax data-pt-wide data-sh-form
+      data-l-lesson="@Localizer["Lesson"]" data-l-break="@Localizer["Break"]" data-l-special="@Localizer["Special break"]"
+      data-l-manual="@Localizer["Edited manually (kept)"]" data-l-changed="@Localizer["changed"]" data-l-new="@Localizer["new"]"
+      data-l-removed="@Localizer["removed"]" data-l-midnight="@Localizer["The program passes midnight."]"
+      data-l-conflict="@(Localizer["Lesson {0} would start at {1}, before the manually edited lesson {2} ({3}) ends."].Value)"
+      data-l-conflict2="@(Localizer["Lesson {0} would be {1}, but the manually edited lesson {2} starts at {3}."].Value)"
+      data-l-invalid="@Localizer["Complete the parameters to see the time slots."]">
+    <script type="application/json" data-sh-reference>@Html.Raw(referenceJson)</script>
+    <div class="modal-header">
+        <h2 class="modal-title h5">@title</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <input type="hidden" asp-for="RowVersion" />
+        <input type="hidden" asp-for="SourceId" />
+        <input type="hidden" asp-for="YearId" />
+        @if (Model.SourceId != null)
+        {
+            <div class="alert alert-info py-2 small">@string.Format(Localizer["The breaks, time slots and custom days of {0} are copied (not its levels). Choose a new code and name."].Value, Model.SourceName)</div>
+        }
+        <div class="sh-form">
+            <div class="sh-form__params">
+                <div class="row g-3">
+                    <div class="col-sm-4">
+                        <label asp-for="Input.Code" class="form-label pt-required"></label>
+                        <input asp-for="Input.Code" class="form-control text-uppercase" required maxlength="10" autocomplete="off" pattern="[A-Za-z0-9_\-]+" placeholder="DIM" />
+                        <span asp-validation-for="Input.Code" class="text-danger small"></span>
+                    </div>
+                    <div class="col-sm-8">
+                        <label asp-for="Input.Name" class="form-label pt-required"></label>
+                        <input asp-for="Input.Name" class="form-control" required maxlength="50" placeholder="@Localizer["Morning"]" />
+                        <span asp-validation-for="Input.Name" class="text-danger small"></span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label asp-for="Input.StartTime" class="form-label pt-required"></label>
+                        <input asp-for="Input.StartTime" type="time" step="60" class="form-control" required data-sh-param="start" value="@Model.Input.StartTime?.ToString("HH:mm")" />
+                        <span asp-validation-for="Input.StartTime" class="text-danger small"></span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label asp-for="Input.LessonDurationMinutes" class="form-label pt-required"></label>
+                        <input asp-for="Input.LessonDurationMinutes" type="number" min="1" max="180" class="form-control" required data-sh-param="lesson" />
+                        <span asp-validation-for="Input.LessonDurationMinutes" class="text-danger small"></span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label asp-for="Input.BreakDurationMinutes" class="form-label pt-required"></label>
+                        <input asp-for="Input.BreakDurationMinutes" type="number" min="0" max="180" class="form-control" required data-sh-param="brk" />
+                        <span asp-validation-for="Input.BreakDurationMinutes" class="text-danger small"></span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label asp-for="Input.MaxLessonsPerDay" class="form-label pt-required"></label>
+                        <input asp-for="Input.MaxLessonsPerDay" type="number" min="1" max="14" class="form-control" required data-sh-param="count" />
+                        <span asp-validation-for="Input.MaxLessonsPerDay" class="text-danger small"></span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label asp-for="Input.Color" class="form-label pt-required"></label>
+                        <div class="input-group" data-pt-color>
+                            <input type="color" class="form-control form-control-color" value="@Model.Input.Color" aria-label="@Localizer["Color"]" data-pt-color-picker />
+                            <input asp-for="Input.Color" class="form-control text-uppercase" required maxlength="7" pattern="#[0-9A-Fa-f]{6}" data-pt-color-text data-sh-param="color" />
+                        </div>
+                        <span asp-validation-for="Input.Color" class="text-danger small"></span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label asp-for="Input.DisplayOrder" class="form-label"></label>
+                        <input asp-for="Input.DisplayOrder" type="number" min="0" max="9999" class="form-control" />
+                        <span asp-validation-for="Input.DisplayOrder" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <fieldset class="sh-form__breaks mt-3">
+                    <legend class="form-label h6 mb-1">@Localizer["Special breaks"]</legend>
+                    <p class="form-text mt-0">@Localizer["A special break replaces the usual break after that lesson (it is not added to it). No break follows the last lesson."]</p>
+                    <table class="table table-sm align-middle mb-1">
+                        <thead>
+                            <tr><th>@Localizer["After lesson"]</th><th>@Localizer["Duration (min)"]</th><th>@Localizer["Break name"]</th><th><span class="visually-hidden">@Localizer["Remove"]</span></th></tr>
+                        </thead>
+                        <tbody data-sh-breaks>
+                            @for (var i = 0; i < breaks.Count; i++)
+                            {
+                                <tr data-sh-break>
+                                    <td><input name="Input.SpecialBreaks[@i].AfterLessonNo" value="@breaks[i].AfterLessonNo" type="number" min="1" max="13" class="form-control form-control-sm" aria-label="@Localizer["After lesson"]" data-sh-break-after /></td>
+                                    <td><input name="Input.SpecialBreaks[@i].DurationMinutes" value="@breaks[i].DurationMinutes" type="number" min="0" max="180" class="form-control form-control-sm" aria-label="@Localizer["Duration (min)"]" data-sh-break-duration /></td>
+                                    <td><input name="Input.SpecialBreaks[@i].Name" value="@breaks[i].Name" maxlength="50" class="form-control form-control-sm" aria-label="@Localizer["Break name"]" placeholder="@Localizer["optional"]" /></td>
+                                    <td><button type="button" class="btn btn-sm btn-link text-danger" data-sh-break-remove title="@Localizer["Remove"]" aria-label="@Localizer["Remove"]"><i class="bi bi-x-lg" aria-hidden="true"></i></button></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                    <template data-sh-break-template>
+                        <tr data-sh-break>
+                            <td><input type="number" min="1" max="13" class="form-control form-control-sm" aria-label="@Localizer["After lesson"]" data-sh-break-after data-field="AfterLessonNo" /></td>
+                            <td><input type="number" min="0" max="180" class="form-control form-control-sm" aria-label="@Localizer["Duration (min)"]" data-sh-break-duration data-field="DurationMinutes" /></td>
+                            <td><input maxlength="50" class="form-control form-control-sm" aria-label="@Localizer["Break name"]" placeholder="@Localizer["optional"]" data-field="Name" /></td>
+                            <td><button type="button" class="btn btn-sm btn-link text-danger" data-sh-break-remove title="@Localizer["Remove"]" aria-label="@Localizer["Remove"]"><i class="bi bi-x-lg" aria-hidden="true"></i></button></td>
+                        </tr>
+                    </template>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-sh-break-add><i class="bi bi-plus-lg" aria-hidden="true"></i> @Localizer["Add special break"]</button>
+                    <span asp-validation-for="Input.SpecialBreaks" class="text-danger small d-block"></span>
+                </fieldset>
+
+                @if (!isNew && Model.Current != null)
+                {
+                    <fieldset class="sh-form__regen mt-3">
+                        <legend class="form-label h6 mb-1">@Localizer["Existing time slots"]</legend>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" asp-for="Input.RegenerationMode" value="@RegenerationMode.KeepManual" id="sh-regen-keep" data-sh-mode />
+                            <label class="form-check-label" for="sh-regen-keep">@Localizer["Regenerate keeping the manually edited slots"] @(Model.HasManual ? null : Localizer["(none now)"])</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" asp-for="Input.RegenerationMode" value="@RegenerationMode.Full" id="sh-regen-full" data-sh-mode />
+                            <label class="form-check-label" for="sh-regen-full">@Localizer["Regenerate everything"]</label>
+                        </div>
+                        @if (customDays.Count > 0)
+                        {
+                            <div class="form-check mt-2">
+                                <input class="form-check-input" type="checkbox" asp-for="Input.ResetCustomDays" id="sh-reset-days" />
+                                <label class="form-check-label" for="sh-reset-days">@string.Format(Localizer["Replace the custom programs of {0} with the standard program"].Value, string.Join(", ", customDays.Select(ShiftDisplay.DayName)))</label>
+                            </div>
+                            <div class="form-text">@Localizer["Without this option the custom days keep their programs."]</div>
+                        }
+                    </fieldset>
+                }
+
+                <div class="mt-3">
+                    <label asp-for="Input.Notes" class="form-label"></label>
+                    <textarea asp-for="Input.Notes" class="form-control" rows="2" maxlength="500"></textarea>
+                    <span asp-validation-for="Input.Notes" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="sh-form__preview" aria-live="polite">
+                <h3 class="h6">@Localizer["Resulting time slots"]</h3>
+                @if (!isNew)
+                {
+                    <p class="form-text mt-0">@Localizer["Compared with the current slots: the changes are highlighted. Nothing is saved before you press Save."]</p>
+                }
+                <div class="sh-form__timeline" data-sh-preview-bar></div>
+                <div data-sh-preview-problems class="alert alert-danger py-2 small" hidden></div>
+                <table class="table table-sm align-middle mb-0 sh-form__table">
+                    <thead><tr><th>@Localizer["Lesson"]</th><th>@Localizer["Interval"]</th><th>@Localizer["Break after"]</th><th></th></tr></thead>
+                    <tbody data-sh-preview></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer sh-form__footer">
+        <dl class="sh-form__totals" data-sh-totals>
+            <div><dt>@Localizer["Lessons total"]</dt><dd data-total="lessons">—</dd></div>
+            <div><dt>@Localizer["Breaks total"]</dt><dd data-total="breaks">—</dd></div>
+            <div><dt>@Localizer["Shift total"]</dt><dd data-total="span">—</dd></div>
+            <div><dt>@Localizer["Ends at"]</dt><dd data-total="end">—</dd></div>
+        </dl>
+        <div>
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+            <button type="submit" class="btn btn-primary">@Localizer["Save"]</button>
+        </div>
+    </div>
+</form>

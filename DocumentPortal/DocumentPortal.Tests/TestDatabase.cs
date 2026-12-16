@@ -6,6 +6,7 @@ using DocumentPortal.Services.Infrastructure;
 using DocumentPortal.Services.Structure;
 using DocumentPortal.Services.Subjects;
 using DocumentPortal.Services.Teachers;
+using DocumentPortal.Services.Shifts;
 using DocumentPortal.Services.Institutions;
 using DocumentPortal.Services.SchoolYears;
 using DocumentPortal.Services.Tenancy;
@@ -90,6 +91,10 @@ namespace DocumentPortal.Tests
             services.AddScoped<ITeacherService, TeacherService>();
             services.AddScoped<ITeacherSubjectsService, TeacherSubjectsService>();
             services.AddScoped<ITeacherNormService, TeacherNormService>();
+            services.AddSingleton<ITimeSlotGenerationService, TimeSlotGenerationService>();
+            services.AddSingleton<ITimeSlotValidationService, TimeSlotValidationService>();
+            services.AddScoped<IShiftService, ShiftService>();
+            services.AddScoped<IShiftCopyService, ShiftCopyService>();
             return services.BuildServiceProvider();
         }
 
@@ -137,6 +142,8 @@ namespace DocumentPortal.Tests
         public ITeacherService Teachers => Services.GetRequiredService<ITeacherService>();
         public ITeacherSubjectsService TeacherSubjects => Services.GetRequiredService<ITeacherSubjectsService>();
         public ITeacherNormService TeacherNorms => Services.GetRequiredService<ITeacherNormService>();
+        public IShiftService Shifts => Services.GetRequiredService<IShiftService>();
+        public IShiftCopyService ShiftCopy => Services.GetRequiredService<IShiftCopyService>();
 
         public static async Task<UserScope> CreateAsync(ServiceProvider provider, User user, int? activeInstitutionId = null)
         {

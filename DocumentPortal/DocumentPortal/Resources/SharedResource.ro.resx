@@ -2841,4 +2841,598 @@
   <data name="Title (teacher)" xml:space="preserve">
     <value>Titulatură</value>
   </data>
+  <data name="(none now)" xml:space="preserve">
+    <value>(acum nu există)</value>
+  </data>
+  <data name="A level of study can have only one default shift." xml:space="preserve">
+    <value>Un nivel de studiu poate avea un singur schimb implicit.</value>
+  </data>
+  <data name="A program has between 1 and {0} lessons." xml:space="preserve">
+    <value>Un program are între 1 și {0} ore.</value>
+  </data>
+  <data name="A special break must follow one of the lessons 1–{0} (no break follows the last lesson)." xml:space="preserve">
+    <value>O pauză specială trebuie să urmeze uneia dintre orele 1–{0} (după ultima oră nu urmează pauză).</value>
+  </data>
+  <data name="A special break replaces the usual break after that lesson (it is not added to it). No break follows the last lesson." xml:space="preserve">
+    <value>O pauză specială înlocuiește pauza obișnuită după ora respectivă (nu se adaugă la ea). După ultima oră nu urmează pauză.</value>
+  </data>
+  <data name="Add a lesson" xml:space="preserve">
+    <value>Adaugă o oră</value>
+  </data>
+  <data name="Add a shift (e.g. DIM – Morning, 08:00, 50-minute lessons, 10-minute breaks) or take them over from the previous year." xml:space="preserve">
+    <value>Adăugați un schimb (de ex. DIM – Dimineață, 08:00, ore de 50 de minute, pauze de 10 minute) sau preluați schimburile din anul anterior.</value>
+  </data>
+  <data name="Add shift" xml:space="preserve">
+    <value>Adaugă schimb</value>
+  </data>
+  <data name="Add special break" xml:space="preserve">
+    <value>Adaugă pauză specială</value>
+  </data>
+  <data name="After lesson" xml:space="preserve">
+    <value>După ora</value>
+  </data>
+  <data name="All the levels of {0}: no default shift" xml:space="preserve">
+    <value>Toate nivelurile din {0}: fără schimb implicit</value>
+  </data>
+  <data name="All the levels of {0}: {1}" xml:space="preserve">
+    <value>Toate nivelurile din {0}: {1}</value>
+  </data>
+  <data name="An inactive shift cannot become the default shift of a level." xml:space="preserve">
+    <value>Un schimb inactiv nu poate deveni schimbul implicit al unui nivel.</value>
+  </data>
+  <data name="Another shift of the school year already has this code." xml:space="preserve">
+    <value>Un alt schimb al anului școlar are deja acest cod.</value>
+  </data>
+  <data name="Another shift of the school year already has this name." xml:space="preserve">
+    <value>Un alt schimb al anului școlar are deja această denumire.</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Aplică</value>
+  </data>
+  <data name="Apply this program also to" xml:space="preserve">
+    <value>Aplică acest program și pentru</value>
+  </data>
+  <data name="Apply to the selected days" xml:space="preserve">
+    <value>Aplică zilelor selectate</value>
+  </data>
+  <data name="Back to the computed value" xml:space="preserve">
+    <value>Revenire la valoarea calculată</value>
+  </data>
+  <data name="Back to the generated configuration" xml:space="preserve">
+    <value>Revenire la configurația generată automat</value>
+  </data>
+  <data name="Back to the standard program" xml:space="preserve">
+    <value>Revenire la programul standard</value>
+  </data>
+  <data name="Back to the value computed from the parameters" xml:space="preserve">
+    <value>Revenire la valoarea calculată din parametri</value>
+  </data>
+  <data name="Break" xml:space="preserve">
+    <value>Pauză</value>
+  </data>
+  <data name="Break (min)" xml:space="preserve">
+    <value>Pauză (min)</value>
+  </data>
+  <data name="Break after" xml:space="preserve">
+    <value>Pauză după</value>
+  </data>
+  <data name="Break duration (min)" xml:space="preserve">
+    <value>Durata pauzei (min)</value>
+  </data>
+  <data name="Break name" xml:space="preserve">
+    <value>Denumirea pauzei</value>
+  </data>
+  <data name="Breaks total" xml:space="preserve">
+    <value>Total pauze</value>
+  </data>
+  <data name="Change" xml:space="preserve">
+    <value>Modificare</value>
+  </data>
+  <data name="Changing a parameter regenerates the program; the manually edited slots stay as fixed points." xml:space="preserve">
+    <value>Modificarea unui parametru regenerează programul; intervalele modificate manual rămân puncte fixe.</value>
+  </data>
+  <data name="Compared with the current slots: the changes are highlighted. Nothing is saved before you press Save." xml:space="preserve">
+    <value>Comparație cu intervalele actuale: modificările sunt evidențiate. Nimic nu se salvează înainte de a apăsa Salvează.</value>
+  </data>
+  <data name="Complete the parameters to see the time slots." xml:space="preserve">
+    <value>Completați parametrii pentru a vedea intervalele orare.</value>
+  </data>
+  <data name="Configure the time slots" xml:space="preserve">
+    <value>Configurează intervalele orare</value>
+  </data>
+  <data name="Confirm that the existing shifts with the same code are replaced." xml:space="preserve">
+    <value>Confirmați înlocuirea schimburilor existente cu același cod.</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Copiază</value>
+  </data>
+  <data name="Copy from" xml:space="preserve">
+    <value>Copiază din</value>
+  </data>
+  <data name="Copy the custom day programs" xml:space="preserve">
+    <value>Copiază programele particularizate pe zile</value>
+  </data>
+  <data name="Copy the default shift of the levels (only levels without a default shift)" xml:space="preserve">
+    <value>Copiază schimbul implicit al nivelurilor (doar pentru nivelurile fără schimb implicit)</value>
+  </data>
+  <data name="Correct the highlighted slots before saving." xml:space="preserve">
+    <value>Corectați intervalele evidențiate înainte de salvare.</value>
+  </data>
+  <data name="Current slot" xml:space="preserve">
+    <value>Actual</value>
+  </data>
+  <data name="Custom days" xml:space="preserve">
+    <value>Zile particularizate</value>
+  </data>
+  <data name="Custom program" xml:space="preserve">
+    <value>Program particularizat</value>
+  </data>
+  <data name="Custom program for {0}" xml:space="preserve">
+    <value>Program particularizat pentru {0}</value>
+  </data>
+  <data name="Day" xml:space="preserve">
+    <value>Ziua</value>
+  </data>
+  <data name="Default shift of every level of study in {0}. It is proposed when the classes are created; a class may then have another shift (e.g. IX A in the morning, IX B in the afternoon)." xml:space="preserve">
+    <value>Schimbul implicit al fiecărui nivel de studiu în {0}. Este propus la crearea claselor; o clasă poate avea apoi alt schimb (de ex. IX A dimineața, IX B după-amiaza).</value>
+  </data>
+  <data name="Discard all the unsaved changes?" xml:space="preserve">
+    <value>Renunțați la toate modificările nesalvate?</value>
+  </data>
+  <data name="Drag to change the duration (steps of 5 minutes)" xml:space="preserve">
+    <value>Trageți pentru a modifica durata (pași de 5 minute)</value>
+  </data>
+  <data name="Drag to move the whole program (steps of 5 minutes)" xml:space="preserve">
+    <value>Trageți pentru a muta întregul program (pași de 5 minute)</value>
+  </data>
+  <data name="Duplicate shift" xml:space="preserve">
+    <value>Duplicare schimb</value>
+  </data>
+  <data name="Duration" xml:space="preserve">
+    <value>Durata</value>
+  </data>
+  <data name="Duration (min)" xml:space="preserve">
+    <value>Durata (min)</value>
+  </data>
+  <data name="Edit shift" xml:space="preserve">
+    <value>Editare schimb</value>
+  </data>
+  <data name="Edit those lessons in the editor or regenerate everything." xml:space="preserve">
+    <value>Modificați acele ore în editor sau regenerați integral.</value>
+  </data>
+  <data name="Edited manually" xml:space="preserve">
+    <value>Modificat manual</value>
+  </data>
+  <data name="Edited manually (kept)" xml:space="preserve">
+    <value>Modificat manual (se păstrează)</value>
+  </data>
+  <data name="End" xml:space="preserve">
+    <value>Sfârșit</value>
+  </data>
+  <data name="Ends at" xml:space="preserve">
+    <value>Se termină la</value>
+  </data>
+  <data name="Every special break needs the lesson it follows and its duration." xml:space="preserve">
+    <value>Fiecare pauză specială are nevoie de ora după care urmează și de durată.</value>
+  </data>
+  <data name="Existing time slots" xml:space="preserve">
+    <value>Intervalele orare existente</value>
+  </data>
+  <data name="Fit" xml:space="preserve">
+    <value>Încadrează</value>
+  </data>
+  <data name="Fit to the page" xml:space="preserve">
+    <value>Încadrează în pagină</value>
+  </data>
+  <data name="Generate the selected program again from its parameters" xml:space="preserve">
+    <value>Generează din nou programul selectat din parametrii săi</value>
+  </data>
+  <data name="Generate the selected program again from its parameters? The manual changes of this program are lost (you can undo)." xml:space="preserve">
+    <value>Generați din nou programul selectat din parametrii săi? Modificările manuale ale acestui program se pierd (puteți anula).</value>
+  </data>
+  <data name="History" xml:space="preserve">
+    <value>Istoric</value>
+  </data>
+  <data name="I confirm that the existing configuration of those shifts is replaced." xml:space="preserve">
+    <value>Confirm înlocuirea configurației existente a acelor schimburi.</value>
+  </data>
+  <data name="In the target year" xml:space="preserve">
+    <value>În anul țintă</value>
+  </data>
+  <data name="Invalid slot" xml:space="preserve">
+    <value>Interval invalid</value>
+  </data>
+  <data name="Lesson" xml:space="preserve">
+    <value>Ora</value>
+  </data>
+  <data name="Lesson (min)" xml:space="preserve">
+    <value>Oră (min)</value>
+  </data>
+  <data name="Lesson (shift color)" xml:space="preserve">
+    <value>Oră (culoarea schimbului)</value>
+  </data>
+  <data name="Lesson duration" xml:space="preserve">
+    <value>Durată curs</value>
+  </data>
+  <data name="Lesson duration (min)" xml:space="preserve">
+    <value>Durata orei (min)</value>
+  </data>
+  <data name="Lesson no." xml:space="preserve">
+    <value>Nr. oră</value>
+  </data>
+  <data name="Lesson {0} ({1}) overlaps lesson {2} ({3})." xml:space="preserve">
+    <value>Ora {0} ({1}) se suprapune cu ora {2} ({3}).</value>
+  </data>
+  <data name="Lesson {0} ends after midnight." xml:space="preserve">
+    <value>Ora {0} se termină după miezul nopții.</value>
+  </data>
+  <data name="Lesson {0} must end before midnight." xml:space="preserve">
+    <value>Ora {0} trebuie să se termine înainte de miezul nopții.</value>
+  </data>
+  <data name="Lesson {0} would be {1}, but the manually edited lesson {2} starts at {3}." xml:space="preserve">
+    <value>Ora {0} ar fi {1}, dar ora modificată manual {2} începe la {3}.</value>
+  </data>
+  <data name="Lesson {0} would end after midnight." xml:space="preserve">
+    <value>Ora {0} s-ar termina după miezul nopții.</value>
+  </data>
+  <data name="Lesson {0} would start at {1}, before the manually edited lesson {2} ({3}) ends." xml:space="preserve">
+    <value>Ora {0} ar începe la {1}, înainte de sfârșitul orei modificate manual {2} ({3}).</value>
+  </data>
+  <data name="Lesson {0}: the end must be after the start." xml:space="preserve">
+    <value>Ora {0}: sfârșitul trebuie să fie după început.</value>
+  </data>
+  <data name="Lessons" xml:space="preserve">
+    <value>Ore</value>
+  </data>
+  <data name="Lessons total" xml:space="preserve">
+    <value>Total ore</value>
+  </data>
+  <data name="Lessons {0} · breaks {1} · total {2} · ends at {3}" xml:space="preserve">
+    <value>Ore {0} · pauze {1} · total {2} · se termină la {3}</value>
+  </data>
+  <data name="Level assignment" xml:space="preserve">
+    <value>Repartizare niveluri</value>
+  </data>
+  <data name="Level of study" xml:space="preserve">
+    <value>Nivel de studiu</value>
+  </data>
+  <data name="Levels" xml:space="preserve">
+    <value>Niveluri</value>
+  </data>
+  <data name="Long break" xml:space="preserve">
+    <value>Pauza mare</value>
+  </data>
+  <data name="Morning" xml:space="preserve">
+    <value>Dimineață</value>
+  </data>
+  <data name="No active level of study exists yet: configure the education cycles in Timetable › Education structure." xml:space="preserve">
+    <value>Nu există încă niciun nivel de studiu activ: configurați ciclurile de învățământ în Orar › Structura învățământului.</value>
+  </data>
+  <data name="No active shift exists in this school year: add the shifts first (tab Shifts)." xml:space="preserve">
+    <value>Nu există niciun schimb activ în acest an școlar: adăugați întâi schimburile (fila Schimburi).</value>
+  </data>
+  <data name="No default shift" xml:space="preserve">
+    <value>Fără schimb implicit</value>
+  </data>
+  <data name="No shift is configured for this school year." xml:space="preserve">
+    <value>Niciun schimb nu este configurat pentru acest an școlar.</value>
+  </data>
+  <data name="No shift is configured for this school year: add the shifts first (tab Shifts)." xml:space="preserve">
+    <value>Niciun schimb nu este configurat pentru acest an școlar: adăugați întâi schimburile (fila Schimburi).</value>
+  </data>
+  <data name="No shift selected." xml:space="preserve">
+    <value>Niciun schimb selectat.</value>
+  </data>
+  <data name="Not working days in the target year (not copied): {0}" xml:space="preserve">
+    <value>Zile nelucrătoare în anul țintă (nu se copiază): {0}</value>
+  </data>
+  <data name="Number of lessons" xml:space="preserve">
+    <value>Număr de ore</value>
+  </data>
+  <data name="Overlap with another shift (allowed)" xml:space="preserve">
+    <value>Suprapunere cu alt schimb (permisă)</value>
+  </data>
+  <data name="Overlaps {0}, lesson {1} ({2}): {3} min" xml:space="preserve">
+    <value>Se suprapune cu {0}, ora {1} ({2}): {3} min</value>
+  </data>
+  <data name="Parameters: start {0}, lessons of {1} min, breaks of {2} min, {3} lessons." xml:space="preserve">
+    <value>Parametri: început {0}, ore de {1} min, pauze de {2} min, {3} ore.</value>
+  </data>
+  <data name="Program" xml:space="preserve">
+    <value>Program</value>
+  </data>
+  <data name="Proposed" xml:space="preserve">
+    <value>Propus</value>
+  </data>
+  <data name="Recalculate the following slots" xml:space="preserve">
+    <value>Recalculează intervalele următoare</value>
+  </data>
+  <data name="Redo" xml:space="preserve">
+    <value>Refă</value>
+  </data>
+  <data name="Regenerate" xml:space="preserve">
+    <value>Regenerează</value>
+  </data>
+  <data name="Regenerate everything" xml:space="preserve">
+    <value>Regenerează integral</value>
+  </data>
+  <data name="Regenerate keeping the manually edited slots" xml:space="preserve">
+    <value>Regenerează păstrând intervalele modificate manual</value>
+  </data>
+  <data name="Regenerate the time slots of {0}" xml:space="preserve">
+    <value>Regenerarea intervalelor orare pentru {0}</value>
+  </data>
+  <data name="Regeneration.Added" xml:space="preserve">
+    <value>Adăugat</value>
+  </data>
+  <data name="Regeneration.Changed" xml:space="preserve">
+    <value>Modificat</value>
+  </data>
+  <data name="Regeneration.Fixed" xml:space="preserve">
+    <value>Fix (modificat manual)</value>
+  </data>
+  <data name="Regeneration.Removed" xml:space="preserve">
+    <value>Eliminat</value>
+  </data>
+  <data name="Regeneration.Same" xml:space="preserve">
+    <value>Neschimbat</value>
+  </data>
+  <data name="Remove the custom program of {0}? The day uses the standard program again." xml:space="preserve">
+    <value>Eliminați programul particularizat pentru {0}? Ziua folosește din nou programul standard.</value>
+  </data>
+  <data name="Remove the last lesson" xml:space="preserve">
+    <value>Elimină ultima oră</value>
+  </data>
+  <data name="Replace the custom programs of {0} with the standard program" xml:space="preserve">
+    <value>Înlocuiește programele particularizate pentru {0} cu programul standard</value>
+  </data>
+  <data name="Replace the shifts that already exist with the same code (parameters, breaks and time slots; also the default shift of their levels)" xml:space="preserve">
+    <value>Înlocuiește schimburile care există deja cu același cod (parametri, pauze și intervale orare; și schimbul implicit al nivelurilor lor)</value>
+  </data>
+  <data name="Resulting time slots" xml:space="preserve">
+    <value>Intervalele orare rezultate</value>
+  </data>
+  <data name="Select at least one shift." xml:space="preserve">
+    <value>Selectați cel puțin un schimb.</value>
+  </data>
+  <data name="Select the shift to edit its slots" xml:space="preserve">
+    <value>Selectați schimbul pentru a-i edita intervalele</value>
+  </data>
+  <data name="Shift" xml:space="preserve">
+    <value>Schimb</value>
+  </data>
+  <data name="Shift total" xml:space="preserve">
+    <value>Total schimb</value>
+  </data>
+  <data name="ShiftCopy.Exists" xml:space="preserve">
+    <value>Există deja (se omite, dacă nu alegeți înlocuirea)</value>
+  </data>
+  <data name="ShiftCopy.NameTaken" xml:space="preserve">
+    <value>Denumirea este folosită de alt schimb</value>
+  </data>
+  <data name="ShiftCopy.New" xml:space="preserve">
+    <value>Nou</value>
+  </data>
+  <data name="Shifts" xml:space="preserve">
+    <value>Schimburi</value>
+  </data>
+  <data name="Shifts and time slots" xml:space="preserve">
+    <value>Schimburi și intervale orare</value>
+  </data>
+  <data name="Shifts copied: {0} created, {1} replaced, {2} skipped; {3} levels received a default shift." xml:space="preserve">
+    <value>Schimburi copiate: {0} create, {1} înlocuite, {2} omise; {3} niveluri au primit un schimb implicit.</value>
+  </data>
+  <data name="Shifts of the school year {0}. The time slots are generated from the parameters and can be adjusted in the editor; shifts may overlap. The end of a shift follows from its slots." xml:space="preserve">
+    <value>Schimburile anului școlar {0}. Intervalele orare sunt generate din parametri și pot fi ajustate în editor; schimburile se pot suprapune. Sfârșitul unui schimb rezultă din intervalele sale.</value>
+  </data>
+  <data name="Special break" xml:space="preserve">
+    <value>Pauză specială</value>
+  </data>
+  <data name="Special breaks" xml:space="preserve">
+    <value>Pauze speciale</value>
+  </data>
+  <data name="Standard program" xml:space="preserve">
+    <value>Program standard</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>Început</value>
+  </data>
+  <data name="Start time" xml:space="preserve">
+    <value>Ora de început</value>
+  </data>
+  <data name="Take over the shifts from the previous year" xml:space="preserve">
+    <value>Preia schimburile din anul anterior</value>
+  </data>
+  <data name="Take over the shifts into {0}" xml:space="preserve">
+    <value>Preluarea schimburilor în {0}</value>
+  </data>
+  <data name="The break duration must be between 0 and {0} minutes." xml:space="preserve">
+    <value>Durata pauzei trebuie să fie între 0 și {0} minute.</value>
+  </data>
+  <data name="The breaks, time slots and custom days of {0} are copied (not its levels). Choose a new code and name." xml:space="preserve">
+    <value>Se copiază pauzele, intervalele orare și zilele particularizate ale schimbului {0} (nu și nivelurile). Alegeți un cod și o denumire noi.</value>
+  </data>
+  <data name="The changes were not saved: correct the problems listed below." xml:space="preserve">
+    <value>Modificările nu au fost salvate: corectați problemele de mai jos.</value>
+  </data>
+  <data name="The day is not a working day of the school year." xml:space="preserve">
+    <value>Ziua nu este zi lucrătoare a anului școlar.</value>
+  </data>
+  <data name="The default shifts have unsaved changes. Leave without saving?" xml:space="preserve">
+    <value>Schimburile implicite au modificări nesalvate. Părăsiți pagina fără salvare?</value>
+  </data>
+  <data name="The default shifts of the levels were saved." xml:space="preserve">
+    <value>Schimburile implicite ale nivelurilor au fost salvate.</value>
+  </data>
+  <data name="The duration of a special break must be between 0 and {0} minutes." xml:space="preserve">
+    <value>Durata unei pauze speciale trebuie să fie între 0 și {0} minute.</value>
+  </data>
+  <data name="The institution has no school year yet. Shifts and time slots belong to a school year: add one in Timetable › School years." xml:space="preserve">
+    <value>Instituția nu are încă niciun an școlar. Schimburile și intervalele orare aparțin unui an școlar: adăugați unul în Orar › Ani școlari.</value>
+  </data>
+  <data name="The lesson duration must be between 1 and {0} minutes." xml:space="preserve">
+    <value>Durata orei trebuie să fie între 1 și {0} minute.</value>
+  </data>
+  <data name="The lessons must be numbered from 1 without gaps." xml:space="preserve">
+    <value>Orele trebuie numerotate de la 1, fără goluri.</value>
+  </data>
+  <data name="The manually edited lessons {0} ({1}) and {2} ({3}) overlap." xml:space="preserve">
+    <value>Orele modificate manual {0} ({1}) și {2} ({3}) se suprapun.</value>
+  </data>
+  <data name="The number of lessons does not match the slots of the standard program." xml:space="preserve">
+    <value>Numărul de ore nu corespunde intervalelor programului standard.</value>
+  </data>
+  <data name="The number of lessons must be between 1 and {0}." xml:space="preserve">
+    <value>Numărul de ore trebuie să fie între 1 și {0}.</value>
+  </data>
+  <data name="The program passes midnight." xml:space="preserve">
+    <value>Programul trece de miezul nopții.</value>
+  </data>
+  <data name="The program passes midnight: the last lesson would end at {0}." xml:space="preserve">
+    <value>Programul trece de miezul nopții: ultima oră s-ar termina la {0}.</value>
+  </data>
+  <data name="The program was copied. Check it, then save." xml:space="preserve">
+    <value>Programul a fost copiat. Verificați-l, apoi salvați.</value>
+  </data>
+  <data name="The programs of the shift are not complete. Reload the page and try again." xml:space="preserve">
+    <value>Programele schimbului nu sunt complete. Reîncărcați pagina și încercați din nou.</value>
+  </data>
+  <data name="The school year {0} has no shifts." xml:space="preserve">
+    <value>Anul școlar {0} nu are schimburi.</value>
+  </data>
+  <data name="The school year {0} is closed: its shifts are read only." xml:space="preserve">
+    <value>Anul școlar {0} este închis: schimburile lui pot fi doar vizualizate.</value>
+  </data>
+  <data name="The selected shifts are copied with their parameters, special breaks, time slots and, if chosen, the custom days and the default shift of the levels. Nothing is duplicated: a shift whose code already exists is skipped unless you choose to replace it." xml:space="preserve">
+    <value>Schimburile selectate se copiază cu parametrii, pauzele speciale, intervalele orare și, dacă alegeți, zilele particularizate și schimbul implicit al nivelurilor. Nimic nu se dublează: un schimb al cărui cod există deja este omis, dacă nu alegeți să-l înlocuiți.</value>
+  </data>
+  <data name="The shift is the default shift of some levels of study: choose another shift for them first (tab Levels)." xml:space="preserve">
+    <value>Schimbul este schimbul implicit al unor niveluri de studiu: alegeți întâi alt schimb pentru ele (fila Repartizare niveluri).</value>
+  </data>
+  <data name="The shift was activated." xml:space="preserve">
+    <value>Schimbul a fost activat.</value>
+  </data>
+  <data name="The shift was added and its time slots were generated." xml:space="preserve">
+    <value>Schimbul a fost adăugat și intervalele lui orare au fost generate.</value>
+  </data>
+  <data name="The shift was deactivated." xml:space="preserve">
+    <value>Schimbul a fost dezactivat.</value>
+  </data>
+  <data name="The shift was deleted." xml:space="preserve">
+    <value>Schimbul a fost șters.</value>
+  </data>
+  <data name="The shift was duplicated with its breaks, time slots and custom days." xml:space="preserve">
+    <value>Schimbul a fost duplicat cu pauzele, intervalele orare și zilele particularizate.</value>
+  </data>
+  <data name="The shift was saved." xml:space="preserve">
+    <value>Schimbul a fost salvat.</value>
+  </data>
+  <data name="The slots cannot be generated without overlapping the manually edited lessons:" xml:space="preserve">
+    <value>Intervalele nu pot fi generate fără suprapunere cu orele modificate manual:</value>
+  </data>
+  <data name="The slots cannot be generated: {0} incompatible interval(s). Change the manually edited lessons or regenerate everything." xml:space="preserve">
+    <value>Intervalele nu pot fi generate: {0} interval(e) incompatibil(e). Modificați orele modificate manual sau regenerați integral.</value>
+  </data>
+  <data name="The start time is not valid." xml:space="preserve">
+    <value>Ora de început nu este validă.</value>
+  </data>
+  <data name="The start time is required." xml:space="preserve">
+    <value>Ora de început este obligatorie.</value>
+  </data>
+  <data name="The time slots already match the parameters: nothing changes." xml:space="preserve">
+    <value>Intervalele orare corespund deja parametrilor: nu se schimbă nimic.</value>
+  </data>
+  <data name="The time slots have unsaved changes. Leave without saving?" xml:space="preserve">
+    <value>Intervalele orare au modificări nesalvate. Părăsiți pagina fără salvare?</value>
+  </data>
+  <data name="The time slots were regenerated." xml:space="preserve">
+    <value>Intervalele orare au fost regenerate.</value>
+  </data>
+  <data name="The time slots were saved." xml:space="preserve">
+    <value>Intervalele orare au fost salvate.</value>
+  </data>
+  <data name="Time slot editor" xml:space="preserve">
+    <value>Editor intervale orare</value>
+  </data>
+  <data name="Timeline of the shifts" xml:space="preserve">
+    <value>Linia de timp a schimburilor</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Two special breaks follow the same lesson ({0})." xml:space="preserve">
+    <value>Două pauze speciale urmează aceleiași ore ({0}).</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Anulează</value>
+  </data>
+  <data name="Unsaved changes" xml:space="preserve">
+    <value>Modificări nesalvate</value>
+  </data>
+  <data name="Without this option the custom days keep their programs." xml:space="preserve">
+    <value>Fără această opțiune, zilele particularizate își păstrează programele.</value>
+  </data>
+  <data name="Zoom" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
+  <data name="Zoom in" xml:space="preserve">
+    <value>Mărește</value>
+  </data>
+  <data name="Zoom out" xml:space="preserve">
+    <value>Micșorează</value>
+  </data>
+  <data name="after the lesson" xml:space="preserve">
+    <value>după ora</value>
+  </data>
+  <data name="changed" xml:space="preserve">
+    <value>modificat</value>
+  </data>
+  <data name="inactive (shift)" xml:space="preserve">
+    <value>inactiv</value>
+  </data>
+  <data name="min" xml:space="preserve">
+    <value>min</value>
+  </data>
+  <data name="without a default shift" xml:space="preserve">
+    <value>fără schimb implicit</value>
+  </data>
+  <data name="none" xml:space="preserve">
+    <value>niciunul</value>
+  </data>
+  <data name="not a working day" xml:space="preserve">
+    <value>zi nelucrătoare</value>
+  </data>
+  <data name="optional" xml:space="preserve">
+    <value>opțional</value>
+  </data>
+  <data name="removed" xml:space="preserve">
+    <value>eliminat</value>
+  </data>
+  <data name="the standard program" xml:space="preserve">
+    <value>programul standard</value>
+  </data>
+  <data name="used by levels" xml:space="preserve">
+    <value>folosit de niveluri</value>
+  </data>
+  <data name="uses the standard program" xml:space="preserve">
+    <value>folosește programul standard</value>
+  </data>
+  <data name="{0} lessons" xml:space="preserve">
+    <value>{0} ore</value>
+  </data>
+  <data name="{0} level(s) without a default shift" xml:space="preserve">
+    <value>{0} nivel(uri) fără schimb implicit</value>
+  </data>
+  <data name="{0} slot(s) edited manually." xml:space="preserve">
+    <value>{0} interval(e) modificat(e) manual.</value>
+  </data>
+  <data name="{0} uses the standard program of the shift." xml:space="preserve">
+    <value>{0} folosește programul standard al schimbului.</value>
+  </data>
+  <data name="Deactivate this shift? It is kept with its time slots but can no longer be chosen for levels and classes." xml:space="preserve">
+    <value>Dezactivați acest schimb? Se păstrează cu intervalele orare, dar nu mai poate fi ales pentru niveluri și clase.</value>
+  </data>
+  <data name="Delete this shift with its breaks and time slots?" xml:space="preserve">
+    <value>Ștergeți acest schimb cu pauzele și intervalele lui orare?</value>
+  </data>
 </root>

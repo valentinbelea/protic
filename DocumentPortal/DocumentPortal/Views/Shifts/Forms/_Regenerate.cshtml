@@ -1,0 +1,73 @@
+@model DocumentPortal.ViewModels.Shifts.ShiftRegenerateFormModel
+@using DocumentPortal.ViewModels.Shifts
+@using DocumentPortal.Services.Shifts
+@{
+    var preview = Model.Preview!;
+    var card = preview.Shift;
+    var blocked = preview.Problems.Count > 0;
+}
+<form asp-controller="Shifts" asp-action="Regenerate" method="post" data-pt-ajax data-sh-regenerate
+      data-preview="@Url.Action("Regenerate", new { id = Model.Id })">
+    <div class="modal-header">
+        <h2 class="modal-title h5">@string.Format(Localizer["Regenerate the time slots of {0}"].Value, card.Name)</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="RowVersion" />
+        <p class="small text-muted">@string.Format(Localizer["Parameters: start {0}, lessons of {1} min, breaks of {2} min, {3} lessons."].Value, ShiftDisplay.Time(card.StartMinute), card.LessonMinutes, card.BreakMinutes, card.LessonCount)</p>
+        <div class="form-check">
+            <input class="form-check-input" type="radio" name="Mode" value="@RegenerationMode.KeepManual" id="sh-r-keep" checked="@(Model.Mode == RegenerationMode.KeepManual)" data-sh-regen-mode />
+            <label class="form-check-label" for="sh-r-keep">@Localizer["Regenerate keeping the manually edited slots"]</label>
+        </div>
+        <div class="form-check mb-2">
+            <input class="form-check-input" type="radio" name="Mode" value="@RegenerationMode.Full" id="sh-r-full" checked="@(Model.Mode == RegenerationMode.Full)" data-sh-regen-mode />
+            <label class="form-check-label" for="sh-r-full">@Localizer["Regenerate everything"]</label>
+        </div>
+        @if (preview.CustomDays.Count > 0)
+        {
+            <div class="form-check mb-2">
+                <input class="form-check-input" type="checkbox" name="ResetCustomDays" value="true" id="sh-r-days" checked="@Model.ResetCustomDays" />
+                <label class="form-check-label" for="sh-r-days">@string.Format(Localizer["Replace the custom programs of {0} with the standard program"].Value, string.Join(", ", preview.CustomDays.Select(ShiftDisplay.DayName)))</label>
+            </div>
+        }
+        @if (blocked)
+        {
+            <div class="alert alert-danger py-2 small">
+                <div>@Localizer["The slots cannot be generated without overlapping the manually edited lessons:"]</div>
+                <ul class="mb-0">
+                    @foreach (var p in preview.Problems)
+                    {
+                        <li>@string.Format(Localizer[p.MessageKey].Value, p.Args)</li>
+                    }
+                </ul>
+                <div>@Localizer["Edit those lessons in the editor or regenerate everything."]</div>
+            </div>
+        }
+        else if (preview.Plan.ChangedCount == 0)
+        {
+            <div class="alert alert-success py-2 small">@Localizer["The time slots already match the parameters: nothing changes."]</div>
+        }
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+                <thead><tr><th>@Localizer["Lesson"]</th><th>@Localizer["Current slot"]</th><th>@Localizer["Proposed"]</th><th>@Localizer["Change"]</th></tr></thead>
+                <tbody>
+                    @foreach (var r in preview.Plan.Rows)
+                    {
+                        <tr class="@(r.State is RegenerationRowState.Changed or RegenerationRowState.Added or RegenerationRowState.Removed ? "sh-diff--changed" : null)">
+                            <td>@r.LessonNo</td>
+                            <td>@(r.Current == null ? "—" : ShiftDisplay.Range(r.Current.Value))@(r.CurrentManual ? " ✎" : "")</td>
+                            <td>@(r.Proposed == null ? "—" : ShiftDisplay.Range(r.Proposed.Value))</td>
+                            <td class="small">@Localizer["Regeneration." + r.State]</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        <button type="submit" class="btn btn-primary" disabled="@blocked">@Localizer["Regenerate"]</button>
+    </div>
+</form>

@@ -63,7 +63,8 @@ namespace DocumentPortal.Services.SchoolYears
                     y.Id, y.Name, y.StartDate, y.EndDate, y.IsCurrent, y.Status, y.WorkingDaysMask, y.WeekMode,
                     y.WeekAReferenceDate, y.Periods.Count(),
                     _db.SchoolYears.Any(o => o.CopiedFromSchoolYearId == y.Id)
-                    || _db.TeacherYearSettings.Any(s => s.SchoolYearId == y.Id)))
+                    || _db.TeacherYearSettings.Any(s => s.SchoolYearId == y.Id)
+                    || _db.Shifts.Any(s => s.SchoolYearId == y.Id)))
                 .ToListAsync();
             return ServiceResult<IReadOnlyList<SchoolYearListItem>>.Ok(items);
         }
@@ -229,7 +230,8 @@ namespace DocumentPortal.Services.SchoolYears
                 return ServiceResult.Fail(ServiceErrorKind.Conflict, "The current school year cannot be deleted.");
             if (await _db.CalendarPeriods.AnyAsync(p => p.SchoolYearId == id)
                 || await _db.SchoolYears.AnyAsync(y => y.CopiedFromSchoolYearId == id)
-                || await _db.TeacherYearSettings.AnyAsync(s => s.SchoolYearId == id))
+                || await _db.TeacherYearSettings.AnyAsync(s => s.SchoolYearId == id)
+                || await _db.Shifts.AnyAsync(s => s.SchoolYearId == id))
                 return ServiceResult.Fail(ServiceErrorKind.Conflict, "The school year has associated data and cannot be deleted.");
 
             _db.SchoolYears.Remove(year);

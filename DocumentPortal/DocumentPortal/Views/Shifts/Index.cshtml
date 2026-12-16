@@ -1,0 +1,46 @@
+@model DocumentPortal.ViewModels.Shifts.ShiftPageModel
+@using DocumentPortal.ViewModels.Shifts
+@{
+    ViewData["Title"] = Localizer["Shifts and time slots"];
+    var yearId = Model.Year?.Id;
+    var tabs = new List<(string Key, string Label, string Icon)>
+    {
+        (ShiftTabs.Shifts, "Shifts", "bi-brightness-high"),
+        (ShiftTabs.Editor, "Time slot editor", "bi-bar-chart-steps"),
+        (ShiftTabs.Levels, "Level assignment", "bi-diagram-3")
+    };
+}
+
+<div class="pt-pagehead">
+    <div>
+        <span class="pt-hand pt-title__eyebrow">@Localizer["Timetable"] · @Localizer["Configuration"]</span>
+        <h1>@Localizer["Shifts and time slots"]</h1>
+    </div>
+    <div class="pt-pagehead__actions" data-sh-yearpicker>
+        <partial name="_SchoolYearSelector" model="Model.Selection" />
+    </div>
+</div>
+
+<nav class="pt-tabs" aria-label="@Localizer["Shifts and time slots"]">
+    @foreach (var tab in tabs)
+    {
+        var isCurrent = tab.Key == Model.Tab;
+        <a class="pt-tabs__link @(isCurrent ? "is-active" : null)" aria-current="@(isCurrent ? "page" : null)"
+           asp-action="Index" asp-route-tab="@tab.Key" asp-route-year="@yearId" data-pt-live-tab="@Url.Action("Content", new { tab = tab.Key, year = yearId })">
+            <i class="bi @tab.Icon" aria-hidden="true"></i> @Localizer[tab.Label]
+        </a>
+    }
+</nav>
+
+@* Content of the tab, refreshed with fetch() after every change (tab and year are kept). *@
+<div id="shifts-content" data-pt-live data-error-title="@Localizer["The operation is not possible"]" data-src="@Url.Action("Content")@Context.Request.QueryString">
+    <partial name="_TabContent" model="Model" />
+</div>
+
+<div class="visually-hidden" role="status" aria-live="polite" data-pt-live-status></div>
+
+@section Scripts {
+    <script src="~/js/infrastructure.js" asp-append-version="true"></script>
+    <script src="~/js/shift-engine.js" asp-append-version="true"></script>
+    <script src="~/js/shifts.js" asp-append-version="true"></script>
+}

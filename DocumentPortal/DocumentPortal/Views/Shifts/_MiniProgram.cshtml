@@ -1,0 +1,24 @@
+@model (DocumentPortal.Services.Shifts.ShiftCard Card, IReadOnlyList<DocumentPortal.Services.Shifts.SlotTime> Slots)
+@using DocumentPortal.ViewModels.Shifts
+@* Proportional miniature of a program: lessons in the shift's color, breaks neutral (special breaks highlighted). *@
+@{
+    var slots = Model.Slots.OrderBy(s => s.LessonNo).ToList();
+}
+@if (slots.Count > 0)
+{
+    <div class="sh-mini" style="--sh-color: @Model.Card.Color" aria-hidden="true">
+        @for (var i = 0; i < slots.Count; i++)
+        {
+            var s = slots[i];
+            <span class="sh-mini__lesson @(s.IsManual ? "is-manual" : null)" style="flex: @s.Duration" title="@Localizer["Lesson"] @s.LessonNo: @ShiftDisplay.Range(s.Start, s.End)">@s.LessonNo</span>
+            if (i < slots.Count - 1)
+            {
+                var gap = slots[i + 1].Start - s.End;
+                if (gap > 0)
+                {
+                    <span class="sh-mini__break @(Model.Card.IsSpecialBreak(s.LessonNo) ? "is-special" : null)" style="flex: @gap" title="@Localizer["Break"] @gap min"></span>
+                }
+            }
+        }
+    </div>
+}

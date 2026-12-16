@@ -66,6 +66,10 @@ builder.Services.AddScoped<ISubjectCatalogService, SubjectCatalogService>();
 builder.Services.AddScoped<DocumentPortal.Services.Teachers.ITeacherService, DocumentPortal.Services.Teachers.TeacherService>();
 builder.Services.AddScoped<DocumentPortal.Services.Teachers.ITeacherSubjectsService, DocumentPortal.Services.Teachers.TeacherSubjectsService>();
 builder.Services.AddScoped<DocumentPortal.Services.Teachers.ITeacherNormService, DocumentPortal.Services.Teachers.TeacherNormService>();
+builder.Services.AddSingleton<DocumentPortal.Services.Shifts.ITimeSlotGenerationService, DocumentPortal.Services.Shifts.TimeSlotGenerationService>();
+builder.Services.AddSingleton<DocumentPortal.Services.Shifts.ITimeSlotValidationService, DocumentPortal.Services.Shifts.TimeSlotValidationService>();
+builder.Services.AddScoped<DocumentPortal.Services.Shifts.IShiftService, DocumentPortal.Services.Shifts.ShiftService>();
+builder.Services.AddScoped<DocumentPortal.Services.Shifts.IShiftCopyService, DocumentPortal.Services.Shifts.ShiftCopyService>();
 
 var app = builder.Build();
 

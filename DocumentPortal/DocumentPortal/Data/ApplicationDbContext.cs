@@ -9,6 +9,7 @@ using DocumentPortal.Models.Infrastructure;
 using DocumentPortal.Models.Structure;
 using DocumentPortal.Models.Subjects;
 using DocumentPortal.Models.Teachers;
+using DocumentPortal.Models.Shifts;
 using DocumentPortal.Models.Institutions;
 using DocumentPortal.Models.SchoolYears;
 using DocumentPortal.Services.Tenancy;
@@ -72,6 +73,12 @@ namespace DocumentPortal.Data
         public DbSet<TeacherInstitution> TeacherInstitutions { get; set; }
         public DbSet<TeacherSubject> TeacherSubjects { get; set; }
         public DbSet<TeacherYearSetting> TeacherYearSettings { get; set; }
+
+        // Timetable – shifts and time slots (stage 3.1)
+        public DbSet<Shift> Shifts { get; set; }
+        public DbSet<ShiftBreak> ShiftBreaks { get; set; }
+        public DbSet<TimeSlot> TimeSlots { get; set; }
+        public DbSet<ShiftGradeLevel> ShiftGradeLevels { get; set; }
 
         /// <summary>Active institution of the request; used by the global query filters.</summary>
         public int? CurrentInstitutionId => _tenantState.InstitutionId;

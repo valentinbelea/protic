@@ -2841,4 +2841,598 @@
   <data name="Title (teacher)" xml:space="preserve">
     <value>Title</value>
   </data>
+  <data name="(none now)" xml:space="preserve">
+    <value>(none now)</value>
+  </data>
+  <data name="A level of study can have only one default shift." xml:space="preserve">
+    <value>A level of study can have only one default shift.</value>
+  </data>
+  <data name="A program has between 1 and {0} lessons." xml:space="preserve">
+    <value>A program has between 1 and {0} lessons.</value>
+  </data>
+  <data name="A special break must follow one of the lessons 1–{0} (no break follows the last lesson)." xml:space="preserve">
+    <value>A special break must follow one of the lessons 1–{0} (no break follows the last lesson).</value>
+  </data>
+  <data name="A special break replaces the usual break after that lesson (it is not added to it). No break follows the last lesson." xml:space="preserve">
+    <value>A special break replaces the usual break after that lesson (it is not added to it). No break follows the last lesson.</value>
+  </data>
+  <data name="Add a lesson" xml:space="preserve">
+    <value>Add a lesson</value>
+  </data>
+  <data name="Add a shift (e.g. DIM – Morning, 08:00, 50-minute lessons, 10-minute breaks) or take them over from the previous year." xml:space="preserve">
+    <value>Add a shift (e.g. DIM – Morning, 08:00, 50-minute lessons, 10-minute breaks) or take them over from the previous year.</value>
+  </data>
+  <data name="Add shift" xml:space="preserve">
+    <value>Add shift</value>
+  </data>
+  <data name="Add special break" xml:space="preserve">
+    <value>Add special break</value>
+  </data>
+  <data name="After lesson" xml:space="preserve">
+    <value>After lesson</value>
+  </data>
+  <data name="All the levels of {0}: no default shift" xml:space="preserve">
+    <value>All the levels of {0}: no default shift</value>
+  </data>
+  <data name="All the levels of {0}: {1}" xml:space="preserve">
+    <value>All the levels of {0}: {1}</value>
+  </data>
+  <data name="An inactive shift cannot become the default shift of a level." xml:space="preserve">
+    <value>An inactive shift cannot become the default shift of a level.</value>
+  </data>
+  <data name="Another shift of the school year already has this code." xml:space="preserve">
+    <value>Another shift of the school year already has this code.</value>
+  </data>
+  <data name="Another shift of the school year already has this name." xml:space="preserve">
+    <value>Another shift of the school year already has this name.</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="Apply this program also to" xml:space="preserve">
+    <value>Apply this program also to</value>
+  </data>
+  <data name="Apply to the selected days" xml:space="preserve">
+    <value>Apply to the selected days</value>
+  </data>
+  <data name="Back to the computed value" xml:space="preserve">
+    <value>Back to the computed value</value>
+  </data>
+  <data name="Back to the generated configuration" xml:space="preserve">
+    <value>Back to the generated configuration</value>
+  </data>
+  <data name="Back to the standard program" xml:space="preserve">
+    <value>Back to the standard program</value>
+  </data>
+  <data name="Back to the value computed from the parameters" xml:space="preserve">
+    <value>Back to the value computed from the parameters</value>
+  </data>
+  <data name="Break" xml:space="preserve">
+    <value>Break</value>
+  </data>
+  <data name="Break (min)" xml:space="preserve">
+    <value>Break (min)</value>
+  </data>
+  <data name="Break after" xml:space="preserve">
+    <value>Break after</value>
+  </data>
+  <data name="Break duration (min)" xml:space="preserve">
+    <value>Break duration (min)</value>
+  </data>
+  <data name="Break name" xml:space="preserve">
+    <value>Break name</value>
+  </data>
+  <data name="Breaks total" xml:space="preserve">
+    <value>Breaks total</value>
+  </data>
+  <data name="Change" xml:space="preserve">
+    <value>Change</value>
+  </data>
+  <data name="Changing a parameter regenerates the program; the manually edited slots stay as fixed points." xml:space="preserve">
+    <value>Changing a parameter regenerates the program; the manually edited slots stay as fixed points.</value>
+  </data>
+  <data name="Compared with the current slots: the changes are highlighted. Nothing is saved before you press Save." xml:space="preserve">
+    <value>Compared with the current slots: the changes are highlighted. Nothing is saved before you press Save.</value>
+  </data>
+  <data name="Complete the parameters to see the time slots." xml:space="preserve">
+    <value>Complete the parameters to see the time slots.</value>
+  </data>
+  <data name="Configure the time slots" xml:space="preserve">
+    <value>Configure the time slots</value>
+  </data>
+  <data name="Confirm that the existing shifts with the same code are replaced." xml:space="preserve">
+    <value>Confirm that the existing shifts with the same code are replaced.</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="Copy from" xml:space="preserve">
+    <value>Copy from</value>
+  </data>
+  <data name="Copy the custom day programs" xml:space="preserve">
+    <value>Copy the custom day programs</value>
+  </data>
+  <data name="Copy the default shift of the levels (only levels without a default shift)" xml:space="preserve">
+    <value>Copy the default shift of the levels (only levels without a default shift)</value>
+  </data>
+  <data name="Correct the highlighted slots before saving." xml:space="preserve">
+    <value>Correct the highlighted slots before saving.</value>
+  </data>
+  <data name="Current slot" xml:space="preserve">
+    <value>Current</value>
+  </data>
+  <data name="Custom days" xml:space="preserve">
+    <value>Custom days</value>
+  </data>
+  <data name="Custom program" xml:space="preserve">
+    <value>Custom program</value>
+  </data>
+  <data name="Custom program for {0}" xml:space="preserve">
+    <value>Custom program for {0}</value>
+  </data>
+  <data name="Day" xml:space="preserve">
+    <value>Day</value>
+  </data>
+  <data name="Default shift of every level of study in {0}. It is proposed when the classes are created; a class may then have another shift (e.g. IX A in the morning, IX B in the afternoon)." xml:space="preserve">
+    <value>Default shift of every level of study in {0}. It is proposed when the classes are created; a class may then have another shift (e.g. IX A in the morning, IX B in the afternoon).</value>
+  </data>
+  <data name="Discard all the unsaved changes?" xml:space="preserve">
+    <value>Discard all the unsaved changes?</value>
+  </data>
+  <data name="Drag to change the duration (steps of 5 minutes)" xml:space="preserve">
+    <value>Drag to change the duration (steps of 5 minutes)</value>
+  </data>
+  <data name="Drag to move the whole program (steps of 5 minutes)" xml:space="preserve">
+    <value>Drag to move the whole program (steps of 5 minutes)</value>
+  </data>
+  <data name="Duplicate shift" xml:space="preserve">
+    <value>Duplicate shift</value>
+  </data>
+  <data name="Duration" xml:space="preserve">
+    <value>Duration</value>
+  </data>
+  <data name="Duration (min)" xml:space="preserve">
+    <value>Duration (min)</value>
+  </data>
+  <data name="Edit shift" xml:space="preserve">
+    <value>Edit shift</value>
+  </data>
+  <data name="Edit those lessons in the editor or regenerate everything." xml:space="preserve">
+    <value>Edit those lessons in the editor or regenerate everything.</value>
+  </data>
+  <data name="Edited manually" xml:space="preserve">
+    <value>Edited manually</value>
+  </data>
+  <data name="Edited manually (kept)" xml:space="preserve">
+    <value>Edited manually (kept)</value>
+  </data>
+  <data name="End" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="Ends at" xml:space="preserve">
+    <value>Ends at</value>
+  </data>
+  <data name="Every special break needs the lesson it follows and its duration." xml:space="preserve">
+    <value>Every special break needs the lesson it follows and its duration.</value>
+  </data>
+  <data name="Existing time slots" xml:space="preserve">
+    <value>Existing time slots</value>
+  </data>
+  <data name="Fit" xml:space="preserve">
+    <value>Fit</value>
+  </data>
+  <data name="Fit to the page" xml:space="preserve">
+    <value>Fit to the page</value>
+  </data>
+  <data name="Generate the selected program again from its parameters" xml:space="preserve">
+    <value>Generate the selected program again from its parameters</value>
+  </data>
+  <data name="Generate the selected program again from its parameters? The manual changes of this program are lost (you can undo)." xml:space="preserve">
+    <value>Generate the selected program again from its parameters? The manual changes of this program are lost (you can undo).</value>
+  </data>
+  <data name="History" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="I confirm that the existing configuration of those shifts is replaced." xml:space="preserve">
+    <value>I confirm that the existing configuration of those shifts is replaced.</value>
+  </data>
+  <data name="In the target year" xml:space="preserve">
+    <value>In the target year</value>
+  </data>
+  <data name="Invalid slot" xml:space="preserve">
+    <value>Invalid slot</value>
+  </data>
+  <data name="Lesson" xml:space="preserve">
+    <value>Lesson</value>
+  </data>
+  <data name="Lesson (min)" xml:space="preserve">
+    <value>Lesson (min)</value>
+  </data>
+  <data name="Lesson (shift color)" xml:space="preserve">
+    <value>Lesson (shift color)</value>
+  </data>
+  <data name="Lesson duration" xml:space="preserve">
+    <value>Lesson duration</value>
+  </data>
+  <data name="Lesson duration (min)" xml:space="preserve">
+    <value>Lesson duration (min)</value>
+  </data>
+  <data name="Lesson no." xml:space="preserve">
+    <value>Lesson no.</value>
+  </data>
+  <data name="Lesson {0} ({1}) overlaps lesson {2} ({3})." xml:space="preserve">
+    <value>Lesson {0} ({1}) overlaps lesson {2} ({3}).</value>
+  </data>
+  <data name="Lesson {0} ends after midnight." xml:space="preserve">
+    <value>Lesson {0} ends after midnight.</value>
+  </data>
+  <data name="Lesson {0} must end before midnight." xml:space="preserve">
+    <value>Lesson {0} must end before midnight.</value>
+  </data>
+  <data name="Lesson {0} would be {1}, but the manually edited lesson {2} starts at {3}." xml:space="preserve">
+    <value>Lesson {0} would be {1}, but the manually edited lesson {2} starts at {3}.</value>
+  </data>
+  <data name="Lesson {0} would end after midnight." xml:space="preserve">
+    <value>Lesson {0} would end after midnight.</value>
+  </data>
+  <data name="Lesson {0} would start at {1}, before the manually edited lesson {2} ({3}) ends." xml:space="preserve">
+    <value>Lesson {0} would start at {1}, before the manually edited lesson {2} ({3}) ends.</value>
+  </data>
+  <data name="Lesson {0}: the end must be after the start." xml:space="preserve">
+    <value>Lesson {0}: the end must be after the start.</value>
+  </data>
+  <data name="Lessons" xml:space="preserve">
+    <value>Lessons</value>
+  </data>
+  <data name="Lessons total" xml:space="preserve">
+    <value>Lessons total</value>
+  </data>
+  <data name="Lessons {0} · breaks {1} · total {2} · ends at {3}" xml:space="preserve">
+    <value>Lessons {0} · breaks {1} · total {2} · ends at {3}</value>
+  </data>
+  <data name="Level assignment" xml:space="preserve">
+    <value>Level assignment</value>
+  </data>
+  <data name="Level of study" xml:space="preserve">
+    <value>Level of study</value>
+  </data>
+  <data name="Levels" xml:space="preserve">
+    <value>Levels</value>
+  </data>
+  <data name="Long break" xml:space="preserve">
+    <value>Long break</value>
+  </data>
+  <data name="Morning" xml:space="preserve">
+    <value>Morning</value>
+  </data>
+  <data name="No active level of study exists yet: configure the education cycles in Timetable › Education structure." xml:space="preserve">
+    <value>No active level of study exists yet: configure the education cycles in Timetable › Education structure.</value>
+  </data>
+  <data name="No active shift exists in this school year: add the shifts first (tab Shifts)." xml:space="preserve">
+    <value>No active shift exists in this school year: add the shifts first (tab Shifts).</value>
+  </data>
+  <data name="No default shift" xml:space="preserve">
+    <value>No default shift</value>
+  </data>
+  <data name="No shift is configured for this school year." xml:space="preserve">
+    <value>No shift is configured for this school year.</value>
+  </data>
+  <data name="No shift is configured for this school year: add the shifts first (tab Shifts)." xml:space="preserve">
+    <value>No shift is configured for this school year: add the shifts first (tab Shifts).</value>
+  </data>
+  <data name="No shift selected." xml:space="preserve">
+    <value>No shift selected.</value>
+  </data>
+  <data name="Not working days in the target year (not copied): {0}" xml:space="preserve">
+    <value>Not working days in the target year (not copied): {0}</value>
+  </data>
+  <data name="Number of lessons" xml:space="preserve">
+    <value>Number of lessons</value>
+  </data>
+  <data name="Overlap with another shift (allowed)" xml:space="preserve">
+    <value>Overlap with another shift (allowed)</value>
+  </data>
+  <data name="Overlaps {0}, lesson {1} ({2}): {3} min" xml:space="preserve">
+    <value>Overlaps {0}, lesson {1} ({2}): {3} min</value>
+  </data>
+  <data name="Parameters: start {0}, lessons of {1} min, breaks of {2} min, {3} lessons." xml:space="preserve">
+    <value>Parameters: start {0}, lessons of {1} min, breaks of {2} min, {3} lessons.</value>
+  </data>
+  <data name="Program" xml:space="preserve">
+    <value>Program</value>
+  </data>
+  <data name="Proposed" xml:space="preserve">
+    <value>Proposed</value>
+  </data>
+  <data name="Recalculate the following slots" xml:space="preserve">
+    <value>Recalculate the following slots</value>
+  </data>
+  <data name="Redo" xml:space="preserve">
+    <value>Redo</value>
+  </data>
+  <data name="Regenerate" xml:space="preserve">
+    <value>Regenerate</value>
+  </data>
+  <data name="Regenerate everything" xml:space="preserve">
+    <value>Regenerate everything</value>
+  </data>
+  <data name="Regenerate keeping the manually edited slots" xml:space="preserve">
+    <value>Regenerate keeping the manually edited slots</value>
+  </data>
+  <data name="Regenerate the time slots of {0}" xml:space="preserve">
+    <value>Regenerate the time slots of {0}</value>
+  </data>
+  <data name="Regeneration.Added" xml:space="preserve">
+    <value>Added</value>
+  </data>
+  <data name="Regeneration.Changed" xml:space="preserve">
+    <value>Changed</value>
+  </data>
+  <data name="Regeneration.Fixed" xml:space="preserve">
+    <value>Fixed (edited manually)</value>
+  </data>
+  <data name="Regeneration.Removed" xml:space="preserve">
+    <value>Removed</value>
+  </data>
+  <data name="Regeneration.Same" xml:space="preserve">
+    <value>Unchanged</value>
+  </data>
+  <data name="Remove the custom program of {0}? The day uses the standard program again." xml:space="preserve">
+    <value>Remove the custom program of {0}? The day uses the standard program again.</value>
+  </data>
+  <data name="Remove the last lesson" xml:space="preserve">
+    <value>Remove the last lesson</value>
+  </data>
+  <data name="Replace the custom programs of {0} with the standard program" xml:space="preserve">
+    <value>Replace the custom programs of {0} with the standard program</value>
+  </data>
+  <data name="Replace the shifts that already exist with the same code (parameters, breaks and time slots; also the default shift of their levels)" xml:space="preserve">
+    <value>Replace the shifts that already exist with the same code (parameters, breaks and time slots; also the default shift of their levels)</value>
+  </data>
+  <data name="Resulting time slots" xml:space="preserve">
+    <value>Resulting time slots</value>
+  </data>
+  <data name="Select at least one shift." xml:space="preserve">
+    <value>Select at least one shift.</value>
+  </data>
+  <data name="Select the shift to edit its slots" xml:space="preserve">
+    <value>Select the shift to edit its slots</value>
+  </data>
+  <data name="Shift" xml:space="preserve">
+    <value>Shift</value>
+  </data>
+  <data name="Shift total" xml:space="preserve">
+    <value>Shift total</value>
+  </data>
+  <data name="ShiftCopy.Exists" xml:space="preserve">
+    <value>Already exists (skipped unless replaced)</value>
+  </data>
+  <data name="ShiftCopy.NameTaken" xml:space="preserve">
+    <value>The name is used by another shift</value>
+  </data>
+  <data name="ShiftCopy.New" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="Shifts" xml:space="preserve">
+    <value>Shifts</value>
+  </data>
+  <data name="Shifts and time slots" xml:space="preserve">
+    <value>Shifts and time slots</value>
+  </data>
+  <data name="Shifts copied: {0} created, {1} replaced, {2} skipped; {3} levels received a default shift." xml:space="preserve">
+    <value>Shifts copied: {0} created, {1} replaced, {2} skipped; {3} levels received a default shift.</value>
+  </data>
+  <data name="Shifts of the school year {0}. The time slots are generated from the parameters and can be adjusted in the editor; shifts may overlap. The end of a shift follows from its slots." xml:space="preserve">
+    <value>Shifts of the school year {0}. The time slots are generated from the parameters and can be adjusted in the editor; shifts may overlap. The end of a shift follows from its slots.</value>
+  </data>
+  <data name="Special break" xml:space="preserve">
+    <value>Special break</value>
+  </data>
+  <data name="Special breaks" xml:space="preserve">
+    <value>Special breaks</value>
+  </data>
+  <data name="Standard program" xml:space="preserve">
+    <value>Standard program</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Start time" xml:space="preserve">
+    <value>Start time</value>
+  </data>
+  <data name="Take over the shifts from the previous year" xml:space="preserve">
+    <value>Take over the shifts from the previous year</value>
+  </data>
+  <data name="Take over the shifts into {0}" xml:space="preserve">
+    <value>Take over the shifts into {0}</value>
+  </data>
+  <data name="The break duration must be between 0 and {0} minutes." xml:space="preserve">
+    <value>The break duration must be between 0 and {0} minutes.</value>
+  </data>
+  <data name="The breaks, time slots and custom days of {0} are copied (not its levels). Choose a new code and name." xml:space="preserve">
+    <value>The breaks, time slots and custom days of {0} are copied (not its levels). Choose a new code and name.</value>
+  </data>
+  <data name="The changes were not saved: correct the problems listed below." xml:space="preserve">
+    <value>The changes were not saved: correct the problems listed below.</value>
+  </data>
+  <data name="The day is not a working day of the school year." xml:space="preserve">
+    <value>The day is not a working day of the school year.</value>
+  </data>
+  <data name="The default shifts have unsaved changes. Leave without saving?" xml:space="preserve">
+    <value>The default shifts have unsaved changes. Leave without saving?</value>
+  </data>
+  <data name="The default shifts of the levels were saved." xml:space="preserve">
+    <value>The default shifts of the levels were saved.</value>
+  </data>
+  <data name="The duration of a special break must be between 0 and {0} minutes." xml:space="preserve">
+    <value>The duration of a special break must be between 0 and {0} minutes.</value>
+  </data>
+  <data name="The institution has no school year yet. Shifts and time slots belong to a school year: add one in Timetable › School years." xml:space="preserve">
+    <value>The institution has no school year yet. Shifts and time slots belong to a school year: add one in Timetable › School years.</value>
+  </data>
+  <data name="The lesson duration must be between 1 and {0} minutes." xml:space="preserve">
+    <value>The lesson duration must be between 1 and {0} minutes.</value>
+  </data>
+  <data name="The lessons must be numbered from 1 without gaps." xml:space="preserve">
+    <value>The lessons must be numbered from 1 without gaps.</value>
+  </data>
+  <data name="The manually edited lessons {0} ({1}) and {2} ({3}) overlap." xml:space="preserve">
+    <value>The manually edited lessons {0} ({1}) and {2} ({3}) overlap.</value>
+  </data>
+  <data name="The number of lessons does not match the slots of the standard program." xml:space="preserve">
+    <value>The number of lessons does not match the slots of the standard program.</value>
+  </data>
+  <data name="The number of lessons must be between 1 and {0}." xml:space="preserve">
+    <value>The number of lessons must be between 1 and {0}.</value>
+  </data>
+  <data name="The program passes midnight." xml:space="preserve">
+    <value>The program passes midnight.</value>
+  </data>
+  <data name="The program passes midnight: the last lesson would end at {0}." xml:space="preserve">
+    <value>The program passes midnight: the last lesson would end at {0}.</value>
+  </data>
+  <data name="The program was copied. Check it, then save." xml:space="preserve">
+    <value>The program was copied. Check it, then save.</value>
+  </data>
+  <data name="The programs of the shift are not complete. Reload the page and try again." xml:space="preserve">
+    <value>The programs of the shift are not complete. Reload the page and try again.</value>
+  </data>
+  <data name="The school year {0} has no shifts." xml:space="preserve">
+    <value>The school year {0} has no shifts.</value>
+  </data>
+  <data name="The school year {0} is closed: its shifts are read only." xml:space="preserve">
+    <value>The school year {0} is closed: its shifts are read only.</value>
+  </data>
+  <data name="The selected shifts are copied with their parameters, special breaks, time slots and, if chosen, the custom days and the default shift of the levels. Nothing is duplicated: a shift whose code already exists is skipped unless you choose to replace it." xml:space="preserve">
+    <value>The selected shifts are copied with their parameters, special breaks, time slots and, if chosen, the custom days and the default shift of the levels. Nothing is duplicated: a shift whose code already exists is skipped unless you choose to replace it.</value>
+  </data>
+  <data name="The shift is the default shift of some levels of study: choose another shift for them first (tab Levels)." xml:space="preserve">
+    <value>The shift is the default shift of some levels of study: choose another shift for them first (tab Level assignment).</value>
+  </data>
+  <data name="The shift was activated." xml:space="preserve">
+    <value>The shift was activated.</value>
+  </data>
+  <data name="The shift was added and its time slots were generated." xml:space="preserve">
+    <value>The shift was added and its time slots were generated.</value>
+  </data>
+  <data name="The shift was deactivated." xml:space="preserve">
+    <value>The shift was deactivated.</value>
+  </data>
+  <data name="The shift was deleted." xml:space="preserve">
+    <value>The shift was deleted.</value>
+  </data>
+  <data name="The shift was duplicated with its breaks, time slots and custom days." xml:space="preserve">
+    <value>The shift was duplicated with its breaks, time slots and custom days.</value>
+  </data>
+  <data name="The shift was saved." xml:space="preserve">
+    <value>The shift was saved.</value>
+  </data>
+  <data name="The slots cannot be generated without overlapping the manually edited lessons:" xml:space="preserve">
+    <value>The slots cannot be generated without overlapping the manually edited lessons:</value>
+  </data>
+  <data name="The slots cannot be generated: {0} incompatible interval(s). Change the manually edited lessons or regenerate everything." xml:space="preserve">
+    <value>The slots cannot be generated: {0} incompatible interval(s). Change the manually edited lessons or regenerate everything.</value>
+  </data>
+  <data name="The start time is not valid." xml:space="preserve">
+    <value>The start time is not valid.</value>
+  </data>
+  <data name="The start time is required." xml:space="preserve">
+    <value>The start time is required.</value>
+  </data>
+  <data name="The time slots already match the parameters: nothing changes." xml:space="preserve">
+    <value>The time slots already match the parameters: nothing changes.</value>
+  </data>
+  <data name="The time slots have unsaved changes. Leave without saving?" xml:space="preserve">
+    <value>The time slots have unsaved changes. Leave without saving?</value>
+  </data>
+  <data name="The time slots were regenerated." xml:space="preserve">
+    <value>The time slots were regenerated.</value>
+  </data>
+  <data name="The time slots were saved." xml:space="preserve">
+    <value>The time slots were saved.</value>
+  </data>
+  <data name="Time slot editor" xml:space="preserve">
+    <value>Time slot editor</value>
+  </data>
+  <data name="Timeline of the shifts" xml:space="preserve">
+    <value>Timeline of the shifts</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Two special breaks follow the same lesson ({0})." xml:space="preserve">
+    <value>Two special breaks follow the same lesson ({0}).</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="Unsaved changes" xml:space="preserve">
+    <value>Unsaved changes</value>
+  </data>
+  <data name="Without this option the custom days keep their programs." xml:space="preserve">
+    <value>Without this option the custom days keep their programs.</value>
+  </data>
+  <data name="Zoom" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
+  <data name="Zoom in" xml:space="preserve">
+    <value>Zoom in</value>
+  </data>
+  <data name="Zoom out" xml:space="preserve">
+    <value>Zoom out</value>
+  </data>
+  <data name="after the lesson" xml:space="preserve">
+    <value>after lesson</value>
+  </data>
+  <data name="changed" xml:space="preserve">
+    <value>changed</value>
+  </data>
+  <data name="inactive (shift)" xml:space="preserve">
+    <value>inactive</value>
+  </data>
+  <data name="min" xml:space="preserve">
+    <value>min</value>
+  </data>
+  <data name="without a default shift" xml:space="preserve">
+    <value>no default shift</value>
+  </data>
+  <data name="none" xml:space="preserve">
+    <value>none</value>
+  </data>
+  <data name="not a working day" xml:space="preserve">
+    <value>not a working day</value>
+  </data>
+  <data name="optional" xml:space="preserve">
+    <value>optional</value>
+  </data>
+  <data name="removed" xml:space="preserve">
+    <value>removed</value>
+  </data>
+  <data name="the standard program" xml:space="preserve">
+    <value>the standard program</value>
+  </data>
+  <data name="used by levels" xml:space="preserve">
+    <value>used by levels</value>
+  </data>
+  <data name="uses the standard program" xml:space="preserve">
+    <value>uses the standard program</value>
+  </data>
+  <data name="{0} lessons" xml:space="preserve">
+    <value>{0} lessons</value>
+  </data>
+  <data name="{0} level(s) without a default shift" xml:space="preserve">
+    <value>{0} level(s) without a default shift</value>
+  </data>
+  <data name="{0} slot(s) edited manually." xml:space="preserve">
+    <value>{0} slot(s) edited manually.</value>
+  </data>
+  <data name="{0} uses the standard program of the shift." xml:space="preserve">
+    <value>{0} uses the standard program of the shift.</value>
+  </data>
+  <data name="Deactivate this shift? It is kept with its time slots but can no longer be chosen for levels and classes." xml:space="preserve">
+    <value>Deactivate this shift? It is kept with its time slots but can no longer be chosen for levels and classes.</value>
+  </data>
+  <data name="Delete this shift with its breaks and time slots?" xml:space="preserve">
+    <value>Delete this shift with its breaks and time slots?</value>
+  </data>
 </root>

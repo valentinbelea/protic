@@ -1,0 +1,131 @@
+@model DocumentPortal.ViewModels.Shifts.ShiftPageModel
+@using DocumentPortal.ViewModels.Shifts
+@using DocumentPortal.ViewModels.Infrastructure
+@{
+    var canEdit = Model.CanEdit;
+    var year = Model.Year!;
+}
+
+<div class="pt-infra-toolbar">
+    <p class="text-muted small m-0">@string.Format(Localizer["Shifts of the school year {0}. The time slots are generated from the parameters and can be adjusted in the editor; shifts may overlap. The end of a shift follows from its slots."].Value, year.Name)</p>
+    @if (canEdit)
+    {
+        <div class="pt-infra-toolbar__actions">
+            <button type="button" class="btn btn-outline-primary" data-pt-modal="@Url.Action("Copy", new { year = year.Id })">
+                <i class="bi bi-files" aria-hidden="true"></i> @Localizer["Take over the shifts from the previous year"]
+            </button>
+            <button type="button" class="btn btn-primary" data-pt-modal="@Url.Action("Create", new { year = year.Id })">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i> @Localizer["Add shift"]
+            </button>
+        </div>
+    }
+</div>
+
+@if (Model.Cards.Count == 0)
+{
+    <div class="card"><div class="card-body text-center py-5">
+        <p class="mb-2">@Localizer["No shift is configured for this school year."]</p>
+        <p class="text-muted small mb-0">@Localizer["Add a shift (e.g. DIM – Morning, 08:00, 50-minute lessons, 10-minute breaks) or take them over from the previous year."]</p>
+    </div></div>
+}
+
+<div class="sh-cards">
+@foreach (var c in Model.Cards)
+{
+    <section class="card sh-card @(c.IsActive ? null : "pt-row--inactive")" style="--sh-color: @c.Color" aria-labelledby="shift-@c.Id">
+        <header class="sh-card__head">
+            <div>
+                <h2 class="h5 m-0" id="shift-@c.Id"><span class="pt-swatch" style="background: @c.Color" aria-hidden="true"></span> @c.Name</h2>
+                <span class="pt-tag">@c.Code</span>
+                @if (!c.IsActive)
+                {
+                    <partial name="~/Views/Structure/_State.cshtml" model="false" />
+                }
+            </div>
+            @if (c.Totals.Start != null)
+            {
+                <div class="sh-card__range" title="@Localizer["Standard program"]">@ShiftDisplay.Range(c.Totals.Start.Value, c.Totals.End!.Value)</div>
+            }
+        </header>
+        <div class="sh-card__body">
+            <partial name="_MiniProgram" model="(c, c.Standard)" />
+            <dl class="sh-card__facts">
+                <div><dt>@Localizer["Lessons"]</dt><dd>@c.Standard.Count</dd></div>
+                <div><dt>@Localizer["Lesson (min)"]</dt><dd>@c.LessonMinutes</dd></div>
+                <div><dt>@Localizer["Break (min)"]</dt><dd>@c.BreakMinutes</dd></div>
+                <div><dt>@Localizer["Total"]</dt><dd>@ShiftDisplay.Duration(c.Totals.SpanMinutes)</dd></div>
+            </dl>
+            @if (c.Breaks.Count > 0)
+            {
+                <ul class="sh-card__list">
+                    @foreach (var b in c.Breaks)
+                    {
+                        <li><i class="bi bi-cup-hot" aria-hidden="true"></i> @(b.Name ?? Localizer["Special break"].Value): @b.DurationMinutes min @Localizer["after the lesson"] @b.AfterLessonNo</li>
+                    }
+                </ul>
+            }
+            @if (c.Standard.Any(s => s.IsManual))
+            {
+                <p class="small text-muted m-0"><i class="bi bi-pencil-square" aria-hidden="true"></i> @string.Format(Localizer["{0} slot(s) edited manually."].Value, c.Standard.Count(s => s.IsManual))</p>
+            }
+            @if (c.CustomDays.Count > 0)
+            {
+                <ul class="sh-card__list">
+                    @foreach (var d in c.CustomDays)
+                    {
+                        <li title="@Localizer["Custom program"]"><i class="bi bi-calendar-week" aria-hidden="true"></i> <strong>@ShiftDisplay.DayName(d.Day)</strong>: @ShiftDisplay.Range(d.Totals.Start!.Value, d.Totals.End!.Value) · @string.Format(Localizer["{0} lessons"].Value, d.Slots.Count)</li>
+                    }
+                </ul>
+            }
+            <div class="sh-card__levels">
+                <span class="small text-muted">@Localizer["Levels"]:</span>
+                @if (c.Levels.Count == 0)
+                {
+                    <span class="small text-muted fst-italic">@Localizer["none"]</span>
+                }
+                @foreach (var level in c.Levels)
+                {
+                    <span class="pt-gradechip">@level</span>
+                }
+            </div>
+            @if (!string.IsNullOrEmpty(c.Notes))
+            {
+                <p class="small text-muted m-0 pt-prewrap">@c.Notes</p>
+            }
+        </div>
+        <footer class="sh-card__foot">
+            <a class="btn btn-sm btn-outline-primary" asp-action="Index" asp-route-tab="@ShiftTabs.Editor" asp-route-year="@year.Id" asp-route-shift="@c.Id">
+                <i class="bi bi-bar-chart-steps" aria-hidden="true"></i> @Localizer["Configure the time slots"]
+            </a>
+            @if (canEdit)
+            {
+                <button type="button" class="btn btn-sm btn-primary" data-pt-modal="@Url.Action("Edit", new { id = c.Id })">@Localizer["Edit"]</button>
+                <div class="dropdown d-inline-block">
+                    <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false">@Localizer["More"]</button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><button type="button" class="dropdown-item" data-pt-modal="@Url.Action("Duplicate", new { id = c.Id })">@Localizer["Duplicate"]</button></li>
+                        <li><button type="button" class="dropdown-item" data-pt-modal="@Url.Action("Regenerate", new { id = c.Id })">@Localizer["Regenerate"]</button></li>
+                        @if (c.IsActive)
+                        {
+                            <li><partial name="_LiveButton" model="@(new LiveButton(Url.Action("Deactivate", new { id = c.Id, year = year.Id })!, "Deactivate", "dropdown-item", "Deactivate this shift? It is kept with its time slots but can no longer be chosen for levels and classes."))" /></li>
+                        }
+                        else
+                        {
+                            <li><partial name="_LiveButton" model="@(new LiveButton(Url.Action("Activate", new { id = c.Id, year = year.Id })!, "Activate", "dropdown-item"))" /></li>
+                        }
+                        <li><hr class="dropdown-divider" /></li>
+                        @if (c.CanDelete)
+                        {
+                            <li><partial name="_LiveButton" model="@(new LiveButton(Url.Action("Delete", new { id = c.Id, year = year.Id })!, "Delete", "dropdown-item text-danger", "Delete this shift with its breaks and time slots?"))" /></li>
+                        }
+                        else
+                        {
+                            <li><span class="dropdown-item disabled small" title="@Localizer["The shift is the default shift of some levels of study: choose another shift for them first (tab Levels)."]">@Localizer["Delete"] (@Localizer["used by levels"])</span></li>
+                        }
+                    </ul>
+                </div>
+            }
+        </footer>
+    </section>
+}
+</div>

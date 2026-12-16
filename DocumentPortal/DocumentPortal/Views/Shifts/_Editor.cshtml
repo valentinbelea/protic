@@ -1,0 +1,104 @@
+@model DocumentPortal.ViewModels.Shifts.ShiftPageModel
+@using DocumentPortal.ViewModels.Shifts
+@using System.Text.Json
+@{
+    var year = Model.Year!;
+    var canEdit = Model.CanEdit;
+    var shifts = Model.Shifts.OrderBy(s => s.TimeSlots.Where(t => t.DayOfWeek == null).Select(t => (TimeOnly?)t.StartTime).Min() ?? s.StartTime)
+        .ThenBy(s => s.DisplayOrder).ThenBy(s => s.Name).ToList();
+    var selected = shifts.FirstOrDefault(s => s.Id == Model.SelectedShiftId) ?? shifts.FirstOrDefault(s => s.IsActive) ?? shifts.FirstOrDefault();
+    var days = year.WorkingDays;
+    var data = new
+    {
+        shifts = shifts.Select(ShiftDisplay.Data),
+        days = days.Select(d => new { day = d, shortName = ShiftDisplay.ShortDay(d), name = ShiftDisplay.DayName(d) })
+    };
+    string T(string key) => Localizer[key].Value;
+    var labels = new Dictionary<string, string>
+    {
+        ["lesson"] = T("Lesson"), ["break"] = T("Break"), ["specialBreak"] = T("Special break"), ["manual"] = T("Edited manually"),
+        ["minutes"] = T("min"), ["standard"] = T("Standard program"), ["inherited"] = T("uses the standard program"),
+        ["custom"] = T("Custom program"), ["inactive"] = T("inactive (shift)"), ["overlapWith"] = T("Overlaps {0}, lesson {1} ({2}): {3} min"),
+        ["start"] = T("Start"), ["end"] = T("End"), ["duration"] = T("Duration"), ["breakAfter"] = T("Break after"),
+        ["recalc"] = T("Recalculate the following slots"), ["apply"] = T("Apply"), ["close"] = T("Close"),
+        ["revert"] = T("Back to the computed value"), ["revertTitle"] = T("Back to the value computed from the parameters"),
+        ["lessonNo"] = T("Lesson no."), ["lessonDuration"] = T("Lesson duration"), ["actions"] = T("Actions"),
+        ["startTime"] = T("Start time"), ["lessonMinutes"] = T("Lesson (min)"), ["breakMinutes"] = T("Break (min)"), ["count"] = T("Lessons"),
+        ["specials"] = T("Special breaks"), ["after"] = T("after the lesson"), ["addSpecial"] = T("Add special break"), ["remove"] = T("Remove"),
+        ["addLesson"] = T("Add a lesson"), ["removeLesson"] = T("Remove the last lesson"),
+        ["dayUsesStandard"] = T("{0} uses the standard program of the shift."), ["enableCustom"] = T("Custom program for {0}"),
+        ["copyFrom"] = T("Copy from"), ["copyStandard"] = T("the standard program"), ["applyTo"] = T("Apply this program also to"),
+        ["applyToButton"] = T("Apply to the selected days"), ["backToStandard"] = T("Back to the standard program"),
+        ["confirmBackToStandard"] = T("Remove the custom program of {0}? The day uses the standard program again."),
+        ["moveShift"] = T("Drag to move the whole program (steps of 5 minutes)"), ["resize"] = T("Drag to change the duration (steps of 5 minutes)"),
+        ["select"] = T("Select the shift to edit its slots"), ["leave"] = T("The time slots have unsaved changes. Leave without saving?"),
+        ["saveError"] = T("The changes could not be saved."), ["conflict"] = T("Lesson {0} ({1}) overlaps lesson {2} ({3})."),
+        ["midnight"] = T("Lesson {0} ends after midnight."), ["invalid"] = T("Correct the highlighted slots before saving."),
+        ["confirmAuto"] = T("Generate the selected program again from its parameters? The manual changes of this program are lost (you can undo)."),
+        ["confirmDiscard"] = T("Discard all the unsaved changes?"), ["totals"] = T("Lessons {0} · breaks {1} · total {2} · ends at {3}"),
+        ["noShift"] = T("No shift selected."), ["dayShort"] = T("Day"), ["readOnly"] = T("Read only"),
+        ["notWorking"] = T("not a working day"), ["copied"] = T("The program was copied. Check it, then save."),
+        ["paramsNote"] = T("Changing a parameter regenerates the program; the manually edited slots stay as fixed points.")
+    };
+}
+
+@if (shifts.Count == 0)
+{
+    <div class="card"><p class="pt-card__empty p-4 m-0">@Localizer["No shift is configured for this school year: add the shifts first (tab Shifts)."]</p></div>
+    return;
+}
+
+<div class="sh-editor" data-sh-editor data-can-edit="@(canEdit ? "true" : "false")" data-year="@year.Id" data-selected="@selected?.Id"
+     data-save="@Url.Action("SavePrograms")">
+    <script type="application/json" data-sh-data>@Html.Raw(JsonSerializer.Serialize(data, ShiftDisplay.Json))</script>
+    <script type="application/json" data-sh-labels>@Html.Raw(JsonSerializer.Serialize(labels, ShiftDisplay.Json))</script>
+    @Html.AntiForgeryToken()
+
+    <div class="sh-editor__toolbar">
+        <div class="sh-days" role="group" aria-label="@Localizer["Program"]" data-sh-days>
+            <button type="button" class="btn btn-sm btn-outline-primary active" data-day="0" aria-pressed="true">@Localizer["Standard program"]</button>
+            @foreach (var d in days)
+            {
+                <button type="button" class="btn btn-sm btn-outline-primary" data-day="@d" aria-pressed="false" title="@ShiftDisplay.DayName(d)">@ShiftDisplay.ShortDay(d)</button>
+            }
+        </div>
+        <div class="sh-editor__tools">
+            <div class="btn-group btn-group-sm" role="group" aria-label="@Localizer["Zoom"]">
+                <button type="button" class="btn btn-outline-secondary" data-sh-zoom="out" title="@Localizer["Zoom out"]" aria-label="@Localizer["Zoom out"]"><i class="bi bi-zoom-out" aria-hidden="true"></i></button>
+                <button type="button" class="btn btn-outline-secondary" data-sh-zoom="fit" title="@Localizer["Fit to the page"]"><i class="bi bi-arrows-angle-contract" aria-hidden="true"></i> @Localizer["Fit"]</button>
+                <button type="button" class="btn btn-outline-secondary" data-sh-zoom="in" title="@Localizer["Zoom in"]" aria-label="@Localizer["Zoom in"]"><i class="bi bi-zoom-in" aria-hidden="true"></i></button>
+            </div>
+            @if (canEdit)
+            {
+                <div class="btn-group btn-group-sm" role="group" aria-label="@Localizer["History"]">
+                    <button type="button" class="btn btn-outline-secondary" data-sh-undo disabled title="@Localizer["Undo"] (Ctrl+Z)"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> @Localizer["Undo"]</button>
+                    <button type="button" class="btn btn-outline-secondary" data-sh-redo disabled title="@Localizer["Redo"] (Ctrl+Y)"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i> @Localizer["Redo"]</button>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="sh-tl" data-sh-timeline tabindex="0" aria-label="@Localizer["Timeline of the shifts"]"></div>
+
+    <ul class="sh-legend" aria-label="@Localizer["Legend"]">
+        <li><span class="sh-legend__lesson"></span> @Localizer["Lesson (shift color)"]</li>
+        <li><span class="sh-legend__break"></span> @Localizer["Break"]</li>
+        <li><span class="sh-legend__special"></span> @Localizer["Special break"]</li>
+        <li><span class="sh-legend__manual"></span> @Localizer["Edited manually"]</li>
+        <li><span class="sh-legend__overlap"></span> @Localizer["Overlap with another shift (allowed)"]</li>
+        <li><span class="sh-legend__error"></span> @Localizer["Invalid slot"]</li>
+    </ul>
+
+    <div class="sh-editor__panel" data-sh-panel></div>
+
+    <div class="alert alert-danger mt-2" data-sh-errors hidden></div>
+    @if (canEdit)
+    {
+        <div class="pt-compat__save sh-editor__actions">
+            <span class="small text-muted" data-sh-dirty hidden>@Localizer["Unsaved changes"]: <strong data-sh-dirty-count>0</strong></span>
+            <button type="button" class="btn btn-outline-secondary" data-sh-auto title="@Localizer["Generate the selected program again from its parameters"]"><i class="bi bi-magic" aria-hidden="true"></i> @Localizer["Back to the generated configuration"]</button>
+            <button type="button" class="btn btn-outline-secondary" data-sh-discard disabled>@Localizer["Discard changes"]</button>
+            <button type="button" class="btn btn-primary" data-sh-save disabled>@Localizer["Save"]</button>
+        </div>
+    }
+</div>

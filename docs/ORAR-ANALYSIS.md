@@ -424,38 +424,102 @@ Nivelurile se **generează automat** la crearea ciclului (5 – Clasa a V-a – 
 - grupele **din același set** pot avea ore simultan;
 - grupele **din seturi diferite** ale aceleiași clase intră în conflict, pentru că au elevi comuni.
 
-### 4.5 Schimburi și intervale orare
+### 4.5 Schimburi și intervale orare *(implementat în etapa 3.1)*
 
-**Shifts**
+Schimburile aparțin instituției și **anului școlar** (Orar › Configurare › Schimburi și intervale orare, cu taburile
+Schimburi, Editor intervale orare și Repartizare niveluri). Numărul de schimburi nu este limitat, nu există ore fixe în cod,
+iar schimburile se pot suprapune în timp. Integritatea „același an / aceeași instituție” este garantată prin chei străine
+compuse: `Shifts (SchoolYearId, InstitutionId) → SchoolYears`, iar tabelele copil folosesc cheile alternative ale schimbului.
+
+**Shifts** (`IInstitutionScoped`)
 
 | Coloană | Tip | Note |
 |---|---|---|
-| Id | int PK | |
-| SchoolYearId | int FK NOT NULL | |
-| Name | nvarchar(50) | **UNIQUE (SchoolYearId, Name)** |
-| StartTime | time(0) NOT NULL | |
-| LessonDurationMinutes | tinyint NOT NULL | de ex. 50; **CHECK (> 0)** |
-| BreakDurationMinutes | tinyint NOT NULL | de ex. 10 |
-| MaxLessonsPerDay | tinyint NOT NULL | **CHECK (BETWEEN 1 AND 14)** |
+| Id | int PK | **AK (Id, InstitutionId)** și **AK (Id, SchoolYearId, InstitutionId)** (ținta FK din `ShiftGradeLevels`) |
+| InstitutionId, SchoolYearId | int NOT NULL | **FK compusă → SchoolYears (Id, InstitutionId)**, Restrict |
+| Code | nvarchar(10) NOT NULL | **UNIQUE (SchoolYearId, Code)**; majuscule (de ex. DIM, DUP) |
+| Name | nvarchar(50) NOT NULL | **UNIQUE (SchoolYearId, Name)** |
+| StartTime | time(0) NOT NULL | Ora de început a programului standard |
+| LessonDurationMinutes | tinyint NOT NULL | **CHECK 1–180** |
+| BreakDurationMinutes | tinyint NOT NULL | Pauza obișnuită; **CHECK ≤ 180** (0 permis) |
+| MaxLessonsPerDay | tinyint NOT NULL | Numărul de ore al programului standard; **CHECK 1–14** |
+| Color | char(7) NOT NULL | **CHECK** `#RRGGBB`; se propune o culoare pastel nefolosită |
+| DisplayOrder | int NOT NULL | **CHECK 0–9999**; cardurile se ordonează după ora de început |
+| IsActive | bit NOT NULL | Un schimb inactiv rămâne cu intervalele lui, dar nu poate deveni schimb implicit |
+| Notes | nvarchar(500) NULL | |
+| CreatedAt/By, UpdatedAt/By, RowVersion | | Audit și concurență optimistă |
 
-**ShiftBreaks**: Id, ShiftId FK, AfterLessonNo tinyint, DurationMinutes tinyint. **UNIQUE (ShiftId, AfterLessonNo)**. Reprezintă pauzele speciale (de ex. pauza mare).
+Ora de sfârșit **nu se stochează**: rezultă din intervalele efective.
+
+**ShiftBreaks** – pauzele speciale: Id, InstitutionId, ShiftId (FK compusă, Cascade), AfterLessonNo tinyint (**CHECK 1–13**),
+DurationMinutes tinyint (**CHECK ≤ 180**), Name nvarchar(50) NULL (de ex. „Pauza mare”). **UNIQUE (ShiftId, AfterLessonNo)**.
+O pauză specială **înlocuiește** pauza obișnuită după ora respectivă (nu se adaugă la ea); după ultima oră nu urmează pauză
+(validat de serviciu față de `MaxLessonsPerDay`).
 
 **TimeSlots**
 
 | Coloană | Tip | Note |
 |---|---|---|
-| Id | int PK | |
-| ShiftId | int FK NOT NULL | |
-| DayOfWeek | tinyint NULL | NULL = valabil în toate zilele; valoare = suprascriere pentru o zi |
-| LessonNo | tinyint NOT NULL | 1…MaxLessonsPerDay |
-| StartTime, EndTime | time(0) NOT NULL | **CHECK (EndTime > StartTime)** |
-| IsManuallyEdited | bit | Protejat la regenerarea intervalelor |
+| Id | int PK | Id-urile se păstrează la regenerare (actualizare după `LessonNo`) |
+| InstitutionId, ShiftId | int NOT NULL | FK compusă → Shifts, Cascade |
+| DayOfWeek | tinyint NULL | **NULL = programul standard**; 1 = luni … 7 = duminică = program particularizat; **CHECK** |
+| LessonNo | tinyint NOT NULL | **CHECK 1–14** |
+| StartTime, EndTime | time(0) NOT NULL | **CHECK (EndTime > StartTime)** – exclude și trecerea peste miezul nopții |
+| IsManuallyEdited | bit NOT NULL | Punct fix la regenerare |
+| IsActive | bit NOT NULL | Păstrat în model; serviciile folosesc doar intervalele active (fără comutator în interfață) |
+| CreatedAt/By, UpdatedAt/By | | |
 
-Unicitate: **UNIQUE (ShiftId, DayOfWeek, LessonNo)**. Deoarece SQL Server tratează NULL ca valoare unică în indecși unici, se adaugă un index filtrat separat pentru `DayOfWeek IS NULL`.
+Unicitate: **un singur index `UX_TimeSlots_Shift_Day_Lesson` UNIQUE (ShiftId, DayOfWeek, LessonNo), fără filtru**. Spre deosebire
+de ce presupunea versiunea inițială a analizei, SQL Server tratează valorile NULL ca **egale** într-un index unic, deci același
+index împiedică și două intervale cu același număr în programul standard (`DayOfWeek IS NULL`); nu e nevoie de un index
+filtrat separat (EF ar fi adăugat implicit filtrul `IS NOT NULL`, eliminat explicit cu `HasFilter(null)`).
 
-Generarea intervalelor: `start(n) = StartTime + (n−1)·(durată + pauză) + Σ pauze speciale suplimentare înainte de n`. Fiecare interval poate fi apoi editat individual.
+**ShiftGradeLevels** – schimbul implicit al unui nivel de studiu: PK (ShiftId, GradeLevelId); SchoolYearId și InstitutionId
+denormalizate; FK (ShiftId, SchoolYearId, InstitutionId) → Shifts (Restrict), FK (GradeLevelId, InstitutionId) → GradeLevels
+(Cascade). **UNIQUE (SchoolYearId, GradeLevelId)** – un singur schimb implicit pe nivel și an. Clasa va putea suprascrie
+valoarea (`StudentClasses.ShiftId`, etapa claselor).
 
-**ShiftGradeLevels**: (ShiftId, GradeLevelId) PK. Reprezintă schimbul implicit al unui an de studiu. Clasa poate suprascrie valoarea prin `StudentClasses.ShiftId`.
+#### Generarea intervalelor (model cu puncte fixe)
+
+Un program = parametri `{început, durata orei, pauza, număr de ore, pauze speciale}` + **puncte fixe** (intervalele modificate
+manual). Generarea este liniară: ora *n* începe la `sfârșit(n−1) + pauzăDupă(n−1)`, unde `pauzăDupă` este pauza specială, dacă
+există, altfel pauza obișnuită; un punct fix își păstrează orele, iar calculul continuă de la sfârșitul lui. Exemplul de
+acceptanță (08:00, 50 min, pauze 10 min, pauză de 20 min după ora 3, 7 ore) dă 08:00–08:50, 09:00–09:50, 10:00–10:50,
+11:10–12:00, 12:10–13:00, 13:10–14:00, 14:10–15:00. Un conflict apare când o oră ar începe înainte de sfârșitul celei
+anterioare sau ar trece de 23:59; conflictele se raportează exact („Ora 3 ar fi 10:20–11:20, dar ora modificată manual 4
+începe la 10:30”). Punctele fixe ale unui program existent = intervalele marcate manual + orice interval care nu este unde
+l-ar pune parametrii, astfel încât un program salvat se reproduce identic.
+
+Algoritmul există o singură dată pe server (`TimeSlotMath`, folosit de `ITimeSlotGenerationService`) și este oglindit în
+`wwwroot/js/shift-engine.js` pentru previzualizare; testele verifică ambele implementări pe aceleași cazuri. Serverul revalidează
+totul la salvare.
+
+**Zilele particularizate** stochează doar intervalele (`DayOfWeek` = ziua); parametrii lor se deduc din intervale (durata și pauza
+cele mai frecvente, pauzele diferite devin pauze speciale), fără tabelă suplimentară. Un program particularizat este complet
+pentru ziua respectivă (nu se completează automat orele lipsă) și este permis doar în zilele lucrătoare ale anului.
+
+**Regenerarea** (din dialogul schimbului sau „Regenerează”): „păstrând intervalele modificate manual” (implicit) sau „integral”;
+se afișează diferențele înainte de confirmare; zilele particularizate se înlocuiesc doar cu bifă explicită; id-urile intervalelor
+existente se păstrează.
+
+#### Servicii
+
+- `IShiftService` – lista și cardurile, adăugare (cu generarea intervalelor), duplicare (parametri, pauze, intervale, zile
+  particularizate; nu și nivelurile), editare cu regenerare, activare/dezactivare, ștergere (refuzată cât timp schimbul este
+  implicit pentru niveluri), salvarea tranzacțională a editorului (toate programele, cu verificarea `RowVersion`), intervalele
+  efective pe zi, schimbul implicit al unui nivel, matricea niveluri × schimburi.
+- `ITimeSlotGenerationService` – generare, previzualizare, planul de regenerare (diferențe).
+- `ITimeSlotValidationService` – validarea parametrilor și a programelor (durata > 0, pauze ≥ 0, 1–14 ore, sfârșit > început,
+  fără suprapuneri în același schimb și zi, ordine cronologică, fără trecere peste miezul nopții, fără pauze speciale duble),
+  **suprapunerea pe timp real** între schimburi (13:10–14:00 vs 13:00–13:50 = 40 min; intervalele care doar se ating nu se
+  suprapun), pauza dintre două ore, ore consecutive, totaluri. Suprapunerile între schimburi diferite sunt permise și doar
+  evidențiate.
+- `IShiftCopyService` – „Preia schimburile din anul anterior”: selecție, previzualizare (nou / există / denumire ocupată), fără
+  dubluri; înlocuirea unui schimb existent cere confirmare explicită; zilele particularizate nelucrătoare în anul țintă nu se copiază;
+  schimbul implicit se copiază doar pentru nivelurile fără schimb (sau cu înlocuire).
+
+Drepturi: InstitutionAdmin și TimetableManager administrează; Director, Secretariat, Teacher și Viewer doar vizualizează. Anii
+școlari închiși sunt doar pentru citire. Intervalele și cardurile sunt izolate pe instituție (filtru global + chei compuse).
 
 > **Suprapunerile se verifică pe timpul real** (`StartTime`/`EndTime`), nu pe `LessonNo`. Ora a 6-a din schimbul I se poate suprapune cu ora 1 din schimbul II.
 
@@ -1156,7 +1220,8 @@ UI „Generare” ──► GenerationService.Enqueue() ──► GenerationRuns
 | 2.3 | Structura de învățământ **(implementată)** | `EducationCycles`, `GradeLevels` (generate din interval), `EducationTracks` + `EducationTrackCycles`, `Profiles`, `Specializations`, `StudyRegimes`; Orar › Configurare › Structura de învățământ, cu „Configurare rapidă” | 1 |
 | 2.4 | Discipline **(implementată)** | `Subjects`, `ActivityTypes` (6 tipuri de sistem + tipuri proprii), `SubjectActivityTypes`, `SubjectRoomRequirements` (compatibilitatea cu tipurile de sală, cu moștenire și locuri echipate), `IRoomCompatibilityService` și verificarea statică a sălilor, preluarea a 27 de discipline predefinite; Orar › Configurare › Discipline; Administrare › Tipuri de activități de sistem | 1, 2.2 |
 | 2.5 | Profesori **(implementată)** | `Teachers` (identitate comună), `TeacherInstitutions`, `TeacherSubjects` (discipline predate, cu disciplina principală), `TeacherYearSettings` (norme didactice și limite pe an), legarea de conturile de utilizator, „Preia din anul anterior”; Orar › Configurare › Profesori (Profesori, Discipline predate, Norme didactice) | 1, 2.1, 2.4 |
-| 3 | Schimburi și intervale; clase și grupe | Generarea intervalelor; generarea automată a claselor; grupe | 2.1–2.5 |
+| 3.1 | Schimburi și intervale orare **(implementată)** | `Shifts`, `ShiftBreaks` (pauze speciale), `TimeSlots` (program standard + programe particularizate pe zile, intervale modificate manual), `ShiftGradeLevels` (schimbul implicit al nivelurilor); generare cu previzualizare și regenerare cu puncte fixe; editorul vizual (timeline interactiv + tabel sincronizat, undo/redo); „Preia schimburile din anul anterior”; Orar › Configurare › Schimburi și intervale orare | 2.1, 2.3 |
+| 3.2 | Clase și grupe | Generarea automată a claselor (cu schimbul propus din `ShiftGradeLevels`); grupe | 3.1 |
 | 4 | Planuri de învățământ și încadrare | Planuri, override-uri, încadrare cu validări și totaluri | 3 |
 | 5 | Disponibilități și reguli | `AvailabilityRules` (pe `TeacherInstitutionId`), `ConstraintDefinitions` (seed) și `ScheduleRules`; folosește limitele din `TeacherYearSettings` (etapa 2.5) | 4 |
 | 6 | Orar manual și validator | `Timetables`, `TimetableEntries`, `TimetableValidator`, grile de vizualizare, editare manuală, blocare | 5 |
