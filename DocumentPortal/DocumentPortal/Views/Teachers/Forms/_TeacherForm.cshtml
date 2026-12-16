@@ -1,0 +1,251 @@
+@model DocumentPortal.ViewModels.Teachers.TeacherFormModel
+@using DocumentPortal.ViewModels.Teachers
+@{
+    var isNew = Model.Id == null;
+    var year = Model.Year;
+    var yearReadOnly = year?.IsClosed == true;
+    var locked = Model.IdentityLocked;
+    var invalid = ViewData.ModelState.Where(e => e.Value!.Errors.Count > 0).Select(e => e.Key).ToList();
+    bool HasErrors(string section) => invalid.Any(k => section switch
+    {
+        "norm" => k.StartsWith("Input.Year."),
+        "subjects" => k.StartsWith("Input.SubjectIds") || k.StartsWith("Input.PrimarySubjectId"),
+        _ => k.StartsWith("Input.") && !k.StartsWith("Input.Year.") && !k.StartsWith("Input.SubjectIds") && !k.StartsWith("Input.PrimarySubjectId")
+    });
+    var current = Model.Section is "subjects" or "norm" ? Model.Section : "general";
+    if (invalid.Count > 0 && !HasErrors(current)) current = new[] { "general", "subjects", "norm" }.FirstOrDefault(HasErrors) ?? current;
+    var y = Model.Input.Year;
+    var sections = new[] { ("general", "General data", "bi-person-vcard"), ("subjects", "Subjects", "bi-book"), ("norm", year == null ? "Norm" : string.Format(Localizer["Norm {0}"].Value, year.Name), "bi-clock-history") };
+    var selected = Model.Input.SubjectIds.ToHashSet();
+}
+<form asp-controller="Teachers" asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@Model.Id" method="post" data-pt-ajax data-tt-form
+      data-suggest="@Url.Action("Suggest", "Teachers")" data-userinfo="@Url.Action("UserInfo", "Teachers")" data-auto="@(isNew ? "true" : "false")">
+    <div class="modal-header">
+        <h2 class="modal-title h5">@(isNew ? Localizer["Add teacher"] : Localizer["Edit teacher"])</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <input type="hidden" asp-for="RowVersion" />
+        <input type="hidden" asp-for="YearId" />
+        <input type="hidden" asp-for="Section" value="@current" data-tt-section />
+
+        <ul class="nav nav-tabs pt-tt-tabs" role="tablist">
+            @foreach (var (key, label, icon) in sections)
+            {
+                <li class="nav-item" role="presentation">
+                    <button type="button" class="nav-link @(key == current ? "active" : null) @(key == "norm" ? "pt-tt-tabs__year" : null)" id="tt-tab-@key"
+                            data-bs-toggle="tab" data-bs-target="#tt-pane-@key" data-section="@key" role="tab" aria-controls="tt-pane-@key" aria-selected="@(key == current ? "true" : "false")">
+                        <i class="bi @icon" aria-hidden="true"></i> @Localizer[label]
+                        @if (HasErrors(key)) { <span class="badge rounded-pill text-bg-danger ms-1" title="@Localizer["This tab has errors"]">!</span> }
+                    </button>
+                </li>
+            }
+        </ul>
+
+        <div class="tab-content pt-3">
+            @* ---- A. General data ---- *@
+            <div class="tab-pane fade @(current == "general" ? "show active" : null)" id="tt-pane-general" role="tabpanel" aria-labelledby="tt-tab-general">
+                @if (locked)
+                {
+                    <div class="alert alert-info py-2 small"><i class="bi bi-buildings" aria-hidden="true"></i> @Localizer["The teacher also works in other institutions: the common data (name, title, contact) is read only here. Code, compact name, color and notes belong to this institution."]</div>
+                }
+                <div class="row g-3">
+                    @if (Model.CanLinkAccounts && !locked)
+                    {
+                        <div class="col-12">
+                            <label asp-for="Input.UserId" class="form-label"></label>
+                            <select asp-for="Input.UserId" class="form-select" data-tt-user>
+                                <option value="">@Localizer["No user account"]</option>
+                                @foreach (var u in Model.Users)
+                                {
+                                    var taken = u.TeacherInstitutionId != null && u.TeacherInstitutionId != Model.Id;
+                                    <option value="@u.UserId" disabled="@taken">@u.Username@(taken ? " — " + string.Format(Localizer["already associated with {0}"].Value, u.TeacherName) : null)</option>
+                                }
+                            </select>
+                            <div class="form-text">@Localizer["Optional. Only members of the institution can be chosen; their roles are not changed and no account is created."]</div>
+                            <div class="alert alert-info py-2 small mt-2" data-tt-user-message hidden></div>
+                            <span asp-validation-for="Input.UserId" class="text-danger small"></span>
+                        </div>
+                    }
+                    else if (Model.Username != null || Model.Input.UserId != null)
+                    {
+                        <div class="col-12 small text-muted"><i class="bi bi-person-check" aria-hidden="true"></i> @(Model.Username == null ? Localizer["Associated with a user account"].Value : string.Format(Localizer["Associated with the account {0}"].Value, Model.Username))</div>
+                        @if (Model.CanLinkAccounts)
+                        {
+                            <input type="hidden" asp-for="Input.UserId" />
+                        }
+                    }
+                    <div class="col-sm-5">
+                        <label asp-for="Input.LastName" class="form-label pt-required"></label>
+                        <input asp-for="Input.LastName" class="form-control" required maxlength="100" readonly="@locked" data-tt-identity data-tt-name />
+                        <span asp-validation-for="Input.LastName" class="text-danger small"></span>
+                    </div>
+                    <div class="col-sm-5">
+                        <label asp-for="Input.FirstName" class="form-label pt-required"></label>
+                        <input asp-for="Input.FirstName" class="form-control" required maxlength="100" readonly="@locked" data-tt-identity data-tt-name />
+                        <span asp-validation-for="Input.FirstName" class="text-danger small"></span>
+                    </div>
+                    <div class="col-sm-2">
+                        <label asp-for="Input.Title" class="form-label"></label>
+                        <input asp-for="Input.Title" class="form-control" maxlength="30" readonly="@locked" data-tt-identity placeholder="prof." />
+                        <span asp-validation-for="Input.Title" class="text-danger small"></span>
+                    </div>
+                    <div class="col-sm-3">
+                        <label asp-for="Input.ShortCode" class="form-label pt-required"></label>
+                        <input asp-for="Input.ShortCode" class="form-control text-uppercase" required maxlength="10" autocomplete="off" pattern="[A-Za-z0-9_\-]+" data-tt-code />
+                        <div class="form-text">@Localizer["Proposed from the initials; unique in the institution."]</div>
+                        <span asp-validation-for="Input.ShortCode" class="text-danger small"></span>
+                    </div>
+                    <div class="col-sm-5">
+                        <label asp-for="Input.DisplayName" class="form-label"></label>
+                        <input asp-for="Input.DisplayName" class="form-control" maxlength="50" data-tt-display />
+                        <div class="form-text">@Localizer["Shown in the timetable views. Empty = \"Last name F.\""]</div>
+                        <span asp-validation-for="Input.DisplayName" class="text-danger small"></span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label asp-for="Input.Color" class="form-label pt-required"></label>
+                        <div class="input-group" data-pt-color>
+                            <input type="color" class="form-control form-control-color" value="@Model.Input.Color" aria-label="@Localizer["Color"]" data-pt-color-picker />
+                            <input asp-for="Input.Color" class="form-control text-uppercase" required maxlength="7" pattern="#[0-9A-Fa-f]{6}" data-pt-color-text />
+                        </div>
+                        <span asp-validation-for="Input.Color" class="text-danger small"></span>
+                    </div>
+                    <div class="col-sm-7">
+                        <label asp-for="Input.Email" class="form-label"></label>
+                        <input asp-for="Input.Email" type="email" class="form-control" maxlength="200" readonly="@locked" data-tt-identity />
+                        <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                    </div>
+                    <div class="col-sm-5">
+                        <label asp-for="Input.Phone" class="form-label"></label>
+                        <input asp-for="Input.Phone" type="tel" class="form-control" maxlength="30" readonly="@locked" data-tt-identity />
+                        <span asp-validation-for="Input.Phone" class="text-danger small"></span>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="Input.Notes" class="form-label"></label>
+                        <textarea asp-for="Input.Notes" class="form-control" rows="2" maxlength="1000"></textarea>
+                        <div class="form-text">@Localizer["Internal notes of the institution (not visible to viewers)."]</div>
+                        <span asp-validation-for="Input.Notes" class="text-danger small"></span>
+                    </div>
+                </div>
+            </div>
+
+            @* ---- B. Subjects ---- *@
+            <div class="tab-pane fade @(current == "subjects" ? "show active" : null)" id="tt-pane-subjects" role="tabpanel" aria-labelledby="tt-tab-subjects">
+                <p class="text-muted small">@Localizer["Subjects the teacher can teach (not the assignment to classes). Mark one as primary with the star."]</p>
+                <input type="search" class="form-control form-control-sm mb-2" placeholder="@Localizer["Filter subjects"]" aria-label="@Localizer["Filter subjects"]" data-tt-subject-filter />
+                <span asp-validation-for="Input.SubjectIds" class="text-danger small d-block"></span>
+                <div class="pt-tt-subjects" data-tt-subjects>
+                    <div class="pt-tt-subject pt-tt-subject--none">
+                        <span></span>
+                        <label class="pt-tt-star" title="@Localizer["No primary subject"]">
+                            <input type="radio" name="Input.PrimarySubjectId" value="" checked="@(Model.Input.PrimarySubjectId == null)" />
+                            <i class="bi bi-star" aria-hidden="true"></i><span class="small ms-1">@Localizer["No primary subject"]</span>
+                        </label>
+                    </div>
+                    @foreach (var s in Model.Subjects)
+                    {
+                        var isChecked = selected.Contains(s.Id);
+                        if (!s.IsActive && !isChecked) continue;
+                        <div class="pt-tt-subject" data-search="@($"{s.Code} {s.Name} {s.Abbreviation}".ToLowerInvariant())">
+                            <div class="form-check m-0">
+                                <input class="form-check-input" type="checkbox" name="Input.SubjectIds" value="@s.Id" id="tt-subject-@s.Id" checked="@isChecked" />
+                                <label class="form-check-label" for="tt-subject-@s.Id"><span class="pt-subjectbadge" style="--pt-subjectbadge: @s.Color">@s.Abbreviation</span> @s.Name@(s.IsActive ? null : " " + Localizer["(inactive)"].Value)</label>
+                            </div>
+                            <label class="pt-tt-star" title="@Localizer["Primary subject"]">
+                                <input type="radio" name="Input.PrimarySubjectId" value="@s.Id" checked="@(Model.Input.PrimarySubjectId == s.Id)" aria-label="@Localizer["Primary subject"]: @s.Name" />
+                                <i class="bi bi-star-fill" aria-hidden="true"></i>
+                            </label>
+                        </div>
+                    }
+                    @if (!Model.Subjects.Any(s => s.IsActive))
+                    {
+                        <p class="text-muted small m-0">@Localizer["No active subjects. Add the subjects first."]</p>
+                    }
+                </div>
+                <div class="form-text">@Localizer["Saving without subjects is allowed; the configuration is marked as incomplete."]</div>
+            </div>
+
+            @* ---- C. Norm of the selected year ---- *@
+            <div class="tab-pane fade @(current == "norm" ? "show active" : null)" id="tt-pane-norm" role="tabpanel" aria-labelledby="tt-tab-norm">
+                @if (year == null)
+                {
+                    <p class="text-muted">@Localizer["The institution has no school year yet. Teachers can be added; the norms are configured once a school year exists."]</p>
+                }
+                else
+                {
+                    <div class="pt-tt-yearbanner"><i class="bi bi-calendar3" aria-hidden="true"></i> @string.Format(Localizer["Values for the school year {0}. They count only the hours of this institution; empty = not specified."].Value, year.Name)</div>
+                    @if (yearReadOnly)
+                    {
+                        <div class="alert alert-secondary py-2 small"><i class="bi bi-lock" aria-hidden="true"></i> @string.Format(Localizer["The school year {0} is closed: its norms are read only."].Value, year.Name)</div>
+                    }
+                    <fieldset class="row g-3" disabled="@yearReadOnly">
+                        <div class="col-sm-6">
+                            <label asp-for="Input.Year.EmploymentType" class="form-label"></label>
+                            <select asp-for="Input.Year.EmploymentType" class="form-select">
+                                <option value="">@Localizer["Not specified"]</option>
+                                @foreach (var type in TeacherDisplay.EmploymentTypes)
+                                {
+                                    <option value="@((int)type)">@Localizer[TeacherDisplay.Employment(type)]</option>
+                                }
+                            </select>
+                            <span asp-validation-for="Input.Year.EmploymentType" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-3">
+                            <label for="Input_Year_TeachingNormHours" class="form-label">@Localizer["Teaching norm (hours/week)"]</label>
+                            <input type="number" id="Input_Year_TeachingNormHours" name="Input.Year.TeachingNormHours" value="@TeacherDisplay.Number(y.TeachingNormHours)" class="form-control" min="0" max="80" step="0.5" />
+                            <span asp-validation-for="Input.Year.TeachingNormHours" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-3">
+                            <label for="Input_Year_MaxWeeklyHours" class="form-label">@Localizer["Max. hours/week"]</label>
+                            <input type="number" id="Input_Year_MaxWeeklyHours" name="Input.Year.MaxWeeklyHours" value="@TeacherDisplay.Number(y.MaxWeeklyHours)" class="form-control" min="0.5" max="80" step="0.5" />
+                            <span asp-validation-for="Input.Year.MaxWeeklyHours" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-3">
+                            <label for="Input_Year_MinDailyHours" class="form-label">@Localizer["Min. hours/day"]</label>
+                            <input type="number" id="Input_Year_MinDailyHours" name="Input.Year.MinDailyHours" value="@TeacherDisplay.Number(y.MinDailyHours)" class="form-control" min="1" max="16" step="1" />
+                            <span asp-validation-for="Input.Year.MinDailyHours" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-3">
+                            <label for="Input_Year_MaxDailyHours" class="form-label">@Localizer["Max. hours/day"]</label>
+                            <input type="number" id="Input_Year_MaxDailyHours" name="Input.Year.MaxDailyHours" value="@TeacherDisplay.Number(y.MaxDailyHours)" class="form-control" min="1" max="16" step="1" />
+                            <span asp-validation-for="Input.Year.MaxDailyHours" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-3">
+                            <label for="Input_Year_MaxGapsPerDay" class="form-label">@Localizer["Max. gaps/day"]</label>
+                            <input type="number" id="Input_Year_MaxGapsPerDay" name="Input.Year.MaxGapsPerDay" value="@TeacherDisplay.Number(y.MaxGapsPerDay)" class="form-control" min="0" max="10" step="1" />
+                            <span asp-validation-for="Input.Year.MaxGapsPerDay" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-3">
+                            <label for="Input_Year_MaxGapsPerWeek" class="form-label">@Localizer["Max. gaps/week"]</label>
+                            <input type="number" id="Input_Year_MaxGapsPerWeek" name="Input.Year.MaxGapsPerWeek" value="@TeacherDisplay.Number(y.MaxGapsPerWeek)" class="form-control" min="0" max="50" step="1" />
+                            <span asp-validation-for="Input.Year.MaxGapsPerWeek" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-4">
+                            <label for="Input_Year_DesiredFreeDays" class="form-label">@Localizer["Desired free days"]</label>
+                            <input type="number" id="Input_Year_DesiredFreeDays" name="Input.Year.DesiredFreeDays" value="@TeacherDisplay.Number(y.DesiredFreeDays)" class="form-control" min="0" max="@(year.WorkingDayCount - 1)" step="1" />
+                            <div class="form-text">@string.Format(Localizer["Per week; fewer than the {0} working days of the year."].Value, year.WorkingDayCount)</div>
+                            <span asp-validation-for="Input.Year.DesiredFreeDays" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-8 d-flex align-items-center">
+                            <div class="form-check mt-3">
+                                <input class="form-check-input" type="checkbox" asp-for="Input.Year.IsActive" />
+                                <label class="form-check-label" asp-for="Input.Year.IsActive"></label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Input.Year.Notes" class="form-label"></label>
+                            <textarea asp-for="Input.Year.Notes" class="form-control" rows="2" maxlength="1000"></textarea>
+                            <span asp-validation-for="Input.Year.Notes" class="text-danger small"></span>
+                        </div>
+                    </fieldset>
+                    <div class="form-text">@Localizer["Saving without a norm is allowed; the configuration is marked as incomplete."]</div>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        <button type="submit" class="btn btn-primary">@Localizer["Save"]</button>
+    </div>
+</form>

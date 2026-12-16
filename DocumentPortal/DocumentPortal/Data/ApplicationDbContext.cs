@@ -8,6 +8,7 @@ using DocumentPortal.Models;
 using DocumentPortal.Models.Infrastructure;
 using DocumentPortal.Models.Structure;
 using DocumentPortal.Models.Subjects;
+using DocumentPortal.Models.Teachers;
 using DocumentPortal.Models.Institutions;
 using DocumentPortal.Models.SchoolYears;
 using DocumentPortal.Services.Tenancy;
@@ -66,6 +67,12 @@ namespace DocumentPortal.Data
         public DbSet<SubjectActivityType> SubjectActivityTypes { get; set; }
         public DbSet<SubjectRoomRequirement> SubjectRoomRequirements { get; set; }
 
+        // Timetable – teachers (stage 2.5). Teachers are identities shared by institutions; the rest is institution scoped.
+        public DbSet<Teacher> Teachers { get; set; }
+        public DbSet<TeacherInstitution> TeacherInstitutions { get; set; }
+        public DbSet<TeacherSubject> TeacherSubjects { get; set; }
+        public DbSet<TeacherYearSetting> TeacherYearSettings { get; set; }
+
         /// <summary>Active institution of the request; used by the global query filters.</summary>
         public int? CurrentInstitutionId => _tenantState.InstitutionId;
 
@@ -110,6 +117,10 @@ namespace DocumentPortal.Data
                         .Invoke(this, new object[] { modelBuilder });
                 }
             }
+
+            // Teacher identities: visible only through a membership in the active institution (never across institutions).
+            modelBuilder.Entity<Teacher>()
+                .HasQueryFilter(t => t.Institutions.Any(i => i.InstitutionId == CurrentInstitutionId));
 
             // Roles are reached through their membership, so they follow the same filter.
             modelBuilder.Entity<UserInstitutionRole>()

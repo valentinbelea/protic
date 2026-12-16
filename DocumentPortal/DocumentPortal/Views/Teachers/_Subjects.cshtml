@@ -1,0 +1,105 @@
+@model DocumentPortal.ViewModels.Teachers.TeacherPageModel
+@{
+    var matrix = Model.Matrix!;
+    var canEdit = Model.Permissions.CanManage;
+    var states = new[] { Localizer["Not associated"].Value, Localizer["Associated"].Value, Localizer["Primary subject"].Value };
+}
+
+<div class="pt-tsm" data-pt-tsm data-can-edit="@(canEdit ? "true" : "false")"
+     data-save="@Url.Action("Save", "TeacherSubjects")"
+     data-l-state0="@states[0]" data-l-state1="@states[1]" data-l-state2="@states[2]"
+     data-l-leave="@Localizer["The subjects of the teachers have unsaved changes. Leave without saving?"]"
+     data-l-saved-error="@Localizer["The changes could not be saved."]">
+    @Html.AntiForgeryToken()
+
+    <div class="pt-compat__help">
+        <p class="text-muted small m-0">
+            @Localizer["A cell says whether the teacher can teach the subject; it is not an assignment to classes. Click a cell to change it: not associated → associated → primary. A new primary subject turns the previous one into an associated subject."]
+        </p>
+        <ul class="pt-compat__legend" aria-label="@Localizer["Legend"]">
+            <li><span class="pt-tcell pt-tcell--2"><i class="bi bi-star-fill" aria-hidden="true"></i></span> @states[2]</li>
+            <li><span class="pt-tcell pt-tcell--1"><i class="bi bi-check-lg" aria-hidden="true"></i></span> @states[1]</li>
+            <li><span class="pt-tcell pt-tcell--0"></span> @states[0]</li>
+            <li><span class="pt-tsm__nobody-sample">0</span> @Localizer["Subject without a teacher"]</li>
+        </ul>
+    </div>
+
+    <div class="pt-filters pt-compat__filters" role="search">
+        <input type="search" class="form-control" data-tsm-teacher placeholder="@Localizer["Filter teachers"]" aria-label="@Localizer["Filter teachers"]" />
+        <input type="search" class="form-control" data-tsm-subject placeholder="@Localizer["Filter subjects"]" aria-label="@Localizer["Filter subjects"]" />
+        <div class="form-check pt-filters__check">
+            <input class="form-check-input" type="checkbox" id="tsm-active" data-tsm-active checked />
+            <label class="form-check-label" for="tsm-active">@Localizer["Active teachers only"]</label>
+        </div>
+        @if (canEdit)
+        {
+            <div class="pt-compat__save">
+                <span class="pt-compat__dirty" data-tsm-dirty hidden><i class="bi bi-pencil-fill" aria-hidden="true"></i> <span data-tsm-dirty-count>0</span> @Localizer["teachers changed"]</span>
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-tsm-discard disabled>@Localizer["Discard changes"]</button>
+                <button type="button" class="btn btn-primary btn-sm" data-tsm-save disabled><i class="bi bi-check2" aria-hidden="true"></i> @Localizer["Save"]</button>
+            </div>
+        }
+    </div>
+
+    <div class="alert alert-danger small" data-tsm-errors role="alert" hidden></div>
+
+    @if (matrix.Rows.Count == 0 || matrix.Columns.Count == 0)
+    {
+        <div class="card"><p class="pt-card__empty p-4 m-0">@(matrix.Rows.Count == 0 ? Localizer["No teachers yet."] : Localizer["No active subjects. Add the subjects first."])</p></div>
+    }
+    else
+    {
+        <div class="pt-compat__scroll pt-tsm__scroll" tabindex="0" aria-label="@Localizer["Subjects taught"]">
+            <table class="pt-compat__table pt-tsm__table">
+                <thead>
+                    <tr>
+                        <th scope="col" class="pt-compat__corner">@Localizer["Teacher"]</th>
+                        @foreach (var c in matrix.Columns)
+                        {
+                            <th scope="col" data-col="@c.SubjectId" data-search="@($"{c.Code} {c.Name} {c.Abbreviation}".ToLowerInvariant())" title="@c.Name@(c.IsActive ? null : " " + Localizer["(inactive)"].Value)" class="@(c.IsActive ? null : "is-inactive")">
+                                <span class="pt-subjectbadge" style="--pt-subjectbadge: @c.Color">@c.Abbreviation</span>
+                            </th>
+                        }
+                        <th scope="col" class="pt-tsm__total" title="@Localizer["Subjects per teacher"]">Σ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in matrix.Rows)
+                    {
+                        <tr data-row="@r.TeacherInstitutionId" data-name="@r.ShortCode · @r.FullName" data-active="@(r.IsActive ? "true" : "false")" data-search="@($"{r.ShortCode} {r.FullName} {r.DisplayName}".ToLowerInvariant())" class="@(r.IsActive ? null : "is-inactive")">
+                            <th scope="row">
+                                <span class="pt-swatch" style="--pt-swatch: @r.Color"></span>
+                                <strong>@r.ShortCode</strong> <span>@r.FullName</span>@(r.IsActive ? null : " " + Localizer["(inactive)"].Value)
+                            </th>
+                            @foreach (var c in matrix.Columns)
+                            {
+                                var state = r.Cells.TryGetValue(c.SubjectId, out var primary) ? (primary ? 2 : 1) : 0;
+                                <td data-col="@c.SubjectId" data-state="@state" data-initial="@state" data-subject-active="@(c.IsActive ? "true" : "false")">
+                                    @if (canEdit)
+                                    {
+                                        <button type="button" class="pt-tcell pt-tcell--@state" title="@r.ShortCode · @c.Name: @states[state]">@if (state == 2) {<i class="bi bi-star-fill" aria-hidden="true"></i>} else if (state == 1) {<i class="bi bi-check-lg" aria-hidden="true"></i>}<span class="visually-hidden">@r.ShortCode · @c.Name: @states[state]</span></button>
+                                    }
+                                    else
+                                    {
+                                        <span class="pt-tcell pt-tcell--@state" title="@r.ShortCode · @c.Name: @states[state]">@if (state == 2) {<i class="bi bi-star-fill" aria-hidden="true"></i>} else if (state == 1) {<i class="bi bi-check-lg" aria-hidden="true"></i>}<span class="visually-hidden">@states[state]</span></span>
+                                    }
+                                </td>
+                            }
+                            <td class="pt-tsm__total" data-row-total>@r.Cells.Count</td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th scope="row">@Localizer["Teachers per subject"]</th>
+                        @foreach (var c in matrix.Columns)
+                        {
+                            <td data-col="@c.SubjectId" data-col-total class="pt-tsm__total @(c.TeacherCount == 0 ? "is-nobody" : null)">@c.TeacherCount</td>
+                        }
+                        <td></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    }
+</div>

@@ -16,7 +16,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 
 // Add services to the container.
-builder.Services.AddControllersWithViews()
+builder.Services.AddControllersWithViews(options =>
+        options.ModelBinderProviders.Insert(0, new DocumentPortal.Infrastructure.InvariantDecimalModelBinderProvider()))
     .AddViewLocalization(Microsoft.AspNetCore.Mvc.Razor.LanguageViewLocationExpanderFormat.Suffix)
     .AddDataAnnotationsLocalization(options =>
         options.DataAnnotationLocalizerProvider = (type, factory) => factory.Create(typeof(DocumentPortal.SharedResource)));
@@ -62,6 +63,9 @@ builder.Services.AddScoped<IActivityTypeService, ActivityTypeService>();
 builder.Services.AddScoped<ISubjectCompatibilityService, SubjectCompatibilityService>();
 builder.Services.AddScoped<IRoomCompatibilityService, RoomCompatibilityService>();
 builder.Services.AddScoped<ISubjectCatalogService, SubjectCatalogService>();
+builder.Services.AddScoped<DocumentPortal.Services.Teachers.ITeacherService, DocumentPortal.Services.Teachers.TeacherService>();
+builder.Services.AddScoped<DocumentPortal.Services.Teachers.ITeacherSubjectsService, DocumentPortal.Services.Teachers.TeacherSubjectsService>();
+builder.Services.AddScoped<DocumentPortal.Services.Teachers.ITeacherNormService, DocumentPortal.Services.Teachers.TeacherNormService>();
 
 var app = builder.Build();
 

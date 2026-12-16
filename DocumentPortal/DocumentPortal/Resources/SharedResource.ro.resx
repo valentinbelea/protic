@@ -2361,4 +2361,484 @@
   <data name="Delete this activity type?" xml:space="preserve">
     <value>Ștergeți acest tip de activitate?</value>
   </data>
+  <data name="A cell says whether the teacher can teach the subject; it is not an assignment to classes. Click a cell to change it: not associated → associated → primary. A new primary subject turns the previous one into an associated subject." xml:space="preserve">
+    <value>O celulă arată dacă profesorul poate preda disciplina; nu este o încadrare la clase. Faceți clic pe o celulă pentru a o schimba: neasociat → asociat → principală. O disciplină principală nouă o transformă pe cea anterioară în disciplină asociată.</value>
+  </data>
+  <data name="A teacher with this code already exists in the institution." xml:space="preserve">
+    <value>Există deja un profesor cu acest cod în instituție.</value>
+  </data>
+  <data name="Active (teacher)" xml:space="preserve">
+    <value>Activ</value>
+  </data>
+  <data name="Active in the school year" xml:space="preserve">
+    <value>Activ în anul școlar</value>
+  </data>
+  <data name="Active teachers only" xml:space="preserve">
+    <value>Doar profesorii activi</value>
+  </data>
+  <data name="Add teacher" xml:space="preserve">
+    <value>Adaugă profesor</value>
+  </data>
+  <data name="All subjects" xml:space="preserve">
+    <value>Toate disciplinele</value>
+  </data>
+  <data name="Also teaches in other institutions" xml:space="preserve">
+    <value>Predă și în alte instituții</value>
+  </data>
+  <data name="Any employment type" xml:space="preserve">
+    <value>Orice tip de încadrare</value>
+  </data>
+  <data name="Apply the same values to the selected teachers" xml:space="preserve">
+    <value>Aplică aceleași valori profesorilor selectați</value>
+  </data>
+  <data name="Associated" xml:space="preserve">
+    <value>Asociat</value>
+  </data>
+  <data name="Associated user" xml:space="preserve">
+    <value>Utilizator asociat</value>
+  </data>
+  <data name="Associated with a user account" xml:space="preserve">
+    <value>Asociat cu un cont de utilizator</value>
+  </data>
+  <data name="Associated with the account {0}" xml:space="preserve">
+    <value>Asociat cu contul {0}</value>
+  </data>
+  <data name="Choose a user who is a member of the institution." xml:space="preserve">
+    <value>Alegeți un utilizator care este membru al instituției.</value>
+  </data>
+  <data name="Choose at least one field to apply." xml:space="preserve">
+    <value>Alegeți cel puțin un câmp de aplicat.</value>
+  </data>
+  <data name="Choose the employment type from the list." xml:space="preserve">
+    <value>Alegeți tipul de încadrare din listă.</value>
+  </data>
+  <data name="Choose the subjects from the list." xml:space="preserve">
+    <value>Alegeți disciplinele din listă.</value>
+  </data>
+  <data name="Compact name" xml:space="preserve">
+    <value>Denumire compactă</value>
+  </data>
+  <data name="Configure the norm" xml:space="preserve">
+    <value>Configurează norma</value>
+  </data>
+  <data name="Configure the subjects" xml:space="preserve">
+    <value>Configurează disciplinele</value>
+  </data>
+  <data name="Confirm that the existing settings of the target year are overwritten." xml:space="preserve">
+    <value>Confirmați suprascrierea setărilor existente din anul țintă.</value>
+  </data>
+  <data name="Copy the selected" xml:space="preserve">
+    <value>Copiază selecția</value>
+  </data>
+  <data name="Desired free days" xml:space="preserve">
+    <value>Zile libere dorite</value>
+  </data>
+  <data name="Edit teacher" xml:space="preserve">
+    <value>Editare profesor</value>
+  </data>
+  <data name="Employment type" xml:space="preserve">
+    <value>Tip încadrare</value>
+  </data>
+  <data name="Employment: titular" xml:space="preserve">
+    <value>Titular</value>
+  </data>
+  <data name="Employment: substitute" xml:space="preserve">
+    <value>Suplinitor</value>
+  </data>
+  <data name="Employment: hourly paid" xml:space="preserve">
+    <value>Plata cu ora</value>
+  </data>
+  <data name="Employment: cumulative" xml:space="preserve">
+    <value>Cumul</value>
+  </data>
+  <data name="Employment: associate" xml:space="preserve">
+    <value>Asociat (încadrare)</value>
+  </data>
+  <data name="Enter a valid email address." xml:space="preserve">
+    <value>Introduceți o adresă de e-mail validă.</value>
+  </data>
+  <data name="Enter a valid phone number." xml:space="preserve">
+    <value>Introduceți un număr de telefon valid.</value>
+  </data>
+  <data name="Exists: kept unless overwritten" xml:space="preserve">
+    <value>Există: se păstrează, dacă nu alegeți suprascrierea</value>
+  </data>
+  <data name="Filter teachers" xml:space="preserve">
+    <value>Filtrează profesorii</value>
+  </data>
+  <data name="First name" xml:space="preserve">
+    <value>Prenume</value>
+  </data>
+  <data name="Free days" xml:space="preserve">
+    <value>Zile libere</value>
+  </data>
+  <data name="Full name" xml:space="preserve">
+    <value>Nume și prenume</value>
+  </data>
+  <data name="Gaps" xml:space="preserve">
+    <value>Ferestre</value>
+  </data>
+  <data name="Gaps/day" xml:space="preserve">
+    <value>Ferestre/zi</value>
+  </data>
+  <data name="Gaps/week" xml:space="preserve">
+    <value>Ferestre/săpt.</value>
+  </data>
+  <data name="Min./day" xml:space="preserve">
+    <value>Min./zi</value>
+  </data>
+  <data name="Max./day" xml:space="preserve">
+    <value>Max./zi</value>
+  </data>
+  <data name="Hours are entered in steps of 0.5." xml:space="preserve">
+    <value>Orele se introduc din 0,5 în 0,5.</value>
+  </data>
+  <data name="Hours/day" xml:space="preserve">
+    <value>Ore/zi</value>
+  </data>
+  <data name="I confirm: the selected teachers lose their current values in the target year." xml:space="preserve">
+    <value>Confirm: profesorii selectați își pierd valorile actuale din anul țintă.</value>
+  </data>
+  <data name="Inactive in the institution" xml:space="preserve">
+    <value>Inactiv în instituție</value>
+  </data>
+  <data name="Inactive in the school year" xml:space="preserve">
+    <value>Inactiv în anul școlar</value>
+  </data>
+  <data name="Inactive subjects cannot be associated." xml:space="preserve">
+    <value>Disciplinele inactive nu pot fi asociate.</value>
+  </data>
+  <data name="Internal notes of the institution (not visible to viewers)." xml:space="preserve">
+    <value>Observații interne ale instituției (nu sunt vizibile vizualizatorilor).</value>
+  </data>
+  <data name="Last name" xml:space="preserve">
+    <value>Nume</value>
+  </data>
+  <data name="Max. gaps/day" xml:space="preserve">
+    <value>Max. ferestre/zi</value>
+  </data>
+  <data name="Max. gaps/week" xml:space="preserve">
+    <value>Max. ferestre/săptămână</value>
+  </data>
+  <data name="Max. hours/day" xml:space="preserve">
+    <value>Max. ore/zi</value>
+  </data>
+  <data name="Max. hours/week" xml:space="preserve">
+    <value>Max. ore/săptămână</value>
+  </data>
+  <data name="Max./week" xml:space="preserve">
+    <value>Max./săpt.</value>
+  </data>
+  <data name="Min. hours/day" xml:space="preserve">
+    <value>Min. ore/zi</value>
+  </data>
+  <data name="No active subjects. Add the subjects first." xml:space="preserve">
+    <value>Nu există discipline active. Adăugați mai întâi disciplinele.</value>
+  </data>
+  <data name="No primary subject" xml:space="preserve">
+    <value>Fără disciplină principală</value>
+  </data>
+  <data name="No subjects" xml:space="preserve">
+    <value>Fără discipline</value>
+  </data>
+  <data name="No teacher matches the filters." xml:space="preserve">
+    <value>Niciun profesor nu corespunde filtrelor.</value>
+  </data>
+  <data name="No teachers yet." xml:space="preserve">
+    <value>Nu există încă profesori.</value>
+  </data>
+  <data name="No user account" xml:space="preserve">
+    <value>Fără cont de utilizator</value>
+  </data>
+  <data name="No yearly configuration" xml:space="preserve">
+    <value>Fără configurare anuală</value>
+  </data>
+  <data name="Norm" xml:space="preserve">
+    <value>Normă</value>
+  </data>
+  <data name="Norm {0}" xml:space="preserve">
+    <value>Normă {0}</value>
+  </data>
+  <data name="Norms and limits of every teacher for {0}. The norm counts only the hours of this institution; an empty cell means &quot;not specified&quot;. Exceeding the norm will be a warning, exceeding the weekly maximum a conflict (checked once the hours are assigned)." xml:space="preserve">
+    <value>Normele și limitele fiecărui profesor pentru {0}. Norma cuprinde doar orele din această instituție; o celulă goală înseamnă „nespecificat”. Depășirea normei va fi o avertizare, iar depășirea maximului săptămânal un conflict (verificate după încadrarea orelor).</value>
+  </data>
+  <data name="Not specified" xml:space="preserve">
+    <value>Nespecificat</value>
+  </data>
+  <data name="Not visible for your role" xml:space="preserve">
+    <value>Nu este vizibil pentru rolul dumneavoastră</value>
+  </data>
+  <data name="Nothing to copy" xml:space="preserve">
+    <value>Nimic de copiat</value>
+  </data>
+  <data name="Only the norms and limits are copied: teachers, subjects, availabilities and assignments are not." xml:space="preserve">
+    <value>Se copiază doar normele și limitele: profesorii, disciplinele, disponibilitățile și încadrările nu se copiază.</value>
+  </data>
+  <data name="Optional. Only members of the institution can be chosen; their roles are not changed and no account is created." xml:space="preserve">
+    <value>Opțional. Pot fi aleși doar membrii instituției; rolurile lor nu se modifică și nu se creează conturi.</value>
+  </data>
+  <data name="Overwrite the existing settings of the target year" xml:space="preserve">
+    <value>Suprascrie setările existente din anul țintă</value>
+  </data>
+  <data name="Per week; fewer than the {0} working days of the year." xml:space="preserve">
+    <value>Pe săptămână; mai puține decât cele {0} zile lucrătoare ale anului.</value>
+  </data>
+  <data name="Preview on the selected teachers" xml:space="preserve">
+    <value>Previzualizează la profesorii selectați</value>
+  </data>
+  <data name="Primary subject" xml:space="preserve">
+    <value>Disciplină principală</value>
+  </data>
+  <data name="Proposed from the initials; unique in the institution." xml:space="preserve">
+    <value>Propus din inițiale; unic în instituție.</value>
+  </data>
+  <data name="Remove from the institution" xml:space="preserve">
+    <value>Elimină din instituție</value>
+  </data>
+  <data name="Remove this teacher from the institution, with the subjects and the norms of every school year? Other institutions are not affected." xml:space="preserve">
+    <value>Eliminați acest profesor din instituție, împreună cu disciplinele și normele din toți anii școlari? Celelalte instituții nu sunt afectate.</value>
+  </data>
+  <data name="Deactivate this teacher in the institution? Other institutions are not affected." xml:space="preserve">
+    <value>Dezactivați acest profesor în instituție? Celelalte instituții nu sunt afectate.</value>
+  </data>
+  <data name="Result" xml:space="preserve">
+    <value>Rezultat</value>
+  </data>
+  <data name="Same values" xml:space="preserve">
+    <value>Aceleași valori</value>
+  </data>
+  <data name="Saving without a norm is allowed; the configuration is marked as incomplete." xml:space="preserve">
+    <value>Salvarea fără normă este permisă; configurarea este marcată ca incompletă.</value>
+  </data>
+  <data name="Saving without subjects is allowed; the configuration is marked as incomplete." xml:space="preserve">
+    <value>Salvarea fără discipline este permisă; configurarea este marcată ca incompletă.</value>
+  </data>
+  <data name="Search by name or code" xml:space="preserve">
+    <value>Caută după nume sau cod</value>
+  </data>
+  <data name="Select at least one teacher." xml:space="preserve">
+    <value>Selectați cel puțin un profesor.</value>
+  </data>
+  <data name="Select {0}" xml:space="preserve">
+    <value>Selectează {0}</value>
+  </data>
+  <data name="Settings copied: {0} created, {1} overwritten, {2} left unchanged, {3} not valid for the target year." xml:space="preserve">
+    <value>Setări copiate: {0} create, {1} suprascrise, {2} lăsate neschimbate, {3} nevalide pentru anul țintă.</value>
+  </data>
+  <data name="Shown in the timetable views. Empty = &quot;Last name F.&quot;" xml:space="preserve">
+    <value>Afișată în vizualizările orarului. Gol = „Nume P.”</value>
+  </data>
+  <data name="Some rows could not be saved. Correct the highlighted cells and try again." xml:space="preserve">
+    <value>Unele rânduri nu au putut fi salvate. Corectați celulele evidențiate și încercați din nou.</value>
+  </data>
+  <data name="Source school year" xml:space="preserve">
+    <value>Anul școlar sursă</value>
+  </data>
+  <data name="Subject without a teacher" xml:space="preserve">
+    <value>Disciplină fără profesor</value>
+  </data>
+  <data name="Subjects per teacher" xml:space="preserve">
+    <value>Discipline per profesor</value>
+  </data>
+  <data name="Subjects taught" xml:space="preserve">
+    <value>Discipline predate</value>
+  </data>
+  <data name="Subjects the teacher can teach (not the assignment to classes). Mark one as primary with the star." xml:space="preserve">
+    <value>Disciplinele pe care profesorul le poate preda (nu încadrarea la clase). Marcați disciplina principală cu steluța.</value>
+  </data>
+  <data name="Take over from the previous year" xml:space="preserve">
+    <value>Preia din anul anterior</value>
+  </data>
+  <data name="Take over the norms into {0}" xml:space="preserve">
+    <value>Preluarea normelor în {0}</value>
+  </data>
+  <data name="Teacher" xml:space="preserve">
+    <value>Profesor</value>
+  </data>
+  <data name="Teachers" xml:space="preserve">
+    <value>Profesori</value>
+  </data>
+  <data name="Teachers per subject" xml:space="preserve">
+    <value>Profesori per disciplină</value>
+  </data>
+  <data name="Teaching norm (hours/week)" xml:space="preserve">
+    <value>Norma didactică (ore/săptămână)</value>
+  </data>
+  <data name="Teaching norms" xml:space="preserve">
+    <value>Norme didactice</value>
+  </data>
+  <data name="The account already has a teacher identity used by other institutions: it is reused and its common data is kept." xml:space="preserve">
+    <value>Contul are deja o identitate de profesor folosită de alte instituții: aceasta se reutilizează, iar datele ei comune se păstrează.</value>
+  </data>
+  <data name="The account already has a teacher identity: it is reused." xml:space="preserve">
+    <value>Contul are deja o identitate de profesor: aceasta se reutilizează.</value>
+  </data>
+  <data name="The account is already associated with another teacher." xml:space="preserve">
+    <value>Contul este deja asociat cu alt profesor.</value>
+  </data>
+  <data name="The daily limits must be between 1 and 16 hours." xml:space="preserve">
+    <value>Limitele zilnice trebuie să fie între 1 și 16 ore.</value>
+  </data>
+  <data name="The daily minimum cannot exceed the daily maximum." xml:space="preserve">
+    <value>Minimul zilnic nu poate depăși maximul zilnic.</value>
+  </data>
+  <data name="The free days must be fewer than the working days of the school year." xml:space="preserve">
+    <value>Zilele libere trebuie să fie mai puține decât zilele lucrătoare ale anului școlar.</value>
+  </data>
+  <data name="The gaps per day cannot exceed the gaps per week." xml:space="preserve">
+    <value>Ferestrele pe zi nu pot depăși ferestrele pe săptămână.</value>
+  </data>
+  <data name="The gaps per day must be between 0 and 10." xml:space="preserve">
+    <value>Ferestrele pe zi trebuie să fie între 0 și 10.</value>
+  </data>
+  <data name="The gaps per week must be between 0 and 50." xml:space="preserve">
+    <value>Ferestrele pe săptămână trebuie să fie între 0 și 50.</value>
+  </data>
+  <data name="The institution has no other school year to copy from." xml:space="preserve">
+    <value>Instituția nu are alt an școlar din care să se copieze.</value>
+  </data>
+  <data name="The institution has no school year yet. Teachers can be added; the norms are configured once a school year exists." xml:space="preserve">
+    <value>Instituția nu are încă un an școlar. Profesorii pot fi adăugați; normele se configurează după ce există un an școlar.</value>
+  </data>
+  <data name="The norm must be between 0 and 80 hours." xml:space="preserve">
+    <value>Norma trebuie să fie între 0 și 80 de ore.</value>
+  </data>
+  <data name="The primary subject must be one of the associated subjects." xml:space="preserve">
+    <value>Disciplina principală trebuie să fie una dintre disciplinele asociate.</value>
+  </data>
+  <data name="The school year {0} is closed: its norms are read only." xml:space="preserve">
+    <value>Anul școlar {0} este închis: normele lui pot fi doar consultate.</value>
+  </data>
+  <data name="The subjects of the teachers have unsaved changes. Leave without saving?" xml:space="preserve">
+    <value>Disciplinele profesorilor au modificări nesalvate. Părăsiți pagina fără a salva?</value>
+  </data>
+  <data name="The subjects of the teachers were saved." xml:space="preserve">
+    <value>Disciplinele profesorilor au fost salvate.</value>
+  </data>
+  <data name="The teacher also works in other institutions: the account association cannot be changed here." xml:space="preserve">
+    <value>Profesorul lucrează și în alte instituții: asocierea contului nu poate fi modificată aici.</value>
+  </data>
+  <data name="The teacher also works in other institutions: the common data (name, title, contact) cannot be changed here." xml:space="preserve">
+    <value>Profesorul lucrează și în alte instituții: datele comune (nume, titulatură, contact) nu pot fi modificate aici.</value>
+  </data>
+  <data name="The teacher also works in other institutions: the common data (name, title, contact) is read only here. Code, compact name, color and notes belong to this institution." xml:space="preserve">
+    <value>Profesorul lucrează și în alte instituții: datele comune (nume, titulatură, contact) pot fi doar consultate aici. Codul, denumirea compactă, culoarea și observațiile aparțin acestei instituții.</value>
+  </data>
+  <data name="The teacher has settings in a closed school year and cannot be removed. Deactivate the teacher instead." xml:space="preserve">
+    <value>Profesorul are setări într-un an școlar închis și nu poate fi eliminat. Dezactivați-l în schimb.</value>
+  </data>
+  <data name="The teacher is used and cannot be removed. Deactivate the teacher instead." xml:space="preserve">
+    <value>Profesorul este folosit și nu poate fi eliminat. Dezactivați-l în schimb.</value>
+  </data>
+  <data name="The teacher was activated in the institution." xml:space="preserve">
+    <value>Profesorul a fost activat în instituție.</value>
+  </data>
+  <data name="The teacher was added with the existing identity of the account." xml:space="preserve">
+    <value>Profesorul a fost adăugat cu identitatea existentă a contului.</value>
+  </data>
+  <data name="The teacher was added." xml:space="preserve">
+    <value>Profesorul a fost adăugat.</value>
+  </data>
+  <data name="The teacher was added. The account already had a teacher identity used by other institutions; its common data was kept." xml:space="preserve">
+    <value>Profesorul a fost adăugat. Contul avea deja o identitate de profesor folosită de alte instituții; datele ei comune au fost păstrate.</value>
+  </data>
+  <data name="The teacher was deactivated in the institution." xml:space="preserve">
+    <value>Profesorul a fost dezactivat în instituție.</value>
+  </data>
+  <data name="The teacher was removed from the institution." xml:space="preserve">
+    <value>Profesorul a fost eliminat din instituție.</value>
+  </data>
+  <data name="The teacher was saved." xml:space="preserve">
+    <value>Profesorul a fost salvat.</value>
+  </data>
+  <data name="The teaching norms are visible to the timetable managers, the secretariat, the director and, for their own record, to the teachers associated with a user account." xml:space="preserve">
+    <value>Normele didactice sunt vizibile responsabililor de orar, secretariatului, directorului și, pentru propria înregistrare, profesorilor asociați cu un cont de utilizator.</value>
+  </data>
+  <data name="The teaching norms have unsaved changes. Leave without saving?" xml:space="preserve">
+    <value>Normele didactice au modificări nesalvate. Părăsiți pagina fără a salva?</value>
+  </data>
+  <data name="The teaching norms were saved." xml:space="preserve">
+    <value>Normele didactice au fost salvate.</value>
+  </data>
+  <data name="The values are shown in the grid (highlighted). Check them, then save." xml:space="preserve">
+    <value>Valorile sunt afișate în grilă (evidențiate). Verificați-le, apoi salvați.</value>
+  </data>
+  <data name="The weekly maximum cannot be lower than the norm." xml:space="preserve">
+    <value>Maximul săptămânal nu poate fi mai mic decât norma.</value>
+  </data>
+  <data name="The weekly maximum must be greater than 0 and at most 80 hours." xml:space="preserve">
+    <value>Maximul săptămânal trebuie să fie mai mare decât 0 și cel mult 80 de ore.</value>
+  </data>
+  <data name="This account is already associated with a teacher of the institution." xml:space="preserve">
+    <value>Acest cont este deja asociat cu un profesor al instituției.</value>
+  </data>
+  <data name="This tab has errors" xml:space="preserve">
+    <value>Această filă conține erori</value>
+  </data>
+  <data name="Tick the fields to change and enter their values; only the ticked fields change. &quot;Preview&quot; fills the selected rows (highlighted), nothing is saved until you press Save." xml:space="preserve">
+    <value>Bifați câmpurile de modificat și introduceți valorile; se schimbă doar câmpurile bifate. „Previzualizează” completează rândurile selectate (evidențiate); nimic nu se salvează până nu apăsați Salvează.</value>
+  </data>
+  <data name="Total weekly norm (active teachers)" xml:space="preserve">
+    <value>Total normă săptămânală (profesori activi)</value>
+  </data>
+  <data name="User account" xml:space="preserve">
+    <value>Cont de utilizator</value>
+  </data>
+  <data name="Values for the school year {0}. They count only the hours of this institution; empty = not specified." xml:space="preserve">
+    <value>Valori pentru anul școlar {0}. Cuprind doar orele din această instituție; gol = nespecificat.</value>
+  </data>
+  <data name="Values in {0}" xml:space="preserve">
+    <value>Valori în {0}</value>
+  </data>
+  <data name="Will be created" xml:space="preserve">
+    <value>Va fi creată</value>
+  </data>
+  <data name="With a user account" xml:space="preserve">
+    <value>Cu cont de utilizator</value>
+  </data>
+  <data name="With or without an account" xml:space="preserve">
+    <value>Cu sau fără cont</value>
+  </data>
+  <data name="Without a norm" xml:space="preserve">
+    <value>Fără normă</value>
+  </data>
+  <data name="Without a user account" xml:space="preserve">
+    <value>Fără cont de utilizator</value>
+  </data>
+  <data name="Without subjects" xml:space="preserve">
+    <value>Fără discipline</value>
+  </data>
+  <data name="You" xml:space="preserve">
+    <value>Dvs.</value>
+  </data>
+  <data name="active teachers (summary)" xml:space="preserve">
+    <value>profesori activi</value>
+  </data>
+  <data name="already associated with {0}" xml:space="preserve">
+    <value>deja asociat cu {0}</value>
+  </data>
+  <data name="inactive in the year" xml:space="preserve">
+    <value>inactiv în an</value>
+  </data>
+  <data name="teachers changed" xml:space="preserve">
+    <value>profesori modificați</value>
+  </data>
+  <data name="weekly norm hours (summary)" xml:space="preserve">
+    <value>ore de normă pe săptămână</value>
+  </data>
+  <data name="with a norm in {0} (summary)" xml:space="preserve">
+    <value>cu normă în {0}</value>
+  </data>
+  <data name="without a norm (summary)" xml:space="preserve">
+    <value>fără normă</value>
+  </data>
+  <data name="without subjects (summary)" xml:space="preserve">
+    <value>fără discipline</value>
+  </data>
+  <data name="General data" xml:space="preserve">
+    <value>Date generale</value>
+  </data>
+  <data name="Title (teacher)" xml:space="preserve">
+    <value>Titulatură</value>
+  </data>
 </root>

@@ -1,0 +1,14 @@
+@model DocumentPortal.ViewModels.Teachers.TeacherPageModel
+@using DocumentPortal.ViewModels.Teachers
+@switch (Model.Tab)
+{
+    case TeacherTabs.Subjects:
+        <partial name="_Subjects" model="Model" />
+        break;
+    case TeacherTabs.Norms:
+        <partial name="_Norms" model="Model" />
+        break;
+    default:
+        <partial name="_Teachers" model="Model" />
+        break;
+}

@@ -100,8 +100,9 @@ Denumirile urmează convenția existentă: clase C# în engleză, tabele la plur
 | `StudentGroupSet` / `StudentGroup` | Împărțirea clasei în grupe, pe criterii (limbă străină, laborator…) |
 | `Subject` | Disciplină |
 | `ActivityType` | Tip de activitate: Teorie, Laborator, Practică, Seminar… |
-| `Teacher` | Profesor (opțional legat de `User`) |
-| `TeacherSubject` | Disciplinele pe care le poate preda profesorul (M:N) |
+| `Teacher` | Identitatea profesorului, comună instituțiilor (opțional legată de `User`) |
+| `TeacherInstitution` | Profesorul într-o instituție (cod, denumire compactă, culoare, stare); referința folosită de orar |
+| `TeacherSubject` | Disciplinele pe care le poate preda profesorul în instituție (M:N) |
 
 ### 2.2 Specific Orar
 
@@ -143,7 +144,7 @@ Modificările sunt minime și compatibile retroactiv.
 
 | Entitate/Componentă | Modificare | Motiv |
 |---|---|---|
-| `User` | Fără coloane noi obligatorii. Relație nouă 1:N spre `UserInstitution`; relație opțională 1:0..1 spre `Teacher` (per instituție) | Multi-instituție; legarea profesorului de cont |
+| `User` | Fără coloane noi obligatorii. Relație nouă 1:N spre `UserInstitution`; relație opțională 1:0..1 spre `Teacher` (o singură identitate de profesor per cont, comună instituțiilor) | Multi-instituție; legarea profesorului de cont |
 | `User.Role` | Se păstrează pentru rolurile globale (`Admin` = administrator de platformă). Rolurile pe instituție (`InstitutionAdmin`, `TimetableManager`, `Director`, `Secretariat`, `Teacher`, `Viewer`) se stochează în `UserInstitutionRoles` (M:N; *decizie: un utilizator poate avea mai multe roluri în aceeași instituție*) | Autorizare per tenant fără a rupe codul existent |
 | Login (`AccountController`) | La autentificare se adaugă claim-urile `NameIdentifier` și instituția activă (doar ca preferință). *Implementat:* rolurile pe instituție **nu** se pun în cookie; se citesc din baza de date la fiecare cerere, astfel încât revocarea unui rol sau a apartenenței are efect imediat. Utilizatorii cu mai multe instituții fără una implicită aleg instituția după login | Izolarea datelor |
 | `ApplicationDbContext` | `DbSet`-uri noi; configurări Fluent API în clase `IEntityTypeConfiguration<T>` separate (`Data/Configurations/Orar/…`); **filtre globale** `HasQueryFilter(e => e.InstitutionId == _tenant.InstitutionId)` | Izolare; evitarea unui `OnModelCreating` uriaș |
@@ -399,7 +400,7 @@ Nivelurile se **generează automat** la crearea ciclului (5 – Clasa a V-a – 
 | StudentCount | smallint NOT NULL | **CHECK (StudentCount >= 0)** |
 | ShiftId | int FK → Shifts NOT NULL | Schimbul clasei |
 | HomeRoomId | int FK → Rooms NULL | Sala implicită |
-| FormTeacherId | int FK → Teachers NULL | Diriginte (util pentru ora de dirigenție) |
+| FormTeacherInstitutionId | int FK → TeacherInstitutions NULL | Diriginte (util pentru ora de dirigenție) |
 | CurriculumPlanId | int FK NULL | Planul aplicat |
 | PreviousYearClassId | int FK → StudentClasses NULL | Legătura IX A → X A la preluarea anului următor |
 
@@ -458,7 +459,7 @@ Generarea intervalelor: `start(n) = StartTime + (n−1)·(durată + pauză) + Σ
 
 > **Suprapunerile se verifică pe timpul real** (`StartTime`/`EndTime`), nu pe `LessonNo`. Ora a 6-a din schimbul I se poate suprapune cu ora 1 din schimbul II.
 
-### 4.6 Discipline și profesori *(disciplinele: implementate în etapa 2.4)*
+### 4.6 Discipline și profesori *(disciplinele: implementate în etapa 2.4; profesorii: implementați în etapa 2.5)*
 
 Disciplinele, tipurile de activitate și compatibilitatea cu sălile aparțin instituției și **nu depind de anul școlar**
 (Orar › Configurare › Discipline, cu taburile Discipline, Tipuri de activități și Compatibilitate săli). Integritatea
@@ -562,36 +563,83 @@ marcate și omise, fără suprascriere; salvarea este tranzacțională; nu se fa
 editarea matricei de compatibilitate; duplicarea și preluarea predefinitelor copiază însă și compatibilitățile);
 Director, Teacher, Viewer – vizualizare (inclusiv verificarea sălilor); administratorul platformei – tipurile de sistem.
 
-**Teachers**
+#### Profesori *(implementat în etapa 2.5)*
+
+Orar › Configurare › Profesori, cu taburile **Profesori**, **Discipline predate** și **Norme didactice**; normele folosesc
+selectorul de an școlar. Profesorul are o **identitate comună** (`Teachers`, poate preda în mai multe instituții) și o
+**înregistrare per instituție** (`TeacherInstitutions`). Toate entitățile viitoare ale orarului (încadrare, disponibilități,
+poziții din orar, suplinire) referă **`TeacherInstitutionId`**, nu identitatea comună.
+
+**Teachers** (identitate comună, fără `InstitutionId`; vizibilă într-o instituție doar dacă are acolo un `TeacherInstitution`)
 
 | Coloană | Tip | Note |
 |---|---|---|
 | Id | int PK | |
-| InstitutionId | int FK NOT NULL | |
-| FirstName, LastName | nvarchar(100) NOT NULL | |
+| FirstName, LastName | nvarchar(100) NOT NULL | Index (LastName, FirstName) |
 | Title | nvarchar(30) NULL | „prof.”, „prof. dr.” |
-| ShortCode | nvarchar(10) NOT NULL | Inițiale pentru grilă; **UNIQUE (InstitutionId, ShortCode)** |
-| Email, Phone | nvarchar NULL | |
-| UserId | int FK → Users NULL | **UNIQUE filtrat (InstitutionId, UserId) WHERE UserId IS NOT NULL** |
-| EmploymentType | tinyint | Titular, Suplinitor, Plata cu ora, Cumul, Asociat |
-| IsActive | bit | |
+| Email | nvarchar(200) NULL | |
+| Phone | nvarchar(30) NULL | |
+| UserId | int FK → Users NULL, `ON DELETE SET NULL` | **UNIQUE filtrat (UserId) WHERE UserId IS NOT NULL**: cel mult o identitate per cont |
+| CreatedAt/ByUserId, UpdatedAt/ByUserId, RowVersion | | Audit, concurență optimistă |
 
-**TeacherSubjects**: (TeacherId, SubjectId) PK, IsPrimary bit. Relația M:N profesor–discipline.
-
-**TeacherYearSettings**
+**TeacherInstitutions** (`IInstitutionScoped`)
 
 | Coloană | Tip | Note |
 |---|---|---|
-| Id | int PK | **UNIQUE (TeacherId, SchoolYearId)** |
-| TeacherId, SchoolYearId | int FK NOT NULL | |
-| TeachingNormHours | decimal(4,1) NOT NULL | de ex. 18 |
-| MaxDailyHours | tinyint NULL | |
-| MaxWeeklyHours | tinyint NULL | **CHECK (MaxWeeklyHours IS NULL OR MaxWeeklyHours >= 1)** |
-| MinDailyHours | tinyint NULL | Opțional: evitarea zilelor cu o singură oră |
-| MaxGapsPerDay / MaxGapsPerWeek | tinyint NULL | Limită hard opțională pentru ferestre |
-| DesiredFreeDays | tinyint NULL | Numărul de zile libere dorite (preferință) |
+| Id | int PK | Cheie alternativă **(Id, InstitutionId)**, ținta FK-urilor compuse |
+| TeacherId | int FK → Teachers NOT NULL | **UNIQUE (TeacherId, InstitutionId)** |
+| InstitutionId | int FK NOT NULL | |
+| ShortCode | nvarchar(10) NOT NULL | Cod pentru grilă (propus din inițiale, de ex. „PA”, cu sufix numeric dacă e ocupat); **UNIQUE (InstitutionId, ShortCode)** |
+| DisplayName | nvarchar(50) NOT NULL | Denumire compactă („Popescu A.”) |
+| Color | char(7) NOT NULL | **CHECK** format `#RRGGBB` |
+| IsActive | bit NOT NULL DEFAULT 1 | Inactivii rămân în istoric, dar nu sunt propuși pentru încadrări noi |
+| Notes | nvarchar(1000) NULL | |
+| audit, RowVersion | | |
 
-Limitele de timp sunt anuale, deoarece norma se schimbă de la un an la altul.
+**TeacherSubjects** (`IInstitutionScoped`): PK **(TeacherInstitutionId, SubjectId)**, InstitutionId, IsPrimary, IsActive, audit.
+FK compus (TeacherInstitutionId, InstitutionId) → TeacherInstitutions (cascadă) și (SubjectId, InstitutionId) → Subjects
+(fără cascadă): profesorul și disciplina aparțin aceleiași instituții. **CHECK (IsPrimary = 0 OR IsActive = 1)** și
+**UNIQUE filtrat (TeacherInstitutionId) WHERE IsPrimary = 1 AND IsActive = 1**: cel mult o disciplină principală activă.
+Dezasocierea unei discipline șterge rândul (nu există încă încadrări care să-l refere).
+
+**TeacherYearSettings** (`IInstitutionScoped`, norma didactică pe an)
+
+| Coloană | Tip | Note |
+|---|---|---|
+| Id | int PK | **UNIQUE (TeacherInstitutionId, SchoolYearId)** |
+| TeacherInstitutionId, SchoolYearId | int NOT NULL | FK compuse cu `InstitutionId` → TeacherInstitutions (cascadă) și SchoolYears (fără cascadă) |
+| EmploymentType | tinyint NULL | 1 Titular, 2 Suplinitor, 3 Plata cu ora, 4 Cumul, 5 Asociat; **CHECK 1–5** |
+| TeachingNormHours | decimal(4,1) NULL | **CHECK 0–80, pas 0,5** |
+| MaxWeeklyHours | decimal(4,1) NULL | **CHECK > 0, ≤ 80, pas 0,5**; **CHECK ≥ TeachingNormHours** |
+| MinDailyHours, MaxDailyHours | tinyint NULL | ≤ 16; **CHECK Min ≤ Max** |
+| MaxGapsPerDay / MaxGapsPerWeek | tinyint NULL | ≤ 10 / ≤ 50; **CHECK PerDay ≤ PerWeek** |
+| DesiredFreeDays | tinyint NULL | **Numărul** de zile libere dorite pe săptămână (0–6, preferință), nu o mască de zile |
+| IsActive | bit | |
+| Notes | nvarchar(1000) NULL | |
+| audit, RowVersion | | |
+
+NULL înseamnă „Nespecificat”. Validările de serviciu repetă constrângerile, cu mesaje pe câmp, și adaugă: zilele libere
+dorite < numărul zilelor lucrătoare ale anului școlar (din masca zilelor lucrătoare). Un rând golit
+complet din grilă șterge setarea. În anii **închiși** setările nu se pot modifica (nici prin preluare), iar anul școlar nu
+poate fi șters cât timp are setări.
+
+**Funcționalități:** sumar (total, activi, fără normă, fără discipline, cu cont, total ore normă), filtre (căutare,
+disciplină, tip de încadrare, stare, fără normă, fără discipline, cont), dialog cu taburile General / Discipline / Normă
+(propune codul, denumirea și culoarea; completează datele din contul selectat), matricea profesori × discipline (clic:
+neasociat → asociat → principală; totaluri pe coloană), grila normelor cu aplicare în bloc cu previzualizare și salvare
+„totul sau nimic” cu erori pe celulă, **„Preia din anul anterior”** cu previzualizare (Nou / Diferit / Identic / Fără sursă)
+în care valorile existente nu se suprascriu decât cu bifare explicită și confirmare.
+
+**Decizii:** o identitate comună mai multor instituții se editează (nume, contact, cont) doar de administratorul
+platformei; o instituție nouă care adaugă un profesor deja legat de un cont reutilizează identitatea lui. Eliminarea
+profesorului din instituție este refuzată dacă are setări într-un an închis; identitatea rămasă fără instituții și fără cont
+se șterge. Valorile fracționare (pas 0,5) se citesc invariant de cultură.
+
+**Drepturi:** InstitutionAdmin – complet, inclusiv **legarea și dezlegarea conturilor** (exclusiv); TimetableManager și
+Secretariat – gestionare (date, discipline, norme, preluare); Director – vizualizare completă; Teacher – lista fără date de
+contact, note sau date contractuale, cu excepția propriei înregistrări, și propria normă (doar citire); Viewer – lista
+limitată (fără contact, note, normă, tip de încadrare și filtrele contractuale). Toate verificările se fac pe server, cu
+izolare pe instituție.
 
 ### 4.7 Disponibilitate și preferințe de timp
 
@@ -601,7 +649,7 @@ Limitele de timp sunt anuale, deoarece norma se schimbă de la un an la altul.
 |---|---|---|
 | Id | int PK | |
 | SchoolYearId | int FK NOT NULL | |
-| TeacherId | int FK NULL | Exact unul dintre cele trei FK este completat: **CHECK ((TeacherId IS NOT NULL) + (RoomId IS NOT NULL) + (StudentClassId IS NOT NULL) = 1)**, implementat cu `CASE` |
+| TeacherInstitutionId | int FK → TeacherInstitutions NULL | Exact unul dintre cele trei FK este completat: **CHECK ((TeacherInstitutionId IS NOT NULL) + (RoomId IS NOT NULL) + (StudentClassId IS NOT NULL) = 1)**, implementat cu `CASE` |
 | RoomId | int FK NULL | |
 | StudentClassId | int FK NULL | |
 | DayOfWeek | tinyint NOT NULL | |
@@ -667,7 +715,7 @@ Planul efectiv al clasei este calculat ca: plan + override-uri. Încadrarea se v
 | StudentGroupId | int NULL | **FK compus (StudentGroupId, StudentClassId) → StudentGroups(Id, StudentClassId)**: grupa aparține obligatoriu clasei |
 | SubjectId | int NOT NULL | |
 | ActivityTypeId | int FK NOT NULL | |
-| TeacherId | int NOT NULL | **FK compus (TeacherId, SubjectId) → TeacherSubjects**: profesorul poate preda disciplina, impus de baza de date |
+| TeacherInstitutionId | int NOT NULL | **FK compus (TeacherInstitutionId, SubjectId) → TeacherSubjects**: profesorul poate preda disciplina în instituție, impus de baza de date (etapa 2.5). Se validează în serviciu și că asocierea și profesorul sunt active |
 | WeeklyHours | decimal(3,1) NOT NULL | **CHECK (WeeklyHours > 0)** |
 | WeekPattern | tinyint NOT NULL DEFAULT 0 | 0 = săptămânal, 1 = doar A, 2 = doar B |
 | BlockSize | tinyint NOT NULL DEFAULT 1 | Ore consecutive obligatorii (de ex. laborator 2 ore) |
@@ -678,17 +726,17 @@ Planul efectiv al clasei este calculat ca: plan + override-uri. Încadrarea se v
 | Notes | nvarchar(300) | |
 | RowVersion | rowversion | |
 
-Unicitate: **UNIQUE (StudentClassId, StudentGroupId, SubjectId, ActivityTypeId, TeacherId)**. Pentru `StudentGroupId` NULL se adaugă un index filtrat.
+Unicitate: **UNIQUE (StudentClassId, StudentGroupId, SubjectId, ActivityTypeId, TeacherInstitutionId)**. Pentru `StudentGroupId` NULL se adaugă un index filtrat.
 
 **Extensii opționale** (vezi Q6, pentru clase reunite și predare în echipă):
 
-- `TeachingAssignmentCoTeachers` (TeachingAssignmentId, TeacherId) PK
+- `TeachingAssignmentCoTeachers` (TeachingAssignmentId, TeacherInstitutionId) PK
 - `TeachingAssignmentAudiences` (TeachingAssignmentId, StudentClassId, StudentGroupId NULL): clase sau grupe suplimentare care participă la aceeași oră (de ex. religie sau limbi străine pe grupe formate din elevi din IX A și IX B)
 
 Validări de serviciu (nu pot fi exprimate prin constrângeri SQL simple):
 
 - Σ ore încadrare per (clasă, disciplină, tip) = plan efectiv. Pe grupe: fiecare grupă din set primește numărul de ore.
-- Σ ore per profesor ≤ `MaxWeeklyHours`. Avertisment față de normă (sub sau peste normă).
+- Σ ore per profesor ≤ `TeacherYearSettings.MaxWeeklyHours` (dacă este specificat). Avertisment față de `TeachingNormHours` (sub sau peste normă).
 - Capacitatea sălilor de tipul cerut ≥ numărul de elevi din clasă/grupă (sau numărul de locuri echipate).
 
 ### 4.10 Restricții și preferințe configurabile
@@ -713,7 +761,7 @@ Validări de serviciu (nu pot fi exprimate prin constrângeri SQL simple):
 | IsEnabled | bit | |
 | IsHard | bit | Doar dacă definiția permite |
 | Weight | smallint NOT NULL | **CHECK (Weight BETWEEN 0 AND 100)** |
-| SubjectId / TeacherId / StudentClassId / GradeLevelId | int FK NULL | Domeniu opțional (de ex. „Matematică nu după ora a 5-a, la clasele IX”) |
+| SubjectId / TeacherInstitutionId / StudentClassId / GradeLevelId | int FK NULL | Domeniu opțional (de ex. „Matematică nu după ora a 5-a, la clasele IX”) |
 | ParametersJson | nvarchar(max) NULL | **CHECK (ISJSON(ParametersJson) = 1)** |
 
 Restricțiile hard din brief (profesor, sală, clasă, schimb, disponibilitate, poziții blocate, număr de ore) sunt **intrinseci modelului** și nu se pot dezactiva. `ScheduleRules` controlează doar preferințele și restricțiile suplimentare.
@@ -756,7 +804,7 @@ Reguli:
 | StudentClassId | int FK NOT NULL | Snapshot din încadrare |
 | StudentGroupId | int NULL | Snapshot |
 | SubjectId, ActivityTypeId | int FK NOT NULL | Snapshot |
-| TeacherId | int FK NOT NULL | Snapshot |
+| TeacherInstitutionId | int FK NOT NULL | Snapshot |
 | RoomId | int FK NULL | NULL = sală nealocată (avertisment) |
 | BlockId | uniqueidentifier NULL | Leagă orele consecutive ale unui laborator |
 | IsLocked | bit NOT NULL DEFAULT 0 | Poziția nu se modifică la regenerare |
@@ -764,11 +812,11 @@ Reguli:
 
 Indecși:
 
-- (TimetableId, TeacherId, DayOfWeek)
+- (TimetableId, TeacherInstitutionId, DayOfWeek)
 - (TimetableId, StudentClassId, DayOfWeek)
 - (TimetableId, RoomId, DayOfWeek)
 
-Plasă de siguranță: **UNIQUE filtrat (TimetableId, TeacherId, DayOfWeek, TimeSlotId) WHERE WeekType = 0**. Prinde dublurile banale. Restul conflictelor (timp real între schimburi, A/B, grupe, săli cu capacitate multiplă) sunt verificate de **validatorul de domeniu** (`TimetableValidator`), comun pentru editarea manuală și pentru generator.
+Plasă de siguranță: **UNIQUE filtrat (TimetableId, TeacherInstitutionId, DayOfWeek, TimeSlotId) WHERE WeekType = 0**. Prinde dublurile banale. Restul conflictelor (timp real între schimburi, A/B, grupe, săli cu capacitate multiplă) sunt verificate de **validatorul de domeniu** (`TimetableValidator`), comun pentru editarea manuală și pentru generator.
 
 De ce se păstrează snapshot-ul (Teacher/Class/Subject) în `TimetableEntries`: dacă încadrarea se schimbă (de ex. un profesor nou din semestrul II), versiunea publicată anterior rămâne corectă din punct de vedere istoric.
 
@@ -804,7 +852,7 @@ De ce se păstrează snapshot-ul (Teacher/Class/Subject) în `TimetableEntries`:
 | Type | tinyint NOT NULL | Anulare, Mutare (reprogramare), Suplinire, Schimbare sală, Oră suplimentară |
 | NewDate, NewStartTime, NewEndTime | NULL | Pentru mutare |
 | NewRoomId | int FK NULL | |
-| SubstituteTeacherId | int FK NULL | Pentru suplinire |
+| SubstituteTeacherInstitutionId | int FK → TeacherInstitutions NULL | Pentru suplinire |
 | Reason | nvarchar(300) | |
 
 **UNIQUE (TimetableEntryId, Date)**, filtrat pentru `TimetableEntryId` NOT NULL: o singură excepție per oră și dată.
@@ -824,8 +872,8 @@ De ce se păstrează snapshot-ul (Teacher/Class/Subject) în `TimetableEntries`:
 | StudentClassId | int FK NOT NULL | Snapshot |
 | StudentGroupId | int NULL | Snapshot |
 | SubjectId, ActivityTypeId | int FK NOT NULL | Snapshot |
-| PlannedTeacherId | int FK NOT NULL | Din orar |
-| ActualTeacherId | int FK NULL | Cine a ținut efectiv ora (≠ planificat → suplinire) |
+| PlannedTeacherInstitutionId | int FK NOT NULL | Din orar |
+| ActualTeacherInstitutionId | int FK NULL | Cine a ținut efectiv ora (≠ planificat → suplinire) |
 | RoomId | int FK NULL | |
 | Status | tinyint NOT NULL | 0 = Planificată, 1 = Realizată, 2 = Anulată, 3 = Reprogramată, 4 = Suplinită |
 | SourceTimetableId | int FK NULL | Versiunea din care provine |
@@ -842,8 +890,8 @@ Indecși:
 - **UNIQUE (SourceTimetableEntryId, Date)** filtrat NOT NULL, pentru idempotența materializării
 - (InstitutionId, Date)
 - (StudentClassId, Date)
-- (PlannedTeacherId, Date)
-- (ActualTeacherId, Date)
+- (PlannedTeacherInstitutionId, Date)
+- (ActualTeacherInstitutionId, Date)
 
 ---
 
@@ -868,7 +916,7 @@ erDiagram
     Institutions ||--o{ EducationTracks : ""
     Institutions ||--o{ StudyRegimes : ""
     Institutions ||--o{ Subjects : ""
-    Institutions ||--o{ Teachers : ""
+    Institutions ||--o{ TeacherInstitutions : ""
 
     SchoolYears ||--o{ CalendarPeriods : ""
     SchoolYears |o--o{ SchoolYears : "copiat din"
@@ -909,10 +957,11 @@ erDiagram
     RoomTypes ||--o{ SubjectRoomRequirements : ""
 
     Users |o--o| Teachers : "cont optional"
-    Teachers ||--o{ TeacherSubjects : ""
+    Teachers ||--o{ TeacherInstitutions : "identitate comuna"
+    TeacherInstitutions ||--o{ TeacherSubjects : ""
     Subjects ||--o{ TeacherSubjects : ""
-    Teachers ||--o{ TeacherYearSettings : ""
-    Teachers |o--o{ AvailabilityRules : ""
+    TeacherInstitutions ||--o{ TeacherYearSettings : ""
+    TeacherInstitutions |o--o{ AvailabilityRules : ""
     Rooms |o--o{ AvailabilityRules : ""
     StudentClasses |o--o{ AvailabilityRules : ""
 
@@ -967,9 +1016,9 @@ erDiagram
 4. **Modificări punctuale** (`TimetableException`) se aplică pe `LessonSession`:
    - *Anulare* → Status = Anulată;
    - *Mutare* → ora originală devine Reprogramată, iar pentru noua dată/interval se creează un `LessonSession` legat prin `RescheduledFrom/To`;
-   - *Suplinire* → `ActualTeacherId = suplinitor`, Status = Suplinită (după confirmare);
+   - *Suplinire* → `ActualTeacherInstitutionId = suplinitor`, Status = Suplinită (după confirmare);
    - *Oră suplimentară* → `LessonSession` cu `IsExtra = 1` și fără sursă în orar.
-5. **Realizare.** Profesorul (sau suplinitorul) deschide ora în Jurnal, completează tema și prezențele → Status = Realizată (sau Suplinită dacă `ActualTeacherId ≠ PlannedTeacherId`). Ora devine imuabilă după o perioadă configurabilă.
+5. **Realizare.** Profesorul (sau suplinitorul) deschide ora în Jurnal, completează tema și prezențele → Status = Realizată (sau Suplinită dacă `ActualTeacherInstitutionId ≠ PlannedTeacherInstitutionId`). Ora devine imuabilă după o perioadă configurabilă.
 
 ### 6.3 Diferențierea stărilor
 
@@ -979,7 +1028,7 @@ erDiagram
 | Realizată | Confirmată de profesorul planificat |
 | Anulată | Excepție de anulare (sau zi declarată nelucrătoare după materializare) |
 | Reprogramată | Mutată; are `RescheduledToSessionId` |
-| Suplinită | Confirmată, cu `ActualTeacherId ≠ PlannedTeacherId` |
+| Suplinită | Confirmată, cu `ActualTeacherInstitutionId ≠ PlannedTeacherInstitutionId` |
 
 ### 6.4 Garanții privind istoricul
 
@@ -1106,10 +1155,10 @@ UI „Generare” ──► GenerationService.Enqueue() ──► GenerationRuns
 | 2.2 | Clădiri, săli și nomenclatoare de infrastructură **(implementată)** | `Buildings`, `BuildingDistances` (matricea timpilor de deplasare), `RoomTypes` (10 tipuri de sistem + tipuri proprii), `Rooms` (inclusiv generare în serie); Orar › Configurare › Săli și infrastructură; Administrare › Tipuri de săli de sistem | 1 |
 | 2.3 | Structura de învățământ **(implementată)** | `EducationCycles`, `GradeLevels` (generate din interval), `EducationTracks` + `EducationTrackCycles`, `Profiles`, `Specializations`, `StudyRegimes`; Orar › Configurare › Structura de învățământ, cu „Configurare rapidă” | 1 |
 | 2.4 | Discipline **(implementată)** | `Subjects`, `ActivityTypes` (6 tipuri de sistem + tipuri proprii), `SubjectActivityTypes`, `SubjectRoomRequirements` (compatibilitatea cu tipurile de sală, cu moștenire și locuri echipate), `IRoomCompatibilityService` și verificarea statică a sălilor, preluarea a 27 de discipline predefinite; Orar › Configurare › Discipline; Administrare › Tipuri de activități de sistem | 1, 2.2 |
-| 2.5 | Profesori | `Teachers`, `TeacherInstitutions`, `TeacherSubjects` (discipline predate), `TeacherYearSettings` (norme didactice), legarea de conturile de utilizator | 1, 2.1, 2.4 |
+| 2.5 | Profesori **(implementată)** | `Teachers` (identitate comună), `TeacherInstitutions`, `TeacherSubjects` (discipline predate, cu disciplina principală), `TeacherYearSettings` (norme didactice și limite pe an), legarea de conturile de utilizator, „Preia din anul anterior”; Orar › Configurare › Profesori (Profesori, Discipline predate, Norme didactice) | 1, 2.1, 2.4 |
 | 3 | Schimburi și intervale; clase și grupe | Generarea intervalelor; generarea automată a claselor; grupe | 2.1–2.5 |
 | 4 | Planuri de învățământ și încadrare | Planuri, override-uri, încadrare cu validări și totaluri | 3 |
-| 5 | Disponibilități și reguli | `AvailabilityRules`, `TeacherYearSettings`, `ConstraintDefinitions` (seed) și `ScheduleRules` | 4 |
+| 5 | Disponibilități și reguli | `AvailabilityRules` (pe `TeacherInstitutionId`), `ConstraintDefinitions` (seed) și `ScheduleRules`; folosește limitele din `TeacherYearSettings` (etapa 2.5) | 4 |
 | 6 | Orar manual și validator | `Timetables`, `TimetableEntries`, `TimetableValidator`, grile de vizualizare, editare manuală, blocare | 5 |
 | 7 | Prototipul motorului CP-SAT | Proiect separat de test/consolă pe date reale; calibrare | 5 (paralel cu 6) |
 | 8 | Generare integrată | `GenerationRuns`, worker, generare integrală/parțială, diagnostic | 6, 7 |

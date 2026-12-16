@@ -1872,6 +1872,286 @@ namespace DocumentPortal.Migrations
                         });
                 });
 
+            modelBuilder.Entity("DocumentPortal.Models.Teachers.Teacher", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("CreatedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("FirstName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Phone")
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<string>("Title")
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("UpdatedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_Teachers_UserId")
+                        .HasFilter("[UserId] IS NOT NULL");
+
+                    b.HasIndex("LastName", "FirstName");
+
+                    b.ToTable("Teachers", (string)null);
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Teachers.TeacherInstitution", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Color")
+                        .IsRequired()
+                        .HasMaxLength(7)
+                        .IsUnicode(false)
+                        .HasColumnType("char(7)")
+                        .IsFixedLength();
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("CreatedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("DisplayName")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<int>("InstitutionId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<string>("ShortCode")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<int>("TeacherId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("UpdatedByUserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InstitutionId", "ShortCode")
+                        .IsUnique();
+
+                    b.HasIndex("TeacherId", "InstitutionId")
+                        .IsUnique();
+
+                    b.ToTable("TeacherInstitutions", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_TeacherInstitutions_Color", "[Color] LIKE '#[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]'");
+                        });
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Teachers.TeacherSubject", b =>
+                {
+                    b.Property<int>("TeacherInstitutionId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SubjectId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("CreatedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("InstitutionId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<bool>("IsPrimary")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("UpdatedByUserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("TeacherInstitutionId", "SubjectId");
+
+                    b.HasIndex("TeacherInstitutionId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_TeacherSubjects_Primary")
+                        .HasFilter("[IsPrimary] = 1 AND [IsActive] = 1");
+
+                    b.HasIndex("SubjectId", "InstitutionId");
+
+                    b.HasIndex("TeacherInstitutionId", "InstitutionId");
+
+                    b.ToTable("TeacherSubjects", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_TeacherSubjects_PrimaryActive", "[IsPrimary] = 0 OR [IsActive] = 1");
+                        });
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Teachers.TeacherYearSetting", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("CreatedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<byte?>("DesiredFreeDays")
+                        .HasColumnType("tinyint");
+
+                    b.Property<byte?>("EmploymentType")
+                        .HasColumnType("tinyint");
+
+                    b.Property<int>("InstitutionId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<byte?>("MaxDailyHours")
+                        .HasColumnType("tinyint");
+
+                    b.Property<byte?>("MaxGapsPerDay")
+                        .HasColumnType("tinyint");
+
+                    b.Property<byte?>("MaxGapsPerWeek")
+                        .HasColumnType("tinyint");
+
+                    b.Property<decimal?>("MaxWeeklyHours")
+                        .HasPrecision(4, 1)
+                        .HasColumnType("decimal(4,1)");
+
+                    b.Property<byte?>("MinDailyHours")
+                        .HasColumnType("tinyint");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<int>("SchoolYearId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TeacherInstitutionId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal?>("TeachingNormHours")
+                        .HasPrecision(4, 1)
+                        .HasColumnType("decimal(4,1)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("UpdatedByUserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SchoolYearId", "InstitutionId");
+
+                    b.HasIndex("TeacherInstitutionId", "InstitutionId");
+
+                    b.HasIndex("TeacherInstitutionId", "SchoolYearId")
+                        .IsUnique();
+
+                    b.ToTable("TeacherYearSettings", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_TeacherYearSettings_Daily", "([MinDailyHours] IS NULL OR [MinDailyHours] BETWEEN 1 AND 16) AND ([MaxDailyHours] IS NULL OR [MaxDailyHours] BETWEEN 1 AND 16) AND ([MinDailyHours] IS NULL OR [MaxDailyHours] IS NULL OR [MinDailyHours] <= [MaxDailyHours])");
+
+                            t.HasCheckConstraint("CK_TeacherYearSettings_EmploymentType", "[EmploymentType] IS NULL OR [EmploymentType] BETWEEN 1 AND 5");
+
+                            t.HasCheckConstraint("CK_TeacherYearSettings_FreeDays", "[DesiredFreeDays] IS NULL OR [DesiredFreeDays] <= 6");
+
+                            t.HasCheckConstraint("CK_TeacherYearSettings_Gaps", "([MaxGapsPerDay] IS NULL OR [MaxGapsPerDay] <= 10) AND ([MaxGapsPerWeek] IS NULL OR [MaxGapsPerWeek] <= 50) AND ([MaxGapsPerDay] IS NULL OR [MaxGapsPerWeek] IS NULL OR [MaxGapsPerDay] <= [MaxGapsPerWeek])");
+
+                            t.HasCheckConstraint("CK_TeacherYearSettings_MaxWeekly", "[MaxWeeklyHours] IS NULL OR ([MaxWeeklyHours] > 0 AND [MaxWeeklyHours] <= 80 AND [MaxWeeklyHours] * 2 = FLOOR([MaxWeeklyHours] * 2))");
+
+                            t.HasCheckConstraint("CK_TeacherYearSettings_Norm", "[TeachingNormHours] IS NULL OR ([TeachingNormHours] BETWEEN 0 AND 80 AND [TeachingNormHours] * 2 = FLOOR([TeachingNormHours] * 2))");
+
+                            t.HasCheckConstraint("CK_TeacherYearSettings_NormMax", "[TeachingNormHours] IS NULL OR [MaxWeeklyHours] IS NULL OR [MaxWeeklyHours] >= [TeachingNormHours]");
+                        });
+                });
+
             modelBuilder.Entity("DocumentPortal.Models.User", b =>
                 {
                     b.Property<int>("Id")
@@ -2309,6 +2589,75 @@ namespace DocumentPortal.Migrations
                     b.Navigation("Subject");
                 });
 
+            modelBuilder.Entity("DocumentPortal.Models.Teachers.Teacher", b =>
+                {
+                    b.HasOne("DocumentPortal.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Teachers.TeacherInstitution", b =>
+                {
+                    b.HasOne("DocumentPortal.Models.Institutions.Institution", null)
+                        .WithMany()
+                        .HasForeignKey("InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("DocumentPortal.Models.Teachers.Teacher", "Teacher")
+                        .WithMany("Institutions")
+                        .HasForeignKey("TeacherId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Teacher");
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Teachers.TeacherSubject", b =>
+                {
+                    b.HasOne("DocumentPortal.Models.Subjects.Subject", "Subject")
+                        .WithMany()
+                        .HasForeignKey("SubjectId", "InstitutionId")
+                        .HasPrincipalKey("Id", "InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("DocumentPortal.Models.Teachers.TeacherInstitution", "TeacherInstitution")
+                        .WithMany("Subjects")
+                        .HasForeignKey("TeacherInstitutionId", "InstitutionId")
+                        .HasPrincipalKey("Id", "InstitutionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Subject");
+
+                    b.Navigation("TeacherInstitution");
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Teachers.TeacherYearSetting", b =>
+                {
+                    b.HasOne("DocumentPortal.Models.SchoolYears.SchoolYear", "SchoolYear")
+                        .WithMany()
+                        .HasForeignKey("SchoolYearId", "InstitutionId")
+                        .HasPrincipalKey("Id", "InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("DocumentPortal.Models.Teachers.TeacherInstitution", "TeacherInstitution")
+                        .WithMany("YearSettings")
+                        .HasForeignKey("TeacherInstitutionId", "InstitutionId")
+                        .HasPrincipalKey("Id", "InstitutionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("SchoolYear");
+
+                    b.Navigation("TeacherInstitution");
+                });
+
             modelBuilder.Entity("DocumentPortal.Models.Institutions.Institution", b =>
                 {
                     b.Navigation("Members");
@@ -2368,6 +2717,18 @@ namespace DocumentPortal.Migrations
                     b.Navigation("ActivityTypes");
 
                     b.Navigation("RoomRequirements");
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Teachers.Teacher", b =>
+                {
+                    b.Navigation("Institutions");
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Teachers.TeacherInstitution", b =>
+                {
+                    b.Navigation("Subjects");
+
+                    b.Navigation("YearSettings");
                 });
 #pragma warning restore 612, 618
         }

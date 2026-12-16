@@ -1101,3 +1101,91 @@ button.pt-cell:hover { border-color: var(--pt-accent); }
   .pt-compat__act { padding-left: 8px; }
   .pt-compat__save { margin-left: 0; }
 }
+
+/* ---------------------------------------------------------------------------
+   Timetable › Teachers
+   --------------------------------------------------------------------------- */
+.pt-filters--teachers .form-control { flex: 1 1 220px; max-width: 280px; }
+.pt-filters--teachers .form-select { flex: 0 1 190px; }
+.pt-infra-summary__stat.is-warning strong { color: #A15C00; }
+
+.pt-subjectbadge {
+  display: inline-flex; align-items: center; gap: 3px; margin: 1px 2px 1px 0;
+  padding: 1px 7px; border-radius: 6px; font-size: .78rem; font-weight: 600; color: var(--pt-ink);
+  background: var(--pt-subjectbadge, var(--pt-line)); border: 1px solid rgba(31, 42, 90, .14); white-space: nowrap;
+}
+.pt-subjectbadge .bi-star-fill { color: #B7791F; font-size: .7rem; }
+.pt-subjectbadge.is-inactive { opacity: .55; text-decoration: line-through; }
+
+/* Incomplete configuration (no yearly settings, inactive in the year or no subjects). */
+.pt-row--incomplete > td:first-child { box-shadow: inset 4px 0 0 #E0A100; }
+.pt-state--missing { background: #FFF4D6; color: #8A5A00; border: 1px dashed #E0A100; }
+.pt-state--yearoff { background: #EEF0F5; color: var(--pt-ink-muted); border: 1px solid var(--pt-line); }
+
+/* Teacher × subject matrix */
+.pt-tsm__table td { min-width: 52px; }
+.pt-tsm__table tbody th { min-width: 220px; }
+.pt-tsm__table thead th.is-inactive .pt-subjectbadge { opacity: .55; text-decoration: line-through; }
+.pt-tcell {
+  display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 26px;
+  border: 1px solid var(--pt-line); border-radius: 6px; padding: 0; font-size: .85rem;
+}
+button.pt-tcell { cursor: pointer; }
+button.pt-tcell:hover, button.pt-tcell:focus-visible { border-color: var(--pt-accent); }
+.pt-tcell--0 { background: #F6F7FB; }
+.pt-tcell--1 { background: #DDF1D9; color: #23602A; }
+.pt-tcell--2 { background: #FFE9B3; color: #8A5A00; border-color: #E0A100; }
+.pt-tsm__table td.is-changed .pt-tcell { outline: 2px dashed #E0A100; outline-offset: 1px; }
+.pt-tsm__table tr.is-inactive > th { color: var(--pt-ink-muted); }
+.pt-tsm__total { font-weight: 600; color: var(--pt-ink-muted); background: #FAFAF6; }
+.pt-tsm__table tfoot th, .pt-tsm__table tfoot td {
+  position: sticky; bottom: 0; background: #FAFAF6; border-top: 2px solid var(--pt-ink); z-index: 2;
+}
+.pt-tsm__table tfoot th { left: 0; z-index: 3; text-align: left; font-weight: 600; }
+.pt-tsm__table .is-nobody, .pt-tsm__nobody-sample { color: #A3261B; background: #FDECEA !important; }
+.pt-tsm__nobody-sample { display: inline-block; padding: 0 8px; border-radius: 6px; font-weight: 600; }
+
+/* Norms grid */
+.pt-norms__head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 16px; justify-content: space-between; margin-bottom: 12px; }
+.pt-norms__head p { flex: 1 1 420px; }
+.pt-norms__bulk { margin-bottom: 12px; padding: 8px 14px; background: #FFFFFF; border: 1px solid var(--pt-line); border-radius: 8px; }
+.pt-norms__bulk summary { cursor: pointer; font-weight: 500; }
+.pt-norms__bulkgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px 12px; }
+.pt-norms__bulkfield { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; }
+.pt-norms__table { border-collapse: separate; border-spacing: 0; min-width: 100%; font-size: .85rem; }
+.pt-norms__table th, .pt-norms__table td { border-bottom: 1px solid var(--pt-line); padding: 4px 6px; vertical-align: middle; }
+.pt-norms__table thead th {
+  position: sticky; top: 0; z-index: 3; background: #FFFFFF; white-space: nowrap; border-bottom: 2px solid var(--pt-ink);
+}
+.pt-norms__table .pt-norms__name { position: sticky; left: 0; z-index: 2; background: #FFFFFF; min-width: 240px; border-right: 1px solid var(--pt-line); font-weight: 400; }
+.pt-norms__table thead .pt-norms__name { z-index: 4; }
+.pt-norms__table .pt-norms__check { width: 32px; text-align: center; }
+.pt-norms__table td .form-control { width: 76px; text-align: right; }
+.pt-norms__table td .form-select { min-width: 150px; }
+.pt-norms__table td.is-changed .form-control, .pt-norms__table td.is-changed .form-select { background-color: #FFF4D6; border-color: #E0A100; }
+.pt-norms__table tr.is-dirty > th { box-shadow: inset 4px 0 0 #E0A100; }
+.pt-norms__table tr.is-error > th { box-shadow: inset 4px 0 0 #C0392B; }
+.pt-norms__table tr.is-inactive > th { color: var(--pt-ink-muted); }
+.pt-norms__table tr.is-unset .form-control::placeholder { color: #C0C4D0; }
+.pt-norms__table tfoot th, .pt-norms__table tfoot td { position: sticky; bottom: 0; background: #FAFAF6; border-top: 2px solid var(--pt-ink); font-weight: 600; }
+.pt-norms__total { text-align: right; font-size: 1rem; }
+
+/* Teacher dialog */
+.pt-tt-tabs .nav-link { font-size: .9rem; }
+.pt-tt-tabs__year { font-weight: 600; }
+.pt-tt-tabs__year:not(.active) { color: var(--pt-accent); }
+.pt-tt-yearbanner { margin-bottom: 12px; padding: 8px 12px; border-radius: 8px; background: #EEF2FC; border-left: 4px solid var(--pt-accent); font-weight: 500; }
+.pt-tt-subjects { max-height: 320px; overflow: auto; border: 1px solid var(--pt-line); border-radius: 8px; }
+.pt-tt-subject { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 10px; border-bottom: 1px solid var(--pt-line); }
+.pt-tt-subject:last-child { border-bottom: 0; }
+.pt-tt-subject--none { background: #FAFAF6; }
+.pt-tt-star { display: inline-flex; align-items: center; cursor: pointer; color: #C0C4D0; margin: 0; }
+.pt-tt-star input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pt-tt-star input:checked + i { color: #B7791F; }
+.pt-tt-star input:focus-visible + i { outline: 2px solid var(--pt-accent); outline-offset: 2px; border-radius: 4px; }
+.pt-tt-copy { max-height: 420px; overflow: auto; }
+
+@media (max-width: 575.98px) {
+  .pt-tsm__table tbody th, .pt-norms__table .pt-norms__name { min-width: 150px; max-width: 190px; }
+  .pt-filters--teachers .form-control, .pt-filters--teachers .form-select { max-width: none; flex: 1 1 100%; }
+}

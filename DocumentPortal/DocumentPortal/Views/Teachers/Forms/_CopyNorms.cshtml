@@ -1,0 +1,114 @@
+@model DocumentPortal.ViewModels.Teachers.TeacherCopyFormModel
+@using DocumentPortal.ViewModels.Teachers
+@using DocumentPortal.Services.Teachers
+@{
+    var preview = Model.Preview!;
+    var selected = Model.Input.Selected.ToHashSet();
+    string Values(TeacherYearInput? v)
+    {
+        if (v == null) return "—";
+        var parts = new List<string>();
+        if (v.EmploymentType != null) parts.Add(Localizer[TeacherDisplay.Employment((DocumentPortal.Models.Teachers.EmploymentType)v.EmploymentType.Value)].Value);
+        parts.Add(Localizer["Norm"].Value + " " + (v.TeachingNormHours == null ? "—" : TeacherDisplay.Hours(v.TeachingNormHours)));
+        if (v.MaxWeeklyHours != null) parts.Add(Localizer["Max./week"].Value + " " + TeacherDisplay.Hours(v.MaxWeeklyHours));
+        if (v.MinDailyHours != null || v.MaxDailyHours != null) parts.Add(Localizer["Hours/day"].Value + " " + (v.MinDailyHours?.ToString() ?? "—") + "–" + (v.MaxDailyHours?.ToString() ?? "—"));
+        if (v.MaxGapsPerDay != null || v.MaxGapsPerWeek != null) parts.Add(Localizer["Gaps"].Value + " " + (v.MaxGapsPerDay?.ToString() ?? "—") + "/" + (v.MaxGapsPerWeek?.ToString() ?? "—"));
+        if (v.DesiredFreeDays != null) parts.Add(Localizer["Free days"].Value + " " + v.DesiredFreeDays);
+        if (!v.IsActive) parts.Add(Localizer["inactive in the year"].Value);
+        return string.Join(" · ", parts);
+    }
+}
+<form asp-controller="TeacherNorms" asp-action="Copy" method="post" data-pt-ajax data-pt-wide data-tt-copy
+      data-preview="@Url.Action("Copy", "TeacherNorms", new { year = Model.YearId })">
+    <div class="modal-header">
+        <h2 class="modal-title h5">@string.Format(Localizer["Take over the norms into {0}"].Value, preview.Target.Name)</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <input type="hidden" asp-for="YearId" />
+        @if (preview.Sources.Count == 0)
+        {
+            <p class="text-muted m-0">@Localizer["The institution has no other school year to copy from."]</p>
+        }
+        else
+        {
+            <div class="row g-2 align-items-end mb-3">
+                <div class="col-sm-6">
+                    <label for="tt-copy-source" class="form-label">@Localizer["Source school year"]</label>
+                    <select id="tt-copy-source" name="Input.SourceYearId" class="form-select" data-tt-copy-source>
+                        @foreach (var s in preview.Sources)
+                        {
+                            <option value="@s.Id" selected="@(preview.Source?.Id == s.Id)">@s.Name</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-sm-6 small text-muted">@Localizer["Only the norms and limits are copied: teachers, subjects, availabilities and assignments are not."]</div>
+            </div>
+            @if (preview.Target.IsClosed)
+            {
+                <div class="alert alert-secondary py-2 small">@string.Format(Localizer["The school year {0} is closed: its norms are read only."].Value, preview.Target.Name)</div>
+            }
+            <div data-pt-genpreview>
+                <div class="table-responsive pt-tt-copy">
+                    <table class="table table-sm align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" class="form-check-input" data-pt-checkall aria-label="@Localizer["Select all"]" /></th>
+                                <th>@Localizer["Teacher"]</th>
+                                <th>@string.Format(Localizer["Values in {0}"].Value, preview.Source?.Name)</th>
+                                <th>@string.Format(Localizer["Values in {0}"].Value, preview.Target.Name)</th>
+                                <th>@Localizer["Result"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var r in preview.Rows)
+                            {
+                                var canCopy = r.State != CopyState.NoSource && r.Problem == null;
+                                <tr class="@(r.TeacherActive ? null : "text-muted")">
+                                    <td><input type="checkbox" class="form-check-input" name="Input.Selected" value="@r.TeacherInstitutionId" checked="@(canCopy && selected.Contains(r.TeacherInstitutionId))" disabled="@(!canCopy)" aria-label="@r.DisplayName" /></td>
+                                    <td class="text-nowrap"><strong>@r.ShortCode</strong> @r.DisplayName@(r.TeacherActive ? null : " " + Localizer["(inactive)"].Value)</td>
+                                    <td class="small">@Values(r.Source)</td>
+                                    <td class="small">@Values(r.Target)</td>
+                                    <td class="small">
+                                        @if (r.Problem != null)
+                                        {
+                                            <span class="text-danger">@Localizer[r.Problem]</span>
+                                        }
+                                        else
+                                        {
+                                            @switch (r.State)
+                                            {
+                                                case CopyState.New: <span class="badge bg-success">@Localizer["Will be created"]</span> break;
+                                                case CopyState.Different: <span class="badge text-bg-warning">@Localizer["Exists: kept unless overwritten"]</span> break;
+                                                case CopyState.Same: <span class="badge bg-secondary">@Localizer["Same values"]</span> break;
+                                                default: <span class="text-muted">@Localizer["Nothing to copy"]</span> break;
+                                            }
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="form-check mt-3">
+                <input class="form-check-input" type="checkbox" name="Input.Overwrite" value="true" id="tt-copy-overwrite" checked="@Model.Input.Overwrite" data-tt-overwrite />
+                <label class="form-check-label" for="tt-copy-overwrite">@Localizer["Overwrite the existing settings of the target year"]</label>
+            </div>
+            <div class="form-check ms-4" data-tt-confirm @(Model.Input.Overwrite ? null : "hidden")>
+                <input class="form-check-input" type="checkbox" name="Input.ConfirmOverwrite" value="true" id="tt-copy-confirm" checked="@Model.Input.ConfirmOverwrite" />
+                <label class="form-check-label text-danger" for="tt-copy-confirm">@Localizer["I confirm: the selected teachers lose their current values in the target year."]</label>
+            </div>
+            <span asp-validation-for="Input.ConfirmOverwrite" class="text-danger small d-block"></span>
+            <span asp-validation-for="Input.Selected" class="text-danger small d-block"></span>
+        }
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        @if (preview.Sources.Count > 0 && !preview.Target.IsClosed)
+        {
+            <button type="submit" name="mode" value="save" class="btn btn-primary" disabled="@(selected.Count == 0)">@Localizer["Copy the selected"]</button>
+        }
+    </div>
+</form>

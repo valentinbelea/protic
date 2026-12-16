@@ -2361,4 +2361,484 @@
   <data name="Delete this activity type?" xml:space="preserve">
     <value>Delete this activity type?</value>
   </data>
+  <data name="A cell says whether the teacher can teach the subject; it is not an assignment to classes. Click a cell to change it: not associated → associated → primary. A new primary subject turns the previous one into an associated subject." xml:space="preserve">
+    <value>A cell says whether the teacher can teach the subject; it is not an assignment to classes. Click a cell to change it: not associated → associated → primary. A new primary subject turns the previous one into an associated subject.</value>
+  </data>
+  <data name="A teacher with this code already exists in the institution." xml:space="preserve">
+    <value>A teacher with this code already exists in the institution.</value>
+  </data>
+  <data name="Active (teacher)" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Active in the school year" xml:space="preserve">
+    <value>Active in the school year</value>
+  </data>
+  <data name="Active teachers only" xml:space="preserve">
+    <value>Active teachers only</value>
+  </data>
+  <data name="Add teacher" xml:space="preserve">
+    <value>Add teacher</value>
+  </data>
+  <data name="All subjects" xml:space="preserve">
+    <value>All subjects</value>
+  </data>
+  <data name="Also teaches in other institutions" xml:space="preserve">
+    <value>Also teaches in other institutions</value>
+  </data>
+  <data name="Any employment type" xml:space="preserve">
+    <value>Any employment type</value>
+  </data>
+  <data name="Apply the same values to the selected teachers" xml:space="preserve">
+    <value>Apply the same values to the selected teachers</value>
+  </data>
+  <data name="Associated" xml:space="preserve">
+    <value>Associated</value>
+  </data>
+  <data name="Associated user" xml:space="preserve">
+    <value>Associated user</value>
+  </data>
+  <data name="Associated with a user account" xml:space="preserve">
+    <value>Associated with a user account</value>
+  </data>
+  <data name="Associated with the account {0}" xml:space="preserve">
+    <value>Associated with the account {0}</value>
+  </data>
+  <data name="Choose a user who is a member of the institution." xml:space="preserve">
+    <value>Choose a user who is a member of the institution.</value>
+  </data>
+  <data name="Choose at least one field to apply." xml:space="preserve">
+    <value>Choose at least one field to apply.</value>
+  </data>
+  <data name="Choose the employment type from the list." xml:space="preserve">
+    <value>Choose the employment type from the list.</value>
+  </data>
+  <data name="Choose the subjects from the list." xml:space="preserve">
+    <value>Choose the subjects from the list.</value>
+  </data>
+  <data name="Compact name" xml:space="preserve">
+    <value>Compact name</value>
+  </data>
+  <data name="Configure the norm" xml:space="preserve">
+    <value>Configure the norm</value>
+  </data>
+  <data name="Configure the subjects" xml:space="preserve">
+    <value>Configure the subjects</value>
+  </data>
+  <data name="Confirm that the existing settings of the target year are overwritten." xml:space="preserve">
+    <value>Confirm that the existing settings of the target year are overwritten.</value>
+  </data>
+  <data name="Copy the selected" xml:space="preserve">
+    <value>Copy the selected</value>
+  </data>
+  <data name="Desired free days" xml:space="preserve">
+    <value>Desired free days</value>
+  </data>
+  <data name="Edit teacher" xml:space="preserve">
+    <value>Edit teacher</value>
+  </data>
+  <data name="Employment type" xml:space="preserve">
+    <value>Employment type</value>
+  </data>
+  <data name="Employment: titular" xml:space="preserve">
+    <value>Tenured</value>
+  </data>
+  <data name="Employment: substitute" xml:space="preserve">
+    <value>Substitute</value>
+  </data>
+  <data name="Employment: hourly paid" xml:space="preserve">
+    <value>Hourly paid</value>
+  </data>
+  <data name="Employment: cumulative" xml:space="preserve">
+    <value>Cumulative post</value>
+  </data>
+  <data name="Employment: associate" xml:space="preserve">
+    <value>Associate</value>
+  </data>
+  <data name="Enter a valid email address." xml:space="preserve">
+    <value>Enter a valid email address.</value>
+  </data>
+  <data name="Enter a valid phone number." xml:space="preserve">
+    <value>Enter a valid phone number.</value>
+  </data>
+  <data name="Exists: kept unless overwritten" xml:space="preserve">
+    <value>Exists: kept unless overwritten</value>
+  </data>
+  <data name="Filter teachers" xml:space="preserve">
+    <value>Filter teachers</value>
+  </data>
+  <data name="First name" xml:space="preserve">
+    <value>First name</value>
+  </data>
+  <data name="Free days" xml:space="preserve">
+    <value>Free days</value>
+  </data>
+  <data name="Full name" xml:space="preserve">
+    <value>Full name</value>
+  </data>
+  <data name="Gaps" xml:space="preserve">
+    <value>Gaps</value>
+  </data>
+  <data name="Gaps/day" xml:space="preserve">
+    <value>Gaps/day</value>
+  </data>
+  <data name="Gaps/week" xml:space="preserve">
+    <value>Gaps/week</value>
+  </data>
+  <data name="Min./day" xml:space="preserve">
+    <value>Min./day</value>
+  </data>
+  <data name="Max./day" xml:space="preserve">
+    <value>Max./day</value>
+  </data>
+  <data name="Hours are entered in steps of 0.5." xml:space="preserve">
+    <value>Hours are entered in steps of 0.5.</value>
+  </data>
+  <data name="Hours/day" xml:space="preserve">
+    <value>Hours/day</value>
+  </data>
+  <data name="I confirm: the selected teachers lose their current values in the target year." xml:space="preserve">
+    <value>I confirm: the selected teachers lose their current values in the target year.</value>
+  </data>
+  <data name="Inactive in the institution" xml:space="preserve">
+    <value>Inactive in the institution</value>
+  </data>
+  <data name="Inactive in the school year" xml:space="preserve">
+    <value>Inactive in the school year</value>
+  </data>
+  <data name="Inactive subjects cannot be associated." xml:space="preserve">
+    <value>Inactive subjects cannot be associated.</value>
+  </data>
+  <data name="Internal notes of the institution (not visible to viewers)." xml:space="preserve">
+    <value>Internal notes of the institution (not visible to viewers).</value>
+  </data>
+  <data name="Last name" xml:space="preserve">
+    <value>Last name</value>
+  </data>
+  <data name="Max. gaps/day" xml:space="preserve">
+    <value>Max. gaps/day</value>
+  </data>
+  <data name="Max. gaps/week" xml:space="preserve">
+    <value>Max. gaps/week</value>
+  </data>
+  <data name="Max. hours/day" xml:space="preserve">
+    <value>Max. hours/day</value>
+  </data>
+  <data name="Max. hours/week" xml:space="preserve">
+    <value>Max. hours/week</value>
+  </data>
+  <data name="Max./week" xml:space="preserve">
+    <value>Max./week</value>
+  </data>
+  <data name="Min. hours/day" xml:space="preserve">
+    <value>Min. hours/day</value>
+  </data>
+  <data name="No active subjects. Add the subjects first." xml:space="preserve">
+    <value>No active subjects. Add the subjects first.</value>
+  </data>
+  <data name="No primary subject" xml:space="preserve">
+    <value>No primary subject</value>
+  </data>
+  <data name="No subjects" xml:space="preserve">
+    <value>No subjects</value>
+  </data>
+  <data name="No teacher matches the filters." xml:space="preserve">
+    <value>No teacher matches the filters.</value>
+  </data>
+  <data name="No teachers yet." xml:space="preserve">
+    <value>No teachers yet.</value>
+  </data>
+  <data name="No user account" xml:space="preserve">
+    <value>No user account</value>
+  </data>
+  <data name="No yearly configuration" xml:space="preserve">
+    <value>No yearly configuration</value>
+  </data>
+  <data name="Norm" xml:space="preserve">
+    <value>Norm</value>
+  </data>
+  <data name="Norm {0}" xml:space="preserve">
+    <value>Norm {0}</value>
+  </data>
+  <data name="Norms and limits of every teacher for {0}. The norm counts only the hours of this institution; an empty cell means &quot;not specified&quot;. Exceeding the norm will be a warning, exceeding the weekly maximum a conflict (checked once the hours are assigned)." xml:space="preserve">
+    <value>Norms and limits of every teacher for {0}. The norm counts only the hours of this institution; an empty cell means "not specified". Exceeding the norm will be a warning, exceeding the weekly maximum a conflict (checked once the hours are assigned).</value>
+  </data>
+  <data name="Not specified" xml:space="preserve">
+    <value>Not specified</value>
+  </data>
+  <data name="Not visible for your role" xml:space="preserve">
+    <value>Not visible for your role</value>
+  </data>
+  <data name="Nothing to copy" xml:space="preserve">
+    <value>Nothing to copy</value>
+  </data>
+  <data name="Only the norms and limits are copied: teachers, subjects, availabilities and assignments are not." xml:space="preserve">
+    <value>Only the norms and limits are copied: teachers, subjects, availabilities and assignments are not.</value>
+  </data>
+  <data name="Optional. Only members of the institution can be chosen; their roles are not changed and no account is created." xml:space="preserve">
+    <value>Optional. Only members of the institution can be chosen; their roles are not changed and no account is created.</value>
+  </data>
+  <data name="Overwrite the existing settings of the target year" xml:space="preserve">
+    <value>Overwrite the existing settings of the target year</value>
+  </data>
+  <data name="Per week; fewer than the {0} working days of the year." xml:space="preserve">
+    <value>Per week; fewer than the {0} working days of the year.</value>
+  </data>
+  <data name="Preview on the selected teachers" xml:space="preserve">
+    <value>Preview on the selected teachers</value>
+  </data>
+  <data name="Primary subject" xml:space="preserve">
+    <value>Primary subject</value>
+  </data>
+  <data name="Proposed from the initials; unique in the institution." xml:space="preserve">
+    <value>Proposed from the initials; unique in the institution.</value>
+  </data>
+  <data name="Remove from the institution" xml:space="preserve">
+    <value>Remove from the institution</value>
+  </data>
+  <data name="Remove this teacher from the institution, with the subjects and the norms of every school year? Other institutions are not affected." xml:space="preserve">
+    <value>Remove this teacher from the institution, with the subjects and the norms of every school year? Other institutions are not affected.</value>
+  </data>
+  <data name="Deactivate this teacher in the institution? Other institutions are not affected." xml:space="preserve">
+    <value>Deactivate this teacher in the institution? Other institutions are not affected.</value>
+  </data>
+  <data name="Result" xml:space="preserve">
+    <value>Result</value>
+  </data>
+  <data name="Same values" xml:space="preserve">
+    <value>Same values</value>
+  </data>
+  <data name="Saving without a norm is allowed; the configuration is marked as incomplete." xml:space="preserve">
+    <value>Saving without a norm is allowed; the configuration is marked as incomplete.</value>
+  </data>
+  <data name="Saving without subjects is allowed; the configuration is marked as incomplete." xml:space="preserve">
+    <value>Saving without subjects is allowed; the configuration is marked as incomplete.</value>
+  </data>
+  <data name="Search by name or code" xml:space="preserve">
+    <value>Search by name or code</value>
+  </data>
+  <data name="Select at least one teacher." xml:space="preserve">
+    <value>Select at least one teacher.</value>
+  </data>
+  <data name="Select {0}" xml:space="preserve">
+    <value>Select {0}</value>
+  </data>
+  <data name="Settings copied: {0} created, {1} overwritten, {2} left unchanged, {3} not valid for the target year." xml:space="preserve">
+    <value>Settings copied: {0} created, {1} overwritten, {2} left unchanged, {3} not valid for the target year.</value>
+  </data>
+  <data name="Shown in the timetable views. Empty = &quot;Last name F.&quot;" xml:space="preserve">
+    <value>Shown in the timetable views. Empty = "Last name F."</value>
+  </data>
+  <data name="Some rows could not be saved. Correct the highlighted cells and try again." xml:space="preserve">
+    <value>Some rows could not be saved. Correct the highlighted cells and try again.</value>
+  </data>
+  <data name="Source school year" xml:space="preserve">
+    <value>Source school year</value>
+  </data>
+  <data name="Subject without a teacher" xml:space="preserve">
+    <value>Subject without a teacher</value>
+  </data>
+  <data name="Subjects per teacher" xml:space="preserve">
+    <value>Subjects per teacher</value>
+  </data>
+  <data name="Subjects taught" xml:space="preserve">
+    <value>Subjects taught</value>
+  </data>
+  <data name="Subjects the teacher can teach (not the assignment to classes). Mark one as primary with the star." xml:space="preserve">
+    <value>Subjects the teacher can teach (not the assignment to classes). Mark one as primary with the star.</value>
+  </data>
+  <data name="Take over from the previous year" xml:space="preserve">
+    <value>Take over from the previous year</value>
+  </data>
+  <data name="Take over the norms into {0}" xml:space="preserve">
+    <value>Take over the norms into {0}</value>
+  </data>
+  <data name="Teacher" xml:space="preserve">
+    <value>Teacher</value>
+  </data>
+  <data name="Teachers" xml:space="preserve">
+    <value>Teachers</value>
+  </data>
+  <data name="Teachers per subject" xml:space="preserve">
+    <value>Teachers per subject</value>
+  </data>
+  <data name="Teaching norm (hours/week)" xml:space="preserve">
+    <value>Teaching norm (hours/week)</value>
+  </data>
+  <data name="Teaching norms" xml:space="preserve">
+    <value>Teaching norms</value>
+  </data>
+  <data name="The account already has a teacher identity used by other institutions: it is reused and its common data is kept." xml:space="preserve">
+    <value>The account already has a teacher identity used by other institutions: it is reused and its common data is kept.</value>
+  </data>
+  <data name="The account already has a teacher identity: it is reused." xml:space="preserve">
+    <value>The account already has a teacher identity: it is reused.</value>
+  </data>
+  <data name="The account is already associated with another teacher." xml:space="preserve">
+    <value>The account is already associated with another teacher.</value>
+  </data>
+  <data name="The daily limits must be between 1 and 16 hours." xml:space="preserve">
+    <value>The daily limits must be between 1 and 16 hours.</value>
+  </data>
+  <data name="The daily minimum cannot exceed the daily maximum." xml:space="preserve">
+    <value>The daily minimum cannot exceed the daily maximum.</value>
+  </data>
+  <data name="The free days must be fewer than the working days of the school year." xml:space="preserve">
+    <value>The free days must be fewer than the working days of the school year.</value>
+  </data>
+  <data name="The gaps per day cannot exceed the gaps per week." xml:space="preserve">
+    <value>The gaps per day cannot exceed the gaps per week.</value>
+  </data>
+  <data name="The gaps per day must be between 0 and 10." xml:space="preserve">
+    <value>The gaps per day must be between 0 and 10.</value>
+  </data>
+  <data name="The gaps per week must be between 0 and 50." xml:space="preserve">
+    <value>The gaps per week must be between 0 and 50.</value>
+  </data>
+  <data name="The institution has no other school year to copy from." xml:space="preserve">
+    <value>The institution has no other school year to copy from.</value>
+  </data>
+  <data name="The institution has no school year yet. Teachers can be added; the norms are configured once a school year exists." xml:space="preserve">
+    <value>The institution has no school year yet. Teachers can be added; the norms are configured once a school year exists.</value>
+  </data>
+  <data name="The norm must be between 0 and 80 hours." xml:space="preserve">
+    <value>The norm must be between 0 and 80 hours.</value>
+  </data>
+  <data name="The primary subject must be one of the associated subjects." xml:space="preserve">
+    <value>The primary subject must be one of the associated subjects.</value>
+  </data>
+  <data name="The school year {0} is closed: its norms are read only." xml:space="preserve">
+    <value>The school year {0} is closed: its norms are read only.</value>
+  </data>
+  <data name="The subjects of the teachers have unsaved changes. Leave without saving?" xml:space="preserve">
+    <value>The subjects of the teachers have unsaved changes. Leave without saving?</value>
+  </data>
+  <data name="The subjects of the teachers were saved." xml:space="preserve">
+    <value>The subjects of the teachers were saved.</value>
+  </data>
+  <data name="The teacher also works in other institutions: the account association cannot be changed here." xml:space="preserve">
+    <value>The teacher also works in other institutions: the account association cannot be changed here.</value>
+  </data>
+  <data name="The teacher also works in other institutions: the common data (name, title, contact) cannot be changed here." xml:space="preserve">
+    <value>The teacher also works in other institutions: the common data (name, title, contact) cannot be changed here.</value>
+  </data>
+  <data name="The teacher also works in other institutions: the common data (name, title, contact) is read only here. Code, compact name, color and notes belong to this institution." xml:space="preserve">
+    <value>The teacher also works in other institutions: the common data (name, title, contact) is read only here. Code, compact name, color and notes belong to this institution.</value>
+  </data>
+  <data name="The teacher has settings in a closed school year and cannot be removed. Deactivate the teacher instead." xml:space="preserve">
+    <value>The teacher has settings in a closed school year and cannot be removed. Deactivate the teacher instead.</value>
+  </data>
+  <data name="The teacher is used and cannot be removed. Deactivate the teacher instead." xml:space="preserve">
+    <value>The teacher is used and cannot be removed. Deactivate the teacher instead.</value>
+  </data>
+  <data name="The teacher was activated in the institution." xml:space="preserve">
+    <value>The teacher was activated in the institution.</value>
+  </data>
+  <data name="The teacher was added with the existing identity of the account." xml:space="preserve">
+    <value>The teacher was added with the existing identity of the account.</value>
+  </data>
+  <data name="The teacher was added." xml:space="preserve">
+    <value>The teacher was added.</value>
+  </data>
+  <data name="The teacher was added. The account already had a teacher identity used by other institutions; its common data was kept." xml:space="preserve">
+    <value>The teacher was added. The account already had a teacher identity used by other institutions; its common data was kept.</value>
+  </data>
+  <data name="The teacher was deactivated in the institution." xml:space="preserve">
+    <value>The teacher was deactivated in the institution.</value>
+  </data>
+  <data name="The teacher was removed from the institution." xml:space="preserve">
+    <value>The teacher was removed from the institution.</value>
+  </data>
+  <data name="The teacher was saved." xml:space="preserve">
+    <value>The teacher was saved.</value>
+  </data>
+  <data name="The teaching norms are visible to the timetable managers, the secretariat, the director and, for their own record, to the teachers associated with a user account." xml:space="preserve">
+    <value>The teaching norms are visible to the timetable managers, the secretariat, the director and, for their own record, to the teachers associated with a user account.</value>
+  </data>
+  <data name="The teaching norms have unsaved changes. Leave without saving?" xml:space="preserve">
+    <value>The teaching norms have unsaved changes. Leave without saving?</value>
+  </data>
+  <data name="The teaching norms were saved." xml:space="preserve">
+    <value>The teaching norms were saved.</value>
+  </data>
+  <data name="The values are shown in the grid (highlighted). Check them, then save." xml:space="preserve">
+    <value>The values are shown in the grid (highlighted). Check them, then save.</value>
+  </data>
+  <data name="The weekly maximum cannot be lower than the norm." xml:space="preserve">
+    <value>The weekly maximum cannot be lower than the norm.</value>
+  </data>
+  <data name="The weekly maximum must be greater than 0 and at most 80 hours." xml:space="preserve">
+    <value>The weekly maximum must be greater than 0 and at most 80 hours.</value>
+  </data>
+  <data name="This account is already associated with a teacher of the institution." xml:space="preserve">
+    <value>This account is already associated with a teacher of the institution.</value>
+  </data>
+  <data name="This tab has errors" xml:space="preserve">
+    <value>This tab has errors</value>
+  </data>
+  <data name="Tick the fields to change and enter their values; only the ticked fields change. &quot;Preview&quot; fills the selected rows (highlighted), nothing is saved until you press Save." xml:space="preserve">
+    <value>Tick the fields to change and enter their values; only the ticked fields change. "Preview" fills the selected rows (highlighted), nothing is saved until you press Save.</value>
+  </data>
+  <data name="Total weekly norm (active teachers)" xml:space="preserve">
+    <value>Total weekly norm (active teachers)</value>
+  </data>
+  <data name="User account" xml:space="preserve">
+    <value>User account</value>
+  </data>
+  <data name="Values for the school year {0}. They count only the hours of this institution; empty = not specified." xml:space="preserve">
+    <value>Values for the school year {0}. They count only the hours of this institution; empty = not specified.</value>
+  </data>
+  <data name="Values in {0}" xml:space="preserve">
+    <value>Values in {0}</value>
+  </data>
+  <data name="Will be created" xml:space="preserve">
+    <value>Will be created</value>
+  </data>
+  <data name="With a user account" xml:space="preserve">
+    <value>With a user account</value>
+  </data>
+  <data name="With or without an account" xml:space="preserve">
+    <value>With or without an account</value>
+  </data>
+  <data name="Without a norm" xml:space="preserve">
+    <value>Without a norm</value>
+  </data>
+  <data name="Without a user account" xml:space="preserve">
+    <value>Without a user account</value>
+  </data>
+  <data name="Without subjects" xml:space="preserve">
+    <value>Without subjects</value>
+  </data>
+  <data name="You" xml:space="preserve">
+    <value>You</value>
+  </data>
+  <data name="active teachers (summary)" xml:space="preserve">
+    <value>active teachers</value>
+  </data>
+  <data name="already associated with {0}" xml:space="preserve">
+    <value>already associated with {0}</value>
+  </data>
+  <data name="inactive in the year" xml:space="preserve">
+    <value>inactive in the year</value>
+  </data>
+  <data name="teachers changed" xml:space="preserve">
+    <value>teachers changed</value>
+  </data>
+  <data name="weekly norm hours (summary)" xml:space="preserve">
+    <value>weekly norm hours</value>
+  </data>
+  <data name="with a norm in {0} (summary)" xml:space="preserve">
+    <value>with a norm in {0}</value>
+  </data>
+  <data name="without a norm (summary)" xml:space="preserve">
+    <value>without a norm</value>
+  </data>
+  <data name="without subjects (summary)" xml:space="preserve">
+    <value>without subjects</value>
+  </data>
+  <data name="General data" xml:space="preserve">
+    <value>General data</value>
+  </data>
+  <data name="Title (teacher)" xml:space="preserve">
+    <value>Title</value>
+  </data>
 </root>

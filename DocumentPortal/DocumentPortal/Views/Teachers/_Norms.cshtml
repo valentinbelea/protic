@@ -1,0 +1,193 @@
+@model DocumentPortal.ViewModels.Teachers.TeacherPageModel
+@using DocumentPortal.ViewModels.Teachers
+@{
+    var year = Model.Year;
+    var grid = Model.Norms;
+    var canEdit = grid?.CanEdit == true;
+    var fields = new (string Name, string Label, string Kind, string Min, string Max, string Step)[]
+    {
+        ("TeachingNormHours", "Norm", "decimal", "0", "80", "0.5"),
+        ("MaxWeeklyHours", "Max./week", "decimal", "0.5", "80", "0.5"),
+        ("MinDailyHours", "Min./day", "int", "1", "16", "1"),
+        ("MaxDailyHours", "Max./day", "int", "1", "16", "1"),
+        ("MaxGapsPerDay", "Gaps/day", "int", "0", "10", "1"),
+        ("MaxGapsPerWeek", "Gaps/week", "int", "0", "50", "1"),
+        ("DesiredFreeDays", "Free days", "int", "0", year == null ? "4" : (year.WorkingDayCount - 1).ToString(), "1")
+    };
+    string Value(TeacherYearInput v, string name) => name switch
+    {
+        "TeachingNormHours" => TeacherDisplay.Number(v.TeachingNormHours),
+        "MaxWeeklyHours" => TeacherDisplay.Number(v.MaxWeeklyHours),
+        "MinDailyHours" => TeacherDisplay.Number(v.MinDailyHours),
+        "MaxDailyHours" => TeacherDisplay.Number(v.MaxDailyHours),
+        "MaxGapsPerDay" => TeacherDisplay.Number(v.MaxGapsPerDay),
+        "MaxGapsPerWeek" => TeacherDisplay.Number(v.MaxGapsPerWeek),
+        _ => TeacherDisplay.Number(v.DesiredFreeDays)
+    };
+}
+
+@if (year == null)
+{
+    <div class="card"><p class="pt-card__empty p-4 m-0">@Localizer["The institution has no school year yet. Teachers can be added; the norms are configured once a school year exists."]</p></div>
+    return;
+}
+@if (Model.NormsUnavailable || grid == null)
+{
+    <div class="card"><p class="pt-card__empty p-4 m-0">@Localizer["The teaching norms are visible to the timetable managers, the secretariat, the director and, for their own record, to the teachers associated with a user account."]</p></div>
+    return;
+}
+
+<div class="pt-norms" data-pt-norms data-can-edit="@(canEdit ? "true" : "false")" data-year="@year.Id"
+     data-save="@Url.Action("Save", "TeacherNorms")"
+     data-l-leave="@Localizer["The teaching norms have unsaved changes. Leave without saving?"]"
+     data-l-saved-error="@Localizer["The changes could not be saved."]"
+     data-l-none-selected="@Localizer["Select at least one teacher."]"
+     data-l-no-field="@Localizer["Choose at least one field to apply."]"
+     data-l-previewed="@Localizer["The values are shown in the grid (highlighted). Check them, then save."]">
+    @Html.AntiForgeryToken()
+
+    <div class="pt-norms__head">
+        <p class="text-muted small m-0">
+            @string.Format(Localizer["Norms and limits of every teacher for {0}. The norm counts only the hours of this institution; an empty cell means \"not specified\". Exceeding the norm will be a warning, exceeding the weekly maximum a conflict (checked once the hours are assigned)."].Value, year.Name)
+        </p>
+        @if (canEdit)
+        {
+            <button type="button" class="btn btn-outline-primary btn-sm" data-pt-modal="@Url.Action("Copy", "TeacherNorms", new { year = year.Id })">
+                <i class="bi bi-files" aria-hidden="true"></i> @Localizer["Take over from the previous year"]
+            </button>
+        }
+    </div>
+    @if (year.IsClosed)
+    {
+        <div class="alert alert-secondary py-2 small"><i class="bi bi-lock" aria-hidden="true"></i> @string.Format(Localizer["The school year {0} is closed: its norms are read only."].Value, year.Name)</div>
+    }
+
+    @if (canEdit)
+    {
+        <details class="pt-norms__bulk" data-norms-bulk>
+            <summary><i class="bi bi-ui-checks" aria-hidden="true"></i> @Localizer["Apply the same values to the selected teachers"]</summary>
+            <p class="text-muted small mt-2 mb-2">@Localizer["Tick the fields to change and enter their values; only the ticked fields change. \"Preview\" fills the selected rows (highlighted), nothing is saved until you press Save."]</p>
+            <div class="pt-norms__bulkgrid">
+                <div class="pt-norms__bulkfield">
+                    <label><input type="checkbox" class="form-check-input" data-bulk-use="EmploymentType" /> @Localizer["Employment type"]</label>
+                    <select class="form-select form-select-sm" data-bulk-value="EmploymentType" aria-label="@Localizer["Employment type"]">
+                        <option value="">@Localizer["Not specified"]</option>
+                        @foreach (var type in TeacherDisplay.EmploymentTypes)
+                        {
+                            <option value="@((int)type)">@Localizer[TeacherDisplay.Employment(type)]</option>
+                        }
+                    </select>
+                </div>
+                @foreach (var f in fields)
+                {
+                    <div class="pt-norms__bulkfield">
+                        <label><input type="checkbox" class="form-check-input" data-bulk-use="@f.Name" /> @Localizer[f.Label]</label>
+                        <input type="number" class="form-control form-control-sm" data-bulk-value="@f.Name" min="@f.Min" max="@f.Max" step="@f.Step" aria-label="@Localizer[f.Label]" placeholder="@Localizer["Not specified"]" />
+                    </div>
+                }
+                <div class="pt-norms__bulkfield">
+                    <label><input type="checkbox" class="form-check-input" data-bulk-use="IsActive" /> @Localizer["Active in the school year"]</label>
+                    <select class="form-select form-select-sm" data-bulk-value="IsActive" aria-label="@Localizer["Active in the school year"]">
+                        <option value="true">@Localizer["Yes"]</option>
+                        <option value="false">@Localizer["No"]</option>
+                    </select>
+                </div>
+            </div>
+            <button type="button" class="btn btn-outline-primary btn-sm mt-2" data-bulk-preview><i class="bi bi-eye" aria-hidden="true"></i> @Localizer["Preview on the selected teachers"]</button>
+            <span class="small ms-2" data-bulk-message role="status"></span>
+        </details>
+    }
+
+    <div class="pt-filters pt-compat__filters" role="search">
+        <input type="search" class="form-control" data-norms-filter placeholder="@Localizer["Filter teachers"]" aria-label="@Localizer["Filter teachers"]" />
+        <div class="form-check pt-filters__check">
+            <input class="form-check-input" type="checkbox" id="norms-active" data-norms-active checked />
+            <label class="form-check-label" for="norms-active">@Localizer["Active teachers only"]</label>
+        </div>
+        @if (canEdit)
+        {
+            <div class="pt-compat__save">
+                <span class="pt-compat__dirty" data-norms-dirty hidden><i class="bi bi-pencil-fill" aria-hidden="true"></i> <span data-norms-dirty-count>0</span> @Localizer["teachers changed"]</span>
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-norms-discard disabled>@Localizer["Discard changes"]</button>
+                <button type="button" class="btn btn-primary btn-sm" data-norms-save disabled><i class="bi bi-check2" aria-hidden="true"></i> @Localizer["Save"]</button>
+            </div>
+        }
+    </div>
+
+    <div class="alert alert-danger small" data-norms-errors role="alert" hidden></div>
+
+    @if (grid.Rows.Count == 0)
+    {
+        <div class="card"><p class="pt-card__empty p-4 m-0">@Localizer["No teachers yet."]</p></div>
+    }
+    else
+    {
+        <div class="pt-compat__scroll pt-norms__scroll" tabindex="0" aria-label="@Localizer["Teaching norms"]">
+            <table class="pt-norms__table">
+                <thead>
+                    <tr>
+                        @if (canEdit)
+                        {
+                            <th scope="col" class="pt-norms__check"><input type="checkbox" class="form-check-input" data-norms-checkall aria-label="@Localizer["Select all"]" /></th>
+                        }
+                        <th scope="col" class="pt-norms__name">@Localizer["Teacher"]</th>
+                        <th scope="col">@Localizer["Employment type"]</th>
+                        @foreach (var f in fields)
+                        {
+                            <th scope="col">@Localizer[f.Label]</th>
+                        }
+                        <th scope="col">@Localizer["Active (teacher)"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in grid.Rows)
+                    {
+                        var v = r.Values;
+                        <tr data-row="@r.TeacherInstitutionId" data-name="@r.ShortCode · @r.FullName" data-version="@r.RowVersion" data-active="@(r.TeacherActive ? "true" : "false")"
+                            data-search="@($"{r.ShortCode} {r.FullName} {r.DisplayName}".ToLowerInvariant())"
+                            class="@(r.TeacherActive ? null : "is-inactive") @(r.HasSetting ? null : "is-unset")">
+                            @if (canEdit)
+                            {
+                                <td class="pt-norms__check"><input type="checkbox" class="form-check-input" data-norms-select aria-label="@string.Format(Localizer["Select {0}"].Value, r.FullName)" /></td>
+                            }
+                            <th scope="row" class="pt-norms__name">
+                                <span class="pt-swatch" style="--pt-swatch: @r.Color"></span>
+                                <strong>@r.ShortCode</strong> @r.FullName
+                                @if (!r.HasSetting) { <span class="badge pt-state--missing">@Localizer["No yearly configuration"]</span> }
+                                @if (!r.HasSubjects) { <span class="badge text-bg-warning">@Localizer["No subjects"]</span> }
+                            </th>
+                            <td>
+                                <select class="form-select form-select-sm" data-field="EmploymentType" disabled="@(!canEdit)" aria-label="@Localizer["Employment type"] · @r.FullName">
+                                    <option value="">@Localizer["Not specified"]</option>
+                                    @foreach (var type in TeacherDisplay.EmploymentTypes)
+                                    {
+                                        <option value="@((int)type)" selected="@(v.EmploymentType == (int)type)">@Localizer[TeacherDisplay.Employment(type)]</option>
+                                    }
+                                </select>
+                            </td>
+                            @foreach (var f in fields)
+                            {
+                                <td>
+                                    <input type="number" class="form-control form-control-sm" data-field="@f.Name" value="@Value(v, f.Name)" min="@f.Min" max="@f.Max" step="@f.Step"
+                                           placeholder="—" readonly="@(!canEdit)" aria-label="@Localizer[f.Label] · @r.FullName" />
+                                </td>
+                            }
+                            <td class="text-center">
+                                <input type="checkbox" class="form-check-input" data-field="IsActive" checked="@v.IsActive" disabled="@(!canEdit)" aria-label="@Localizer["Active in the school year"] · @r.FullName" />
+                                <input type="hidden" data-field="Notes" value="@v.Notes" />
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        @if (canEdit) { <td></td> }
+                        <th scope="row" colspan="2">@Localizer["Total weekly norm (active teachers)"]</th>
+                        <td class="pt-norms__total" data-norms-total>@TeacherDisplay.Hours(grid.TotalNormHours)</td>
+                        <td colspan="7"></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    }
+</div>

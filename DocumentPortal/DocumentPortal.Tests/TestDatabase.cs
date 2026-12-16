@@ -5,6 +5,7 @@ using DocumentPortal.Models.Institutions;
 using DocumentPortal.Services.Infrastructure;
 using DocumentPortal.Services.Structure;
 using DocumentPortal.Services.Subjects;
+using DocumentPortal.Services.Teachers;
 using DocumentPortal.Services.Institutions;
 using DocumentPortal.Services.SchoolYears;
 using DocumentPortal.Services.Tenancy;
@@ -86,6 +87,9 @@ namespace DocumentPortal.Tests
             services.AddScoped<ISubjectCompatibilityService, SubjectCompatibilityService>();
             services.AddScoped<IRoomCompatibilityService, RoomCompatibilityService>();
             services.AddScoped<ISubjectCatalogService, SubjectCatalogService>();
+            services.AddScoped<ITeacherService, TeacherService>();
+            services.AddScoped<ITeacherSubjectsService, TeacherSubjectsService>();
+            services.AddScoped<ITeacherNormService, TeacherNormService>();
             return services.BuildServiceProvider();
         }
 
@@ -130,6 +134,9 @@ namespace DocumentPortal.Tests
         public ISubjectCompatibilityService Compatibility => Services.GetRequiredService<ISubjectCompatibilityService>();
         public IRoomCompatibilityService RoomCheck => Services.GetRequiredService<IRoomCompatibilityService>();
         public ISubjectCatalogService SubjectCatalog => Services.GetRequiredService<ISubjectCatalogService>();
+        public ITeacherService Teachers => Services.GetRequiredService<ITeacherService>();
+        public ITeacherSubjectsService TeacherSubjects => Services.GetRequiredService<ITeacherSubjectsService>();
+        public ITeacherNormService TeacherNorms => Services.GetRequiredService<ITeacherNormService>();
 
         public static async Task<UserScope> CreateAsync(ServiceProvider provider, User user, int? activeInstitutionId = null)
         {

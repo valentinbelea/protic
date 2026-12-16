@@ -1,0 +1,213 @@
+@model DocumentPortal.ViewModels.Teachers.TeacherPageModel
+@using DocumentPortal.ViewModels.Teachers
+@using DocumentPortal.ViewModels.Infrastructure
+@{
+    var result = Model.Teachers!;
+    var f = Model.Filter;
+    var s = result.Summary;
+    var p = Model.Permissions;
+    var year = Model.Year;
+    var yearId = year?.Id;
+    var dash = "—";
+}
+
+@if (year == null)
+{
+    <div class="alert alert-info py-2 small">@Localizer["The institution has no school year yet. Teachers can be added; the norms are configured once a school year exists."]</div>
+}
+else if (year.IsClosed)
+{
+    <div class="alert alert-secondary py-2 small"><i class="bi bi-lock" aria-hidden="true"></i> @string.Format(Localizer["The school year {0} is closed: its norms are read only."].Value, year.Name)</div>
+}
+
+<section class="pt-infra-summary" aria-label="@Localizer["Summary"]">
+    <div class="pt-infra-summary__stat"><strong>@s.Active</strong><span>@Localizer["active teachers (summary)"]</span></div>
+    @if (p.CanSeeAll && year != null)
+    {
+        <div class="pt-infra-summary__stat"><strong>@s.WithNorm</strong><span>@string.Format(Localizer["with a norm in {0} (summary)"].Value, year.Name)</span></div>
+        <div class="pt-infra-summary__stat @(s.WithoutNorm > 0 ? "is-warning" : null)"><strong>@s.WithoutNorm</strong><span>@Localizer["without a norm (summary)"]</span></div>
+    }
+    <div class="pt-infra-summary__stat @(s.WithoutSubjects > 0 ? "is-warning" : null)"><strong>@s.WithoutSubjects</strong><span>@Localizer["without subjects (summary)"]</span></div>
+    @if (p.CanSeeAll && year != null)
+    {
+        <div class="pt-infra-summary__stat"><strong>@TeacherDisplay.Hours(s.TotalNormHours)</strong><span>@Localizer["weekly norm hours (summary)"]</span></div>
+    }
+    @if (p.CanManage)
+    {
+        <div class="pt-infra-toolbar__actions">
+            <button type="button" class="btn btn-primary" data-pt-modal="@Url.Action("Create", "Teachers", new { year = yearId })">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i> @Localizer["Add teacher"]
+            </button>
+        </div>
+    }
+</section>
+
+<div class="pt-infra-filters">
+    <form method="get" asp-controller="Teachers" asp-action="Index" class="pt-filters pt-filters--teachers" role="search" data-pt-live-filter>
+        <input type="hidden" name="tab" value="@TeacherTabs.Teachers" />
+        <input type="hidden" name="year" value="@yearId" />
+        <input type="search" name="Search" value="@f.Search" class="form-control" placeholder="@Localizer["Search by name or code"]" aria-label="@Localizer["Search by name or code"]" />
+        <select name="SubjectId" class="form-select" aria-label="@Localizer["Subject"]">
+            <option value="">@Localizer["All subjects"]</option>
+            @foreach (var subject in Model.Subjects)
+            {
+                <option value="@subject.Id" selected="@(f.SubjectId == subject.Id)">@subject.Name</option>
+            }
+        </select>
+        @if (p.CanSeeAll)
+        {
+            <select name="EmploymentType" class="form-select" aria-label="@Localizer["Employment type"]">
+                <option value="">@Localizer["Any employment type"]</option>
+                @foreach (var type in TeacherDisplay.EmploymentTypes)
+                {
+                    <option value="@((int)type)" selected="@(f.EmploymentType == (int)type)">@Localizer[TeacherDisplay.Employment(type)]</option>
+                }
+            </select>
+        }
+        <select name="Status" class="form-select" aria-label="@Localizer["Status"]">
+            <option value="">@Localizer["Active and inactive"]</option>
+            <option value="active" selected="@(f.Status == "active")">@Localizer["Active only"]</option>
+            <option value="inactive" selected="@(f.Status == "inactive")">@Localizer["Inactive only"]</option>
+        </select>
+        @if (p.CanSeeAll)
+        {
+            <select name="Account" class="form-select" aria-label="@Localizer["User account"]">
+                <option value="">@Localizer["With or without an account"]</option>
+                <option value="with" selected="@(f.Account == "with")">@Localizer["With a user account"]</option>
+                <option value="without" selected="@(f.Account == "without")">@Localizer["Without a user account"]</option>
+            </select>
+            <div class="form-check pt-filters__check">
+                <input class="form-check-input" type="checkbox" name="WithoutNorm" value="true" id="filter-without-norm" checked="@f.WithoutNorm" />
+                <label class="form-check-label" for="filter-without-norm">@Localizer["Without a norm"]</label>
+            </div>
+        }
+        <div class="form-check pt-filters__check">
+            <input class="form-check-input" type="checkbox" name="WithoutSubjects" value="true" id="filter-without-subjects" checked="@f.WithoutSubjects" />
+            <label class="form-check-label" for="filter-without-subjects">@Localizer["Without subjects"]</label>
+        </div>
+        <noscript><button type="submit" class="btn btn-outline-primary">@Localizer["Filter"]</button></noscript>
+        @if (f.Any)
+        {
+            <a class="btn btn-link" asp-action="Index" asp-route-tab="@TeacherTabs.Teachers" asp-route-year="@yearId" data-pt-live-reset>@Localizer["Reset filters"]</a>
+        }
+    </form>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        @if (result.Items.Count == 0)
+        {
+            <p class="pt-card__empty p-4 m-0">@(f.Any ? Localizer["No teacher matches the filters."] : Localizer["No teachers yet."])</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 pt-infra-table pt-teachers-table">
+                    <thead>
+                        <tr>
+                            <th><span class="visually-hidden">@Localizer["Color"]</span></th>
+                            <th>@Localizer["Code"]</th>
+                            <th>@Localizer["Full name"]</th>
+                            <th>@Localizer["Subjects"]</th>
+                            <th>@Localizer["Employment type"]</th>
+                            <th class="text-end">@Localizer["Norm"]</th>
+                            <th class="text-end">@Localizer["Max. hours/day"]</th>
+                            <th class="text-end">@Localizer["Max. hours/week"]</th>
+                            <th>@Localizer["Status"]</th>
+                            <th class="text-end">@Localizer["Actions"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var i in result.Items)
+                        {
+                            var y = i.Year;
+                            var hidden = Localizer["Not visible for your role"].Value;
+                            var unset = Localizer["Not specified"].Value;
+                            var rowCss = !i.IsActive ? "pt-row--inactive" : y == null || !y.IsActive || !i.HasSubjects ? "pt-row--incomplete" : null;
+                            <tr class="@rowCss">
+                                <td><span class="pt-swatch" style="--pt-swatch: @i.Color" title="@i.Color"></span></td>
+                                <td class="text-nowrap"><strong>@i.ShortCode</strong></td>
+                                <td>
+                                    <div>
+                                        @if (!string.IsNullOrEmpty(i.Title)) { <span class="text-muted">@i.Title</span> }
+                                        <span>@i.FullName</span>
+                                        @if (i.HasAccount) { <i class="bi bi-person-check text-success ms-1" title="@(i.Username == null ? Localizer["Associated with a user account"].Value : string.Format(Localizer["Associated with the account {0}"].Value, i.Username))" aria-label="@Localizer["Associated with a user account"]"></i> }
+                                        @if (i.IsShared) { <i class="bi bi-buildings text-primary ms-1" title="@Localizer["Also teaches in other institutions"]" aria-label="@Localizer["Also teaches in other institutions"]"></i> }
+                                        @if (i.IsOwn) { <span class="badge text-bg-info ms-1">@Localizer["You"]</span> }
+                                    </div>
+                                    <div class="text-muted small">@i.DisplayName@if (i.Email != null) {<span> · @i.Email</span>}@if (i.Phone != null) {<span> · @i.Phone</span>}</div>
+                                </td>
+                                <td>
+                                    @foreach (var b in i.Subjects)
+                                    {
+                                        <span class="pt-subjectbadge @(b.SubjectActive ? null : "is-inactive")" style="--pt-subjectbadge: @b.Color" title="@b.Name@(b.IsPrimary ? " · " + Localizer["Primary subject"].Value : null)">@if (b.IsPrimary) {<i class="bi bi-star-fill" aria-hidden="true"></i><span class="visually-hidden">@Localizer["Primary subject"]: </span>}@b.Abbreviation</span>
+                                    }
+                                    @if (!i.HasSubjects)
+                                    {
+                                        <span class="badge text-bg-warning">@Localizer["No subjects"]</span>
+                                    }
+                                </td>
+                                @if (!i.PrivateVisible)
+                                {
+                                    <td class="text-muted" title="@hidden">@dash</td>
+                                    <td class="text-end text-muted" title="@hidden">@dash</td>
+                                }
+                                else
+                                {
+                                    <td>@if (y?.EmploymentType == null) {<span class="text-muted" title="@unset">@dash</span>} else {@Localizer[TeacherDisplay.Employment(y.EmploymentType.Value)]}</td>
+                                    <td class="text-end">@if (y?.TeachingNormHours == null) {<span class="text-muted" title="@unset">@dash</span>} else {<strong>@TeacherDisplay.Hours(y.TeachingNormHours)</strong>}</td>
+                                }
+                                <td class="text-end">@(y?.MaxDailyHours?.ToString() ?? dash)</td>
+                                <td class="text-end">@(i.PrivateVisible ? (y?.MaxWeeklyHours == null ? dash : TeacherDisplay.Hours(y.MaxWeeklyHours)) : dash)</td>
+                                <td>
+                                    @if (!i.IsActive)
+                                    {
+                                        <span class="badge bg-secondary">@Localizer["Inactive in the institution"]</span>
+                                    }
+                                    else if (year != null && y == null)
+                                    {
+                                        <span class="badge pt-state--missing">@Localizer["No yearly configuration"]</span>
+                                    }
+                                    else if (y is { IsActive: false })
+                                    {
+                                        <span class="badge pt-state--yearoff">@Localizer["Inactive in the school year"]</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success">@Localizer["Active (teacher)"]</span>
+                                    }
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    @if (p.CanManage)
+                                    {
+                                        <button type="button" class="btn btn-sm btn-primary" data-pt-modal="@Url.Action("Edit", "Teachers", new { id = i.Id, year = yearId })">@Localizer["Edit"]</button>
+                                        <div class="dropdown d-inline-block">
+                                            <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false">@Localizer["More"]</button>
+                                            <ul class="dropdown-menu dropdown-menu-end">
+                                                <li><button type="button" class="dropdown-item" data-pt-modal="@Url.Action("Edit", "Teachers", new { id = i.Id, year = yearId, section = "subjects" })">@Localizer["Configure the subjects"]</button></li>
+                                                @if (year != null)
+                                                {
+                                                    <li><button type="button" class="dropdown-item" data-pt-modal="@Url.Action("Edit", "Teachers", new { id = i.Id, year = yearId, section = "norm" })">@Localizer["Configure the norm"]</button></li>
+                                                }
+                                                <li><hr class="dropdown-divider" /></li>
+                                                @if (i.IsActive)
+                                                {
+                                                    <li><partial name="_LiveButton" model="@(new LiveButton(Url.Action("Deactivate", "Teachers", new { id = i.Id, year = yearId })!, "Deactivate", "dropdown-item", "Deactivate this teacher in the institution? Other institutions are not affected."))" /></li>
+                                                }
+                                                else
+                                                {
+                                                    <li><partial name="_LiveButton" model="@(new LiveButton(Url.Action("Activate", "Teachers", new { id = i.Id, year = yearId })!, "Activate", "dropdown-item"))" /></li>
+                                                }
+                                                <li><partial name="_LiveButton" model="@(new LiveButton(Url.Action("Remove", "Teachers", new { id = i.Id, year = yearId })!, "Remove from the institution", "dropdown-item text-danger", "Remove this teacher from the institution, with the subjects and the norms of every school year? Other institutions are not affected."))" /></li>
+                                            </ul>
+                                        </div>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
