@@ -1,0 +1,67 @@
+@model DocumentPortal.ViewModels.Classes.GroupFormModel
+@{
+    var isNew = Model.Id == null;
+}
+<form asp-controller="Classes" asp-action="@(isNew ? "CreateGroup" : "EditGroup")" asp-route-id="@Model.Id" method="post" data-pt-ajax>
+    <div class="modal-header">
+        <h2 class="modal-title h5">@(isNew ? Localizer["Add group"] : Localizer["Edit group"]) · @Model.ClassName · @Model.SetName</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <input type="hidden" asp-for="SetId" />
+        <input type="hidden" asp-for="RowVersion" />
+        @if (!isNew)
+        {
+            <div class="d-flex justify-content-end mb-2">
+                <button type="submit" class="btn btn-sm btn-outline-danger" formaction="@Url.Action("DeleteGroup", new { id = Model.Id })" data-pt-confirm="@Localizer["Delete this group?"]">@Localizer["Delete"]</button>
+            </div>
+        }
+        <div class="row g-3">
+            <div class="col-sm-4">
+                <label asp-for="Input.Code" class="form-label pt-required"></label>
+                <input asp-for="Input.Code" class="form-control" maxlength="10" required />
+                <span asp-validation-for="Input.Code" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-8">
+                <label asp-for="Input.Name" class="form-label pt-required"></label>
+                <input asp-for="Input.Name" class="form-control" maxlength="50" required />
+                <span asp-validation-for="Input.Name" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-6">
+                <label asp-for="Input.StudentCount" class="form-label pt-required"></label>
+                <input asp-for="Input.StudentCount" type="number" min="0" max="999" class="form-control" required />
+                <div class="form-text">@string.Format(Localizer["The class has {0} students; the other groups of the set have {1}."].Value, Model.ClassStudents, Model.OthersTotal)</div>
+                <span asp-validation-for="Input.StudentCount" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-6">
+                <label asp-for="Input.SubjectId" class="form-label"></label>
+                <select asp-for="Input.SubjectId" class="form-select">
+                    <option value="">—</option>
+                    @foreach (var s in Model.Subjects)
+                    {
+                        <option value="@s.Id" selected="@(Model.Input.SubjectId == s.Id)">@s.Name</option>
+                    }
+                </select>
+                <div class="form-text">@Localizer["For example the German group studies Limba germană."]</div>
+            </div>
+            <div class="col-sm-6">
+                <label asp-for="Input.Color" class="form-label"></label>
+                <div class="input-group" data-pt-color>
+                    <input type="color" class="form-control form-control-color" value="@Model.Input.Color" data-pt-color-picker aria-label="@Localizer["Color"]" />
+                    <input asp-for="Input.Color" class="form-control" maxlength="7" data-pt-color-text />
+                </div>
+            </div>
+            <div class="col-sm-6 d-flex align-items-end">
+                <div class="form-check form-switch">
+                    <input asp-for="Input.IsActive" class="form-check-input" role="switch" />
+                    <label asp-for="Input.IsActive" class="form-check-label"></label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        <button type="submit" class="btn btn-primary">@Localizer["Save"]</button>
+    </div>
+</form>

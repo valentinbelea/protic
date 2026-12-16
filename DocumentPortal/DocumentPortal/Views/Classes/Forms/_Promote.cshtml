@@ -1,0 +1,145 @@
+@model DocumentPortal.ViewModels.Classes.PromotionFormModel
+@using DocumentPortal.Services.Classes
+@{
+    var preview = Model.Preview!;
+    var o = Model.Input.Options;
+    var shifts = Model.Lookups.Shifts.Where(s => s.IsActive).ToList();
+    string Text(DocumentPortal.Services.ServiceMessage m) => m.Args.Length == 0 ? Localizer[m.Key].Value : string.Format(Localizer[m.Key].Value, m.Args);
+}
+<form asp-controller="Classes" asp-action="Promote" method="post" data-pt-ajax data-pt-wide data-cl-promote>
+    <div class="modal-header">
+        <h2 class="modal-title h5">@string.Format(Localizer["Take over the classes into {0}"].Value, Model.Year?.Name)</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <input type="hidden" asp-for="YearId" />
+        @if (preview.SourceYears.Count == 0)
+        {
+            <p class="text-muted m-0">@Localizer["There is no earlier school year to take the classes from."]</p>
+        }
+        else
+        {
+            <div class="row g-3 mb-3">
+                <div class="col-md-4">
+                    <label for="cl-promo-source" class="form-label">@Localizer["Source school year"]</label>
+                    <select id="cl-promo-source" name="Input.SourceYearId" class="form-select" data-cl-autosubmit="source">
+                        @foreach (var y in preview.SourceYears)
+                        {
+                            <option value="@y.Id" selected="@(preview.SourceYearId == y.Id)">@y.Name</option>
+                        }
+                    </select>
+                </div>
+                <fieldset class="col-md-8">
+                    <legend class="form-label fs-6">@Localizer["Copy"]</legend>
+                    <div class="pt-checkgrid">
+                        <label class="form-check"><input type="checkbox" class="form-check-input" name="Input.Options.CopyStudentCount" value="true" checked="@o.CopyStudentCount" data-cl-autosubmit="options" /><input type="hidden" name="Input.Options.CopyStudentCount" value="false" /> @Localizer["Number of students"]</label>
+                        <label class="form-check"><input type="checkbox" class="form-check-input" name="Input.Options.CopySpecialization" value="true" checked="@o.CopySpecialization" data-cl-autosubmit="options" /><input type="hidden" name="Input.Options.CopySpecialization" value="false" /> @Localizer["Specialization"]</label>
+                        <label class="form-check"><input type="checkbox" class="form-check-input" name="Input.Options.CopyRegime" value="true" checked="@o.CopyRegime" data-cl-autosubmit="options" /><input type="hidden" name="Input.Options.CopyRegime" value="false" /> @Localizer["Study regime"]</label>
+                        <label class="form-check"><input type="checkbox" class="form-check-input" name="Input.Options.CopyFormTeacher" value="true" checked="@o.CopyFormTeacher" data-cl-autosubmit="options" /><input type="hidden" name="Input.Options.CopyFormTeacher" value="false" /> @Localizer["Form teacher (if active in the year)"]</label>
+                        <label class="form-check"><input type="checkbox" class="form-check-input" name="Input.Options.CopyHomeRoom" value="true" checked="@o.CopyHomeRoom" data-cl-autosubmit="options" /><input type="hidden" name="Input.Options.CopyHomeRoom" value="false" /> @Localizer["Home room"]</label>
+                        <label class="form-check"><input type="checkbox" class="form-check-input" name="Input.Options.CopyGroups" value="true" checked="@o.CopyGroups" data-cl-autosubmit="options" /><input type="hidden" name="Input.Options.CopyGroups" value="false" /> @Localizer["Structure of the groups"]</label>
+                    </div>
+                </fieldset>
+            </div>
+            <p class="small text-muted">@Localizer["Every class moves to the next level of its cycle (V A → VI A, IX B → X B); the final classes of a cycle are not promoted. The shift follows the default shift of the target level in this year. The classes of the source year are not changed, and a class already taken over is not added again."]</p>
+            @if (preview.Rows.Count == 0)
+            {
+                <p class="text-muted">@Localizer["The source school year has no active class."]</p>
+            }
+            else
+            {
+                <div class="pt-genpreview cl-genpreview" data-pt-genpreview>
+                    <table class="table table-sm align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th class="pt-genpreview__check"><input type="checkbox" class="form-check-input" data-cl-checkall="promote" aria-label="@Localizer["Select all"]" /></th>
+                                <th>@Localizer["Class"]</th>
+                                <th>@Localizer["Becomes"]</th>
+                                <th>@Localizer["Shift"]</th>
+                                <th>@Localizer["Students"]</th>
+                                <th>@Localizer["Copied data"]</th>
+                                <th>@Localizer["Notes"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (var i = 0; i < preview.Rows.Count; i++)
+                            {
+                                var r = preview.Rows[i];
+                                var p = $"Input.Rows[{i}]";
+                                <tr class="@(!r.CanPromote ? "pt-genpreview__exists" : r.Errors.Count > 0 && r.Selected ? "table-danger" : null)">
+                                    <td class="pt-genpreview__check">
+                                        <input type="hidden" name="@(p).SourceClassId" value="@r.SourceClassId" />
+                                        @if (r.CanPromote)
+                                        {
+                                            <input type="checkbox" class="form-check-input" name="@(p).Selected" value="true" checked="@r.Selected" data-cl-promocheck aria-label="@r.SourceName" /><input type="hidden" name="@(p).Selected" value="false" />
+                                        }
+                                        else
+                                        {
+                                            <input type="hidden" name="@(p).Selected" value="false" />
+                                        }
+                                    </td>
+                                    <th scope="row">@r.SourceName</th>
+                                    <td class="text-nowrap">
+                                        @if (r.IsTerminal)
+                                        {
+                                            <span class="small text-muted">@Localizer["final class of the cycle: not promoted"]</span>
+                                        }
+                                        else if (r.AlreadyPromotedAs != null)
+                                        {
+                                            <span class="small text-muted">@string.Format(Localizer["already promoted as {0}"].Value, r.AlreadyPromotedAs)</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="fw-semibold">@r.TargetLevelName</span>
+                                            <input class="form-control form-control-sm cl-suffix d-inline-block" name="@(p).Suffix" value="@r.Suffix" maxlength="10" aria-label="@Localizer["Suffix"] @r.SourceName" />
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (r.CanPromote)
+                                        {
+                                            <select class="form-select form-select-sm" name="@(p).ShiftId" aria-label="@Localizer["Shift"] @r.SourceName">
+                                                <option value="">@Localizer["Default shift of the level"]</option>
+                                                @foreach (var sh in shifts)
+                                                {
+                                                    <option value="@sh.Id" selected="@(!r.ShiftInherited && r.ShiftId == sh.Id)">@sh.Name</option>
+                                                }
+                                            </select>
+                                        }
+                                    </td>
+                                    <td>@r.StudentCount</td>
+                                    <td class="small">
+                                        @(string.Join(" · ", new[] { r.Specialization, r.Regime, r.FormTeacher, o.CopyHomeRoom ? r.HomeRoom : null }.Where(x => !string.IsNullOrEmpty(x))))
+                                        @if (o.CopyGroups && r.GroupSetCount > 0)
+                                        {
+                                            <span class="d-block text-muted">@string.Format(Localizer["{0} set(s) of groups"].Value, r.GroupSetCount)</span>
+                                        }
+                                    </td>
+                                    <td class="small">
+                                        @foreach (var e in r.Errors)
+                                        {
+                                            <span class="d-block text-danger">@Text(e)</span>
+                                        }
+                                        @foreach (var n in r.Notes)
+                                        {
+                                            <span class="d-block text-warning-emphasis">@Text(n)</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <p class="small mt-2 mb-0">@string.Format(Localizer["{0} class(es) will be added."].Value, preview.ToCreate)</p>
+            }
+        }
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        @if (preview.Rows.Any(r => r.CanPromote))
+        {
+            <button type="submit" class="btn btn-outline-primary" name="Input.Step" value="preview" data-cl-refresh>@Localizer["Check again"]</button>
+            <button type="submit" class="btn btn-primary" name="Input.Step" value="save">@Localizer["Take over"]</button>
+        }
+    </div>
+</form>

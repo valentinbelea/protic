@@ -1,0 +1,317 @@
+@model DocumentPortal.ViewModels.Classes.ClassPageModel
+@using DocumentPortal.ViewModels.Classes
+@using DocumentPortal.Services.Classes
+@{
+    var year = Model.Year!;
+    var list = Model.List!;
+    var s = list.Summary;
+    var f = Model.Filter;
+    var lk = Model.Lookups;
+    var canEdit = Model.CanEdit;
+    var dash = "—";
+
+    // Query of the current filters, to build the links of the view switch and of the sortable headers.
+    Dictionary<string, string?> Query(string? view = null, string? sort = null, bool? desc = null) => new()
+    {
+        ["tab"] = ClassTabs.Classes, ["year"] = year.Id.ToString(), ["Search"] = f.Search, ["CycleId"] = f.CycleId?.ToString(),
+        ["LevelId"] = f.LevelId?.ToString(), ["TrackId"] = f.TrackId?.ToString(), ["ProfileId"] = f.ProfileId?.ToString(),
+        ["SpecializationId"] = f.SpecializationId?.ToString(), ["RegimeId"] = f.RegimeId?.ToString(), ["ShiftId"] = f.ShiftId?.ToString(),
+        ["BuildingId"] = f.BuildingId?.ToString(), ["WithoutRoom"] = f.WithoutRoom ? "true" : null, ["WithoutTeacher"] = f.WithoutTeacher ? "true" : null,
+        ["Incomplete"] = f.Incomplete ? "true" : null, ["Status"] = f.Status, ["View"] = view ?? f.View,
+        ["Sort"] = sort ?? f.Sort, ["Desc"] = (desc ?? f.Desc) ? "true" : null
+    };
+    string Link(Dictionary<string, string?> q) => Url.Action("Index", "Classes")! + QueryString.Create(q.Where(x => !string.IsNullOrEmpty(x.Value)));
+    string SortLink(string key) => Link(Query(sort: key, desc: f.Sort == key && !f.Desc));
+    string? AriaSort(string key) => f.Sort == key ? (f.Desc ? "descending" : "ascending") : null;
+    string Problems(ClassItem c) => string.Join(" · ", c.Problems.Select(p => Localizer[p].Value));
+}
+
+<section class="pt-infra-summary" aria-label="@Localizer["Summary"]">
+    <div class="pt-infra-summary__stat"><strong>@s.Active</strong><span>@Localizer["active classes (summary)"]</span></div>
+    <div class="pt-infra-summary__stat"><strong>@s.Students</strong><span>@Localizer["students (summary)"]</span></div>
+    <div class="pt-infra-summary__stat"><strong>@s.Average.ToString("0.#")</strong><span>@Localizer["students per class (summary)"]</span></div>
+    <div class="pt-infra-summary__types" aria-label="@Localizer["Classes per shift"]">
+        @foreach (var share in s.PerShift)
+        {
+            <span class="pt-typebadge" style="--pt-typebadge: @share.Color" title="@string.Format(Localizer["{0} students"].Value, share.Students)"><b>@share.Classes</b> @share.Name</span>
+        }
+    </div>
+    <div class="pt-infra-summary__stat @(s.WithoutRoom > 0 ? "is-warning" : null)"><strong>@s.WithoutRoom</strong><span>@Localizer["without a home room (summary)"]</span></div>
+    <div class="pt-infra-summary__stat @(s.WithoutTeacher > 0 ? "is-warning" : null)"><strong>@s.WithoutTeacher</strong><span>@Localizer["without a form teacher (summary)"]</span></div>
+    @if (canEdit)
+    {
+        <div class="pt-infra-toolbar__actions">
+            <button type="button" class="btn btn-outline-primary" data-pt-modal="@Url.Action("Promote", new { year = year.Id })">
+                <i class="bi bi-arrow-up-right-circle" aria-hidden="true"></i> @Localizer["Take over the classes of the previous year"]
+            </button>
+            <button type="button" class="btn btn-outline-primary" data-pt-modal="@Url.Action("Generate", new { year = year.Id })">
+                <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i> @Localizer["Generate classes"]
+            </button>
+            <button type="button" class="btn btn-primary" data-pt-modal="@Url.Action("Create", new { year = year.Id })">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i> @Localizer["Add class"]
+            </button>
+        </div>
+    }
+</section>
+
+<div class="pt-infra-filters">
+    <form method="get" asp-controller="Classes" asp-action="Index" class="pt-filters pt-filters--classes" role="search" data-pt-live-filter>
+        <input type="hidden" name="tab" value="@ClassTabs.Classes" />
+        <input type="hidden" name="year" value="@year.Id" />
+        <input type="hidden" name="View" value="@f.View" />
+        <input type="hidden" name="Sort" value="@f.Sort" />
+        <input type="hidden" name="Desc" value="@(f.Desc ? "true" : null)" />
+        <input type="search" name="Search" value="@f.Search" class="form-control" placeholder="@Localizer["Search a class"]" aria-label="@Localizer["Search a class"]" />
+        <select name="CycleId" class="form-select" aria-label="@Localizer["Cycle"]" data-pt-filter-reset="LevelId">
+            <option value="">@Localizer["All cycles"]</option>
+            @foreach (var c in lk.Cycles)
+            {
+                <option value="@c.Id" selected="@(f.CycleId == c.Id)">@c.Name</option>
+            }
+        </select>
+        <select name="LevelId" class="form-select" aria-label="@Localizer["Level"]">
+            <option value="">@Localizer["All levels"]</option>
+            @foreach (var l in lk.Levels.Where(l => f.CycleId == null || l.CycleId == f.CycleId))
+            {
+                <option value="@l.Id" selected="@(f.LevelId == l.Id)">@l.Name</option>
+            }
+        </select>
+        <select name="TrackId" class="form-select" aria-label="@Localizer["Track"]" data-pt-filter-reset="ProfileId">
+            <option value="">@Localizer["All tracks"]</option>
+            @foreach (var t in lk.Tracks)
+            {
+                <option value="@t.Id" selected="@(f.TrackId == t.Id)">@t.Name</option>
+            }
+        </select>
+        <select name="ProfileId" class="form-select" aria-label="@Localizer["Profile"]" data-pt-filter-reset="SpecializationId">
+            <option value="">@Localizer["All profiles"]</option>
+            @foreach (var p in lk.Profiles.Where(p => f.TrackId == null || p.TrackId == f.TrackId))
+            {
+                <option value="@p.Id" selected="@(f.ProfileId == p.Id)">@p.Name</option>
+            }
+        </select>
+        <select name="SpecializationId" class="form-select" aria-label="@Localizer["Specialization"]">
+            <option value="">@Localizer["All specializations"]</option>
+            @foreach (var sp in lk.Specializations.Where(x => (f.ProfileId == null || x.ProfileId == f.ProfileId) && (f.TrackId == null || x.TrackId == f.TrackId)))
+            {
+                <option value="@sp.Id" selected="@(f.SpecializationId == sp.Id)">@sp.Name</option>
+            }
+        </select>
+        <select name="RegimeId" class="form-select" aria-label="@Localizer["Study regime"]">
+            <option value="">@Localizer["All regimes"]</option>
+            @foreach (var r in lk.Regimes)
+            {
+                <option value="@r.Id" selected="@(f.RegimeId == r.Id)">@r.Name</option>
+            }
+        </select>
+        <select name="ShiftId" class="form-select" aria-label="@Localizer["Shift"]">
+            <option value="">@Localizer["All shifts"]</option>
+            @foreach (var sh in lk.Shifts)
+            {
+                <option value="@sh.Id" selected="@(f.ShiftId == sh.Id)">@sh.Name</option>
+            }
+        </select>
+        <select name="BuildingId" class="form-select" aria-label="@Localizer["Building"]">
+            <option value="">@Localizer["All buildings"]</option>
+            @foreach (var b in lk.Buildings)
+            {
+                <option value="@b.Id" selected="@(f.BuildingId == b.Id)">@b.Name</option>
+            }
+        </select>
+        <select name="Status" class="form-select pt-filters__narrow" aria-label="@Localizer["Status"]">
+            <option value="active" selected="@(f.Status is null or "active")">@Localizer["Active"]</option>
+            <option value="inactive" selected="@(f.Status == "inactive")">@Localizer["Inactive"]</option>
+            <option value="all" selected="@(f.Status == "all")">@Localizer["All"]</option>
+        </select>
+        <label class="form-check pt-filters__check"><input type="checkbox" class="form-check-input" name="WithoutRoom" value="true" checked="@f.WithoutRoom" /> @Localizer["Without a home room"]</label>
+        <label class="form-check pt-filters__check"><input type="checkbox" class="form-check-input" name="WithoutTeacher" value="true" checked="@f.WithoutTeacher" /> @Localizer["Without a form teacher"]</label>
+        <label class="form-check pt-filters__check"><input type="checkbox" class="form-check-input" name="Incomplete" value="true" checked="@f.Incomplete" /> @Localizer["Incomplete configuration"]</label>
+        @if (f.Any)
+        {
+            <a class="btn btn-link btn-sm" href="@Url.Action("Index", new { tab = ClassTabs.Classes, year = year.Id, View = f.View })" data-pt-live-reset>@Localizer["Reset filters"]</a>
+        }
+    </form>
+</div>
+
+<div class="cl-viewbar">
+    <span class="small text-muted">@string.Format(Localizer["{0} of {1} classes"].Value, list.Items.Count, list.Total)</span>
+    <div class="btn-group btn-group-sm" role="group" aria-label="@Localizer["View"]">
+        <a class="btn @(f.IsTable ? "btn-outline-secondary" : "btn-secondary")" href="@Link(Query(view: "cards"))" data-pt-live-reset aria-current="@(f.IsTable ? null : "true")">
+            <i class="bi bi-grid" aria-hidden="true"></i> @Localizer["Cards"]
+        </a>
+        <a class="btn @(f.IsTable ? "btn-secondary" : "btn-outline-secondary")" href="@Link(Query(view: "table"))" data-pt-live-reset aria-current="@(f.IsTable ? "true" : null)">
+            <i class="bi bi-table" aria-hidden="true"></i> @Localizer["Table"]
+        </a>
+    </div>
+    @if (!f.IsTable && list.Items.Count > 0)
+    {
+        <button type="button" class="btn btn-link btn-sm" data-cl-toggle-all>@Localizer["Collapse / expand all"]</button>
+    }
+</div>
+
+@if (list.Total == 0)
+{
+    <div class="card"><div class="card-body text-center py-5">
+        <p class="mb-2">@string.Format(Localizer["The school year {0} has no classes yet."].Value, year.Name)</p>
+        <p class="text-muted small mb-0">@Localizer["Generate the classes of every level at once, take them over from the previous year, or add them one by one."]</p>
+    </div></div>
+    return;
+}
+@if (list.Items.Count == 0)
+{
+    <div class="card"><p class="pt-card__empty p-4 m-0">@Localizer["No class matches the filters."]</p></div>
+    return;
+}
+
+@if (f.IsTable)
+{
+    <div class="card"><div class="table-responsive">
+        <table class="table table-hover align-middle mb-0 pt-infra-table cl-table">
+            <caption class="visually-hidden">@Localizer["Classes"]</caption>
+            <thead>
+                <tr>
+                    <th scope="col" aria-sort="@AriaSort("name")"><a href="@SortLink("name")" data-pt-live-reset>@Localizer["Class"]</a></th>
+                    <th scope="col" aria-sort="@AriaSort("specialization")"><a href="@SortLink("specialization")" data-pt-live-reset>@Localizer["Specialization"]</a></th>
+                    <th scope="col" aria-sort="@AriaSort("regime")"><a href="@SortLink("regime")" data-pt-live-reset>@Localizer["Regime"]</a></th>
+                    <th scope="col" class="text-end" aria-sort="@AriaSort("students")"><a href="@SortLink("students")" data-pt-live-reset>@Localizer["Students"]</a></th>
+                    <th scope="col" aria-sort="@AriaSort("shift")"><a href="@SortLink("shift")" data-pt-live-reset>@Localizer["Shift"]</a></th>
+                    <th scope="col" aria-sort="@AriaSort("room")"><a href="@SortLink("room")" data-pt-live-reset>@Localizer["Home room"]</a></th>
+                    <th scope="col" aria-sort="@AriaSort("teacher")"><a href="@SortLink("teacher")" data-pt-live-reset>@Localizer["Form teacher"]</a></th>
+                    <th scope="col" class="text-end" aria-sort="@AriaSort("groups")"><a href="@SortLink("groups")" data-pt-live-reset>@Localizer["Sets"]</a></th>
+                    <th scope="col"><span class="visually-hidden">@Localizer["Actions"]</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var c in list.Items)
+                {
+                    <tr class="@(c.IsActive ? null : "pt-row--inactive")">
+                        <th scope="row">
+                            <span class="pt-swatch" style="background: @c.Color" aria-hidden="true"></span> @c.DisplayName
+                            @if (c.IsIncomplete)
+                            {
+                                <i class="bi bi-exclamation-triangle-fill text-warning ms-1" title="@Problems(c)" aria-label="@Localizer["Incomplete configuration"]: @Problems(c)"></i>
+                            }
+                            @if (!c.IsActive)
+                            {
+                                <partial name="~/Views/Structure/_State.cshtml" model="false" />
+                            }
+                        </th>
+                        <td>@(c.SpecializationShort ?? dash)</td>
+                        <td>@(c.RegimeName ?? dash)</td>
+                        <td class="text-end">@c.StudentCount</td>
+                        <td><span class="pt-swatch" style="background: @c.ShiftColor" aria-hidden="true"></span> @c.ShiftName <span class="small text-muted">@c.ShiftRange</span>
+                            @if (!c.IsShiftInherited)
+                            {
+                                <i class="bi bi-pin-angle" title="@Localizer["Custom shift (not the default of the level)"]" aria-label="@Localizer["Custom shift (not the default of the level)"]"></i>
+                            }
+                        </td>
+                        <td>@(c.RoomCode ?? dash)@if (c.BuildingName != null) {<span class="small text-muted"> · @c.BuildingName</span>}</td>
+                        <td>@(c.FormTeacherName ?? dash)</td>
+                        <td class="text-end">@c.GroupSetCount</td>
+                        <td class="text-end text-nowrap">
+                            <a class="btn btn-sm btn-outline-primary" asp-action="Index" asp-route-tab="@ClassTabs.Groups" asp-route-year="@year.Id" asp-route-cls="@c.Id" title="@Localizer["Groups of students"]" aria-label="@Localizer["Groups of students"]: @c.DisplayName"><i class="bi bi-diagram-2" aria-hidden="true"></i></a>
+                            @if (canEdit)
+                            {
+                                <button type="button" class="btn btn-sm btn-primary" data-pt-modal="@Url.Action("Edit", new { id = c.Id })">@Localizer["Edit"]</button>
+                                <partial name="_ClassMenu" model="(c, year.Id)" />
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div></div>
+    return;
+}
+
+@* Cards, grouped by cycle and level (each level can be collapsed). *@
+<div class="cl-cycles">
+@foreach (var cycle in ClassDisplay.ByCycle(list.Items))
+{
+    <section class="card pt-cycle cl-cycle" style="--pt-cycle: @cycle.Key.CycleColor" aria-labelledby="cl-cycle-@cycle.Key.CycleId">
+        <header class="pt-cycle__head">
+            <div class="pt-cycle__title">
+                <h2 class="h5 m-0" id="cl-cycle-@cycle.Key.CycleId">@cycle.Key.CycleName</h2>
+                <span class="small text-muted">@string.Format(Localizer["{0} classes · {1} students"].Value, cycle.Count(), cycle.Sum(c => c.StudentCount))</span>
+            </div>
+        </header>
+        @foreach (var level in cycle.GroupBy(c => (c.LevelId, c.LevelName, c.LevelShortName)))
+        {
+            <details class="cl-level" open data-cl-level>
+                <summary class="cl-level__head">
+                    <span class="pt-gradechip">@level.Key.LevelShortName</span>
+                    <span class="fw-semibold">@level.Key.LevelName</span>
+                    <span class="small text-muted">@string.Format(Localizer["{0} classes · {1} students"].Value, level.Count(), level.Sum(c => c.StudentCount))</span>
+                    @if (canEdit)
+                    {
+                        <button type="button" class="btn btn-sm btn-outline-primary ms-auto" data-pt-modal="@Url.Action("Create", new { year = year.Id, level = level.Key.LevelId })">
+                            <i class="bi bi-plus-lg" aria-hidden="true"></i> @string.Format(Localizer["Add class to {0}"].Value, level.Key.LevelShortName)
+                        </button>
+                    }
+                </summary>
+                <div class="cl-cards">
+                    @foreach (var c in level)
+                    {
+                        <article class="cl-card @(c.IsActive ? null : "is-inactive")" style="--cl-shift: @c.ShiftColor; --cl-class: @c.Color" aria-labelledby="cl-card-@c.Id">
+                            <header class="cl-card__head">
+                                <h3 class="cl-card__name" id="cl-card-@c.Id">@c.DisplayName</h3>
+                                @if (c.SpecializationShort != null)
+                                {
+                                    <span class="pt-tag" title="@c.SpecializationName">@c.SpecializationShort</span>
+                                }
+                                @if (c.IsIncomplete)
+                                {
+                                    <span class="cl-card__warn" title="@Problems(c)"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i><span class="visually-hidden">@Localizer["Incomplete configuration"]: @Problems(c)</span></span>
+                                }
+                                @if (!c.IsActive)
+                                {
+                                    <partial name="~/Views/Structure/_State.cshtml" model="false" />
+                                }
+                            </header>
+                            <p class="cl-card__meta">
+                                <span>@(c.RegimeName ?? Localizer["no study regime"].Value)</span>
+                                <span aria-hidden="true">·</span>
+                                <span><strong>@c.StudentCount</strong> @Localizer["students (count)"]</span>
+                            </p>
+                            <ul class="cl-card__facts">
+                                <li class="cl-card__shift" title="@(c.IsShiftInherited ? Localizer["Default shift of the level"] : Localizer["Custom shift (not the default of the level)"])">
+                                    <i class="bi bi-clock" aria-hidden="true"></i> @c.ShiftName <span class="text-muted">@c.ShiftRange</span>
+                                    @if (!c.IsShiftInherited)
+                                    {
+                                        <i class="bi bi-pin-angle" aria-hidden="true"></i>
+                                    }
+                                </li>
+                                <li class="@(c.HomeRoomId == null ? "is-missing" : null)">
+                                    <i class="bi bi-door-closed" aria-hidden="true"></i>
+                                    @if (c.HomeRoomId == null)
+                                    {
+                                        @Localizer["no home room"]
+                                    }
+                                    else
+                                    {
+                                        @c.RoomCode @if (c.BuildingName != null) {<span class="text-muted"> · @c.BuildingName</span>}
+                                    }
+                                </li>
+                                <li class="@(c.FormTeacherId == null ? "is-missing" : null)">
+                                    <i class="bi bi-person-badge" aria-hidden="true"></i> @(c.FormTeacherName ?? Localizer["no form teacher"].Value)
+                                </li>
+                                <li><i class="bi bi-diagram-2" aria-hidden="true"></i> @string.Format(Localizer["{0} set(s) of groups"].Value, c.GroupSetCount)</li>
+                            </ul>
+                            <footer class="cl-card__foot">
+                                <a class="btn btn-sm btn-outline-primary" asp-action="Index" asp-route-tab="@ClassTabs.Groups" asp-route-year="@year.Id" asp-route-cls="@c.Id">
+                                    <i class="bi bi-diagram-2" aria-hidden="true"></i> @Localizer["Groups"]
+                                </a>
+                                @if (canEdit)
+                                {
+                                    <button type="button" class="btn btn-sm btn-primary" data-pt-modal="@Url.Action("Edit", new { id = c.Id })" aria-label="@Localizer["Edit"] @c.DisplayName">@Localizer["Edit"]</button>
+                                    <partial name="_ClassMenu" model="(c, year.Id)" />
+                                }
+                            </footer>
+                        </article>
+                    }
+                </div>
+            </details>
+        }
+    </section>
+}
+</div>

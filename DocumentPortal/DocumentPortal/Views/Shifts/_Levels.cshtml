@@ -100,6 +100,10 @@
     @if (canEdit)
     {
         <div class="pt-compat__save">
+            <label class="form-check small m-0 me-auto" title="@Localizer["Classes with their own shift are not changed."]">
+                <input type="checkbox" class="form-check-input" data-sh-levels-classes checked />
+                @Localizer["Also move the classes that follow the default shift of their level"]
+            </label>
             <span class="small text-muted" data-sh-levels-dirty hidden>@Localizer["Unsaved changes"]: <strong data-sh-levels-dirty-count>0</strong></span>
             <button type="button" class="btn btn-outline-secondary" data-sh-levels-discard disabled>@Localizer["Discard changes"]</button>
             <button type="button" class="btn btn-primary" data-sh-levels-save disabled>@Localizer["Save"]</button>

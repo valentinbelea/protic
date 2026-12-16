@@ -1,0 +1,23 @@
+@model DocumentPortal.ViewModels.Classes.ClassPageModel
+@using DocumentPortal.ViewModels.Classes
+@if (Model.Year == null)
+{
+    <div class="card"><p class="pt-card__empty p-4 m-0">@Localizer["The institution has no school year yet. Classes belong to a school year: add one in Timetable › School years."]</p></div>
+    return;
+}
+@if (Model.Year.IsClosed)
+{
+    <div class="alert alert-secondary py-2 small"><i class="bi bi-lock" aria-hidden="true"></i> @string.Format(Localizer["The school year {0} is closed: its classes are read only."].Value, Model.Year.Name)</div>
+}
+@switch (Model.Tab)
+{
+    case ClassTabs.Groups:
+        <partial name="_Groups" model="Model" />
+        break;
+    case ClassTabs.Rooms:
+        <partial name="_Rooms" model="Model" />
+        break;
+    default:
+        <partial name="_Classes" model="Model" />
+        break;
+}

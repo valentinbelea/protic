@@ -1,0 +1,227 @@
+@model DocumentPortal.ViewModels.Classes.ClassFormModel
+@using DocumentPortal.Services.Classes
+@using DocumentPortal.ViewModels.Shifts
+@{
+    var isNew = Model.Id == null;
+    var lk = Model.Lookups;
+    var input = Model.Input;
+    var level = lk.Level(input.GradeLevelId);
+    var cycleId = level?.CycleId;
+    var section = Model.Section is "structure" or "organization" ? Model.Section : "general";
+    var current = Model.Current;
+    var uid = "cl-form";
+    string Active(string key) => key == section ? "active" : "";
+    string Shown(string key) => key == section ? "show active" : "";
+}
+<form asp-controller="Classes" asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@Model.Id" method="post" data-pt-ajax data-pt-wide data-cl-form
+      data-suggest="@(isNew ? Url.Action("SuggestSuffix", "Classes", new { year = Model.YearId }) : null)">
+    <div class="modal-header">
+        <h2 class="modal-title h5">@(isNew ? Localizer["Add class"] : string.Format(Localizer["Edit class {0}"].Value, current?.DisplayName))</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <input type="hidden" asp-for="YearId" />
+        <input type="hidden" asp-for="RowVersion" />
+        <input type="hidden" asp-for="Section" data-cl-section />
+
+        <ul class="nav nav-tabs mb-3" role="tablist">
+            <li class="nav-item" role="presentation"><button class="nav-link @Active("general")" id="@uid-tab-general" data-bs-toggle="tab" data-bs-target="#@uid-general" data-cl-tab="general" type="button" role="tab" aria-controls="@uid-general" aria-selected="@(section == "general" ? "true" : "false")">@Localizer["General data"]</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link @Active("structure")" id="@uid-tab-structure" data-bs-toggle="tab" data-bs-target="#@uid-structure" data-cl-tab="structure" type="button" role="tab" aria-controls="@uid-structure" aria-selected="@(section == "structure" ? "true" : "false")">@Localizer["Structure"]</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link @Active("organization")" id="@uid-tab-organization" data-bs-toggle="tab" data-bs-target="#@uid-organization" data-cl-tab="organization" type="button" role="tab" aria-controls="@uid-organization" aria-selected="@(section == "organization" ? "true" : "false")">@Localizer["Organization"]</button></li>
+        </ul>
+
+        <div class="tab-content">
+            @* A. General data *@
+            <div class="tab-pane fade @Shown("general")" id="@uid-general" role="tabpanel" aria-labelledby="@uid-tab-general" tabindex="0">
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <label for="@uid-cycle" class="form-label">@Localizer["Cycle"]</label>
+                        <select id="@uid-cycle" class="form-select" data-cl-cycle>
+                            <option value="">@Localizer["All cycles"]</option>
+                            @foreach (var c in lk.Cycles)
+                            {
+                                <option value="@c.Id" selected="@(cycleId == c.Id)" data-specs="@(c.UsesSpecializations ? "1" : "0")">@c.Name</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-sm-6">
+                        <label asp-for="Input.GradeLevelId" class="form-label pt-required"></label>
+                        <select asp-for="Input.GradeLevelId" class="form-select" required data-cl-level>
+                            <option value="">@Localizer["Choose…"]</option>
+                            @foreach (var l in lk.Levels.Where(l => l.IsActive || l.Id == input.GradeLevelId))
+                            {
+                                var def = lk.Shift(l.DefaultShiftId);
+                                <option value="@l.Id" selected="@(input.GradeLevelId == l.Id)" data-cycle="@l.CycleId" data-short="@l.ShortName"
+                                        data-default-shift="@l.DefaultShiftId" data-default-name="@(def?.Name)">@l.Name</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Input.GradeLevelId" class="text-danger small"></span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label asp-for="Input.Suffix" class="form-label pt-required"></label>
+                        <input asp-for="Input.Suffix" class="form-control text-uppercase" maxlength="10" required data-cl-suffix />
+                        <span asp-validation-for="Input.Suffix" class="text-danger small"></span>
+                    </div>
+                    <div class="col-sm-4">
+                        <span class="form-label d-block">@Localizer["Name"]</span>
+                        <output class="cl-form__name" data-cl-name aria-live="polite">@(level == null ? "—" : $"{level.ShortName} {input.Suffix}")</output>
+                        <div class="form-text">@Localizer["Generated from the level and the suffix."]</div>
+                    </div>
+                    <div class="col-sm-4">
+                        <label asp-for="Input.StudentCount" class="form-label pt-required"></label>
+                        <input asp-for="Input.StudentCount" type="number" min="0" max="999" class="form-control" required data-cl-students />
+                        <span asp-validation-for="Input.StudentCount" class="text-danger small"></span>
+                    </div>
+                    <div class="col-sm-6">
+                        <label asp-for="Input.Color" class="form-label"></label>
+                        <div class="input-group" data-pt-color>
+                            <input type="color" class="form-control form-control-color" value="@input.Color" data-pt-color-picker aria-label="@Localizer["Color"]" />
+                            <input asp-for="Input.Color" class="form-control" maxlength="7" data-pt-color-text />
+                        </div>
+                        <span asp-validation-for="Input.Color" class="text-danger small"></span>
+                    </div>
+                    <div class="col-sm-6 d-flex align-items-end">
+                        <div class="form-check form-switch">
+                            <input asp-for="Input.IsActive" class="form-check-input" role="switch" />
+                            <label asp-for="Input.IsActive" class="form-check-label"></label>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="Input.Notes" class="form-label"></label>
+                        <textarea asp-for="Input.Notes" class="form-control" rows="2" maxlength="500"></textarea>
+                        <span asp-validation-for="Input.Notes" class="text-danger small"></span>
+                    </div>
+                </div>
+            </div>
+
+            @* B. Structure *@
+            <div class="tab-pane fade @Shown("structure")" id="@uid-structure" role="tabpanel" aria-labelledby="@uid-tab-structure" tabindex="0">
+                <p class="small text-muted" data-cl-nospecs hidden>@Localizer["The cycle of the level does not use tracks, profiles and specializations: they can stay empty."]</p>
+                <div class="row g-3">
+                    <div class="col-sm-4">
+                        <label asp-for="Input.TrackId" class="form-label"></label>
+                        <select asp-for="Input.TrackId" class="form-select" data-cl-track>
+                            <option value="">—</option>
+                            @foreach (var t in lk.Tracks.Where(t => t.IsActive || t.Id == input.TrackId))
+                            {
+                                <option value="@t.Id" selected="@(input.TrackId == t.Id)" data-cycles="@string.Join(",", t.CycleIds)">@t.Name</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-sm-4">
+                        <label asp-for="Input.ProfileId" class="form-label"></label>
+                        <select asp-for="Input.ProfileId" class="form-select" data-cl-profile>
+                            <option value="">—</option>
+                            @foreach (var p in lk.Profiles.Where(p => p.IsActive || p.Id == input.ProfileId))
+                            {
+                                <option value="@p.Id" selected="@(input.ProfileId == p.Id)" data-track="@p.TrackId">@p.Name</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-sm-4">
+                        <label asp-for="Input.SpecializationId" class="form-label"></label>
+                        <select asp-for="Input.SpecializationId" class="form-select" data-cl-spec>
+                            <option value="">—</option>
+                            @foreach (var sp in lk.Specializations.Where(x => x.IsActive || x.Id == input.SpecializationId))
+                            {
+                                <option value="@sp.Id" selected="@(input.SpecializationId == sp.Id)" data-profile="@sp.ProfileId" data-track="@sp.TrackId">@sp.Name@(sp.ShortName == null ? null : $" ({sp.ShortName})")</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Input.SpecializationId" class="text-danger small"></span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label asp-for="Input.StudyRegimeId" class="form-label"></label>
+                        <select asp-for="Input.StudyRegimeId" class="form-select" data-cl-regime>
+                            <option value="">—</option>
+                            @foreach (var r in lk.Regimes.Where(r => r.IsActive || r.Id == input.StudyRegimeId))
+                            {
+                                <option value="@r.Id" selected="@(input.StudyRegimeId == r.Id)" data-kind="@r.Kind">@r.Name</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Input.StudyRegimeId" class="text-danger small"></span>
+                    </div>
+                    <div class="col-sm-4" data-cl-when="Intensive">
+                        <label asp-for="Input.IntensiveSubjectId" class="form-label"></label>
+                        <select asp-for="Input.IntensiveSubjectId" class="form-select">
+                            <option value="">—</option>
+                            @foreach (var subj in lk.Subjects.Where(x => x.IsActive || x.Id == input.IntensiveSubjectId))
+                            {
+                                <option value="@subj.Id" selected="@(input.IntensiveSubjectId == subj.Id)">@subj.Name</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Input.IntensiveSubjectId" class="text-danger small"></span>
+                    </div>
+                    <div class="col-sm-4" data-cl-when="Bilingual">
+                        <label asp-for="Input.TeachingLanguage" class="form-label"></label>
+                        <input asp-for="Input.TeachingLanguage" class="form-control" maxlength="50" list="@uid-languages" />
+                        <datalist id="@uid-languages"><option value="Engleză"></option><option value="Franceză"></option><option value="Germană"></option><option value="Spaniolă"></option><option value="Italiană"></option><option value="Maghiară"></option></datalist>
+                        <span asp-validation-for="Input.TeachingLanguage" class="text-danger small"></span>
+                    </div>
+                </div>
+            </div>
+
+            @* C. Organization *@
+            <div class="tab-pane fade @Shown("organization")" id="@uid-organization" role="tabpanel" aria-labelledby="@uid-tab-organization" tabindex="0">
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label asp-for="Input.ShiftId" class="form-label"></label>
+                        <select asp-for="Input.ShiftId" class="form-select" data-cl-shift>
+                            <option value="" data-cl-inherit>@Localizer["Default shift of the level"]</option>
+                            @foreach (var sh in lk.Shifts.Where(x => x.IsActive || x.Id == input.ShiftId || x.Id == current?.ShiftId))
+                            {
+                                <option value="@sh.Id" selected="@(input.ShiftId == sh.Id)">@sh.Name (@sh.Code)@(sh.Totals.Start == null ? null : " · " + ShiftDisplay.Range(sh.Totals.Start.Value, sh.Totals.End!.Value))</option>
+                            }
+                        </select>
+                        <div class="form-text" data-cl-shift-note>@Localizer["The class follows the default shift of its level and moves with it; choose a shift to keep it fixed."]</div>
+                        <span asp-validation-for="Input.ShiftId" class="text-danger small"></span>
+                        <div class="cl-form__timeline" aria-hidden="true">
+                            @foreach (var sh in lk.Shifts)
+                            {
+                                <div data-cl-mini="@sh.Id" hidden>
+                                    <partial name="~/Views/Shifts/_MiniProgram.cshtml" model="(sh, sh.Standard)" />
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <label asp-for="Input.HomeRoomId" class="form-label"></label>
+                        <select asp-for="Input.HomeRoomId" class="form-select" data-cl-room>
+                            <option value="">—</option>
+                            @foreach (var b in lk.Rooms.Where(r => r.IsActive || r.Id == input.HomeRoomId).GroupBy(r => r.Building ?? Localizer["No building"].Value))
+                            {
+                                <optgroup label="@b.Key">
+                                    @foreach (var r in b)
+                                    {
+                                        <option value="@r.Id" selected="@(input.HomeRoomId == r.Id)" data-capacity="@r.Capacity" data-type="@r.RoomType"
+                                                data-building="@r.Building" data-floor="@r.Floor">@r.Code – @r.Name (@r.Capacity)</option>
+                                    }
+                                </optgroup>
+                            }
+                        </select>
+                        <span asp-validation-for="Input.HomeRoomId" class="text-danger small"></span>
+                        <div class="cl-form__roominfo small" data-cl-roominfo aria-live="polite"
+                             data-text-floor="@Localizer["floor (label)"]" data-text-free="@(Localizer["{0} free seat(s)"].Value)" data-text-short="@(Localizer["{0} seat(s) missing"].Value)"></div>
+                    </div>
+                    <div class="col-sm-6">
+                        <label asp-for="Input.FormTeacherInstitutionId" class="form-label"></label>
+                        <select asp-for="Input.FormTeacherInstitutionId" class="form-select" data-cl-teacher>
+                            <option value="">—</option>
+                            @foreach (var t in lk.Teachers.Where(t => t.Eligible || t.Id == input.FormTeacherInstitutionId))
+                            {
+                                <option value="@t.Id" selected="@(input.FormTeacherInstitutionId == t.Id)" data-classes="@string.Join(", ", t.FormTeacherOf)">@t.Name@(t.Eligible ? null : " " + Localizer["(not active in the year)"].Value)</option>
+                            }
+                        </select>
+                        <div class="form-text">@Localizer["Active teachers with an active configuration in the school year."]</div>
+                        <div class="alert alert-warning py-1 px-2 small mt-2" data-cl-teacher-warn hidden data-text="@(Localizer["Already form teacher of {0}."].Value)"></div>
+                        <span asp-validation-for="Input.FormTeacherInstitutionId" class="text-danger small"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        <button type="submit" class="btn btn-primary">@Localizer["Save"]</button>
+    </div>
+</form>

@@ -120,7 +120,14 @@
                         }
                         else
                         {
-                            <li><span class="dropdown-item disabled small" title="@Localizer["The shift is the default shift of some levels of study: choose another shift for them first (tab Levels)."]">@Localizer["Delete"] (@Localizer["used by levels"])</span></li>
+                            @if (c.Levels.Count > 0)
+                            {
+                                <li><span class="dropdown-item disabled small" title="@Localizer["The shift is the default shift of some levels of study: choose another shift for them first (tab Levels)."]">@Localizer["Delete"] (@Localizer["used by levels"])</span></li>
+                            }
+                            else
+                            {
+                                <li><span class="dropdown-item disabled small" title="@Localizer["Some classes use the shift: move them to another shift first (Timetable › Classes and groups)."]">@Localizer["Delete"] (@string.Format(Localizer["used by {0} class(es)"].Value, c.ClassCount))</span></li>
+                            }
                         }
                     </ul>
                 </div>

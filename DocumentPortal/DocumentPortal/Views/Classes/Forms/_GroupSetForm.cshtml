@@ -1,0 +1,62 @@
+@model DocumentPortal.ViewModels.Classes.GroupSetFormModel
+@{
+    var isNew = Model.Id == null;
+    var chosen = Model.Input.Subjects.ToHashSet();
+}
+<form asp-controller="Classes" asp-action="@(isNew ? "CreateSet" : "EditSet")" asp-route-id="@Model.Id" method="post" data-pt-ajax>
+    <div class="modal-header">
+        <h2 class="modal-title h5">@(isNew ? string.Format(Localizer["Add a set of groups to {0}"].Value, Model.ClassName) : Localizer["Edit set of groups"])</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <input type="hidden" asp-for="ClassId" />
+        <input type="hidden" asp-for="RowVersion" />
+        <div class="row g-3">
+            <div class="col-12">
+                <label asp-for="Input.Name" class="form-label pt-required"></label>
+                <input asp-for="Input.Name" class="form-control" maxlength="50" required placeholder="@Localizer["e.g. Computer science, Foreign language 2"]" />
+                <span asp-validation-for="Input.Name" class="text-danger small"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="Input.Description" class="form-label"></label>
+                <textarea asp-for="Input.Description" class="form-control" rows="2" maxlength="500"></textarea>
+            </div>
+            <div class="col-sm-7">
+                <div class="form-check">
+                    <input asp-for="Input.CoversWholeClass" class="form-check-input" />
+                    <label asp-for="Input.CoversWholeClass" class="form-check-label"></label>
+                </div>
+                <div class="form-text">@Localizer["Uncheck it for groups that do not include every student (e.g. an optional course)."]</div>
+            </div>
+            <div class="col-sm-5">
+                <div class="form-check form-switch">
+                    <input asp-for="Input.IsActive" class="form-check-input" role="switch" />
+                    <label asp-for="Input.IsActive" class="form-check-label"></label>
+                </div>
+            </div>
+            <fieldset class="col-12">
+                <legend class="form-label fs-6">@Localizer["Subjects that use the set"]</legend>
+                <p class="form-text mt-0">@Localizer["A possible organization only: it does not assign teachers or hours. Choose a whole subject or one of its activities."]</p>
+                <div class="cl-subjects">
+                    @foreach (var s in Model.Subjects)
+                    {
+                        var acts = Model.Activities.Where(a => a.SubjectId == s.Id).ToList();
+                        <div class="cl-subjects__item">
+                            <label class="form-check"><input type="checkbox" class="form-check-input" name="Input.Subjects" value="@s.Id" checked="@chosen.Contains(s.Id.ToString())" /> @s.Name</label>
+                            @foreach (var a in acts)
+                            {
+                                var key = $"{s.Id}:{a.ActivityTypeId}";
+                                <label class="form-check form-check-inline small ms-3"><input type="checkbox" class="form-check-input" name="Input.Subjects" value="@key" checked="@chosen.Contains(key)" /> @a.ActivityName</label>
+                            }
+                        </div>
+                    }
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        <button type="submit" class="btn btn-primary">@Localizer["Save"]</button>
+    </div>
+</form>

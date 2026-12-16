@@ -47,6 +47,329 @@ namespace DocumentPortal.Migrations
                     b.ToTable("AnswerOptions");
                 });
 
+            modelBuilder.Entity("DocumentPortal.Models.Classes.StudentClass", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Color")
+                        .IsRequired()
+                        .HasMaxLength(7)
+                        .IsUnicode(false)
+                        .HasColumnType("char(7)")
+                        .IsFixedLength();
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("CreatedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("DisplayName")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<int?>("FormTeacherInstitutionId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("GradeLevelId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("HomeRoomId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("InstitutionId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("IntensiveSubjectId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<bool>("IsShiftInherited")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int?>("PreviousYearClassId")
+                        .HasColumnType("int");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<int>("SchoolYearId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ShiftId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("SpecializationId")
+                        .HasColumnType("int");
+
+                    b.Property<short>("StudentCount")
+                        .HasColumnType("smallint");
+
+                    b.Property<int?>("StudyRegimeId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Suffix")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<string>("TeachingLanguage")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("UpdatedByUserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PreviousYearClassId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_StudentClasses_PreviousYearClass")
+                        .HasFilter("[PreviousYearClassId] IS NOT NULL");
+
+                    b.HasIndex("FormTeacherInstitutionId", "InstitutionId");
+
+                    b.HasIndex("GradeLevelId", "InstitutionId");
+
+                    b.HasIndex("HomeRoomId", "InstitutionId");
+
+                    b.HasIndex("IntensiveSubjectId", "InstitutionId");
+
+                    b.HasIndex("PreviousYearClassId", "InstitutionId");
+
+                    b.HasIndex("SchoolYearId", "InstitutionId");
+
+                    b.HasIndex("SpecializationId", "InstitutionId");
+
+                    b.HasIndex("StudyRegimeId", "InstitutionId");
+
+                    b.HasIndex("SchoolYearId", "GradeLevelId", "Suffix")
+                        .IsUnique();
+
+                    b.HasIndex("ShiftId", "SchoolYearId", "InstitutionId");
+
+                    b.ToTable("StudentClasses", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_StudentClasses_Color", "[Color] LIKE '#[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]'");
+
+                            t.HasCheckConstraint("CK_StudentClasses_StudentCount", "[StudentCount] BETWEEN 0 AND 999");
+
+                            t.HasCheckConstraint("CK_StudentClasses_Suffix", "LEN([Suffix]) > 0");
+                        });
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Classes.StudentGroup", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<string>("Color")
+                        .IsRequired()
+                        .HasMaxLength(7)
+                        .IsUnicode(false)
+                        .HasColumnType("char(7)")
+                        .IsFixedLength();
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("CreatedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DisplayOrder")
+                        .HasColumnType("int");
+
+                    b.Property<int>("InstitutionId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<int>("StudentClassId")
+                        .HasColumnType("int");
+
+                    b.Property<short>("StudentCount")
+                        .HasColumnType("smallint");
+
+                    b.Property<int>("StudentGroupSetId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("SubjectId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("UpdatedByUserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("Id", "StudentClassId");
+
+                    b.HasIndex("StudentGroupSetId", "Code")
+                        .IsUnique();
+
+                    b.HasIndex("SubjectId", "InstitutionId");
+
+                    b.HasIndex("StudentGroupSetId", "StudentClassId", "InstitutionId");
+
+                    b.ToTable("StudentGroups", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_StudentGroups_Color", "[Color] LIKE '#[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]'");
+
+                            t.HasCheckConstraint("CK_StudentGroups_DisplayOrder", "[DisplayOrder] BETWEEN 0 AND 9999");
+
+                            t.HasCheckConstraint("CK_StudentGroups_StudentCount", "[StudentCount] BETWEEN 0 AND 999");
+                        });
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Classes.StudentGroupSet", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("CoversWholeClass")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("CreatedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("InstitutionId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<int>("StudentClassId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("UpdatedByUserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StudentClassId", "InstitutionId");
+
+                    b.HasIndex("StudentClassId", "Name")
+                        .IsUnique();
+
+                    b.ToTable("StudentGroupSets", (string)null);
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Classes.StudentGroupSetSubject", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("ActivityTypeId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("CreatedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("InstitutionId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StudentGroupSetId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SubjectId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ActivityTypeId");
+
+                    b.HasIndex("StudentGroupSetId", "InstitutionId");
+
+                    b.HasIndex("SubjectId", "ActivityTypeId");
+
+                    b.HasIndex("SubjectId", "InstitutionId");
+
+                    b.HasIndex("StudentGroupSetId", "SubjectId", "ActivityTypeId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_StudentGroupSetSubjects_Set_Subject_Activity");
+
+                    b.ToTable("StudentGroupSetSubjects", (string)null);
+                });
+
             modelBuilder.Entity("DocumentPortal.Models.Document", b =>
                 {
                     b.Property<int>("Id")
@@ -1703,8 +2026,6 @@ namespace DocumentPortal.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasAlternateKey("Id", "InstitutionId");
-
                     b.HasIndex("InstitutionId", "Code")
                         .IsUnique();
 
@@ -1771,8 +2092,6 @@ namespace DocumentPortal.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
-
-                    b.HasAlternateKey("Id", "InstitutionId");
 
                     b.HasIndex("InstitutionId", "Code")
                         .IsUnique();
@@ -2428,6 +2747,149 @@ namespace DocumentPortal.Migrations
                     b.Navigation("Question");
                 });
 
+            modelBuilder.Entity("DocumentPortal.Models.Classes.StudentClass", b =>
+                {
+                    b.HasOne("DocumentPortal.Models.Teachers.TeacherInstitution", "FormTeacher")
+                        .WithMany()
+                        .HasForeignKey("FormTeacherInstitutionId", "InstitutionId")
+                        .HasPrincipalKey("Id", "InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("DocumentPortal.Models.Structure.GradeLevel", "GradeLevel")
+                        .WithMany()
+                        .HasForeignKey("GradeLevelId", "InstitutionId")
+                        .HasPrincipalKey("Id", "InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("DocumentPortal.Models.Infrastructure.Room", "HomeRoom")
+                        .WithMany()
+                        .HasForeignKey("HomeRoomId", "InstitutionId")
+                        .HasPrincipalKey("Id", "InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("DocumentPortal.Models.Subjects.Subject", "IntensiveSubject")
+                        .WithMany()
+                        .HasForeignKey("IntensiveSubjectId", "InstitutionId")
+                        .HasPrincipalKey("Id", "InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("DocumentPortal.Models.Classes.StudentClass", "PreviousYearClass")
+                        .WithMany()
+                        .HasForeignKey("PreviousYearClassId", "InstitutionId")
+                        .HasPrincipalKey("Id", "InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("DocumentPortal.Models.SchoolYears.SchoolYear", "SchoolYear")
+                        .WithMany()
+                        .HasForeignKey("SchoolYearId", "InstitutionId")
+                        .HasPrincipalKey("Id", "InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("DocumentPortal.Models.Structure.Specialization", "Specialization")
+                        .WithMany()
+                        .HasForeignKey("SpecializationId", "InstitutionId")
+                        .HasPrincipalKey("Id", "InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("DocumentPortal.Models.Structure.StudyRegime", "StudyRegime")
+                        .WithMany()
+                        .HasForeignKey("StudyRegimeId", "InstitutionId")
+                        .HasPrincipalKey("Id", "InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("DocumentPortal.Models.Shifts.Shift", "Shift")
+                        .WithMany()
+                        .HasForeignKey("ShiftId", "SchoolYearId", "InstitutionId")
+                        .HasPrincipalKey("Id", "SchoolYearId", "InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("FormTeacher");
+
+                    b.Navigation("GradeLevel");
+
+                    b.Navigation("HomeRoom");
+
+                    b.Navigation("IntensiveSubject");
+
+                    b.Navigation("PreviousYearClass");
+
+                    b.Navigation("SchoolYear");
+
+                    b.Navigation("Shift");
+
+                    b.Navigation("Specialization");
+
+                    b.Navigation("StudyRegime");
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Classes.StudentGroup", b =>
+                {
+                    b.HasOne("DocumentPortal.Models.Subjects.Subject", "Subject")
+                        .WithMany()
+                        .HasForeignKey("SubjectId", "InstitutionId")
+                        .HasPrincipalKey("Id", "InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("DocumentPortal.Models.Classes.StudentGroupSet", "GroupSet")
+                        .WithMany("Groups")
+                        .HasForeignKey("StudentGroupSetId", "StudentClassId", "InstitutionId")
+                        .HasPrincipalKey("Id", "StudentClassId", "InstitutionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("GroupSet");
+
+                    b.Navigation("Subject");
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Classes.StudentGroupSet", b =>
+                {
+                    b.HasOne("DocumentPortal.Models.Classes.StudentClass", "StudentClass")
+                        .WithMany("GroupSets")
+                        .HasForeignKey("StudentClassId", "InstitutionId")
+                        .HasPrincipalKey("Id", "InstitutionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("StudentClass");
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Classes.StudentGroupSetSubject", b =>
+                {
+                    b.HasOne("DocumentPortal.Models.Subjects.ActivityType", "ActivityType")
+                        .WithMany()
+                        .HasForeignKey("ActivityTypeId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("DocumentPortal.Models.Classes.StudentGroupSet", "GroupSet")
+                        .WithMany("Subjects")
+                        .HasForeignKey("StudentGroupSetId", "InstitutionId")
+                        .HasPrincipalKey("Id", "InstitutionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DocumentPortal.Models.Subjects.SubjectActivityType", null)
+                        .WithMany()
+                        .HasForeignKey("SubjectId", "ActivityTypeId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("DocumentPortal.Models.Subjects.Subject", "Subject")
+                        .WithMany()
+                        .HasForeignKey("SubjectId", "InstitutionId")
+                        .HasPrincipalKey("Id", "InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("ActivityType");
+
+                    b.Navigation("GroupSet");
+
+                    b.Navigation("Subject");
+                });
+
             modelBuilder.Entity("DocumentPortal.Models.Document", b =>
                 {
                     b.HasOne("DocumentPortal.Models.Section", "Section")
@@ -2944,6 +3406,18 @@ namespace DocumentPortal.Migrations
                     b.Navigation("SchoolYear");
 
                     b.Navigation("TeacherInstitution");
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Classes.StudentClass", b =>
+                {
+                    b.Navigation("GroupSets");
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Classes.StudentGroupSet", b =>
+                {
+                    b.Navigation("Groups");
+
+                    b.Navigation("Subjects");
                 });
 
             modelBuilder.Entity("DocumentPortal.Models.Institutions.Institution", b =>

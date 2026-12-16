@@ -1,0 +1,23 @@
+@model (DocumentPortal.Services.Classes.ClassItem Item, int YearId)
+@using DocumentPortal.ViewModels.Infrastructure
+@{
+    var c = Model.Item;
+}
+<div class="dropdown d-inline-block">
+    <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false"
+            aria-label="@string.Format(Localizer["More actions for {0}"].Value, c.DisplayName)">@Localizer["More"]</button>
+    <ul class="dropdown-menu dropdown-menu-end">
+        <li><button type="button" class="dropdown-item" data-pt-modal="@Url.Action("Edit", "Classes", new { id = c.Id, section = "organization" })">@Localizer["Shift, room and form teacher"]</button></li>
+        <li><button type="button" class="dropdown-item" data-pt-modal="@Url.Action("GenerateGroups", "Classes", new { classId = c.Id })">@Localizer["Generate groups"]</button></li>
+        @if (c.IsActive)
+        {
+            <li><partial name="_LiveButton" model="@(new LiveButton(Url.Action("Deactivate", "Classes", new { id = c.Id, year = Model.YearId })!, "Deactivate", "dropdown-item", "Deactivate this class? It is kept with its groups but no longer counted."))" /></li>
+        }
+        else
+        {
+            <li><partial name="_LiveButton" model="@(new LiveButton(Url.Action("Activate", "Classes", new { id = c.Id, year = Model.YearId })!, "Activate", "dropdown-item"))" /></li>
+        }
+        <li><hr class="dropdown-divider" /></li>
+        <li><partial name="_LiveButton" model="@(new LiveButton(Url.Action("Delete", "Classes", new { id = c.Id, year = Model.YearId })!, "Delete", "dropdown-item text-danger", "Delete this class with its sets of groups?"))" /></li>
+    </ul>
+</div>

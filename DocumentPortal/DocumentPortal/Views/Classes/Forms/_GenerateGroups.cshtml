@@ -1,0 +1,127 @@
+@model DocumentPortal.ViewModels.Classes.GenerateGroupsFormModel
+@{
+    var input = Model.Input;
+    var preview = input.Step == "preview" ? Model.Preview : null;
+    var chosen = input.SubjectIds.ToHashSet();
+}
+<form asp-controller="Classes" asp-action="GenerateGroups" method="post" data-pt-ajax data-pt-wide data-cl-gengroups>
+    <div class="modal-header">
+        <h2 class="modal-title h5">@string.Format(Localizer["Generate groups for {0}"].Value, Model.ClassName)</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <input type="hidden" asp-for="ClassId" />
+        <div class="row g-3" @(preview != null ? "hidden" : null)>
+            <div class="col-sm-6">
+                <label asp-for="Input.SetName" class="form-label pt-required"></label>
+                <input asp-for="Input.SetName" class="form-control" maxlength="50" list="cl-setnames" placeholder="@Localizer["e.g. Computer science, Foreign language 2"]" />
+                <datalist id="cl-setnames">@foreach (var n in Model.ExistingSets) { <option value="@n"></option> }</datalist>
+                <span asp-validation-for="Input.SetName" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-6">
+                <label asp-for="Input.ActivityTypeId" class="form-label"></label>
+                <select asp-for="Input.ActivityTypeId" class="form-select">
+                    <option value="">@Localizer["Every activity of the subject"]</option>
+                    @foreach (var a in Model.ActivityTypes)
+                    {
+                        <option value="@a.Id" selected="@(input.ActivityTypeId == a.Id)">@a.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="col-12">
+                <label for="cl-gg-subjects" class="form-label">@Localizer["Subject(s)"]</label>
+                <select id="cl-gg-subjects" name="Input.SubjectIds" class="form-select" multiple size="5">
+                    @foreach (var s in Model.Subjects)
+                    {
+                        <option value="@s.Id" selected="@chosen.Contains(s.Id)">@s.Name</option>
+                    }
+                </select>
+                <div class="form-text">@Localizer["Several subjects with as many groups give one subject per group (e.g. German and French)."]</div>
+            </div>
+            <fieldset class="col-12">
+                <legend class="form-label fs-6">@Localizer["Number of groups"]</legend>
+                <div class="cl-modes">
+                    <label class="form-check"><input type="radio" class="form-check-input" name="Input.Mode" value="count" checked="@(input.Mode is not ("capacity" or "room"))" /> @Localizer["Fixed number"]</label>
+                    <input type="number" class="form-control form-control-sm cl-num" name="Input.GroupCount" value="@input.GroupCount" min="1" max="26" aria-label="@Localizer["Number of groups"]" />
+                    <label class="form-check"><input type="radio" class="form-check-input" name="Input.Mode" value="capacity" checked="@(input.Mode == "capacity")" /> @Localizer["Maximum students per group"]</label>
+                    <input type="number" class="form-control form-control-sm cl-num" name="Input.MaxPerGroup" value="@input.MaxPerGroup" min="1" max="999" aria-label="@Localizer["Maximum students per group"]" />
+                    <label class="form-check"><input type="radio" class="form-check-input" name="Input.Mode" value="room" checked="@(input.Mode == "room")" /> @Localizer["Capacity of a room"]</label>
+                    <select class="form-select form-select-sm" name="Input.RoomId" aria-label="@Localizer["Room"]">
+                        <option value="">—</option>
+                        @foreach (var r in Model.Rooms)
+                        {
+                            <option value="@r.Id" selected="@(input.RoomId == r.Id)">@r.Code – @r.Name (@r.RoomType, @r.Capacity)</option>
+                        }
+                    </select>
+                </div>
+                <div class="form-text">@string.Format(Localizer["The class has {0} students. With a room, the seats come from the rules of the first subject (equipped seats where they are required)."].Value, Model.ClassStudents)</div>
+            </fieldset>
+            <div class="col-sm-6">
+                <label asp-for="Input.Prefix" class="form-label"></label>
+                <input asp-for="Input.Prefix" class="form-control" maxlength="47" />
+            </div>
+            <div class="col-sm-6 d-flex align-items-end">
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="cl-gg-balanced" name="Input.Balanced" value="true" checked="@input.Balanced" />
+                    <input type="hidden" name="Input.Balanced" value="false" />
+                    <label class="form-check-label" for="cl-gg-balanced">@Localizer["Balanced distribution"]</label>
+                </div>
+            </div>
+        </div>
+
+        @if (preview != null)
+        {
+            <p class="small">
+                @string.Format(Localizer["Set {0}: {1} group(s) for {2} students."].Value, input.SetName, preview.Rows.Count, preview.ClassStudents)
+                @if (preview.EffectiveCapacity != null)
+                {
+                    <span>@string.Format(Localizer["At most {0} students per group"].Value, preview.EffectiveCapacity)@(preview.RoomCode == null ? null : $" ({preview.RoomCode})").</span>
+                }
+            </p>
+            <div class="pt-genpreview">
+                <table class="table table-sm align-middle mb-0" data-cl-ggrows data-total="@preview.ClassStudents">
+                    <thead><tr><th>@Localizer["Code"]</th><th>@Localizer["Name"]</th><th>@Localizer["Students"]</th><th>@Localizer["Group subject"]</th></tr></thead>
+                    <tbody>
+                        @for (var i = 0; i < preview.Rows.Count; i++)
+                        {
+                            var r = preview.Rows[i];
+                            var p = $"Input.Rows[{i}]";
+                            <tr>
+                                <td><input class="form-control form-control-sm cl-suffix" name="@(p).Code" value="@r.Code" maxlength="10" aria-label="@Localizer["Code"]" /></td>
+                                <td><input class="form-control form-control-sm" name="@(p).Name" value="@r.Name" maxlength="50" aria-label="@Localizer["Name"]" /></td>
+                                <td><input type="number" class="form-control form-control-sm cl-num" name="@(p).StudentCount" value="@r.StudentCount" min="0" max="999" aria-label="@Localizer["Students"]" data-cl-ggcount /></td>
+                                <td>
+                                    <select class="form-select form-select-sm" name="@(p).SubjectId" aria-label="@Localizer["Group subject"]">
+                                        <option value="">—</option>
+                                        @foreach (var s in Model.Subjects) { <option value="@s.Id" selected="@(r.SubjectId == s.Id)">@s.Name</option> }
+                                    </select>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <p class="small mt-2" data-cl-ggsum data-text="@(Localizer["{0} of {1} students placed."].Value)">@string.Format(Localizer["{0} of {1} students placed."].Value, preview.Rows.Sum(r => r.StudentCount), preview.ClassStudents)</p>
+            @if (preview.ReplacesExisting)
+            {
+                <div class="form-check alert alert-warning py-2 ps-5">
+                    <input type="checkbox" class="form-check-input" id="cl-gg-replace" name="Input.ReplaceExisting" value="true" checked="@input.ReplaceExisting" />
+                    <label class="form-check-label" for="cl-gg-replace">@string.Format(Localizer["The class already has a set named {0}: replace it (its groups are deleted)."].Value, input.SetName)</label>
+                </div>
+            }
+        }
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        @if (preview == null)
+        {
+            <button type="submit" class="btn btn-primary" name="Input.Step" value="preview">@Localizer["Preview"] <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-outline-secondary me-auto" name="Input.Step" value="back"><i class="bi bi-arrow-left" aria-hidden="true"></i> @Localizer["Back"]</button>
+            <button type="submit" class="btn btn-primary" name="Input.Step" value="save">@Localizer["Create the groups"]</button>
+        }
+    </div>
+</form>

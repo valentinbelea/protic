@@ -141,6 +141,8 @@ namespace DocumentPortal.ViewModels.Shifts
     {
         public int SchoolYearId { get; set; }
         public List<LevelShiftRowInput> Rows { get; set; } = new();
+        /// <summary>Also move the classes that follow the default shift of their level (custom shifts are kept).</summary>
+        public bool UpdateInheritedClasses { get; set; } = true;
     }
 
     // ---- Copy from another year ----

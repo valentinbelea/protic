@@ -1,0 +1,114 @@
+@model DocumentPortal.ViewModels.Classes.ClassPageModel
+@using DocumentPortal.Services.Classes
+@{
+    var year = Model.Year!;
+    var board = Model.Board;
+    var canEdit = Model.CanEdit;
+}
+@if (board == null || board.Classes.Count == 0)
+{
+    <div class="card"><p class="pt-card__empty p-4 m-0">@Localizer["No active class in this school year."]</p></div>
+    return;
+}
+@{
+    var json = System.Text.Json.JsonSerializer.Serialize(new
+    {
+        overlaps = board.OverlappingShifts.Select(p => new[] { p.A, p.B }),
+        rooms = board.Rooms.ToDictionary(r => r.Room.Id.ToString(), r => new { cap = (int)r.Room.Capacity, active = r.Room.IsActive, uses = r.Uses.Select(u => new { c = u.ClassId, s = u.ShiftId, n = u.ClassName }) })
+    });
+    string FitCss(RoomFit fit) => fit switch { RoomFit.Fits => "is-fit", RoomFit.SharedOverlap => "is-overlap", RoomFit.TooSmall => "is-small", _ => "is-inactive" };
+    string FitMark(RoomFit fit) => fit switch { RoomFit.Fits => "✓", RoomFit.SharedOverlap => "!", RoomFit.TooSmall => "✗", _ => "–" };
+}
+<p class="small text-muted">@Localizer["Drag a class onto a room, or choose the room in the list of the class. A room can be the home room of several classes of different shifts; an overlap of the shifts in time (custom days included) is a possible conflict, shown in yellow."]</p>
+<ul class="cl-legend" aria-label="@Localizer["Legend"]">
+    <li><span class="cl-legend__dot is-fit"></span> @Localizer["fits"]</li>
+    <li><span class="cl-legend__dot is-overlap"></span> @Localizer["used by another class in an overlapping shift"]</li>
+    <li><span class="cl-legend__dot is-small"></span> @Localizer["capacity too small"]</li>
+    <li><span class="cl-legend__dot is-inactive"></span> @Localizer["inactive (room)"]</li>
+</ul>
+
+<div class="cl-board" data-cl-board="@json" data-cl-canedit="@(canEdit ? "1" : "0")">
+    <section class="card cl-board__classes" aria-labelledby="cl-board-classes">
+        <h2 class="h6 p-3 pb-0" id="cl-board-classes">@Localizer["Classes"]</h2>
+        @foreach (var shift in board.Classes.GroupBy(c => (c.ShiftId, c.ShiftName, c.ShiftColor, c.ShiftRange)).OrderBy(g => g.Key.ShiftName))
+        {
+            <div class="cl-board__shift" style="--cl-shift: @shift.Key.ShiftColor">
+                <h3 class="cl-board__shifthead"><span class="pt-swatch" style="background: @shift.Key.ShiftColor" aria-hidden="true"></span> @shift.Key.ShiftName <span class="text-muted fw-normal">@shift.Key.ShiftRange</span></h3>
+                @foreach (var level in shift.GroupBy(c => c.LevelShortName))
+                {
+                    <div class="cl-board__level">
+                        <span class="cl-board__levelname">@level.Key</span>
+                        @foreach (var c in level)
+                        {
+                            <div class="cl-chip @(c.HomeRoomId == null ? "is-unassigned" : null)" draggable="@(canEdit ? "true" : "false")"
+                                 data-cl-class="@c.Id" data-students="@c.StudentCount" data-shift="@c.ShiftId" data-name="@c.DisplayName">
+                                <span class="cl-chip__name">@c.DisplayName</span>
+                                <span class="cl-chip__meta">@c.StudentCount · @(c.RoomCode ?? "—")</span>
+                                @if (canEdit)
+                                {
+                                    <form action="@Url.Action("AssignRoomForm", new { year = year.Id })" method="post" class="cl-chip__form" data-pt-live-post>
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="ClassId" value="@c.Id" />
+                                        <select name="RoomId" class="form-select form-select-sm" aria-label="@string.Format(Localizer["Home room of {0}"].Value, c.DisplayName)" data-cl-roomselect>
+                                            <option value="">—</option>
+                                            @foreach (var b in board.Rooms.GroupBy(r => r.Room.Building ?? Localizer["No building"].Value))
+                                            {
+                                                <optgroup label="@b.Key">
+                                                    @foreach (var r in b)
+                                                    {
+                                                        var fit = board.Fit(c, r);
+                                                        <option value="@r.Room.Id" selected="@(c.HomeRoomId == r.Room.Id)" disabled="@(fit is RoomFit.TooSmall or RoomFit.Inactive && c.HomeRoomId != r.Room.Id)">@FitMark(fit) @r.Room.Code (@r.Room.Capacity)</option>
+                                                    }
+                                                </optgroup>
+                                            }
+                                        </select>
+                                        <button type="submit" class="btn btn-sm btn-outline-primary" data-cl-roomsubmit>@Localizer["Set"]</button>
+                                    </form>
+                                }
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        }
+    </section>
+
+    <section class="cl-board__rooms" aria-labelledby="cl-board-rooms">
+        <h2 class="h6 visually-hidden" id="cl-board-rooms">@Localizer["Rooms"]</h2>
+        @foreach (var building in board.Rooms.GroupBy(r => r.Room.Building ?? Localizer["No building"].Value))
+        {
+            <div class="card cl-building">
+                <h3 class="h6 cl-building__head"><i class="bi bi-building" aria-hidden="true"></i> @building.Key</h3>
+                @foreach (var floor in building.GroupBy(r => r.Room.Floor).OrderBy(f => f.Key))
+                {
+                    <div class="cl-floor">
+                        <span class="cl-floor__name">@(floor.Key == null ? Localizer["Floor not set"].Value : string.Format(Localizer["Floor {0}"].Value, floor.Key))</span>
+                        <div class="cl-rooms">
+                            @foreach (var r in floor)
+                            {
+                                <div class="cl-room @(r.Room.IsActive ? null : "is-inactive")" data-cl-room="@r.Room.Id" aria-label="@r.Room.Code">
+                                    <div class="cl-room__head">
+                                        <strong>@r.Room.Code</strong>
+                                        <span class="small">@r.Room.Capacity <i class="bi bi-person" aria-hidden="true"></i></span>
+                                    </div>
+                                    <span class="pt-typebadge" style="--pt-typebadge: @r.Room.RoomTypeColor">@r.Room.RoomType</span>
+                                    <ul class="cl-room__uses">
+                                        @foreach (var u in r.Uses)
+                                        {
+                                            <li style="--cl-shift: @u.ShiftColor" title="@u.ShiftName">@u.ClassName <span class="text-muted">· @u.ShiftName</span>
+                                                @if (canEdit)
+                                                {
+                                                    <button type="button" class="btn btn-link btn-sm p-0 cl-room__remove" data-cl-unassign="@u.ClassId" aria-label="@string.Format(Localizer["Remove the home room of {0}"].Value, u.ClassName)" title="@Localizer["Remove"]">×</button>
+                                                }
+                                            </li>
+                                        }
+                                    </ul>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </section>
+</div>

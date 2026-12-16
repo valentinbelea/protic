@@ -6,6 +6,7 @@ using DocumentPortal.Services.Infrastructure;
 using DocumentPortal.Services.Structure;
 using DocumentPortal.Services.Subjects;
 using DocumentPortal.Services.Teachers;
+using DocumentPortal.Services.Classes;
 using DocumentPortal.Services.Shifts;
 using DocumentPortal.Services.Institutions;
 using DocumentPortal.Services.SchoolYears;
@@ -95,6 +96,11 @@ namespace DocumentPortal.Tests
             services.AddSingleton<ITimeSlotValidationService, TimeSlotValidationService>();
             services.AddScoped<IShiftService, ShiftService>();
             services.AddScoped<IShiftCopyService, ShiftCopyService>();
+            services.AddScoped<IStudentGroupConflictService, StudentGroupConflictService>();
+            services.AddScoped<IStudentClassService, StudentClassService>();
+            services.AddScoped<IStudentGroupService, StudentGroupService>();
+            services.AddScoped<IClassRoomService, ClassRoomService>();
+            services.AddScoped<IClassPromotionService, ClassPromotionService>();
             return services.BuildServiceProvider();
         }
 
@@ -144,6 +150,11 @@ namespace DocumentPortal.Tests
         public ITeacherNormService TeacherNorms => Services.GetRequiredService<ITeacherNormService>();
         public IShiftService Shifts => Services.GetRequiredService<IShiftService>();
         public IShiftCopyService ShiftCopy => Services.GetRequiredService<IShiftCopyService>();
+        public IStudentGroupConflictService GroupConflicts => Services.GetRequiredService<IStudentGroupConflictService>();
+        public IStudentClassService Classes => Services.GetRequiredService<IStudentClassService>();
+        public IStudentGroupService Groups => Services.GetRequiredService<IStudentGroupService>();
+        public IClassRoomService ClassRooms => Services.GetRequiredService<IClassRoomService>();
+        public IClassPromotionService Promotion => Services.GetRequiredService<IClassPromotionService>();
 
         public static async Task<UserScope> CreateAsync(ServiceProvider provider, User user, int? activeInstitutionId = null)
         {

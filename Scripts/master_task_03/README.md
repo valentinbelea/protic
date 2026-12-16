@@ -1,6 +1,6 @@
-# Scripturi SQL – branch `master_task_03` (modulul Orar, etapele 1, 2.1, 2.2, 2.3, 2.4, 2.5 și 3.1)
+# Scripturi SQL – branch `master_task_03` (modulul Orar, etapele 1, 2.1, 2.2, 2.3, 2.4, 2.5, 3.1 și 3.2)
 
-Scripturile `01`–`07` sunt generate din migrațiile EF Core ale proiectului (`dotnet ef migrations script --idempotent`)
+Scripturile `01`–`08` sunt generate din migrațiile EF Core ale proiectului (`dotnet ef migrations script --idempotent`)
 și completate cu verificări de siguranță. Aplicația **nu** aplică migrații la pornire, deci baza de producție
 trebuie actualizată cu aceste scripturi **înainte** de publicarea versiunii noi.
 
@@ -14,13 +14,16 @@ trebuie actualizată cu aceste scripturi **înainte** de publicarea versiunii no
 | 5 | `05_AddSubjectsAndActivityTypes.sql` | `20261215143914_AddSubjectsAndActivityTypes` | Creează `Subjects`, `ActivityTypes` (cu cele 6 tipuri de activitate de sistem: Teorie, Laborator, Practică, Seminar, Atelier, Proiect), `SubjectActivityTypes`, `SubjectRoomRequirements` (disciplinele pornesc goale) |
 | 6 | `06_AddTeachers.sql` | `20261216095006_AddTeachers` | Creează `Teachers` (identitatea profesorului, comună instituțiilor, cu legătura opțională la un cont de utilizator), `TeacherInstitutions` (cod, denumire compactă, culoare și stare în instituție), `TeacherSubjects` (disciplinele predate, cel mult una principală), `TeacherYearSettings` (încadrarea, norma și limitele pe an școlar); toate pornesc goale |
 | 7 | `07_AddShiftsAndTimeSlots.sql` | `20261216111405_AddShiftsAndTimeSlots` | Creează `Shifts` (schimburile anului școlar și parametrii lor), `ShiftBreaks` (pauzele speciale), `TimeSlots` (intervalele orare: programul standard și programele particularizate pe zile), `ShiftGradeLevels` (schimbul implicit al nivelurilor de studiu); toate pornesc goale |
+| 8 | `08_AddStudentClassesAndGroups.sql` | `20261216125956_AddStudentClassesAndGroups` | Creează `StudentClasses` (clasele anului școlar: nivel, sufix, specializare, regim, număr de elevi, schimb moștenit sau personalizat, sala de bază, diriginte, legătura cu clasa din anul anterior), `StudentGroupSets`, `StudentGroups` (grupele, doar cu numărul de elevi), `StudentGroupSetSubjects`; toate pornesc goale. Adaugă în `Rooms` constrângerea unică `AK_Rooms_Id_InstitutionId` (Id, InstitutionId) |
 
-Scripturile **doar adaugă** tabele noi; nu modifică și nu șterg tabele sau date existente.
+Scripturile **doar adaugă** tabele noi; nu modifică și nu șterg tabele sau date existente. Singura modificare
+a unei tabele existente este constrângerea unică `AK_Rooms_Id_InstitutionId` adăugată de `08` în `Rooms`
+(`Id` este deja cheie primară, deci nu poate eșua pe datele existente; datele nu se modifică).
 
 ## De ce există scriptul 00 (baseline)
 
 Baza de producție a fost creată fără migrații EF, deci nu are tabela `__EFMigrationsHistory`, în care EF
-ține evidența migrațiilor aplicate. Scripturile `01`–`07` se bazează pe această evidență. Scriptul `00`:
+ține evidența migrațiilor aplicate. Scripturile `01`–`08` se bazează pe această evidență. Scriptul `00`:
 
 1. verifică întâi că schema existentă corespunde exact migrației `20260326075724_AddQuizSubmissions`
    (toate tabelele și coloanele, cu tipul, lungimea și nulabilitatea așteptate; cheia primară `Users.Id`)
@@ -33,9 +36,9 @@ scriptul afișează un mesaj și nu face nimic. Tabelele sau coloanele în plus 
 
 ## Proprietăți
 
-- **Precondiții:** fără `__EFMigrationsHistory`, `01`–`07` și rollback-urile se opresc cu mesajul
+- **Precondiții:** fără `__EFMigrationsHistory`, `01`–`08` și rollback-urile se opresc cu mesajul
   „rulați mai întâi 00_BaselineMigrationsHistory.sql”. `01` rulează doar dacă baza este la
-  `20260326075724_AddQuizSubmissions`, `02` doar după `01`, `03` doar după `02`, `04` doar după `03`, `05` doar după `04`, `06` doar după `05`, iar `07` doar după `06`.
+  `20260326075724_AddQuizSubmissions`, `02` doar după `01`, `03` doar după `02`, `04` doar după `03`, `05` doar după `04`, `06` doar după `05`, `07` doar după `06`, iar `08` doar după `07`.
   Când o precondiție nu este îndeplinită, scriptul afișează un mesaj și nu execută nimic.
 - **Idempotente:** pot fi rulate de mai multe ori; pașii deja aplicați sunt săriți.
 - **Tranzacționale** (`XACT_ABORT ON`): la orice eroare nu rămâne nimic aplicat.
@@ -50,7 +53,7 @@ scriptul afișează un mesaj și nu face nimic. Tabelele sau coloanele în plus 
    ```sql
    SELECT OBJECT_ID(N'[dbo].[__EFMigrationsHistory]', N'U') AS [HistoryTable];
    ```
-   - `NULL` (tabela nu există, cazul producției actuale) → rulați `00`, apoi `01`, `02`, `03`, `04`, `05`, `06`, `07`;
+   - `NULL` (tabela nu există, cazul producției actuale) → rulați `00`, apoi `01`, `02`, `03`, `04`, `05`, `06`, `07`, `08`;
    - altfel, vedeți ultima migrație aplicată și continuați cu scriptul următor:
      ```sql
      SELECT [MigrationId] FROM [dbo].[__EFMigrationsHistory] ORDER BY [MigrationId];
@@ -84,7 +87,10 @@ scriptul afișează un mesaj și nu face nimic. Tabelele sau coloanele în plus 
      ```bash
      sqlcmd -S <server> -d <baza> -U <utilizator> -P <parola> -b -i 07_AddShiftsAndTimeSlots.sql
      ```
-4. Verificați că lista finală se termină cu `20261216111405_AddShiftsAndTimeSlots` și că există cele 10 tipuri
+     ```bash
+     sqlcmd -S <server> -d <baza> -U <utilizator> -P <parola> -b -i 08_AddStudentClassesAndGroups.sql
+     ```
+4. Verificați că lista finală se termină cu `20261216125956_AddStudentClassesAndGroups` și că există cele 10 tipuri
    de sală și cele 6 tipuri de activitate de sistem:
    ```sql
    SELECT [Code], [Name], [Color] FROM [dbo].[RoomTypes] WHERE [IsSystem] = 1 ORDER BY [Id];
@@ -101,25 +107,28 @@ Utilizatorul SQL folosit trebuie să aibă drept de creare a tabelelor (de ex. `
 În `rollback/`, de rulat **în ordine inversă** și doar după backup. Rollback-urile **șterg** tabelele noi
 împreună cu datele lor; fiecare refuză să ruleze dacă o etapă ulterioară este încă aplicată:
 
-1. `rollback/07_Rollback_AddShiftsAndTimeSlots.sql` – șterge `ShiftGradeLevels`, `TimeSlots`, `ShiftBreaks`, `Shifts`
+1. `rollback/08_Rollback_AddStudentClassesAndGroups.sql` – șterge `StudentGroups`, `StudentGroupSetSubjects`,
+   `StudentGroupSets`, `StudentClasses` (clasele din toți anii școlari, cu sălile de bază, diriginții și legăturile
+   cu anul anterior; seturile de grupe și grupele) și elimină constrângerea `AK_Rooms_Id_InstitutionId` (sălile rămân).
+2. `rollback/07_Rollback_AddShiftsAndTimeSlots.sql` – șterge `ShiftGradeLevels`, `TimeSlots`, `ShiftBreaks`, `Shifts`
    (schimburile din toți anii școlari, pauzele speciale, intervalele orare standard și particularizate,
    schimbul implicit al nivelurilor).
-2. `rollback/06_Rollback_AddTeachers.sql` – șterge `TeacherSubjects`, `TeacherYearSettings`, `TeacherInstitutions`,
+3. `rollback/06_Rollback_AddTeachers.sql` – șterge `TeacherSubjects`, `TeacherYearSettings`, `TeacherInstitutions`,
    `Teachers` (profesorii, legăturile cu conturile, disciplinele predate, normele și limitele din toți anii;
    conturile de utilizator rămân).
-3. `rollback/05_Rollback_AddSubjectsAndActivityTypes.sql` – șterge `SubjectRoomRequirements`, `SubjectActivityTypes`,
+4. `rollback/05_Rollback_AddSubjectsAndActivityTypes.sql` – șterge `SubjectRoomRequirements`, `SubjectActivityTypes`,
    `ActivityTypes`, `Subjects` (disciplinele, activitățile lor, compatibilitățile cu sălile și tipurile de activitate,
    inclusiv cele de sistem).
-4. `rollback/04_Rollback_AddEducationStructure.sql` – șterge `Specializations`, `Profiles`, `EducationTrackCycles`,
+5. `rollback/04_Rollback_AddEducationStructure.sql` – șterge `Specializations`, `Profiles`, `EducationTrackCycles`,
    `EducationTracks`, `GradeLevels`, `EducationCycles`, `StudyRegimes` (structura de învățământ configurată).
-5. `rollback/03_Rollback_AddBuildingsAndRooms.sql` – șterge `BuildingDistances`, `Rooms`, `Buildings`, `RoomTypes`
+6. `rollback/03_Rollback_AddBuildingsAndRooms.sql` – șterge `BuildingDistances`, `Rooms`, `Buildings`, `RoomTypes`
    (clădirile, timpii de deplasare, sălile și tipurile de sală, inclusiv cele de sistem).
-6. `rollback/02_Rollback_AddSchoolYearsAndCalendar.sql` – șterge `CalendarPeriods`, `SchoolYears`.
-7. `rollback/01_Rollback_AddInstitutions.sql` – șterge tabelele etapei 1.
-8. `rollback/00_Rollback_BaselineMigrationsHistory.sql` – șterge doar tabela `__EFMigrationsHistory`
+7. `rollback/02_Rollback_AddSchoolYearsAndCalendar.sql` – șterge `CalendarPeriods`, `SchoolYears`.
+8. `rollback/01_Rollback_AddInstitutions.sql` – șterge tabelele etapei 1.
+9. `rollback/00_Rollback_BaselineMigrationsHistory.sql` – șterge doar tabela `__EFMigrationsHistory`
    (de regulă nu este nevoie; o păstrați pentru scripturile viitoare).
 
-Pentru a anula doar etapa 3.1 rulați numai `rollback/07_Rollback_AddShiftsAndTimeSlots.sql`.
+Pentru a anula doar etapa 3.2 rulați numai `rollback/08_Rollback_AddStudentClassesAndGroups.sql`.
 După rollback trebuie republicată versiunea anterioară a aplicației.
 
 ## Verificare
@@ -127,8 +136,8 @@ După rollback trebuie republicată versiunea anterioară a aplicației.
 Scripturile au fost testate pe SQL Server 2022, în trei situații:
 
 - **ca pe producție** (schema de la `AddQuizSubmissions`, fără `__EFMigrationsHistory`):
-  - `01`–`07` și rollback-urile se opresc curat, cu mesaj, fără nicio eroare „Invalid object name”;
-  - `00` urmat de `01`–`07` produce o schemă identică cu cea creată de `dotnet ef database update`
+  - `01`–`08` și rollback-urile se opresc curat, cu mesaj, fără nicio eroare „Invalid object name”;
+  - `00` urmat de `01`–`08` produce o schemă identică cu cea creată de `dotnet ef database update`
     (coloane, indecși și coloanele lor, constrângeri CHECK, chei străine și coloanele lor, rolurile,
     tipurile de sală și tipurile de activitate de sistem inserate, lista migrațiilor);
   - rularea repetată nu schimbă nimic; ordinea greșită (scripturi și rollback-uri) este refuzată;
@@ -136,10 +145,14 @@ Scripturile au fost testate pe SQL Server 2022, în trei situații:
   - EF nu mai raportează migrații în așteptare;
 - **schemă diferită** (o coloană lipsă, o lungime diferită, o tabelă nouă deja existentă): `00` listează
   diferențele și nu modifică nimic;
-- **bază creată cu migrații** (are deja `__EFMigrationsHistory`): `00` nu face nimic, `01`–`07` funcționează;
+- **bază creată cu migrații** (are deja `__EFMigrationsHistory`): `00` nu face nimic, `01`–`08` funcționează;
 - **bază aflată deja la etapa 2.5** (scripturile `00`–`06` rulate): doar `07` se aplică; rollback-ul `07` și
   reaplicarea dau aceeași schemă ca EF (inclusiv indexul unic `UX_TimeSlots_Shift_Day_Lesson`, fără filtru,
-  care tratează și programul standard cu `DayOfWeek` NULL), iar rularea repetată a lui `07` păstrează datele introduse.
+  care tratează și programul standard cu `DayOfWeek` NULL), iar rularea repetată a lui `07` păstrează datele introduse;
+- **bază aflată deja la etapa 3.1** (scripturile `00`–`07` rulate, cu săli și schimburi introduse): doar `08` se aplică;
+  rollback-ul `08` (refuzat de rollback-ul `07` cât timp `08` este aplicat) și reaplicarea dau aceeași schemă ca EF
+  (inclusiv indexul unic filtrat pe `PreviousYearClassId` și cheile străine compuse ale grupelor), iar rularea
+  repetată a lui `08` păstrează clasele și grupele introduse.
 
 ## Regenerare
 
@@ -164,6 +177,9 @@ dotnet ef migrations script AddSubjectsAndActivityTypes AddTeachers --idempotent
 ```
 ```bash
 dotnet ef migrations script AddTeachers AddShiftsAndTimeSlots --idempotent -o 07.sql
+```
+```bash
+dotnet ef migrations script AddShiftsAndTimeSlots AddStudentClassesAndGroups --idempotent -o 08.sql
 ```
 Rollback-urile se generează în sens invers (de ex. `AddShiftsAndTimeSlots AddTeachers`).
 
@@ -206,3 +222,13 @@ Scripturile `00`–`06` nu au fost rulate pe producție, deci au fost completate
 - `rollback/00_Rollback_BaselineMigrationsHistory.sql`: mesajul indică și rollback-ul `07`.
 
 Pe o bază unde `00`–`06` au fost deja rulate (de ex. baza de dezvoltare) se rulează doar `07`.
+
+## Modificări aduse scripturilor existente (etapa 3.2)
+
+Scripturile `00`–`07` nu au fost rulate pe producție, deci au fost completate (fără schimbări ale corpului EF):
+
+- `00_BaselineMigrationsHistory.sql` verifică și că tabelele etapei 3.2 nu există încă;
+- `rollback/07_Rollback_AddShiftsAndTimeSlots.sql` refuză să ruleze cât timp etapa 3.2 este aplicată;
+- `rollback/00_Rollback_BaselineMigrationsHistory.sql`: mesajul indică și rollback-ul `08`.
+
+Pe o bază unde `00`–`07` au fost deja rulate (de ex. baza de dezvoltare) se rulează doar `08`.

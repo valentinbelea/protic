@@ -34,7 +34,9 @@ namespace DocumentPortal.Services.Shifts
         IReadOnlyList<SlotTime> Standard, ProgramTotals Totals, IReadOnlyList<CustomDayView> CustomDays,
         IReadOnlyList<string> Levels, string RowVersion)
     {
-        public bool CanDelete => Levels.Count == 0;
+        /// <summary>Classes of the year that use the shift (they block the deletion).</summary>
+        public int ClassCount { get; init; }
+        public bool CanDelete => Levels.Count == 0 && ClassCount == 0;
         public bool IsSpecialBreak(int afterLessonNo) => Breaks.Any(b => b.AfterLessonNo == afterLessonNo);
     }
 
@@ -88,7 +90,8 @@ namespace DocumentPortal.Services.Shifts
         Task<Shift?> GetDefaultShiftAsync(int gradeLevelId, int schoolYearId);
 
         Task<ServiceResult<LevelMatrix>> GetLevelMatrixAsync(int yearId);
-        Task<ServiceResult> SaveLevelsAsync(LevelShiftsSaveInput input);
+        /// <summary>Saves the default shifts; returns the number of classes moved with their level (inherited shift).</summary>
+        Task<ServiceResult<int>> SaveLevelsAsync(LevelShiftsSaveInput input);
     }
 
     public class ShiftService : IShiftService
@@ -129,7 +132,9 @@ namespace DocumentPortal.Services.Shifts
                 .Include(s => s.Breaks).Include(s => s.TimeSlots)
                 .Include(s => s.GradeLevels).ThenInclude(g => g.GradeLevel)
                 .AsSplitQuery().ToListAsync();
-            var cards = shifts.Select(ToCard)
+            var classCounts = await _db.StudentClasses.Where(c => c.SchoolYearId == yearId)
+                .GroupBy(c => c.ShiftId).Select(g => new { g.Key, Count = g.Count() }).ToDictionaryAsync(x => x.Key, x => x.Count);
+            var cards = shifts.Select(ToCard).Select(c => c with { ClassCount = classCounts.GetValueOrDefault(c.Id) })
                 .OrderBy(c => c.Totals.Start ?? c.StartMinute).ThenBy(c => c.DisplayOrder).ThenBy(c => c.Name).ToList();
             return ServiceResult<IReadOnlyList<ShiftCard>>.Ok(cards);
         }
@@ -430,6 +435,8 @@ namespace DocumentPortal.Services.Shifts
                 if (error != null) return error;
                 if (await _db.ShiftGradeLevels.AnyAsync(g => g.ShiftId == id))
                     return ServiceResult.Fail(ServiceErrorKind.Conflict, "The shift is the default shift of some levels of study: choose another shift for them first (tab Levels).");
+                if (await _db.StudentClasses.AnyAsync(c => c.ShiftId == id))
+                    return ServiceResult.Fail(ServiceErrorKind.Conflict, "Some classes use the shift: move them to another shift first (Timetable › Classes and groups).");
                 _db.Shifts.Remove(shift!);
                 await _db.SaveChangesAsync();
                 return ServiceResult.Ok();
@@ -547,33 +554,35 @@ namespace DocumentPortal.Services.Shifts
             return ServiceResult<LevelMatrix>.Ok(new LevelMatrix(columns, rows, Permissions.CanManage && !year.IsClosed));
         }
 
-        public async Task<ServiceResult> SaveLevelsAsync(LevelShiftsSaveInput input)
+        public async Task<ServiceResult<int>> SaveLevelsAsync(LevelShiftsSaveInput input)
         {
-            if (!Permissions.CanManage) return ServiceResult.Forbidden();
+            if (!Permissions.CanManage) return ServiceResult<int>.Forbidden();
             var year = await GetYearAsync(input.SchoolYearId);
-            if (year == null) return ServiceResult.NotFound();
-            if (year.IsClosed) return Closed(year);
-            if (input.Rows.Count == 0) return ServiceResult.Ok();
+            if (year == null) return ServiceResult<int>.NotFound();
+            if (year.IsClosed) return ServiceResult<int>.From(Closed(year));
+            if (input.Rows.Count == 0) return ServiceResult<int>.Ok(0);
             if (input.Rows.GroupBy(r => r.GradeLevelId).Any(g => g.Count() > 1))
-                return ServiceResult.Fail(ServiceErrorKind.Validation, "A level of study can have only one default shift.");
+                return ServiceResult<int>.Fail(ServiceErrorKind.Validation, "A level of study can have only one default shift.");
             return await InstitutionTx.RunAsync(_db, InstitutionId, async () =>
             {
                 _db.ChangeTracker.Clear();
                 var levelIds = input.Rows.Select(r => r.GradeLevelId).ToList();
                 // Institution filter: levels and shifts of another institution are not found.
                 var levels = await _db.GradeLevels.Where(l => levelIds.Contains(l.Id)).Select(l => l.Id).ToListAsync();
-                if (levels.Count != levelIds.Count) return ServiceResult.NotFound();
+                if (levels.Count != levelIds.Count) return ServiceResult<int>.NotFound();
                 var shiftIds = input.Rows.Where(r => r.ShiftId != null).Select(r => r.ShiftId!.Value).Distinct().ToList();
                 var shifts = await _db.Shifts.Where(s => shiftIds.Contains(s.Id) && s.SchoolYearId == year.Id).ToDictionaryAsync(s => s.Id);
-                if (shifts.Count != shiftIds.Count) return ServiceResult.NotFound();
+                if (shifts.Count != shiftIds.Count) return ServiceResult<int>.NotFound();
                 var existing = await _db.ShiftGradeLevels.Where(g => g.SchoolYearId == year.Id && levelIds.Contains(g.GradeLevelId)).ToListAsync();
                 var now = DateTime.UtcNow;
+                var changed = new List<LevelShiftRowInput>();
                 foreach (var row in input.Rows)
                 {
                     var current = existing.FirstOrDefault(g => g.GradeLevelId == row.GradeLevelId);
                     if (current?.ShiftId == row.ShiftId) continue;
+                    changed.Add(row);
                     if (row.ShiftId != null && !shifts[row.ShiftId.Value].IsActive)
-                        return ServiceResult.Fail(ServiceErrorKind.Validation, "An inactive shift cannot become the default shift of a level.");
+                        return ServiceResult<int>.Fail(ServiceErrorKind.Validation, "An inactive shift cannot become the default shift of a level.");
                     if (current != null) _db.ShiftGradeLevels.Remove(current);
                     if (row.ShiftId != null)
                         _db.ShiftGradeLevels.Add(new ShiftGradeLevel
@@ -584,8 +593,23 @@ namespace DocumentPortal.Services.Shifts
                 }
                 // The removed rows go first, so a level can move to another shift in one save.
                 await _db.SaveChangesAsync();
-                return ServiceResult.Ok();
-            }, InstitutionTx.Conflict);
+
+                // Classes that follow the default of their level: moved with it on request; when the level loses its
+                // default they keep their shift, which becomes their own. Custom shifts are never touched.
+                var moved = 0;
+                foreach (var row in changed)
+                {
+                    var inherited = _db.StudentClasses.Where(c => c.SchoolYearId == year.Id && c.GradeLevelId == row.GradeLevelId && c.IsShiftInherited);
+                    if (row.ShiftId == null)
+                        await inherited.ExecuteUpdateAsync(c => c.SetProperty(x => x.IsShiftInherited, false));
+                    else if (input.UpdateInheritedClasses)
+                        moved += await inherited.Where(c => c.ShiftId != row.ShiftId).ExecuteUpdateAsync(c => c
+                            .SetProperty(x => x.ShiftId, row.ShiftId!.Value).SetProperty(x => x.UpdatedAt, now).SetProperty(x => x.UpdatedByUserId, _tenant.UserId));
+                    else
+                        await inherited.Where(c => c.ShiftId != row.ShiftId).ExecuteUpdateAsync(c => c.SetProperty(x => x.IsShiftInherited, false));
+                }
+                return ServiceResult<int>.Ok(moved);
+            }, InstitutionTx.Conflict<int>);
         }
     }
 }

@@ -1032,7 +1032,7 @@
                 var rows = Object.keys(levelsDirty).map(function (key) { return { gradeLevelId: +key, shiftId: levelsDirty[key] === '' ? null : +levelsDirty[key] }; });
                 var token = node.querySelector('input[name="__RequestVerificationToken"]').value;
                 var errors = node.querySelector('[data-sh-levels-errors]');
-                postJson(node.getAttribute('data-save'), token, { schoolYearId: +node.getAttribute('data-year'), rows: rows }).then(function (data) {
+                postJson(node.getAttribute('data-save'), token, { schoolYearId: +node.getAttribute('data-year'), rows: rows, updateInheritedClasses: !node.querySelector('[data-sh-levels-classes]') || node.querySelector('[data-sh-levels-classes]').checked }).then(function (data) {
                     if (data.ok) {
                         levelsDirty = {};
                         changed(data.message);

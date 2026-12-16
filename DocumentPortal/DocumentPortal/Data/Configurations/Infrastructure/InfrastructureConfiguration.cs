@@ -126,6 +126,8 @@ namespace DocumentPortal.Data.Configurations.Infrastructure
                 t.HasCheckConstraint("CK_Rooms_MaxConcurrent", $"[MaxConcurrentActivities] BETWEEN 1 AND {InfrastructureLimits.MaxConcurrent}");
             });
             b.HasKey(x => x.Id);
+            // Target of the composite keys of the classes (default room of the same institution).
+            b.HasAlternateKey(x => new { x.Id, x.InstitutionId });
             b.Property(x => x.Code).HasMaxLength(InfrastructureLimits.RoomCode).IsRequired();
             b.Property(x => x.Name).HasMaxLength(InfrastructureLimits.RoomName).IsRequired();
             b.Property(x => x.Notes).HasMaxLength(InfrastructureLimits.Notes);

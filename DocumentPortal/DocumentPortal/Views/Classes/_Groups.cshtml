@@ -1,0 +1,179 @@
+@model DocumentPortal.ViewModels.Classes.ClassPageModel
+@using DocumentPortal.ViewModels.Classes
+@using DocumentPortal.ViewModels.Infrastructure
+@{
+    var year = Model.Year!;
+    var items = Model.List?.Items ?? Array.Empty<DocumentPortal.Services.Classes.ClassItem>();
+    var g = Model.Groups;
+    var canEdit = Model.CanEdit;
+}
+@if (items.Count == 0)
+{
+    <div class="card"><p class="pt-card__empty p-4 m-0">@string.Format(Localizer["The school year {0} has no classes yet."].Value, year.Name) @Localizer["Add the classes first (tab Classes)."]</p></div>
+    return;
+}
+<div class="cl-groups">
+    <nav class="card cl-groups__classes" aria-label="@Localizer["Classes"]">
+        @foreach (var level in items.GroupBy(c => (c.LevelId, c.LevelShortName, c.CycleColor)))
+        {
+            <div class="cl-groups__level">
+                <span class="pt-gradechip" style="--pt-cycle: @level.Key.CycleColor">@level.Key.LevelShortName</span>
+                <ul>
+                    @foreach (var c in level)
+                    {
+                        var current = c.Id == Model.SelectedClassId;
+                        <li>
+                            <a href="@Url.Action("Index", new { tab = ClassTabs.Groups, year = year.Id, cls = c.Id })" data-pt-live-reset
+                               class="@(current ? "is-active" : null) @(c.IsActive ? null : "text-muted")" aria-current="@(current ? "page" : null)">
+                                @c.DisplayName <span class="cl-groups__count">@c.GroupSetCount</span>
+                                @if (c.Problems.Contains(DocumentPortal.Services.Classes.ClassProblems.GroupNumbers))
+                                {
+                                    <i class="bi bi-exclamation-triangle-fill text-warning" title="@Localizer["groups do not add up"]" aria-label="@Localizer["groups do not add up"]"></i>
+                                }
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        }
+    </nav>
+
+    <div class="cl-groups__main">
+        @if (g == null)
+        {
+            <div class="card"><p class="pt-card__empty p-4 m-0">@Localizer["Choose a class."]</p></div>
+        }
+        else
+        {
+            <div class="pt-infra-toolbar">
+                <div>
+                    <h2 class="h4 m-0">@g.ClassName</h2>
+                    <p class="small text-muted m-0">@string.Format(Localizer["{0} students · {1} set(s) of groups"].Value, g.StudentCount, g.Sets.Count)</p>
+                </div>
+                @if (canEdit)
+                {
+                    <div class="pt-infra-toolbar__actions">
+                        <button type="button" class="btn btn-outline-primary" data-pt-modal="@Url.Action("GenerateGroups", new { classId = g.ClassId })"><i class="bi bi-magic" aria-hidden="true"></i> @Localizer["Generate groups"]</button>
+                        <button type="button" class="btn btn-primary" data-pt-modal="@Url.Action("CreateSet", new { classId = g.ClassId })"><i class="bi bi-plus-lg" aria-hidden="true"></i> @Localizer["Add set"]</button>
+                    </div>
+                }
+            </div>
+            <p class="small text-muted">@Localizer["Groups of the same set work at the same time (e.g. computer science group 1 and group 2); groups of different sets of the class may share students and cannot work at the same time. Only the numbers of students are kept."]</p>
+
+            @if (g.Sets.Count == 0)
+            {
+                <div class="card"><div class="card-body text-center py-4">
+                    <p class="mb-1">@Localizer["The class has no groups."]</p>
+                    <p class="small text-muted m-0">@Localizer["Generate a set (e.g. Computer science, 2 groups) or add one manually."]</p>
+                </div></div>
+            }
+
+            @foreach (var set in g.Sets)
+            {
+                var active = set.Groups.Where(x => x.IsActive).ToList();
+                var total = set.ActiveTotal;
+                var free = Math.Max(0, g.StudentCount - total);
+                var scale = Math.Max(g.StudentCount, total);
+                <section class="card cl-set @(set.IsActive ? null : "pt-row--inactive")" aria-labelledby="cl-set-@set.Id"
+                         data-cl-set="@set.Id" data-rowversion="@set.RowVersion" data-total="@g.StudentCount" data-complete="@(set.CoversWholeClass ? "1" : "0")">
+                    <header class="cl-set__head">
+                        <div>
+                            <h3 class="h6 m-0" id="cl-set-@set.Id">@set.Name
+                                @if (!set.IsActive) { <partial name="~/Views/Structure/_State.cshtml" model="false" /> }
+                                @if (!set.CoversWholeClass) { <span class="pt-tag" title="@Localizer["The groups do not have to cover the whole class."]">@Localizer["partial"]</span> }
+                            </h3>
+                            @if (set.Subjects.Count > 0)
+                            {
+                                <p class="small text-muted m-0">@string.Join(", ", set.Subjects.Select(x => x.ActivityName == null ? x.SubjectName : $"{x.SubjectName} ({x.ActivityName})"))</p>
+                            }
+                            @if (!string.IsNullOrEmpty(set.Description))
+                            {
+                                <p class="small text-muted m-0">@set.Description</p>
+                            }
+                        </div>
+                        <div class="cl-set__actions">
+                            <span class="small @(set.Problem == null ? "text-muted" : "text-danger fw-semibold")" data-cl-sum>@string.Format(Localizer["{0} of {1} students"].Value, total, g.StudentCount)</span>
+                            @if (canEdit)
+                            {
+                                <button type="button" class="btn btn-sm btn-outline-primary" data-pt-modal="@Url.Action("CreateGroup", new { setId = set.Id })">@Localizer["Add group"]</button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" data-pt-modal="@Url.Action("EditSet", new { id = set.Id })">@Localizer["Edit set"]</button>
+                                <partial name="_LiveButton" model="@(new LiveButton(Url.Action("DeleteSet", new { id = set.Id, year = year.Id, cls = g.ClassId })!, "Delete", "btn-outline-danger", "Delete this set with its groups?"))" />
+                            }
+                        </div>
+                    </header>
+                    @if (set.Problem != null)
+                    {
+                        <div class="alert alert-warning py-1 px-2 small d-flex flex-wrap align-items-center gap-2 mb-2">
+                            <span>@string.Format(Localizer[set.Problem.MessageKey].Value, set.Problem.Args)</span>
+                            @if (canEdit && active.Count > 0)
+                            {
+                                <partial name="_LiveButton" model="@(new LiveButton(Url.Action("Rebalance", new { id = set.Id, year = year.Id, cls = g.ClassId })!, "Rebalance", "btn-outline-dark", "Recalculate the numbers of the groups proportionally to the number of students of the class?"))" />
+                            }
+                        </div>
+                    }
+                    @if (active.Count == 0)
+                    {
+                        <p class="small text-muted m-0">@Localizer["No active group."]</p>
+                    }
+                    else
+                    {
+                        <div class="cl-bar" data-cl-bar role="group" aria-label="@string.Format(Localizer["Groups of {0}"].Value, set.Name)">
+                            @for (var i = 0; i < active.Count; i++)
+                            {
+                                var grp = active[i];
+                                <button type="button" class="cl-bar__seg" style="flex: @(Math.Max(grp.StudentCount, 0.0001).ToString(System.Globalization.CultureInfo.InvariantCulture)) 1 0; --cl-seg: @grp.Color"
+                                        data-cl-seg="@grp.Id" data-count="@grp.StudentCount" data-pt-modal="@(canEdit ? Url.Action("EditGroup", new { id = grp.Id }) : null)"
+                                        title="@grp.Name: @grp.StudentCount (@ClassDisplay.Percent(grp.StudentCount, scale)%)" @(canEdit ? null : "disabled")>
+                                    <span class="cl-bar__name">@grp.Name@(grp.SubjectName == null ? null : $" · {grp.SubjectName}")</span>
+                                    <span class="cl-bar__num"><strong data-cl-num>@grp.StudentCount</strong> <span data-cl-pct>(@ClassDisplay.Percent(grp.StudentCount, scale)%)</span></span>
+                                </button>
+                                @if (canEdit && i < active.Count - 1)
+                                {
+                                    <span class="cl-bar__handle" data-cl-handle tabindex="0" role="separator" aria-orientation="vertical"
+                                          aria-label="@string.Format(Localizer["Move students between {0} and {1} (arrow keys)"].Value, grp.Name, active[i + 1].Name)"></span>
+                                }
+                            }
+                            @if (free > 0)
+                            {
+                                <span class="cl-bar__free" style="flex: @free 1 0" data-cl-free title="@Localizer["Students without a group in this set"]">@free</span>
+                            }
+                        </div>
+                        @if (canEdit)
+                        {
+                            <details class="cl-set__numbers">
+                                <summary class="small">@Localizer["Edit the numbers"]</summary>
+                                <div class="cl-set__numgrid">
+                                    @foreach (var grp in active)
+                                    {
+                                        <label class="small">@grp.Name <input type="number" class="form-control form-control-sm cl-num" min="0" max="999" value="@grp.StudentCount" data-cl-input="@grp.Id" /></label>
+                                    }
+                                </div>
+                            </details>
+                            <div class="cl-set__save" data-cl-savebar hidden>
+                                <span class="small" data-cl-dirty>@Localizer["Unsaved changes"]</span>
+                                <button type="button" class="btn btn-sm btn-primary" data-cl-savecounts>@Localizer["Save the numbers"]</button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" data-cl-resetcounts>@Localizer["Cancel"]</button>
+                            </div>
+                        }
+                    }
+                    @if (set.Groups.Any(x => !x.IsActive))
+                    {
+                        <p class="small text-muted mt-2 mb-0">@Localizer["Inactive groups"]:
+                            @foreach (var grp in set.Groups.Where(x => !x.IsActive))
+                            {
+                                if (canEdit)
+                                {
+                                    <button type="button" class="btn btn-link btn-sm p-0 align-baseline" data-pt-modal="@Url.Action("EditGroup", new { id = grp.Id })">@grp.Name</button>
+                                }
+                                else
+                                {
+                                    <span>@grp.Name</span>
+                                }
+                            }
+                        </p>
+                    }
+                </section>
+            }
+        }
+    </div>
+</div>

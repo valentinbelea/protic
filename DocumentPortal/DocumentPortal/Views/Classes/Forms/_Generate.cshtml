@@ -1,0 +1,237 @@
+@model DocumentPortal.ViewModels.Classes.GenerateFormModel
+@using DocumentPortal.Services.Classes
+@{
+    var lk = Model.Lookups;
+    var preview = Model.Input.Step == "preview" ? Model.Preview : null;
+    var shifts = lk.Shifts.Where(s => s.IsActive).ToList();
+    var rooms = lk.Rooms.Where(r => r.IsActive).ToList();
+    var teachers = lk.Teachers.Where(t => t.Eligible).ToList();
+    var regimes = lk.Regimes.Where(r => r.IsActive).ToList();
+    IEnumerable<LookupSpecialization> SpecsOf(int cycleId) =>
+        lk.Specializations.Where(s => s.IsActive && lk.Tracks.Any(t => t.Id == s.TrackId && t.CycleIds.Contains(cycleId)));
+}
+<form asp-controller="Classes" asp-action="Generate" method="post" data-pt-ajax data-pt-wide data-cl-generate class="cl-generate">
+    <div class="modal-header">
+        <h2 class="modal-title h5">@string.Format(Localizer["Generate classes for {0}"].Value, Model.Year?.Name)</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <input type="hidden" asp-for="YearId" />
+        <ol class="cl-steps" aria-label="@Localizer["Steps"]">
+            <li class="@(preview == null ? "is-current" : "is-done")" aria-current="@(preview == null ? "step" : null)">@Localizer["Number of classes per level"]</li>
+            <li class="@(preview != null ? "is-current" : null)" aria-current="@(preview != null ? "step" : null)">@Localizer["Preview and adjustments"]</li>
+        </ol>
+
+        @* The level grid is posted with every step (the "Back" button returns to it unchanged). *@
+        <div @(preview != null ? "hidden" : null)>
+            @if (Model.Levels.Count == 0)
+            {
+                <p class="text-muted m-0">@Localizer["The institution has no active level of study. Configure the cycles in Timetable › Education structure."]</p>
+            }
+            else
+            {
+                <p class="small text-muted">@Localizer["Enter the final number of classes wanted for every level (not the number to add). Existing classes are never changed or removed; missing suffixes are filled first."]</p>
+                <div class="table-responsive cl-genlevels">
+                    <table class="table table-sm align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th class="pt-genpreview__check"><input type="checkbox" class="form-check-input" data-cl-checkall="levels" aria-label="@Localizer["Select all"]" /></th>
+                                <th>@Localizer["Level"]</th>
+                                <th>@Localizer["Existing classes"]</th>
+                                <th>@Localizer["Desired total"]</th>
+                                <th>@Localizer["Students / class"]</th>
+                                <th>@Localizer["Shift"]</th>
+                                <th>@Localizer["Specialization"]</th>
+                                <th>@Localizer["Study regime"]</th>
+                            </tr>
+                        </thead>
+                        @foreach (var cycle in Model.Levels.GroupBy(l => l.Cycle))
+                        {
+                            <tbody>
+                                <tr class="cl-genlevels__cycle" style="--pt-cycle: @cycle.Key.Color"><th colspan="8" scope="rowgroup">@cycle.Key.Name</th></tr>
+                                @foreach (var l in cycle)
+                                {
+                                    var i = Model.Input.Levels.FindIndex(x => x.GradeLevelId == l.Level.Id);
+                                    if (i < 0) { continue; }
+                                    var row = Model.Input.Levels[i];
+                                    var p = $"Input.Levels[{i}]";
+                                    var specs = SpecsOf(l.Cycle.Id).ToList();
+                                    <tr data-cl-levelrow data-existing="@string.Join(",", l.Existing)" data-short="@l.Level.ShortName">
+                                        <td class="pt-genpreview__check">
+                                            <input type="hidden" name="@(p).GradeLevelId" value="@l.Level.Id" />
+                                            <input type="checkbox" class="form-check-input" name="@(p).Selected" value="true" checked="@row.Selected" data-cl-levelcheck aria-label="@l.Level.Name" />
+                                        </td>
+                                        <th scope="row"><span class="pt-gradechip" style="--pt-cycle: @cycle.Key.Color">@l.Level.ShortName</span> <span class="fw-normal">@l.Level.Name</span></th>
+                                        <td><span class="small">@(l.Existing.Count == 0 ? "—" : string.Join(", ", l.Existing))</span>
+                                            <span class="small text-muted d-block">@string.Format(Localizer["{0} classes · {1} students"].Value, l.Existing.Count, l.ExistingStudents)</span></td>
+                                        <td><input type="number" class="form-control form-control-sm cl-num" name="@(p).DesiredTotal" value="@row.DesiredTotal" min="0" max="60" aria-label="@Localizer["Desired total"] @l.Level.ShortName" data-cl-desired />
+                                            <span class="small text-success d-block" data-cl-adds></span></td>
+                                        <td><input type="number" class="form-control form-control-sm cl-num" name="@(p).StudentCount" value="@row.StudentCount" min="0" max="999" aria-label="@Localizer["Students / class"] @l.Level.ShortName" /></td>
+                                        <td>
+                                            <select class="form-select form-select-sm" name="@(p).ShiftId" aria-label="@Localizer["Shift"] @l.Level.ShortName">
+                                                <option value="">@(l.Level.DefaultShiftId == null ? Localizer["Choose…"].Value : "—")</option>
+                                                @foreach (var sh in shifts)
+                                                {
+                                                    <option value="@sh.Id" selected="@(row.ShiftId == sh.Id)">@sh.Name@(sh.Id == l.Level.DefaultShiftId ? " ★" : null)</option>
+                                                }
+                                            </select>
+                                            @if (l.Level.DefaultShiftId == null)
+                                            {
+                                                <span class="small text-warning-emphasis d-block">@Localizer["no default shift: choose one"]</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (specs.Count == 0)
+                                            {
+                                                <span class="small text-muted">—</span>
+                                            }
+                                            else
+                                            {
+                                                <select class="form-select form-select-sm" name="@(p).SpecializationId" aria-label="@Localizer["Specialization"] @l.Level.ShortName">
+                                                    <option value="">—</option>
+                                                    @foreach (var sp in specs)
+                                                    {
+                                                        <option value="@sp.Id" selected="@(row.SpecializationId == sp.Id)">@sp.Short</option>
+                                                    }
+                                                </select>
+                                            }
+                                        </td>
+                                        <td>
+                                            <select class="form-select form-select-sm" name="@(p).StudyRegimeId" aria-label="@Localizer["Study regime"] @l.Level.ShortName">
+                                                <option value="">—</option>
+                                                @foreach (var r in regimes)
+                                                {
+                                                    <option value="@r.Id" selected="@(row.StudyRegimeId == r.Id)">@r.Name</option>
+                                                }
+                                            </select>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        }
+                    </table>
+                </div>
+                <p class="small text-muted mt-2 mb-0">★ @Localizer["default shift of the level (legend)"]</p>
+            }
+        </div>
+
+        @if (preview != null)
+        {
+            <p class="small text-muted">@Localizer["Adjust the classes before saving: deselect the ones you do not want, edit the suffixes, or mark several rows and give them common values. Nothing is saved before confirmation."]</p>
+            <div class="cl-bulk" data-cl-bulk>
+                <span class="small fw-semibold">@Localizer["Marked rows"]:</span>
+                <input type="number" class="form-control form-control-sm cl-num" min="0" max="999" placeholder="@Localizer["Students"]" aria-label="@Localizer["Students"]" data-bulk="StudentCount" />
+                <select class="form-select form-select-sm" aria-label="@Localizer["Shift"]" data-bulk="ShiftId">
+                    <option value="">@Localizer["Shift"]…</option>
+                    @foreach (var sh in shifts) { <option value="@sh.Id">@sh.Name</option> }
+                </select>
+                <select class="form-select form-select-sm" aria-label="@Localizer["Study regime"]" data-bulk="StudyRegimeId">
+                    <option value="">@Localizer["Study regime"]…</option>
+                    @foreach (var r in regimes) { <option value="@r.Id">@r.Name</option> }
+                </select>
+                <select class="form-select form-select-sm" aria-label="@Localizer["Home room"]" data-bulk="HomeRoomId">
+                    <option value="">@Localizer["Home room"]…</option>
+                    @foreach (var r in rooms) { <option value="@r.Id">@r.Code (@r.Capacity)</option> }
+                </select>
+                <button type="button" class="btn btn-sm btn-outline-primary" data-cl-bulk-apply>@Localizer["Apply"]</button>
+            </div>
+            <div class="pt-genpreview cl-genpreview" data-cl-preview>
+                <table class="table table-sm align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th class="pt-genpreview__check"><input type="checkbox" class="form-check-input" data-cl-checkall="mark" aria-label="@Localizer["Mark all"]" title="@Localizer["Mark all"]" /></th>
+                            <th class="pt-genpreview__check">@Localizer["Add"]</th>
+                            <th>@Localizer["Class"]</th>
+                            <th>@Localizer["No. students"]</th>
+                            <th>@Localizer["Specialization"]</th>
+                            <th>@Localizer["Regime"]</th>
+                            <th>@Localizer["Shift"]</th>
+                            <th>@Localizer["Room"]</th>
+                            <th>@Localizer["Form teacher"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (var i = 0; i < preview.Rows.Count; i++)
+                        {
+                            var r = preview.Rows[i];
+                            var row = r.Input;
+                            var p = $"Input.Rows[{i}]";
+                            var specs = SpecsOf(r.Level.CycleId).ToList();
+                            <tr class="@(r.Errors.Count > 0 ? "table-danger" : null)" data-cl-genrow>
+                                <td class="pt-genpreview__check"><input type="checkbox" class="form-check-input" data-cl-mark aria-label="@Localizer["Mark"] @r.DisplayName" /></td>
+                                <td class="pt-genpreview__check">
+                                    <input type="hidden" name="@(p).GradeLevelId" value="@row.GradeLevelId" />
+                                    <input type="checkbox" class="form-check-input" name="@(p).Selected" value="true" checked="@row.Selected" data-cl-rowselect aria-label="@Localizer["Add"] @r.DisplayName" /><input type="hidden" name="@(p).Selected" value="false" />
+                                </td>
+                                <td class="text-nowrap">
+                                    <span class="fw-semibold">@r.Level.ShortName</span>
+                                    <input class="form-control form-control-sm cl-suffix d-inline-block" name="@(p).Suffix" value="@row.Suffix" maxlength="10" aria-label="@Localizer["Suffix"] @r.DisplayName" />
+                                    @foreach (var e in r.Errors)
+                                    {
+                                        <span class="small text-danger d-block">@(e.Args.Length == 0 ? Localizer[e.Key].Value : string.Format(Localizer[e.Key].Value, e.Args))</span>
+                                    }
+                                </td>
+                                <td><input type="number" class="form-control form-control-sm cl-num" name="@(p).StudentCount" value="@row.StudentCount" min="0" max="999" data-bulk-target="StudentCount" data-cl-students aria-label="@Localizer["No. students"]" /></td>
+                                <td>
+                                    <select class="form-select form-select-sm" name="@(p).SpecializationId" aria-label="@Localizer["Specialization"]">
+                                        <option value="">—</option>
+                                        @foreach (var sp in specs) { <option value="@sp.Id" selected="@(row.SpecializationId == sp.Id)">@sp.Short</option> }
+                                    </select>
+                                </td>
+                                <td>
+                                    <select class="form-select form-select-sm" name="@(p).StudyRegimeId" data-bulk-target="StudyRegimeId" aria-label="@Localizer["Regime"]">
+                                        <option value="">—</option>
+                                        @foreach (var rg in regimes) { <option value="@rg.Id" selected="@(row.StudyRegimeId == rg.Id)">@rg.Name</option> }
+                                    </select>
+                                </td>
+                                <td>
+                                    <select class="form-select form-select-sm" name="@(p).ShiftId" data-bulk-target="ShiftId" data-cl-rowshift aria-label="@Localizer["Shift"]">
+                                        @foreach (var sh in shifts) { <option value="@sh.Id" selected="@(row.ShiftId == sh.Id)">@sh.Name</option> }
+                                    </select>
+                                </td>
+                                <td>
+                                    <select class="form-select form-select-sm" name="@(p).HomeRoomId" data-bulk-target="HomeRoomId" aria-label="@Localizer["Room"]">
+                                        <option value="">—</option>
+                                        @foreach (var rm in rooms) { <option value="@rm.Id" selected="@(row.HomeRoomId == rm.Id)">@rm.Code (@rm.Capacity)</option> }
+                                    </select>
+                                </td>
+                                <td>
+                                    <select class="form-select form-select-sm" name="@(p).FormTeacherInstitutionId" aria-label="@Localizer["Form teacher"]">
+                                        <option value="">—</option>
+                                        @foreach (var t in teachers) { <option value="@t.Id" selected="@(row.FormTeacherInstitutionId == t.Id)">@t.Name</option> }
+                                    </select>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <dl class="cl-genfoot" data-cl-genfoot data-existing="@preview.Existing" data-existing-students="@preview.ExistingStudents">
+                <div><dt>@Localizer["Existing classes"]</dt><dd>@preview.Existing</dd></div>
+                <div><dt>@Localizer["To add"]</dt><dd data-foot="count">@preview.Rows.Count(r => r.Input.Selected)</dd></div>
+                <div><dt>@Localizer["Estimated students (total)"]</dt><dd data-foot="students">@(preview.ExistingStudents + preview.Rows.Where(r => r.Input.Selected).Sum(r => r.Input.StudentCount ?? 0))</dd></div>
+                <div class="cl-genfoot__shifts"><dt>@Localizer["New classes per shift"]</dt><dd data-foot="shifts">
+                    @foreach (var g in preview.Rows.Where(r => r.Input.Selected).GroupBy(r => r.Input.ShiftId))
+                    {
+                        <span class="pt-typebadge" style="--pt-typebadge: @(lk.Shift(g.Key)?.Color)"><b>@g.Count()</b> @(lk.Shift(g.Key)?.Name)</span>
+                    }
+                </dd></div>
+            </dl>
+            @* The level grid travels with the preview (Back). *@
+        }
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        @if (preview == null)
+        {
+            <button type="submit" class="btn btn-primary" name="Input.Step" value="preview" disabled="@(Model.Levels.Count == 0)">@Localizer["Preview"] <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-outline-secondary me-auto" name="Input.Step" value="back" formnovalidate><i class="bi bi-arrow-left" aria-hidden="true"></i> @Localizer["Back"]</button>
+            <button type="submit" class="btn btn-outline-primary" name="Input.Step" value="check" formnovalidate>@Localizer["Check again"]</button>
+            <button type="submit" class="btn btn-primary" name="Input.Step" value="save" data-cl-gensave>@Localizer["Create the classes"]</button>
+        }
+    </div>
+</form>

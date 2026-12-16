@@ -70,6 +70,11 @@ builder.Services.AddSingleton<DocumentPortal.Services.Shifts.ITimeSlotGeneration
 builder.Services.AddSingleton<DocumentPortal.Services.Shifts.ITimeSlotValidationService, DocumentPortal.Services.Shifts.TimeSlotValidationService>();
 builder.Services.AddScoped<DocumentPortal.Services.Shifts.IShiftService, DocumentPortal.Services.Shifts.ShiftService>();
 builder.Services.AddScoped<DocumentPortal.Services.Shifts.IShiftCopyService, DocumentPortal.Services.Shifts.ShiftCopyService>();
+builder.Services.AddScoped<DocumentPortal.Services.Classes.IStudentGroupConflictService, DocumentPortal.Services.Classes.StudentGroupConflictService>();
+builder.Services.AddScoped<DocumentPortal.Services.Classes.IStudentClassService, DocumentPortal.Services.Classes.StudentClassService>();
+builder.Services.AddScoped<DocumentPortal.Services.Classes.IStudentGroupService, DocumentPortal.Services.Classes.StudentGroupService>();
+builder.Services.AddScoped<DocumentPortal.Services.Classes.IClassRoomService, DocumentPortal.Services.Classes.ClassRoomService>();
+builder.Services.AddScoped<DocumentPortal.Services.Classes.IClassPromotionService, DocumentPortal.Services.Classes.ClassPromotionService>();
 
 var app = builder.Build();
 

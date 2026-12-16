@@ -3435,4 +3435,745 @@
   <data name="Delete this shift with its breaks and time slots?" xml:space="preserve">
     <value>Ștergeți acest schimb cu pauzele și intervalele lui orare?</value>
   </data>
+  <data name="(not active in the year)" xml:space="preserve">
+    <value>(inactiv în anul școlar)</value>
+  </data>
+  <data name="A possible organization only: it does not assign teachers or hours. Choose a whole subject or one of its activities." xml:space="preserve">
+    <value>Doar o organizare posibilă: nu atribuie profesori și nici ore. Alegeți o disciplină întreagă sau una dintre activitățile ei.</value>
+  </data>
+  <data name="A selected subject or activity does not exist." xml:space="preserve">
+    <value>O disciplină sau o activitate selectată nu există.</value>
+  </data>
+  <data name="A set can have at most {0} groups." xml:space="preserve">
+    <value>Un set poate avea cel mult {0} grupe.</value>
+  </data>
+  <data name="Active teachers with an active configuration in the school year." xml:space="preserve">
+    <value>Profesori activi, cu configurare anuală activă în anul școlar.</value>
+  </data>
+  <data name="Add a set of groups to {0}" xml:space="preserve">
+    <value>Adaugă un set de grupe la {0}</value>
+  </data>
+  <data name="Add class" xml:space="preserve">
+    <value>Adaugă clasă</value>
+  </data>
+  <data name="Add class to {0}" xml:space="preserve">
+    <value>Adaugă clasă la {0}</value>
+  </data>
+  <data name="Add group" xml:space="preserve">
+    <value>Adaugă grupă</value>
+  </data>
+  <data name="Add set" xml:space="preserve">
+    <value>Adaugă set</value>
+  </data>
+  <data name="Add the classes first (tab Classes)." xml:space="preserve">
+    <value>Adăugați mai întâi clasele (fila Clase).</value>
+  </data>
+  <data name="Adjust the classes before saving: deselect the ones you do not want, edit the suffixes, or mark several rows and give them common values. Nothing is saved before confirmation." xml:space="preserve">
+    <value>Ajustați clasele înainte de salvare: debifați-le pe cele nedorite, modificați sufixele sau marcați mai multe rânduri și dați-le valori comune. Nimic nu se salvează înainte de confirmare.</value>
+  </data>
+  <data name="All cycles" xml:space="preserve">
+    <value>Toate ciclurile</value>
+  </data>
+  <data name="All levels" xml:space="preserve">
+    <value>Toate nivelurile</value>
+  </data>
+  <data name="All regimes" xml:space="preserve">
+    <value>Toate regimurile</value>
+  </data>
+  <data name="All shifts" xml:space="preserve">
+    <value>Toate schimburile</value>
+  </data>
+  <data name="All specializations" xml:space="preserve">
+    <value>Toate specializările</value>
+  </data>
+  <data name="Already form teacher of {0}." xml:space="preserve">
+    <value>Este deja diriginte la {0}.</value>
+  </data>
+  <data name="Also move the classes that follow the default shift of their level" xml:space="preserve">
+    <value>Mută și clasele care urmează schimbul implicit al nivelului lor</value>
+  </data>
+  <data name="At most {0} students per group" xml:space="preserve">
+    <value>Cel mult {0} elevi pe grupă</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Înapoi</value>
+  </data>
+  <data name="Balanced distribution" xml:space="preserve">
+    <value>Distribuție echilibrată</value>
+  </data>
+  <data name="Becomes" xml:space="preserve">
+    <value>Devine</value>
+  </data>
+  <data name="Capacity of a room" xml:space="preserve">
+    <value>Capacitatea unei săli</value>
+  </data>
+  <data name="Cards" xml:space="preserve">
+    <value>Carduri</value>
+  </data>
+  <data name="Check again" xml:space="preserve">
+    <value>Verifică din nou</value>
+  </data>
+  <data name="Choose a class." xml:space="preserve">
+    <value>Alegeți o clasă.</value>
+  </data>
+  <data name="Choose the room the groups must fit in." xml:space="preserve">
+    <value>Alegeți sala în care trebuie să încapă grupele.</value>
+  </data>
+  <data name="Class" xml:space="preserve">
+    <value>Clasa</value>
+  </data>
+  <data name="Classes" xml:space="preserve">
+    <value>Clase</value>
+  </data>
+  <data name="Classes and groups" xml:space="preserve">
+    <value>Clase și grupe</value>
+  </data>
+  <data name="Classes per shift" xml:space="preserve">
+    <value>Clase pe schimburi</value>
+  </data>
+  <data name="Classes with their own shift are not changed." xml:space="preserve">
+    <value>Clasele cu schimb propriu nu se modifică.</value>
+  </data>
+  <data name="Collapse / expand all" xml:space="preserve">
+    <value>Restrânge / extinde tot</value>
+  </data>
+  <data name="Copied data" xml:space="preserve">
+    <value>Date copiate</value>
+  </data>
+  <data name="Create the classes" xml:space="preserve">
+    <value>Creează clasele</value>
+  </data>
+  <data name="Create the groups" xml:space="preserve">
+    <value>Creează grupele</value>
+  </data>
+  <data name="Custom shift (not the default of the level)" xml:space="preserve">
+    <value>Schimb personalizat (nu cel implicit al nivelului)</value>
+  </data>
+  <data name="Default shift of the level" xml:space="preserve">
+    <value>Schimbul implicit al nivelului</value>
+  </data>
+  <data name="Delete this group?" xml:space="preserve">
+    <value>Ștergeți această grupă?</value>
+  </data>
+  <data name="Desired total" xml:space="preserve">
+    <value>Număr total dorit</value>
+  </data>
+  <data name="Drag a class onto a room, or choose the room in the list of the class. A room can be the home room of several classes of different shifts; an overlap of the shifts in time (custom days included) is a possible conflict, shown in yellow." xml:space="preserve">
+    <value>Trageți o clasă peste o sală sau alegeți sala din lista clasei. O sală poate fi sala de bază a mai multor clase din schimburi diferite; suprapunerea în timp a schimburilor (inclusiv zilele personalizate) este un conflict potențial, marcat cu galben.</value>
+  </data>
+  <data name="Edit class {0}" xml:space="preserve">
+    <value>Editare clasa {0}</value>
+  </data>
+  <data name="Edit group" xml:space="preserve">
+    <value>Editare grupă</value>
+  </data>
+  <data name="Edit set" xml:space="preserve">
+    <value>Editează setul</value>
+  </data>
+  <data name="Edit set of groups" xml:space="preserve">
+    <value>Editare set de grupe</value>
+  </data>
+  <data name="Edit the numbers" xml:space="preserve">
+    <value>Editează numerele</value>
+  </data>
+  <data name="Enter the final number of classes wanted for every level (not the number to add). Existing classes are never changed or removed; missing suffixes are filled first." xml:space="preserve">
+    <value>Introduceți numărul final de clase dorit pentru fiecare nivel (nu numărul de adăugat). Clasele existente nu sunt modificate sau șterse; se completează întâi sufixele lipsă.</value>
+  </data>
+  <data name="Enter the maximum number of students per group." xml:space="preserve">
+    <value>Introduceți numărul maxim de elevi pe grupă.</value>
+  </data>
+  <data name="Estimated students (total)" xml:space="preserve">
+    <value>Elevi estimați (total)</value>
+  </data>
+  <data name="Every activity of the subject" xml:space="preserve">
+    <value>Toate activitățile disciplinei</value>
+  </data>
+  <data name="Every class moves to the next level of its cycle (V A → VI A, IX B → X B); the final classes of a cycle are not promoted. The shift follows the default shift of the target level in this year. The classes of the source year are not changed, and a class already taken over is not added again." xml:space="preserve">
+    <value>Fiecare clasă trece la nivelul următor al ciclului ei (V A → VI A, IX B → X B); clasele terminale ale unui ciclu nu se promovează. Schimbul urmează schimbul implicit al nivelului țintă din acest an. Clasele anului sursă nu se modifică, iar o clasă deja preluată nu se adaugă din nou.</value>
+  </data>
+  <data name="Every group needs a code (at most 10 characters) and a name (at most 50)." xml:space="preserve">
+    <value>Fiecare grupă are nevoie de un cod (cel mult 10 caractere) și de o denumire (cel mult 50).</value>
+  </data>
+  <data name="Existing classes" xml:space="preserve">
+    <value>Clase existente</value>
+  </data>
+  <data name="Fixed number" xml:space="preserve">
+    <value>Număr fix</value>
+  </data>
+  <data name="Floor not set" xml:space="preserve">
+    <value>Etaj nespecificat</value>
+  </data>
+  <data name="For example the German group studies Limba germană." xml:space="preserve">
+    <value>De exemplu, grupa de germană studiază Limba germană.</value>
+  </data>
+  <data name="Form teacher" xml:space="preserve">
+    <value>Diriginte</value>
+  </data>
+  <data name="Form teacher (if active in the year)" xml:space="preserve">
+    <value>Dirigintele (dacă este activ în an)</value>
+  </data>
+  <data name="Generate a set (e.g. Computer science, 2 groups) or add one manually." xml:space="preserve">
+    <value>Generați un set (de ex. Informatică, 2 grupe) sau adăugați unul manual.</value>
+  </data>
+  <data name="Generate classes" xml:space="preserve">
+    <value>Generează clase</value>
+  </data>
+  <data name="Generate classes for {0}" xml:space="preserve">
+    <value>Generare clase pentru {0}</value>
+  </data>
+  <data name="Generate groups" xml:space="preserve">
+    <value>Generează grupe</value>
+  </data>
+  <data name="Generate groups for {0}" xml:space="preserve">
+    <value>Generare grupe pentru {0}</value>
+  </data>
+  <data name="Generate the classes of every level at once, take them over from the previous year, or add them one by one." xml:space="preserve">
+    <value>Generați clasele tuturor nivelurilor deodată, preluați-le din anul anterior sau adăugați-le una câte una.</value>
+  </data>
+  <data name="Generated from the level and the suffix." xml:space="preserve">
+    <value>Generată din nivel și sufix.</value>
+  </data>
+  <data name="Group" xml:space="preserve">
+    <value>Grupa</value>
+  </data>
+  <data name="Group subject" xml:space="preserve">
+    <value>Disciplina grupei</value>
+  </data>
+  <data name="Groups" xml:space="preserve">
+    <value>Grupe</value>
+  </data>
+  <data name="Groups of students" xml:space="preserve">
+    <value>Grupe de elevi</value>
+  </data>
+  <data name="Groups of the same set work at the same time (e.g. computer science group 1 and group 2); groups of different sets of the class may share students and cannot work at the same time. Only the numbers of students are kept." xml:space="preserve">
+    <value>Grupele aceluiași set pot lucra simultan (de ex. informatică grupa 1 și grupa 2); grupele din seturi diferite ale clasei pot avea elevi comuni și nu pot lucra simultan. Se păstrează doar numărul de elevi.</value>
+  </data>
+  <data name="Groups of {0}" xml:space="preserve">
+    <value>Grupele setului {0}</value>
+  </data>
+  <data name="Home room" xml:space="preserve">
+    <value>Sala de bază</value>
+  </data>
+  <data name="Home room of {0}" xml:space="preserve">
+    <value>Sala de bază a clasei {0}</value>
+  </data>
+  <data name="Inactive groups" xml:space="preserve">
+    <value>Grupe inactive</value>
+  </data>
+  <data name="Inactive rooms cannot be assigned." xml:space="preserve">
+    <value>Sălile inactive nu pot fi atribuite.</value>
+  </data>
+  <data name="Incomplete configuration" xml:space="preserve">
+    <value>Configurare incompletă</value>
+  </data>
+  <data name="Intensive subject" xml:space="preserve">
+    <value>Disciplina studiată intensiv</value>
+  </data>
+  <data name="Level" xml:space="preserve">
+    <value>Nivel</value>
+  </data>
+  <data name="Level {0}: the desired number of classes must be between 0 and {1}." xml:space="preserve">
+    <value>Nivelul {0}: numărul dorit de clase trebuie să fie între 0 și {1}.</value>
+  </data>
+  <data name="Level {0}: the number of students per class must be between 0 and {1}." xml:space="preserve">
+    <value>Nivelul {0}: numărul de elevi pe clasă trebuie să fie între 0 și {1}.</value>
+  </data>
+  <data name="Mark" xml:space="preserve">
+    <value>Marchează</value>
+  </data>
+  <data name="Mark all" xml:space="preserve">
+    <value>Marchează tot</value>
+  </data>
+  <data name="Marked rows" xml:space="preserve">
+    <value>Rândurile marcate</value>
+  </data>
+  <data name="Maximum students per group" xml:space="preserve">
+    <value>Număr maxim de elevi pe grupă</value>
+  </data>
+  <data name="More actions for {0}" xml:space="preserve">
+    <value>Alte acțiuni pentru {0}</value>
+  </data>
+  <data name="Move students between {0} and {1} (arrow keys)" xml:space="preserve">
+    <value>Mută elevi între {0} și {1} (tastele săgeți)</value>
+  </data>
+  <data name="New classes per shift" xml:space="preserve">
+    <value>Clase noi pe schimburi</value>
+  </data>
+  <data name="No active class in this school year." xml:space="preserve">
+    <value>Nicio clasă activă în acest an școlar.</value>
+  </data>
+  <data name="No active group." xml:space="preserve">
+    <value>Nicio grupă activă.</value>
+  </data>
+  <data name="No building" xml:space="preserve">
+    <value>Fără corp de clădire</value>
+  </data>
+  <data name="No class matches the filters." xml:space="preserve">
+    <value>Nicio clasă nu corespunde filtrelor.</value>
+  </data>
+  <data name="No. students" xml:space="preserve">
+    <value>Nr. elevi</value>
+  </data>
+  <data name="Number of classes per level" xml:space="preserve">
+    <value>Numărul de clase pe niveluri</value>
+  </data>
+  <data name="Number of groups" xml:space="preserve">
+    <value>Numărul de grupe</value>
+  </data>
+  <data name="Organization" xml:space="preserve">
+    <value>Organizare</value>
+  </data>
+  <data name="Preview and adjustments" xml:space="preserve">
+    <value>Previzualizare și ajustări</value>
+  </data>
+  <data name="Rebalance" xml:space="preserve">
+    <value>Reechilibrează</value>
+  </data>
+  <data name="Recalculate the numbers of the groups proportionally to the number of students of the class?" xml:space="preserve">
+    <value>Recalculați numerele grupelor proporțional cu numărul de elevi ai clasei?</value>
+  </data>
+  <data name="Regime" xml:space="preserve">
+    <value>Regim</value>
+  </data>
+  <data name="Remove the home room of {0}" xml:space="preserve">
+    <value>Elimină sala de bază a clasei {0}</value>
+  </data>
+  <data name="Room assignment" xml:space="preserve">
+    <value>Repartizare săli</value>
+  </data>
+  <data name="Save the numbers" xml:space="preserve">
+    <value>Salvează numerele</value>
+  </data>
+  <data name="Search a class" xml:space="preserve">
+    <value>Căutați o clasă</value>
+  </data>
+  <data name="Select at least one class to add." xml:space="preserve">
+    <value>Selectați cel puțin o clasă de adăugat.</value>
+  </data>
+  <data name="Select at least one class to promote." xml:space="preserve">
+    <value>Selectați cel puțin o clasă de preluat.</value>
+  </data>
+  <data name="Select at least one level." xml:space="preserve">
+    <value>Selectați cel puțin un nivel.</value>
+  </data>
+  <data name="Set" xml:space="preserve">
+    <value>Setează</value>
+  </data>
+  <data name="Set name" xml:space="preserve">
+    <value>Denumirea setului</value>
+  </data>
+  <data name="Set {0}: {1} group(s) for {2} students." xml:space="preserve">
+    <value>Setul {0}: {1} grupă(e) pentru {2} elevi.</value>
+  </data>
+  <data name="Sets" xml:space="preserve">
+    <value>Seturi</value>
+  </data>
+  <data name="Several subjects with as many groups give one subject per group (e.g. German and French)." xml:space="preserve">
+    <value>Mai multe discipline și tot atâtea grupe dau câte o disciplină pe grupă (de ex. germană și franceză).</value>
+  </data>
+  <data name="Shift, room and form teacher" xml:space="preserve">
+    <value>Schimb, sală și diriginte</value>
+  </data>
+  <data name="Some classes use the shift: move them to another shift first (Timetable › Classes and groups)." xml:space="preserve">
+    <value>Unele clase folosesc schimbul: mutați-le mai întâi în alt schimb (Orar › Clase și grupe).</value>
+  </data>
+  <data name="Steps" xml:space="preserve">
+    <value>Pași</value>
+  </data>
+  <data name="Structure" xml:space="preserve">
+    <value>Structura</value>
+  </data>
+  <data name="Structure of the groups" xml:space="preserve">
+    <value>Structura grupelor</value>
+  </data>
+  <data name="Students" xml:space="preserve">
+    <value>Elevi</value>
+  </data>
+  <data name="Students / class" xml:space="preserve">
+    <value>Elevi / clasă</value>
+  </data>
+  <data name="Students without a group in this set" xml:space="preserve">
+    <value>Elevi fără grupă în acest set</value>
+  </data>
+  <data name="Subject(s)" xml:space="preserve">
+    <value>Disciplina(ele)</value>
+  </data>
+  <data name="Subjects that use the set" xml:space="preserve">
+    <value>Disciplinele care folosesc setul</value>
+  </data>
+  <data name="Suffix" xml:space="preserve">
+    <value>Sufix</value>
+  </data>
+  <data name="Table" xml:space="preserve">
+    <value>Tabel</value>
+  </data>
+  <data name="Take over" xml:space="preserve">
+    <value>Preia</value>
+  </data>
+  <data name="Take over the classes into {0}" xml:space="preserve">
+    <value>Preluarea claselor în {0}</value>
+  </data>
+  <data name="Take over the classes of the previous year" xml:space="preserve">
+    <value>Preia clasele din anul anterior</value>
+  </data>
+  <data name="Teaching language" xml:space="preserve">
+    <value>Limba de predare</value>
+  </data>
+  <data name="The class already has a set named {0}." xml:space="preserve">
+    <value>Clasa are deja un set numit {0}.</value>
+  </data>
+  <data name="The class already has a set named {0}. Confirm to replace it (its groups are deleted)." xml:space="preserve">
+    <value>Clasa are deja un set numit {0}. Confirmați înlocuirea lui (grupele lui se șterg).</value>
+  </data>
+  <data name="The class already has a set named {0}: replace it (its groups are deleted)." xml:space="preserve">
+    <value>Clasa are deja un set numit {0}: înlocuiește-l (grupele lui se șterg).</value>
+  </data>
+  <data name="The class follows the default shift of its level and moves with it; choose a shift to keep it fixed." xml:space="preserve">
+    <value>Clasa urmează schimbul implicit al nivelului și se mută odată cu el; alegeți un schimb pentru a-l fixa.</value>
+  </data>
+  <data name="The class has no groups." xml:space="preserve">
+    <value>Clasa nu are grupe.</value>
+  </data>
+  <data name="The class has {0} students. With a room, the seats come from the rules of the first subject (equipped seats where they are required)." xml:space="preserve">
+    <value>Clasa are {0} elevi. Cu o sală, locurile rezultă din regulile primei discipline (locuri echipate acolo unde sunt cerute).</value>
+  </data>
+  <data name="The class has {0} students; the other groups of the set have {1}." xml:space="preserve">
+    <value>Clasa are {0} elevi; celelalte grupe ale setului au {1}.</value>
+  </data>
+  <data name="The class is used by other data and cannot be deleted. Deactivate it instead." xml:space="preserve">
+    <value>Clasa este folosită de alte date și nu poate fi ștearsă. Dezactivați-o.</value>
+  </data>
+  <data name="The class was activated." xml:space="preserve">
+    <value>Clasa a fost activată.</value>
+  </data>
+  <data name="The class was added." xml:space="preserve">
+    <value>Clasa a fost adăugată.</value>
+  </data>
+  <data name="The class was deactivated." xml:space="preserve">
+    <value>Clasa a fost dezactivată.</value>
+  </data>
+  <data name="The class was deleted." xml:space="preserve">
+    <value>Clasa a fost ștearsă.</value>
+  </data>
+  <data name="The class was promoted to the next school year: delete the class of the next year first, or deactivate this one." xml:space="preserve">
+    <value>Clasa a fost promovată în anul școlar următor: ștergeți întâi clasa din anul următor sau dezactivați-o pe aceasta.</value>
+  </data>
+  <data name="The class was saved." xml:space="preserve">
+    <value>Clasa a fost salvată.</value>
+  </data>
+  <data name="The class {0} already exists in the school year." xml:space="preserve">
+    <value>Clasa {0} există deja în anul școlar.</value>
+  </data>
+  <data name="The classes were not added: {0} problem(s). Correct the preview and try again." xml:space="preserve">
+    <value>Clasele nu au fost adăugate: {0} problemă(e). Corectați previzualizarea și reîncercați.</value>
+  </data>
+  <data name="The codes of the groups must be different." xml:space="preserve">
+    <value>Codurile grupelor trebuie să fie diferite.</value>
+  </data>
+  <data name="The cycle of the level does not use tracks, profiles and specializations: they can stay empty." xml:space="preserve">
+    <value>Ciclul nivelului nu folosește filiere, profiluri și specializări: pot rămâne necompletate.</value>
+  </data>
+  <data name="The default shifts of the levels were saved; {0} class(es) following the default shift were moved." xml:space="preserve">
+    <value>Schimburile implicite ale nivelurilor au fost salvate; au fost mutate {0} clasă(e) care urmau schimbul implicit.</value>
+  </data>
+  <data name="The form teacher is also form teacher of {0}." xml:space="preserve">
+    <value>Dirigintele este diriginte și la {0}.</value>
+  </data>
+  <data name="The form teacher must be an active teacher with an active configuration in the school year." xml:space="preserve">
+    <value>Dirigintele trebuie să fie un profesor activ, cu configurare anuală activă în anul școlar.</value>
+  </data>
+  <data name="The form teacher {0} has no active configuration in the target year: not copied." xml:space="preserve">
+    <value>Dirigintele {0} nu are configurare activă în anul țintă: nu se copiază.</value>
+  </data>
+  <data name="The group was added." xml:space="preserve">
+    <value>Grupa a fost adăugată.</value>
+  </data>
+  <data name="The group was deleted." xml:space="preserve">
+    <value>Grupa a fost ștearsă.</value>
+  </data>
+  <data name="The group was saved." xml:space="preserve">
+    <value>Grupa a fost salvată.</value>
+  </data>
+  <data name="The groups cover the whole class" xml:space="preserve">
+    <value>Grupele acoperă toată clasa</value>
+  </data>
+  <data name="The groups do not have to cover the whole class." xml:space="preserve">
+    <value>Grupele nu trebuie să acopere toată clasa.</value>
+  </data>
+  <data name="The groups of a set that covers the whole class must add up to {1} students (now {0})." xml:space="preserve">
+    <value>Grupele unui set care acoperă toată clasa trebuie să însumeze {1} elevi (acum {0}).</value>
+  </data>
+  <data name="The groups of the set would have {0} students, more than the {1} of the class." xml:space="preserve">
+    <value>Grupele setului ar avea {0} elevi, mai mult decât cei {1} ai clasei.</value>
+  </data>
+  <data name="The groups of the set {0} have {1} students, more than the {2} of the class." xml:space="preserve">
+    <value>Grupele setului {0} au {1} elevi, mai mult decât cei {2} ai clasei.</value>
+  </data>
+  <data name="The groups of the set {0} have {1} students, the class has {2}." xml:space="preserve">
+    <value>Grupele setului {0} au {1} elevi, clasa are {2}.</value>
+  </data>
+  <data name="The groups were generated." xml:space="preserve">
+    <value>Grupele au fost generate.</value>
+  </data>
+  <data name="The groups were rebalanced to the number of students of the class." xml:space="preserve">
+    <value>Grupele au fost reechilibrate la numărul de elevi ai clasei.</value>
+  </data>
+  <data name="The home room was assigned." xml:space="preserve">
+    <value>Sala de bază a fost atribuită.</value>
+  </data>
+  <data name="The home room was removed." xml:space="preserve">
+    <value>Sala de bază a fost eliminată.</value>
+  </data>
+  <data name="The home room {0} is inactive or too small: not copied." xml:space="preserve">
+    <value>Sala de bază {0} este inactivă sau prea mică: nu se copiază.</value>
+  </data>
+  <data name="The institution has no active level of study. Configure the cycles in Timetable › Education structure." xml:space="preserve">
+    <value>Instituția nu are niciun nivel de studiu activ. Configurați ciclurile în Orar › Structura învățământului.</value>
+  </data>
+  <data name="The institution has no school year yet. Classes belong to a school year: add one in Timetable › School years." xml:space="preserve">
+    <value>Instituția nu are încă un an școlar. Clasele aparțin unui an școlar: adăugați unul în Orar › Ani școlari.</value>
+  </data>
+  <data name="The intensive subject does not exist or is inactive." xml:space="preserve">
+    <value>Disciplina studiată intensiv nu există sau este inactivă.</value>
+  </data>
+  <data name="The level does not exist or is inactive." xml:space="preserve">
+    <value>Nivelul nu există sau este inactiv.</value>
+  </data>
+  <data name="The level has active classes in an open school year. Deactivate or move the classes first (Timetable › Classes and groups)." xml:space="preserve">
+    <value>Nivelul are clase active într-un an școlar deschis. Dezactivați sau mutați mai întâi clasele (Orar › Clase și grupe).</value>
+  </data>
+  <data name="The level {0} has no default shift: choose a shift." xml:space="preserve">
+    <value>Nivelul {0} nu are schimb implicit: alegeți un schimb.</value>
+  </data>
+  <data name="The number of groups must be between {0} and {1}." xml:space="preserve">
+    <value>Numărul de grupe trebuie să fie între {0} și {1}.</value>
+  </data>
+  <data name="The number of students changed: rebalance the groups of {0} (tab Groups of students)." xml:space="preserve">
+    <value>Numărul de elevi s-a schimbat: reechilibrați grupele din {0} (fila Grupe de elevi).</value>
+  </data>
+  <data name="The number of students must be between {0} and {1}." xml:space="preserve">
+    <value>Numărul de elevi trebuie să fie între {0} și {1}.</value>
+  </data>
+  <data name="The numbers of the groups were saved." xml:space="preserve">
+    <value>Numerele grupelor au fost salvate.</value>
+  </data>
+  <data name="The room does not exist or is inactive." xml:space="preserve">
+    <value>Sala nu există sau este inactivă.</value>
+  </data>
+  <data name="The room is also the home room of {0}, in shifts that overlap in time." xml:space="preserve">
+    <value>Sala este și sala de bază a clasei/claselor {0}, în schimburi care se suprapun în timp.</value>
+  </data>
+  <data name="The room {0} has no equipped seats recorded, which the subject requires." xml:space="preserve">
+    <value>Sala {0} nu are locuri echipate înregistrate, cerute de disciplină.</value>
+  </data>
+  <data name="The room {0} has no usable seats." xml:space="preserve">
+    <value>Sala {0} nu are locuri utilizabile.</value>
+  </data>
+  <data name="The room {0} has {1} seats, the class has {2} students." xml:space="preserve">
+    <value>Sala {0} are {1} locuri, clasa are {2} elevi.</value>
+  </data>
+  <data name="The room {0} is not suitable for the chosen subject and activity." xml:space="preserve">
+    <value>Sala {0} nu este potrivită pentru disciplina și activitatea alese.</value>
+  </data>
+  <data name="The school year {0} has no classes yet." xml:space="preserve">
+    <value>Anul școlar {0} nu are încă clase.</value>
+  </data>
+  <data name="The school year {0} is closed: its classes are read only." xml:space="preserve">
+    <value>Anul școlar {0} este închis: clasele lui pot fi doar consultate.</value>
+  </data>
+  <data name="The selected levels already have the desired number of classes: nothing to add." xml:space="preserve">
+    <value>Nivelurile selectate au deja numărul dorit de clase: nu este nimic de adăugat.</value>
+  </data>
+  <data name="The set already has a group with the code {0}." xml:space="preserve">
+    <value>Setul are deja o grupă cu codul {0}.</value>
+  </data>
+  <data name="The set has no active group." xml:space="preserve">
+    <value>Setul nu are nicio grupă activă.</value>
+  </data>
+  <data name="The set name is required." xml:space="preserve">
+    <value>Denumirea setului este obligatorie.</value>
+  </data>
+  <data name="The set of groups was added." xml:space="preserve">
+    <value>Setul de grupe a fost adăugat.</value>
+  </data>
+  <data name="The set of groups was deleted." xml:space="preserve">
+    <value>Setul de grupe a fost șters.</value>
+  </data>
+  <data name="The set of groups was saved." xml:space="preserve">
+    <value>Setul de grupe a fost salvat.</value>
+  </data>
+  <data name="The shift does not exist in the school year or is inactive." xml:space="preserve">
+    <value>Schimbul nu există în anul școlar sau este inactiv.</value>
+  </data>
+  <data name="The source school year has no active class." xml:space="preserve">
+    <value>Anul școlar sursă nu are nicio clasă activă.</value>
+  </data>
+  <data name="The specialization does not exist or is inactive." xml:space="preserve">
+    <value>Specializarea nu există sau este inactivă.</value>
+  </data>
+  <data name="The specialization {0} does not belong to a track of the cycle {1}." xml:space="preserve">
+    <value>Specializarea {0} nu aparține unei filiere a ciclului {1}.</value>
+  </data>
+  <data name="The specialization {0} is not available for the target level: not copied." xml:space="preserve">
+    <value>Specializarea {0} nu este disponibilă pentru nivelul țintă: nu se copiază.</value>
+  </data>
+  <data name="The study regime does not exist or is inactive." xml:space="preserve">
+    <value>Regimul de studiu nu există sau este inactiv.</value>
+  </data>
+  <data name="The subject does not exist." xml:space="preserve">
+    <value>Disciplina nu există.</value>
+  </data>
+  <data name="The suffix may contain only letters and digits." xml:space="preserve">
+    <value>Sufixul poate conține doar litere și cifre.</value>
+  </data>
+  <data name="There is no earlier school year to take the classes from." xml:space="preserve">
+    <value>Nu există un an școlar anterior din care să fie preluate clasele.</value>
+  </data>
+  <data name="To add" xml:space="preserve">
+    <value>De adăugat</value>
+  </data>
+  <data name="Uncheck it for groups that do not include every student (e.g. an optional course)." xml:space="preserve">
+    <value>Debifați pentru grupe care nu cuprind toți elevii (de ex. un opțional).</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>Vizualizare</value>
+  </data>
+  <data name="Without a form teacher" xml:space="preserve">
+    <value>Fără diriginte</value>
+  </data>
+  <data name="Without a home room" xml:space="preserve">
+    <value>Fără sală de bază</value>
+  </data>
+  <data name="active classes (summary)" xml:space="preserve">
+    <value>clase active</value>
+  </data>
+  <data name="already promoted as {0}" xml:space="preserve">
+    <value>deja promovată ca {0}</value>
+  </data>
+  <data name="capacity too small" xml:space="preserve">
+    <value>capacitate insuficientă</value>
+  </data>
+  <data name="default shift of the level (legend)" xml:space="preserve">
+    <value>schimbul implicit al nivelului</value>
+  </data>
+  <data name="e.g. Computer science, Foreign language 2" xml:space="preserve">
+    <value>de ex. Informatică, Limba modernă 2</value>
+  </data>
+  <data name="final class of the cycle: not promoted" xml:space="preserve">
+    <value>clasă terminală a ciclului: nu se promovează</value>
+  </data>
+  <data name="fits" xml:space="preserve">
+    <value>se potrivește</value>
+  </data>
+  <data name="floor (label)" xml:space="preserve">
+    <value>etaj</value>
+  </data>
+  <data name="groups do not add up" xml:space="preserve">
+    <value>grupele nu însumează efectivul</value>
+  </data>
+  <data name="home room too small" xml:space="preserve">
+    <value>sala de bază prea mică</value>
+  </data>
+  <data name="inactive (room)" xml:space="preserve">
+    <value>inactivă</value>
+  </data>
+  <data name="inactive home room" xml:space="preserve">
+    <value>sala de bază inactivă</value>
+  </data>
+  <data name="inactive shift" xml:space="preserve">
+    <value>schimb inactiv</value>
+  </data>
+  <data name="no default shift: choose one" xml:space="preserve">
+    <value>fără schimb implicit: alegeți unul</value>
+  </data>
+  <data name="no form teacher" xml:space="preserve">
+    <value>fără diriginte</value>
+  </data>
+  <data name="no home room" xml:space="preserve">
+    <value>fără sală de bază</value>
+  </data>
+  <data name="no intensive subject" xml:space="preserve">
+    <value>fără disciplina intensivă</value>
+  </data>
+  <data name="no specialization" xml:space="preserve">
+    <value>fără specializare</value>
+  </data>
+  <data name="no students" xml:space="preserve">
+    <value>fără elevi</value>
+  </data>
+  <data name="no study regime" xml:space="preserve">
+    <value>fără regim de studiu</value>
+  </data>
+  <data name="no teaching language" xml:space="preserve">
+    <value>fără limba de predare</value>
+  </data>
+  <data name="partial" xml:space="preserve">
+    <value>parțial</value>
+  </data>
+  <data name="students (count)" xml:space="preserve">
+    <value>elevi</value>
+  </data>
+  <data name="students (summary)" xml:space="preserve">
+    <value>elevi</value>
+  </data>
+  <data name="students per class (summary)" xml:space="preserve">
+    <value>elevi / clasă (medie)</value>
+  </data>
+  <data name="used by another class in an overlapping shift" xml:space="preserve">
+    <value>folosită de altă clasă într-un schimb suprapus</value>
+  </data>
+  <data name="used by {0} class(es)" xml:space="preserve">
+    <value>folosit de {0} clasă(e)</value>
+  </data>
+  <data name="without a form teacher (summary)" xml:space="preserve">
+    <value>fără diriginte</value>
+  </data>
+  <data name="without a home room (summary)" xml:space="preserve">
+    <value>fără sală de bază</value>
+  </data>
+  <data name="{0} class(es) will be added." xml:space="preserve">
+    <value>Se vor adăuga {0} clasă(e).</value>
+  </data>
+  <data name="{0} class(es) were added." xml:space="preserve">
+    <value>Au fost adăugate {0} clasă(e).</value>
+  </data>
+  <data name="{0} class(es) were taken over from the previous year." xml:space="preserve">
+    <value>Au fost preluate {0} clasă(e) din anul anterior.</value>
+  </data>
+  <data name="{0} classes · {1} students" xml:space="preserve">
+    <value>{0} clase · {1} elevi</value>
+  </data>
+  <data name="{0} free seat(s)" xml:space="preserve">
+    <value>{0} loc(uri) libere</value>
+  </data>
+  <data name="{0} of {1} classes" xml:space="preserve">
+    <value>{0} din {1} clase</value>
+  </data>
+  <data name="{0} of {1} students" xml:space="preserve">
+    <value>{0} din {1} elevi</value>
+  </data>
+  <data name="{0} of {1} students placed." xml:space="preserve">
+    <value>{0} din {1} elevi repartizați.</value>
+  </data>
+  <data name="{0} seat(s) missing" xml:space="preserve">
+    <value>lipsesc {0} loc(uri)</value>
+  </data>
+  <data name="{0} set(s) of groups" xml:space="preserve">
+    <value>{0} set(uri) de grupe</value>
+  </data>
+  <data name="{0} students · {1} set(s) of groups" xml:space="preserve">
+    <value>{0} elevi · {1} set(uri) de grupe</value>
+  </data>
+  <data name="{0}: {1}" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="Deactivate this class? It is kept with its groups but no longer counted." xml:space="preserve">
+    <value>Dezactivați această clasă? Se păstrează cu grupele ei, dar nu mai este numărată.</value>
+  </data>
+  <data name="Delete this class with its sets of groups?" xml:space="preserve">
+    <value>Ștergeți această clasă împreună cu seturile ei de grupe?</value>
+  </data>
+  <data name="Delete this set with its groups?" xml:space="preserve">
+    <value>Ștergeți acest set împreună cu grupele lui?</value>
+  </data>
 </root>

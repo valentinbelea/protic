@@ -165,6 +165,7 @@ namespace DocumentPortal.Services.Structure
             var level = await Db.GradeLevels.FirstOrDefaultAsync(l => l.Id == id);
             if (level == null) return ServiceResult.NotFound();
             if (Stale(rowVersion, level)) return InstitutionTx.Conflict();
+            var renamed = level.ShortName != input.ShortName;
             level.DisplayName = input.DisplayName;
             level.ShortName = input.ShortName;
             level.DisplayOrder = input.DisplayOrder!.Value;
@@ -172,6 +173,11 @@ namespace DocumentPortal.Services.Structure
             try
             {
                 await Db.SaveChangesAsync();
+                // The names of the classes ("IX A") follow the short name of the level (closed years stay as they were).
+                if (renamed)
+                    await Db.StudentClasses
+                        .Where(c => c.GradeLevelId == id && c.SchoolYear!.Status != Models.SchoolYears.SchoolYearStatus.Closed)
+                        .ExecuteUpdateAsync(u => u.SetProperty(c => c.DisplayName, c => input.ShortName + " " + c.Suffix));
             }
             catch (DbUpdateConcurrencyException)
             {
@@ -189,6 +195,10 @@ namespace DocumentPortal.Services.Structure
             if (isActive && !InRange(level.GradeNumber, level.EducationCycle!))
                 return ServiceResult.Fail(ServiceErrorKind.Conflict,
                     "The level is outside the interval of its cycle. Extend the interval of the cycle to use it again.");
+            if (!isActive && await Db.StudentClasses.AnyAsync(c => c.GradeLevelId == id && c.IsActive
+                    && c.SchoolYear!.Status != Models.SchoolYears.SchoolYearStatus.Closed))
+                return ServiceResult.Fail(ServiceErrorKind.Conflict,
+                    "The level has active classes in an open school year. Deactivate or move the classes first (Timetable › Classes and groups).");
             await SetActiveAsync(Db.GradeLevels.Where(l => l.Id == id), isActive);
             return ServiceResult.Ok();
         }

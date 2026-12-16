@@ -1,0 +1,47 @@
+@model DocumentPortal.ViewModels.Classes.ClassPageModel
+@using DocumentPortal.ViewModels.Classes
+@{
+    ViewData["Title"] = Localizer["Classes and groups"];
+    var yearId = Model.Year?.Id;
+    var tabs = new List<(string Key, string Label, string Icon)>
+    {
+        (ClassTabs.Classes, "Classes", "bi-people"),
+        (ClassTabs.Groups, "Groups of students", "bi-diagram-2"),
+        (ClassTabs.Rooms, "Room assignment", "bi-door-open")
+    };
+}
+
+<div class="pt-pagehead">
+    <div>
+        <span class="pt-hand pt-title__eyebrow">@Localizer["Timetable"] · @Localizer["Configuration"]</span>
+        <h1>@Localizer["Classes and groups"]</h1>
+    </div>
+    <div class="pt-pagehead__actions">
+        <partial name="_SchoolYearSelector" model="Model.Selection" />
+    </div>
+</div>
+
+<nav class="pt-tabs" aria-label="@Localizer["Classes and groups"]">
+    @foreach (var tab in tabs)
+    {
+        var isCurrent = tab.Key == Model.Tab;
+        <a class="pt-tabs__link @(isCurrent ? "is-active" : null)" aria-current="@(isCurrent ? "page" : null)"
+           asp-action="Index" asp-route-tab="@tab.Key" asp-route-year="@yearId" data-pt-live-tab="@Url.Action("Content", new { tab = tab.Key, year = yearId })">
+            <i class="bi @tab.Icon" aria-hidden="true"></i> @Localizer[tab.Label]
+        </a>
+    }
+</nav>
+
+@* Content of the tab, refreshed with fetch() after every change (tab, filters and selected class are kept). *@
+<div id="classes-content" data-pt-live data-error-title="@Localizer["The operation is not possible"]" data-src="@Url.Action("Content")@Context.Request.QueryString"
+     data-cl-assign="@Url.Action("AssignRoom")" data-cl-counts="@Url.Action("SaveCounts")">
+    <partial name="_TabContent" model="Model" />
+</div>
+
+<div class="visually-hidden" role="status" aria-live="polite" data-pt-live-status></div>
+<div hidden>@Html.AntiForgeryToken()</div>
+
+@section Scripts {
+    <script src="~/js/infrastructure.js" asp-append-version="true"></script>
+    <script src="~/js/classes.js" asp-append-version="true"></script>
+}

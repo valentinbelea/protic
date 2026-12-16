@@ -343,7 +343,7 @@ Tipuri de sistem inserate prin migrație (idempotent, `HasData`), fiecare cu o c
 
 Restricțiile de disponibilitate ale sălilor se definesc ulterior în `AvailabilityRules` (§4.7); asocierea disciplină ↔ tip de sală se face odată cu disciplinele.
 
-### 4.4 Structura de învățământ, clase, grupe *(structura: implementată în etapa 2.3)*
+### 4.4 Structura de învățământ, clase, grupe *(structura: implementată în etapa 2.3; clasele și grupele: în etapa 3.2)*
 
 Structura de învățământ aparține instituției și **nu depinde de anul școlar** (ca sălile). Tabelele au coloanele comune `InstitutionId` (FK Restrict), `DisplayOrder` (**CHECK 0–9999**), `IsActive`, audit (`CreatedAt/By`, `UpdatedAt/By`) și `RowVersion`, plus cheia alternativă **(Id, InstitutionId)**, ținta cheilor străine compuse care garantează în bază că părintele și copilul aparțin aceleiași instituții. Codurile se salvează cu majuscule.
 
@@ -365,7 +365,7 @@ Structura de învățământ aparține instituției și **nu depinde de anul șc
 | DisplayName | nvarchar(50) NOT NULL | „Clasa a V-a”, „Clasa pregătitoare”; editabil |
 | ShortName | nvarchar(10) NOT NULL | „V”, „P”; editabil |
 
-Nivelurile se **generează automat** la crearea ciclului (5 – Clasa a V-a – V). La **schimbarea intervalului**: se afișează întâi efectul (niveluri adăugate, reactivate, rămase în afara intervalului) și se salvează după confirmare; se adaugă doar nivelurile lipsă, cele existente își păstrează `Id`-ul și denumirile, iar cele rămase în afară **nu se șterg niciodată automat** (implicit se dezactivează, opțional rămân active). Un nivel din afara intervalului nu se poate reactiva, dar se poate șterge explicit; un nivel din interval doar se dezactivează. Ștergerea va fi blocată de clase prin FK Restrict (`StudentClasses`, etapa 3), iar regula de dezactivare cu clase active se adaugă odată cu clasele. Un nivel este utilizabil doar dacă el și ciclul lui sunt active.
+Nivelurile se **generează automat** la crearea ciclului (5 – Clasa a V-a – V). La **schimbarea intervalului**: se afișează întâi efectul (niveluri adăugate, reactivate, rămase în afara intervalului) și se salvează după confirmare; se adaugă doar nivelurile lipsă, cele existente își păstrează `Id`-ul și denumirile, iar cele rămase în afară **nu se șterg niciodată automat** (implicit se dezactivează, opțional rămân active). Un nivel din afara intervalului nu se poate reactiva, dar se poate șterge explicit; un nivel din interval doar se dezactivează. Ștergerea este blocată de clase prin FK Restrict (`StudentClasses`), iar un nivel cu clase active într-un an neînchis nu se poate dezactiva (etapa 3.2). Un nivel este utilizabil doar dacă el și ciclul lui sunt active.
 
 **EducationTracks** (`IInstitutionScoped`) – filiere: Teoretică, Tehnologică, Vocațională. Code (**UNIQUE (InstitutionId, Code)**), Name (**UNIQUE (InstitutionId, Name)**), Description nvarchar(500) NULL.
 
@@ -385,44 +385,62 @@ Nivelurile se **generează automat** la crearea ciclului (5 – Clasa a V-a – 
 
 **Drepturi**: InstitutionAdmin și TimetableManager – gestionare; Director, Secretariat, Teacher, Viewer – vizualizare.
 
-**StudentClasses**
+### 4.4.1 Clase și grupe de elevi *(implementat în etapa 3.2)*
+
+Clasele și grupele aparțin **anului școlar** (spre deosebire de structura de învățământ). Toate tabelele au `InstitutionId` și chei străine compuse cu `InstitutionId`, astfel încât baza garantează că toate referințele unei clase aparțin aceleiași instituții. Clasele unui an închis sunt doar în citire.
+
+**StudentClasses** (`IInstitutionScoped`)
 
 | Coloană | Tip | Note |
 |---|---|---|
-| Id | int PK | |
-| InstitutionId | int FK NOT NULL | Denormalizat pentru filtrare |
-| SchoolYearId | int FK NOT NULL | |
-| GradeLevelId | int NOT NULL | FK compus (GradeLevelId, InstitutionId) → GradeLevels, Restrict |
-| SpecializationId | int NULL | FK compus → Specializations, Restrict; profilul și filiera se deduc din specializare |
-| StudyRegimeId | int NULL | FK compus → StudyRegimes; detaliile regimului (disciplina de intensiv, limba de predare) se adaugă cu disciplinele |
-| Suffix | nvarchar(10) NOT NULL | „A”, „B”…; **UNIQUE (SchoolYearId, GradeLevelId, Suffix)** |
-| DisplayName | nvarchar(30) | Calculat și persistat („IX A”) |
-| StudentCount | smallint NOT NULL | **CHECK (StudentCount >= 0)** |
-| ShiftId | int FK → Shifts NOT NULL | Schimbul clasei |
-| HomeRoomId | int FK → Rooms NULL | Sala implicită |
-| FormTeacherInstitutionId | int FK → TeacherInstitutions NULL | Diriginte (util pentru ora de dirigenție) |
-| CurriculumPlanId | int FK NULL | Planul aplicat |
-| PreviousYearClassId | int FK → StudentClasses NULL | Legătura IX A → X A la preluarea anului următor |
+| SchoolYearId | int NOT NULL | FK compus (SchoolYearId, InstitutionId) → SchoolYears, Restrict |
+| GradeLevelId | int NOT NULL | FK compus → GradeLevels, Restrict |
+| Suffix | nvarchar(10) NOT NULL | „A”…„Z”, „AA”…; majuscule; **UNIQUE (SchoolYearId, GradeLevelId, Suffix)**; CHECK LEN > 0 |
+| DisplayName | nvarchar(30) NOT NULL | Persistat: `ShortName` al nivelului + sufix („IX A”); recalculat la redenumirea nivelului (în anii neînchiși) |
+| SpecializationId | int NULL | FK compus → Specializations, Restrict; **profilul și filiera se deduc**; specializarea trebuie să aparțină unei filiere asociate ciclului nivelului |
+| StudyRegimeId | int NULL | FK compus → StudyRegimes, Restrict; NULL = regim nespecificat (la clasele preluate fără regim) |
+| IntensiveSubjectId | int NULL | FK compus → Subjects; obligatorie și folosită doar la regimul intensiv |
+| TeachingLanguage | nvarchar(50) NULL | Doar la regimul bilingv |
+| StudentCount | smallint NOT NULL | CHECK 0–999 |
+| ShiftId | int NOT NULL | **FK compus (ShiftId, SchoolYearId, InstitutionId) → Shifts**: schimbul este obligatoriu din același an |
+| IsShiftInherited | bit NOT NULL | 1 = schimbul implicit al nivelului (`ShiftGradeLevels`); 0 = schimb personalizat |
+| HomeRoomId | int NULL | FK compus → Rooms (cheie alternativă nouă **Rooms (Id, InstitutionId)**); sala trebuie să fie activă și cu capacitate ≥ nr. elevi |
+| FormTeacherInstitutionId | int NULL | FK compus → TeacherInstitutions; profesor activ, cu setări anuale active în anul clasei; dublul rol de diriginte este avertizare, nu eroare |
+| PreviousYearClassId | int NULL | FK compus → StudentClasses, Restrict; **index unic filtrat**: o clasă sursă are cel mult o continuare (preluarea repetată nu dublează) |
+| Color, IsActive, Notes, audit, RowVersion | | Notes nvarchar(500) |
 
-**Generarea automată a claselor** este o operație de serviciu: (GradeLevel, nr. clase N, specializare opțională) → N rânduri cu sufixele A…(A+N−1). Pentru clasele existente se folosește algoritmul *skip/merge*, fără suprascriere.
+Numărul de clase pe nivel **nu se stochează**: se numără rândurile.
 
-**StudentGroupSets**: Id, StudentClassId FK, Name („Limba a II-a”, „Informatică laborator”). **UNIQUE (StudentClassId, Name)**.
+**Schimbul moștenit și cel personalizat.** La crearea fără schimb ales se folosește schimbul implicit al nivelului (`IsShiftInherited = 1`); un nivel fără schimb implicit cere alegerea explicită. La salvarea schimburilor implicite pe niveluri (etapa 3.1) se oferă, implicit bifat, mutarea claselor care moștenesc schimbul; dacă utilizatorul refuză, clasele rămân pe vechiul schimb și devin personalizate. Clasele cu schimb personalizat nu se modifică. Un schimb folosit de clase nu se poate șterge.
 
-**StudentGroups**
+**Reguli pe niveluri.** Un nivel cu clase active într-un an neînchis nu se poate dezactiva; ștergerea unui nivel cu clase este blocată de FK Restrict.
 
-| Coloană | Tip | Note |
-|---|---|---|
-| Id | int PK | |
-| StudentGroupSetId | int FK NOT NULL | |
-| StudentClassId | int FK NOT NULL | Denormalizat; **UNIQUE (Id, StudentClassId)** = cheie alternativă pentru FK compus |
-| Name | nvarchar(30) | „Gr. 1”, „Germană” |
-| StudentCount | smallint NOT NULL | |
+**Generarea claselor** (dialog „Generează clase”): pe fiecare nivel activ se cere **numărul total dorit** (nu numărul de adăugat). Sufixele lipsă se completează întâi în goluri (A, C existente, 4 dorite → B, D), apoi în continuare (A–Z, AA…); sufixele propuse se pot edita. Clasele existente nu se modifică. Previzualizarea este editabilă (nr. elevi, specializare, regim, schimb, sală, diriginte), cu deselectare de rânduri, aplicare în bloc și totaluri (existente, de creat, elevi estimați, distribuția pe schimburi). Salvarea este tranzacțională și **reverifică duplicatele pe server**; nimic nu se salvează înainte de confirmare. Maximum 60 de clase pe nivel.
 
-**Semantica grupelor pentru conflicte:**
+**Preluarea claselor din anul anterior**: V A → VI A (același ciclu, nivelul următor activ); clasele terminale ale ciclului nu se promovează. Copiere selectivă (nr. elevi, specializare, regim, diriginte, sală, grupe); schimbul urmează schimbul implicit al nivelului țintă; elementele care nu mai sunt valabile (profesor fără setări în anul nou, sală prea mică/inactivă, specializare în afara ciclului) nu se copiază și apar ca note. Rândurile a căror clasă țintă există deja pornesc deselectate. Se setează `PreviousYearClassId`; sursele nu se modifică; o clasă promovată nu se poate șterge cât timp are continuare.
 
-- o activitate a întregii clase intră în conflict cu orice grupă a clasei;
-- grupele **din același set** pot avea ore simultan;
-- grupele **din seturi diferite** ale aceleiași clase intră în conflict, pentru că au elevi comuni.
+**StudentGroupSets** – Name nvarchar(50) (**UNIQUE (StudentClassId, Name)**), Description, `CoversWholeClass` (1 = setul acoperă toată clasa: suma grupelor trebuie să fie egală cu nr. elevi; 0 = set parțial, de ex. opționale: suma nu poate depăși nr. elevi), IsActive. FK compus (StudentClassId, InstitutionId), Cascade; cheie alternativă **(Id, StudentClassId, InstitutionId)**.
+
+**StudentGroups** – Code nvarchar(10) (**UNIQUE (StudentGroupSetId, Code)**), Name nvarchar(50), StudentCount (CHECK 0–999), `SubjectId` NULL (disciplina proprie a grupei, de ex. limba a II-a: Germană / Franceză), Color, DisplayOrder. `StudentClassId` denormalizat, cu **FK compus (StudentGroupSetId, StudentClassId, InstitutionId)** → StudentGroupSets: grupa, setul și clasa sunt legate în bază; cheie alternativă (Id, StudentClassId) pentru FK-urile viitoare ale încadrării. Se păstrează **doar numerele de elevi**, nu elevii nominal.
+
+**StudentGroupSetSubjects** – disciplinele pentru care se folosește setul, cu tipul de activitate opțional (FK compus (SubjectId, ActivityTypeId) → SubjectActivityTypes); UNIQUE (StudentGroupSetId, SubjectId, ActivityTypeId).
+
+**Generarea grupelor**: după număr de grupe (30/2 → 15+15; 29/2 → 15+14; 31/3 → 11+10+10), după capacitate maximă (30, max. 12 → 10+10+10) sau după o sală (locurile echipate, de ex. laborator de informatică cu 15 locuri → cel puțin 2 grupe). Previzualizare înainte de salvare; un set existent cu același nume se înlocuiește doar cu confirmare. În interfață, seturile sunt bare segmentate proporționale: clic pe segment editează grupa, tragerea separatorului mută elevi între grupe vecine păstrând totalul, iar numerele se pot edita și direct (salvare cu verificare de concurență).
+
+**Semantica grupelor pentru conflicte** (`IStudentGroupConflictService`, folosit de validatorul orarului):
+
+- întreaga clasă și o grupă a ei → conflict;
+- aceeași grupă de două ori → conflict;
+- grupe **din același set** → fără conflict (pot lucra simultan);
+- grupe **din seturi diferite** ale aceleiași clase → conflict (au elevi comuni);
+- clase diferite → fără conflict;
+- seturile complete trebuie să însumeze nr. elevi ai clasei, iar niciun set nu îl poate depăși. La schimbarea nr. de elevi ai clasei se raportează seturile afectate, fără a fi modificate.
+
+**Repartizarea sălilor de bază** (tab „Repartizare săli”): tragere și plasare sau selector pe clasă. Culori: verde – se potrivește; galben – sala este sala de bază a altei clase dintr-un schimb care **se suprapune în timp** (pe zilele lucrătoare, ținând cont și de programele particularizate pe zile); roșu – capacitate insuficientă; gri – sală inactivă. Sălile inactive sau prea mici nu se pot atribui; suprapunerea este doar avertizare. O sală poate fi sala de bază a mai multor clase din schimburi diferite.
+
+**Interfața** (Orar › Configurare › Clase și grupe): tab-urile Clase (carduri grupate pe cicluri și niveluri, restrângere/extindere, sau tabel sortabil; filtre după denumire, ciclu, nivel, filieră, profil, specializare, regim, schimb, clădire, fără sală, fără diriginte, configurare incompletă, stare; sumar cu clase active, elevi, medie, distribuție pe schimburi, fără sală, fără diriginte), Grupe de elevi și Repartizare săli. Dialogul clasei are tab-urile General, Structură (selecturi în cascadă; disciplina de intensiv doar la Intensiv, limba doar la Bilingv) și Organizare (schimb cu mini-timeline, sală cu clădire/etaj/tip/capacitate/locuri libere, diriginte cu avertizare).
+
+**Drepturi**: InstitutionAdmin, TimetableManager și Secretariat – gestionare; Director, Teacher, Viewer – vizualizare.
 
 ### 4.5 Schimburi și intervale orare *(implementat în etapa 3.1)*
 
@@ -1221,7 +1239,7 @@ UI „Generare” ──► GenerationService.Enqueue() ──► GenerationRuns
 | 2.4 | Discipline **(implementată)** | `Subjects`, `ActivityTypes` (6 tipuri de sistem + tipuri proprii), `SubjectActivityTypes`, `SubjectRoomRequirements` (compatibilitatea cu tipurile de sală, cu moștenire și locuri echipate), `IRoomCompatibilityService` și verificarea statică a sălilor, preluarea a 27 de discipline predefinite; Orar › Configurare › Discipline; Administrare › Tipuri de activități de sistem | 1, 2.2 |
 | 2.5 | Profesori **(implementată)** | `Teachers` (identitate comună), `TeacherInstitutions`, `TeacherSubjects` (discipline predate, cu disciplina principală), `TeacherYearSettings` (norme didactice și limite pe an), legarea de conturile de utilizator, „Preia din anul anterior”; Orar › Configurare › Profesori (Profesori, Discipline predate, Norme didactice) | 1, 2.1, 2.4 |
 | 3.1 | Schimburi și intervale orare **(implementată)** | `Shifts`, `ShiftBreaks` (pauze speciale), `TimeSlots` (program standard + programe particularizate pe zile, intervale modificate manual), `ShiftGradeLevels` (schimbul implicit al nivelurilor); generare cu previzualizare și regenerare cu puncte fixe; editorul vizual (timeline interactiv + tabel sincronizat, undo/redo); „Preia schimburile din anul anterior”; Orar › Configurare › Schimburi și intervale orare | 2.1, 2.3 |
-| 3.2 | Clase și grupe | Generarea automată a claselor (cu schimbul propus din `ShiftGradeLevels`); grupe | 3.1 |
+| 3.2 | Clase și grupe **(implementată)** | `StudentClasses` (schimb moștenit/personalizat, sală de bază, diriginte, legătura cu anul anterior), `StudentGroupSets`, `StudentGroups`, `StudentGroupSetSubjects`, `IStudentGroupConflictService`; generarea claselor (total dorit, completarea golurilor, previzualizare editabilă), generarea grupelor (după număr, capacitate sau sală), bare segmentate editabile prin tragere, repartizarea sălilor de bază, „Preia clasele din anul anterior”; Orar › Configurare › Clase și grupe | 3.1 |
 | 4 | Planuri de învățământ și încadrare | Planuri, override-uri, încadrare cu validări și totaluri | 3 |
 | 5 | Disponibilități și reguli | `AvailabilityRules` (pe `TeacherInstitutionId`), `ConstraintDefinitions` (seed) și `ScheduleRules`; folosește limitele din `TeacherYearSettings` (etapa 2.5) | 4 |
 | 6 | Orar manual și validator | `Timetables`, `TimetableEntries`, `TimetableValidator`, grile de vizualizare, editare manuală, blocare | 5 |

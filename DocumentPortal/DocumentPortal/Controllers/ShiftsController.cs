@@ -240,7 +240,10 @@ namespace DocumentPortal.Controllers
         public async Task<IActionResult> SaveLevels([FromBody] LevelShiftsSaveInput input)
         {
             var result = await _shifts.SaveLevelsAsync(input ?? new LevelShiftsSaveInput());
-            if (result.Succeeded) return Json(new { message = L["The default shifts of the levels were saved."].Value });
+            if (result.Succeeded)
+                return Json(new { message = result.Value > 0
+                    ? string.Format(L["The default shifts of the levels were saved; {0} class(es) following the default shift were moved."].Value, result.Value)
+                    : L["The default shifts of the levels were saved."].Value });
             if (result.ErrorKind == ServiceErrorKind.Forbidden) return Forbid();
             if (result.ErrorKind == ServiceErrorKind.NotFound) return NotFound();
             Response.StatusCode = StatusCodes.Status409Conflict;
