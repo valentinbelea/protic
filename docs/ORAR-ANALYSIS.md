@@ -741,48 +741,141 @@ izolare pe instituție.
 | WeekType | tinyint NOT NULL DEFAULT 0 | 0 = ambele, 1 = A, 2 = B |
 | Reason | nvarchar(200) | |
 
-### 4.8 Planuri de învățământ
+### 4.8 Planuri de învățământ *(nivelurile 1–2, catalogul de template-uri: implementate în etapa 4.1.1)*
 
-**CurriculumPlans**
+Configurarea are patru niveluri:
+1. **template global** (platformă), întreținut de administratorul platformei;
+2. **template instituțional**, al unei instituții: creat manual, duplicat sau preluat dintr-un template global;
+3. **plan anual** al instituției, legat de anul școlar *(etapă ulterioară)*;
+4. **particularizări pe clasă** *(etapă ulterioară)*.
 
-| Coloană | Tip | Note |
-|---|---|---|
-| Id | int PK | |
-| SchoolYearId | int FK NOT NULL | |
-| GradeLevelId | int FK NOT NULL | |
-| SpecializationId | int FK NULL | |
-| Name | nvarchar(150) | |
-| LegalReference | nvarchar(200) NULL | Ordinul ministrului / plan-cadru |
+Template-urile **nu depind de anul școlar**: aplicabilitatea lor se exprimă prin generații și prin valabilitatea calendaristică.
 
-**UNIQUE (SchoolYearId, GradeLevelId, SpecializationId)**, plus un index filtrat pentru `SpecializationId` NULL.
+**Identificatori standard.** Template-urile globale nu au chei străine către nomenclatoarele unei instituții. Ele folosesc coduri din **StandardNomenclatureItems**, o tabelă globală cu `Kind` (1 ciclu, 2 filieră, 3 profil, 4 specializare, 5 regim de studiu, 6 disciplină, 7 formă de învățământ, 8 limbă de predare), `Code`, `Name`, `ShortName`, `Description`, `ParentId` (profil → filieră, specializare → profil), `GradeFrom`/`GradeTo` (cicluri), `DisplayOrder`, `IsActive`, audit și `RowVersion`.
+- **UNIQUE (Kind, Code)**.
+- Un cod nu se mai modifică după creare; elementele se dezactivează, nu se șterg.
+- Nivelurile se identifică prin ciclu + `GradeNumber`, iar tipurile de activitate și de sală prin codurile tipurilor de sistem, deci fără tabele noi.
+- Seed-ul conține doar nomenclatorul, aliniat la configurarea rapidă (etapa 2.3) și la catalogul de discipline (etapa 2.4): 3 cicluri, 3 filiere, 10 profiluri, 4 specializări, 3 regimuri, 27 de discipline, 3 forme de învățământ și 14 limbi.
 
-**CurriculumPlanItems**
+**Asocierile cu nomenclatorul instituției.** Asocierea ține de fiecare instituție și se face prin coloana nouă `StandardItemId int NULL` (FK → StandardNomenclatureItems, Restrict) pe `EducationCycles`, `EducationTracks`, `Profiles`, `Specializations`, `StudyRegimes` și `Subjects`.
+- **UNIQUE (InstitutionId, StandardItemId)**, filtrat pe NOT NULL: asocierea este unu-la-unu în cadrul unei instituții.
+- Coloana nu modifică datele existente (codurile și denumirile instituției rămân neschimbate).
+- Nu se presupune că `SubjectId` coincide între instituții. De exemplu, „INFO” (Id 15) și „INF” (Id 71) din două instituții pot fi asociate amândouă cu disciplina standard INFO.
+- Asocierile se gestionează din dialogul „Asocieri cu nomenclatorul standard” și se rețin la preluare.
 
-| Coloană | Tip | Note |
-|---|---|---|
-| Id | int PK | |
-| CurriculumPlanId | int FK NOT NULL | |
-| SubjectId | int FK NOT NULL | |
-| ActivityTypeId | int FK NOT NULL | Distribuirea teorie / laborator / practică = linii separate |
-| WeeklyHours | decimal(3,1) NOT NULL | **CHECK (WeeklyHours > 0)**; 0,5 = o oră la două săptămâni (A/B) |
-| Category | tinyint | Trunchi comun, Curriculum diferențiat, CDȘ/opțional |
-| SplitIntoGroups | bit | Se predă pe grupe |
-| PreferredBlockSize | tinyint NULL | de ex. 2 pentru laboratoare consecutive |
+**Nomenclatoare de catalog (globale):**
+- **CurriculumComponents**: TC, CD, CDS, CDL, CS, CDEOȘ.
+- **CurriculumAreas**: ariile curriculare.
 
-**UNIQUE (CurriculumPlanId, SubjectId, ActivityTypeId)**.
+Ambele au `Code` și `Name` unice, plus `Description`, `DisplayOrder`, `IsActive`. Componentele vechi și cele noi coexistă, ca planurile vechi și cele noi să poată fi descrise în paralel.
 
-**ClassCurriculumOverrides**
+**CurriculumTemplates** (`ISharedNomenclature`: `InstitutionId` NULL = global)
 
 | Coloană | Tip | Note |
 |---|---|---|
-| Id | int PK | |
-| StudentClassId | int FK NOT NULL | |
-| SubjectId, ActivityTypeId | int FK NOT NULL | **UNIQUE (StudentClassId, SubjectId, ActivityTypeId)** |
-| Action | tinyint | Adăugare / Modificare / Eliminare |
-| WeeklyHours | decimal(3,1) NULL | |
-| Reason | nvarchar(200) | |
+| InstitutionId | int NULL | NULL = template global |
+| Code | nvarchar(30) | Identitatea familiei; **UNIQUE (InstitutionId, Code, VersionNumber)**, cu NULL inclus (`HasFilter(null)`) |
+| Name / Description | nvarchar(200) / nvarchar(1000) NULL | |
+| VersionNumber | int | 1–999 |
+| PreviousVersionId | int NULL | FK → aceeași tabelă, Restrict; **UNIQUE filtrat**: o versiune are cel mult o succesoare |
+| SourceTemplateId | int NULL | FK, Restrict: proveniența unei copii (preluare sau duplicare) |
+| Status | tinyint | 1 Draft, 2 Published, 3 Archived |
+| EducationCycleCode … TeachingLanguageCode | nvarchar(20) | Coduri standard; filiera, profilul, specializarea, regimul și limba lipsă = „oricare”; `EducationFormCode` implicit ZI |
+| EducationCycleId … StudyRegimeId | int NULL | Doar la template-urile instituționale: FK compuse cu `InstitutionId` → nomenclatorul instituției. Codurile standard se deduc din asocieri |
+| EntryGradeNumber | tinyint | Clasa de intrare (prima a ciclului, dacă nu se precizează) |
+| ApplicableFrom/ToCohortYear | smallint NULL | Generațiile (anul intrării în clasa de intrare) |
+| EffectiveFrom/ToSchoolYear | smallint NULL | Valabilitatea calendaristică (anul de început al anului școlar) |
+| IsOfficial | bit | **CHECK: doar global**; marcat doar de administratorul platformei, cu documentul sursă completat |
+| IsModifiedFromSource | bit | Copia a fost modificată după preluare; o copie nu este niciodată oficială |
+| SourceDocumentName/Number/Date, SourceAnnex, SourceUrl | | Documentul sursă (de ex. ordinul și anexa); URL http(s) |
+| Notes, PublishedAt/By, ArchivedAt, audit, RowVersion | | |
 
-Planul efectiv al clasei este calculat ca: plan + override-uri. Încadrarea se validează contra planului efectiv.
+CHECK-uri suplimentare:
+- statusul, versiunea și clasa de intrare;
+- intervalele de generații și de valabilitate (cu ani între 1990 și 2100);
+- un rând global nu are FK-uri locale, are ciclu și nu este „modificat”;
+- un rând instituțional are ciclul local.
+
+**CurriculumTemplateGrades**:
+- coloane `TemplateId`, `InstitutionId`, `GradeNumber`, `DisplayOrder`, `Notes`;
+- **UNIQUE (TemplateId, GradeNumber)**, ștergere în cascadă.
+
+**CurriculumTemplateItems** (rândurile):
+- coloane: arie, componentă, disciplină, `ActivityTypeId` NULL (doar dacă documentul o precizează), `Requirement` (1 obligatoriu, 2 opțional), `DisplayOrder`, `Notes`;
+- disciplina este `StandardSubjectId` la template-urile globale sau `SubjectId` (FK compus cu instituția) la cele instituționale; un rând poate avea doar `Label`, de ex. „Limba modernă 1” sau un pachet CDEOȘ;
+- CHECK: disciplină standard, disciplină locală sau etichetă; un rând global nu are `SubjectId`.
+
+**CurriculumTemplateItemHours** (orele unui rând pe o clasă):
+- coloane `WeeklyHours`, `MinWeeklyHours`, `MaxWeeklyHours` decimal(5,2) (0–60, fracții permise, de ex. 0,5), `AnnualHours` smallint NULL;
+- CHECK-uri: valori, minim ≤ maxim, cel puțin o valoare;
+- FK compuse (ItemId, TemplateId) și (GradeId, TemplateId): rândul și clasa sunt din același template;
+- **UNIQUE (ItemId, GradeId)**.
+
+Datele oficiale sunt separate de organizare: orele **nu se împart niciodată automat** pe teorie și laborator. Orele de laborator, grupele, săptămânile A/B, blocurile și particularizările instituționale se adaugă ulterior, peste aceste date, fără a le modifica.
+
+**Aplicabilitatea pe generații** (`ICurriculumTemplateEligibilityService`):
+- verifică anul școlar, generația, clasa, filiera, profilul, specializarea, regimul, forma de învățământ și limba;
+- generația estimată este `CohortYear = SchoolYearStartYear − (GradeNumber − EntryGradeNumber)`; o generație dată explicit (de ex. o clasă care repetă anul) are prioritate;
+- generația (intervalul de cohorte) este distinctă de valabilitatea calendaristică;
+- nu este codificat niciun ordin și niciun an anume.
+
+Exemplu progresiv (date fictive): un plan nou pentru generațiile de la 2026 se aplică în 2026-2027 doar clasei a IX-a, în 2027-2028 claselor IX–X și în 2029-2030 tuturor claselor IX–XII. Restul claselor rămân pe planul vechi (generații ≤ 2025).
+
+**Versiuni:**
+- Conținutul publicat este imuabil. Pe o versiune publicată se pot schimba doar trei lucruri: arhivarea, marcajul oficial (la cele globale) și restrângerea sfârșitului aplicabilității.
+- Modificările se fac într-o versiune nouă (Draft), cu legătura `PreviousVersionId`. O familie are cel mult o versiune în lucru, iar o versiune nouă se creează doar din cea mai recentă.
+- Mai multe versiuni publicate pot coexista.
+- Arhivarea nu afectează copiile.
+- O versiune goală (fără clase sau rânduri) sau incompletă (rând fără ore, clasă fără ore) nu se poate publica.
+
+**Preluarea în instituție** (expertul în 4 pași: versiune, clase, asocieri, previzualizare):
+
+Stările asocierii unui element standard:
+
+| Stare | Când apare |
+|---|---|
+| găsit după codul standard | elementul are codul standard și nu este asociat cu alt element standard |
+| asociat anterior | elementul a fost confirmat la o preluare sau în dialogul de asocieri |
+| necesită asociere manuală | denumire identică (după normalizarea diacriticelor, a majusculelor și a spațiilor); doar sugerată, nu preselectată |
+| lipsește din instituție | niciun element corespunzător |
+| ambiguu | mai multe potriviri, sau codul este asociat deja cu alt element |
+
+- Denumirile doar asemănătoare nu se folosesc niciodată.
+- Elementele lipsă pot fi create explicit, doar de cine are dreptul. Profilurile și specializările se pot crea numai după ce părintele lor este rezolvat.
+- Finalizarea este blocată cât timp rămân asocieri nerezolvate.
+- Rezultatul, salvat într-o singură tranzacție, este o copie instituțională independentă:
+  - are starea Draft și `SourceTemplateId` = versiunea globală;
+  - conține doar rândurile cu ore în clasele alese;
+  - nu este oficială;
+  - asocierile confirmate se rețin.
+- O versiune globală se preia cel mult o dată de o instituție (verificat în serviciu).
+
+**Popularea catalogului** (`ICurriculumCatalogImporter`):
+- Importul este idempotent, dintr-un fișier JSON (`--import-curriculum <fișier>`, formatul în `Data/Seed/Curriculum/README.md`), după cheia (Code, VersionNumber):
+  - o versiune inexistentă se creează (și se publică, dacă se cere);
+  - o versiune Draft se înlocuiește;
+  - o versiune publicată sau arhivată nu se modifică niciodată: rezultatul este „neschimbat” sau „conflict”.
+- Setul `test` conține exclusiv date fictive: coduri `TEST-`, niciodată oficiale, refuzate în mediul Production.
+- **Catalogul oficial nu este populat**: încărcarea planurilor-cadru oficiale (sursa viitoare: anexele 2–5 ale OMEC 4350/2025, pe edu.ro) este o cerință separată. Nu se introduc valori aproximative.
+
+**Drepturi:**
+
+| Rol | Drepturi |
+|---|---|
+| Administrator platformă | Catalogul global (Administrare › Planuri-cadru globale): template-uri, versiuni, publicare, marcaj oficial, nomenclatorul standard, componente și arii |
+| InstitutionAdmin, TimetableManager | Template-urile instituției, preluarea, asocierile |
+| Director | Vizualizare și publicare instituțională |
+| Secretariat, Teacher, Viewer | Vizualizare |
+
+Instituțiile văd doar template-urile globale publicate și pe ale lor. Scrierea unui rând global în afara contextului de platformă este refuzată chiar de `DbContext`.
+
+**Niveluri ulterioare (3–4), propunerea inițială revizuită.** Planul anual (`CurriculumPlans`, legat de `SchoolYearId`) va porni dintr-un template instituțional publicat și va adăuga organizarea:
+- orele de teorie și laborator;
+- împărțirea pe grupe;
+- săptămânile A/B;
+- blocurile.
+
+Particularizările pe clasă (`ClassCurriculumOverrides`: adăugare, modificare sau eliminare cu motiv) se aplică peste planul anual. Planul efectiv al clasei este planul anual plus particularizările, iar încadrarea se validează față de planul efectiv.
 
 ### 4.9 Încadrarea profesorilor (entitatea centrală)
 
@@ -1240,7 +1333,8 @@ UI „Generare” ──► GenerationService.Enqueue() ──► GenerationRuns
 | 2.5 | Profesori **(implementată)** | `Teachers` (identitate comună), `TeacherInstitutions`, `TeacherSubjects` (discipline predate, cu disciplina principală), `TeacherYearSettings` (norme didactice și limite pe an), legarea de conturile de utilizator, „Preia din anul anterior”; Orar › Configurare › Profesori (Profesori, Discipline predate, Norme didactice) | 1, 2.1, 2.4 |
 | 3.1 | Schimburi și intervale orare **(implementată)** | `Shifts`, `ShiftBreaks` (pauze speciale), `TimeSlots` (program standard + programe particularizate pe zile, intervale modificate manual), `ShiftGradeLevels` (schimbul implicit al nivelurilor); generare cu previzualizare și regenerare cu puncte fixe; editorul vizual (timeline interactiv + tabel sincronizat, undo/redo); „Preia schimburile din anul anterior”; Orar › Configurare › Schimburi și intervale orare | 2.1, 2.3 |
 | 3.2 | Clase și grupe **(implementată)** | `StudentClasses` (schimb moștenit/personalizat, sală de bază, diriginte, legătura cu anul anterior), `StudentGroupSets`, `StudentGroups`, `StudentGroupSetSubjects`, `IStudentGroupConflictService`; generarea claselor (total dorit, completarea golurilor, previzualizare editabilă), generarea grupelor (după număr, capacitate sau sală), bare segmentate editabile prin tragere, repartizarea sălilor de bază, „Preia clasele din anul anterior”; Orar › Configurare › Clase și grupe | 3.1 |
-| 4 | Planuri de învățământ și încadrare | Planuri, override-uri, încadrare cu validări și totaluri | 3 |
+| 4.1.1 | Catalogul de template-uri pentru planurile de învățământ **(implementată)** | `StandardNomenclatureItems` (identificatori standard) și asocierile `StandardItemId` din nomenclatoarele instituției, `CurriculumComponents`, `CurriculumAreas`, `CurriculumTemplates` (globale și instituționale, versiuni, proveniență, generații), `CurriculumTemplateGrades`, `CurriculumTemplateItems`, `CurriculumTemplateItemHours`; `ICurriculumTemplateEligibilityService` (aplicabilitate progresivă pe generații), preluarea în instituție cu asocieri, importul idempotent al catalogului (doar date fictive de test; catalogul oficial este o cerință separată); Administrare › Planuri-cadru globale; Orar › Planuri de învățământ (Catalog național, Template-urile instituției) | 2.3, 2.4 |
+| 4 | Planuri anuale, particularizări și încadrare | Planul anual pornind din template-ul instituțional, particularizările pe clasă, încadrarea cu validări și totaluri | 3, 4.1.1 |
 | 5 | Disponibilități și reguli | `AvailabilityRules` (pe `TeacherInstitutionId`), `ConstraintDefinitions` (seed) și `ScheduleRules`; folosește limitele din `TeacherYearSettings` (etapa 2.5) | 4 |
 | 6 | Orar manual și validator | `Timetables`, `TimetableEntries`, `TimetableValidator`, grile de vizualizare, editare manuală, blocare | 5 |
 | 7 | Prototipul motorului CP-SAT | Proiect separat de test/consolă pe date reale; calibrare | 5 (paralel cu 6) |
