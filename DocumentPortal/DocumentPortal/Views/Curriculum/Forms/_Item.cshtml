@@ -1,0 +1,134 @@
+@model DocumentPortal.ViewModels.Curriculum.ItemFormModel
+@using DocumentPortal.Models.Curriculum
+@using DocumentPortal.Services.Curriculum
+@{
+    var ctl = ViewContext.RouteData.Values["controller"]!.ToString();
+    var isNew = Model.ItemId == null;
+    var i = Model.Input;
+    var lk = Model.Lookups;
+}
+<form action="@Url.Action("Item", ctl, new { templateId = Model.TemplateId, itemId = Model.ItemId })" method="post" data-pt-ajax>
+    @Html.AntiForgeryToken()
+    <div class="modal-header">
+        <h2 class="modal-title h5">@(isNew ? Localizer["Add line"] : Localizer["Edit line"]) <span class="text-muted small">· @Model.TemplateName</span></h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <input type="hidden" asp-for="Input.RowVersion" />
+        <div class="row g-3">
+            <div class="col-sm-7">
+                @if (Model.IsGlobal)
+                {
+                    <label for="Input_StandardSubjectId" class="form-label">@Localizer["Subject (standard code)"]</label>
+                    <select asp-for="Input.StandardSubjectId" class="form-select">
+                        <option value="">@Localizer["— only a label —"]</option>
+                        @foreach (var s in lk.Standard.OfKind(StandardKind.Subject).Where(s => s.IsActive || s.Id == i.StandardSubjectId).OrderBy(s => s.Name))
+                        {
+                            <option value="@s.Id" selected="@(s.Id == i.StandardSubjectId)">@s.Name (@s.Code)</option>
+                        }
+                    </select>
+                    <span asp-validation-for="Input.StandardSubjectId" class="text-danger small"></span>
+                }
+                else
+                {
+                    <label for="Input_SubjectId" class="form-label">@Localizer["Subject"]</label>
+                    <select asp-for="Input.SubjectId" class="form-select">
+                        <option value="">@Localizer["— only a label —"]</option>
+                        @foreach (var s in lk.Subjects)
+                        {
+                            <option value="@s.Id" selected="@(s.Id == i.SubjectId)">@s.Name (@s.Code)</option>
+                        }
+                    </select>
+                    <span asp-validation-for="Input.SubjectId" class="text-danger small"></span>
+                }
+            </div>
+            <div class="col-sm-5">
+                <label for="Input_Label" class="form-label">@Localizer["Label"]</label>
+                <input asp-for="Input.Label" class="form-control" maxlength="150" placeholder="@Localizer["e.g. Modern language 1"]" />
+                <div class="form-text">@Localizer["Required for a line without a subject; otherwise optional."]</div>
+            </div>
+            <div class="col-sm-6">
+                <label for="Input_AreaId" class="form-label">@Localizer["Curricular area"]</label>
+                <select asp-for="Input.AreaId" class="form-select">
+                    <option value="">—</option>
+                    @foreach (var a in lk.Areas.Where(a => a.IsActive || a.Id == i.AreaId))
+                    {
+                        <option value="@a.Id" selected="@(a.Id == i.AreaId)">@a.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="col-sm-6">
+                <label for="Input_ComponentId" class="form-label">@Localizer["Curricular component"]</label>
+                <select asp-for="Input.ComponentId" class="form-select">
+                    <option value="">—</option>
+                    @foreach (var c in lk.Components.Where(c => c.IsActive || c.Id == i.ComponentId))
+                    {
+                        <option value="@c.Id" selected="@(c.Id == i.ComponentId)">@c.Code – @c.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="col-sm-5">
+                <label for="Input_ActivityTypeId" class="form-label">@Localizer["Activity type"]</label>
+                <select asp-for="Input.ActivityTypeId" class="form-select">
+                    <option value="">@Localizer["Not specified"]</option>
+                    @foreach (var a in lk.ActivityTypes)
+                    {
+                        <option value="@a.Id" selected="@(a.Id == i.ActivityTypeId)">@a.Name</option>
+                    }
+                </select>
+                <div class="form-text">@Localizer["Only when the document states it. Hours are never split automatically."]</div>
+            </div>
+            <div class="col-sm-4">
+                <label for="Input_Requirement" class="form-label">@Localizer["Requirement"]</label>
+                <select asp-for="Input.Requirement" class="form-select">
+                    <option value="@((int)CurriculumRequirement.Mandatory)" selected="@(i.Requirement == CurriculumRequirement.Mandatory)">@Localizer["Mandatory"]</option>
+                    <option value="@((int)CurriculumRequirement.Optional)" selected="@(i.Requirement == CurriculumRequirement.Optional)">@Localizer["Optional (line)"]</option>
+                </select>
+            </div>
+            <div class="col-sm-3">
+                <label for="Input_DisplayOrder" class="form-label">@Localizer["Order"]</label>
+                <input asp-for="Input.DisplayOrder" type="number" min="0" max="9999" class="form-control" />
+            </div>
+            <fieldset class="col-12">
+                <legend class="form-label fs-6 fw-semibold">@Localizer["Weekly hours per grade"]</legend>
+                <p class="form-text mt-0">@Localizer["Fractions are allowed (e.g. 0.5). Fill in the weekly hours or an interval (minimum – maximum); the annual hours are optional. Leave a grade empty if the line does not apply to it."]</p>
+                <span asp-validation-for="Input.Hours" class="text-danger small"></span>
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle cu-hours">
+                        <thead>
+                            <tr>
+                                <th scope="col">@Localizer["Grade"]</th>
+                                <th scope="col">@Localizer["Weekly"]</th>
+                                <th scope="col">@Localizer["Minimum"]</th>
+                                <th scope="col">@Localizer["Maximum"]</th>
+                                <th scope="col">@Localizer["Per year"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (var k = 0; k < i.Hours.Count; k++)
+                            {
+                                var label = CurriculumTemplateService.GradeLabel(i.Hours[k].GradeNumber);
+                                <tr>
+                                    <th scope="row">@label<input type="hidden" name="Input.Hours[@k].GradeNumber" value="@i.Hours[k].GradeNumber" /></th>
+                                    <td><input name="Input.Hours[@k].Weekly" value="@i.Hours[k].Weekly" class="form-control form-control-sm" inputmode="decimal" maxlength="6" aria-label="@Localizer["Weekly"] @label" /></td>
+                                    <td><input name="Input.Hours[@k].Min" value="@i.Hours[k].Min" class="form-control form-control-sm" inputmode="decimal" maxlength="6" aria-label="@Localizer["Minimum"] @label" /></td>
+                                    <td><input name="Input.Hours[@k].Max" value="@i.Hours[k].Max" class="form-control form-control-sm" inputmode="decimal" maxlength="6" aria-label="@Localizer["Maximum"] @label" /></td>
+                                    <td><input name="Input.Hours[@k].Annual" value="@i.Hours[k].Annual" type="number" min="0" max="2000" class="form-control form-control-sm" aria-label="@Localizer["Per year"] @label" /></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </fieldset>
+            <div class="col-12">
+                <label for="Input_Notes" class="form-label">@Localizer["Notes"]</label>
+                <textarea asp-for="Input.Notes" class="form-control" rows="2" maxlength="1000"></textarea>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        <button type="submit" class="btn btn-primary">@Localizer["Save"]</button>
+    </div>
+</form>

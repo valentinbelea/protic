@@ -1,0 +1,84 @@
+@model DocumentPortal.ViewModels.Curriculum.MappingsFormModel
+@using DocumentPortal.ViewModels.Curriculum
+@using DocumentPortal.Models.Curriculum
+@using DocumentPortal.Services.Curriculum
+@{
+    var page = Model.Page;
+    var canEdit = page.CanManage;
+    var selected = Model.Input.Rows.ToDictionary(r => r.LocalId, r => r.StandardId);
+    var std = page.Standard.ToDictionary(s => s.Id);
+}
+<form action="@Url.Action("Mappings", "Curriculum")" method="post" data-pt-ajax>
+    @Html.AntiForgeryToken()
+    <div class="modal-header">
+        <h2 class="modal-title h5">@Localizer["Associations with the standard nomenclature"]</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <p class="small">@Localizer["Each element of the institution can be associated with one element of the standard nomenclature, so that the global templates recognize it whatever its own code. Codes and names of the institution are not changed. Names are never associated automatically."]</p>
+        <nav class="cu-kinds mb-3" aria-label="@Localizer["Kind"]">
+            @foreach (var kind in MappingPage.Kinds)
+            {
+                var current = kind == page.Kind;
+                <button type="button" class="btn btn-sm @(current ? "btn-primary" : "btn-outline-secondary")" data-pt-modal="@Url.Action("Mappings", "Curriculum", new { kind })" aria-current="@(current ? "true" : null)">@Localizer[StandardKinds.Label(kind)]</button>
+            }
+        </nav>
+        <input type="hidden" asp-for="Input.Kind" />
+        @if (page.Rows.Count == 0)
+        {
+            <p class="pt-card__empty">@Localizer["The institution has no elements of this kind."]</p>
+        }
+        else
+        {
+            <table class="table table-sm align-middle">
+                <thead>
+                    <tr>
+                        <th scope="col">@Localizer["Element of the institution"]</th>
+                        <th scope="col">@Localizer["Standard element"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (var k = 0; k < page.Rows.Count; k++)
+                    {
+                        var r = page.Rows[k];
+                        selected.TryGetValue(r.LocalId, out var value);
+                        <tr class="@(r.IsActive ? null : "pt-row--inactive")">
+                            <th scope="row">
+                                @r.Name <span class="small text-muted">(@r.Code)</span>
+                                <input type="hidden" name="Input.Rows[@k].LocalId" value="@r.LocalId" />
+                            </th>
+                            <td>
+                                @if (canEdit)
+                                {
+                                    <select name="Input.Rows[@k].StandardId" class="form-select form-select-sm" aria-label="@Localizer["Standard element"]: @r.Name">
+                                        <option value="">@Localizer["— not associated —"]</option>
+                                        @foreach (var s in page.Standard.Where(s => s.IsActive || s.Id == value))
+                                        {
+                                            <option value="@s.Id" selected="@(s.Id == value)">@s.Name (@s.Code)</option>
+                                        }
+                                    </select>
+                                }
+                                else
+                                {
+                                    @(value != null && std.TryGetValue(value.Value, out var item) ? $"{item.Name} ({item.Code})" : Localizer["— not associated —"].Value)
+                                }
+                                @if (value == null && r.Suggested != null && std.TryGetValue(r.Suggested.Value, out var suggestion))
+                                {
+                                    <div class="small text-muted">@Localizer["Suggestion (same code or name)"]: @suggestion.Name (@suggestion.Code)</div>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@(canEdit ? Localizer["Cancel"] : Localizer["Close"])</button>
+        @if (canEdit && page.Rows.Count > 0)
+        {
+            <button type="submit" class="btn btn-primary">@Localizer["Save"]</button>
+        }
+    </div>
+</form>

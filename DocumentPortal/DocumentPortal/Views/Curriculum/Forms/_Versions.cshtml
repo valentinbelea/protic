@@ -1,0 +1,46 @@
+@model DocumentPortal.ViewModels.Curriculum.VersionsModel
+@using DocumentPortal.ViewModels.Curriculum
+@{ var ctl = ViewContext.RouteData.Values["controller"]!.ToString(); var dash = "—"; }
+<div class="modal-header">
+    <h2 class="modal-title h5">@Localizer["Versions"] <span class="text-muted small">· @Model.Name</span></h2>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+</div>
+<div class="modal-body">
+    <p class="small text-muted">@Localizer["Versions of the same template coexist: each keeps its content, generations and source document."]</p>
+    <table class="table table-sm align-middle">
+        <thead>
+            <tr>
+                <th scope="col">@Localizer["Version"]</th>
+                <th scope="col">@Localizer["Status"]</th>
+                <th scope="col">@Localizer["Generations"]</th>
+                <th scope="col">@Localizer["Published at"]</th>
+                <th scope="col">@Localizer["Last update"]</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var v in Model.Rows)
+            {
+                <tr class="@(v.Id == Model.CurrentId ? "table-active" : null)">
+                    <th scope="row">
+                        <a href="@Url.Action("Details", ctl, new { id = v.Id })">v@(v.VersionNumber)</a>
+                        @if (v.IsOfficial)
+                        {
+                            <span class="badge cu-official">@Localizer["Official"]</span>
+                        }
+                        @if (v.Id == Model.CurrentId)
+                        {
+                            <span class="visually-hidden">(@Localizer["current"])</span>
+                        }
+                    </th>
+                    <td><span class="cu-status @CurriculumLabels.StatusCss(v.Status)">@Localizer[CurriculumLabels.Status(v.Status)]</span></td>
+                    <td>@(v.Cohorts == "*" ? Localizer["all generations"].Value : v.Cohorts)</td>
+                    <td>@(v.PublishedAt?.ToLocalTime().ToString("g") ?? dash)</td>
+                    <td>@v.LastUpdated.ToLocalTime().ToString("g")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Close"]</button>
+</div>

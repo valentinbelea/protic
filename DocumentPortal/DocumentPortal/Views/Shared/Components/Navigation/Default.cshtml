@@ -4,7 +4,7 @@
     var controller = routeValuesController();
     // "Timetable" menu: members of the active institution (any role). Only implemented pages are listed.
     bool showTimetable = TenantContext.InstitutionId != null && TenantContext.Roles.Count > 0;
-    bool inTimetable = controller is "SchoolYears" or "SchoolCalendar" or "Infrastructure" or "Structure" or "Subjects" or "Teachers" or "Shifts" or "Classes";
+    bool inTimetable = controller is "SchoolYears" or "SchoolCalendar" or "Infrastructure" or "Structure" or "Subjects" or "Teachers" or "Shifts" or "Classes" or "Curriculum";
     string? routeValuesController() => ViewContext.RouteData.Values["controller"]?.ToString();
     var routeValues = ViewContext.RouteData.Values;
     bool onMenuPage = string.Equals(routeValues["controller"]?.ToString(), "Home", StringComparison.OrdinalIgnoreCase)
@@ -35,6 +35,9 @@
                 <li><a class="dropdown-item @(controller == "Teachers" ? "active" : null)" asp-controller="Teachers" asp-action="Index"><i class="bi bi-person-badge me-2" aria-hidden="true"></i>@Localizer["Teachers"]</a></li>
                 <li><a class="dropdown-item @(controller == "Shifts" ? "active" : null)" asp-controller="Shifts" asp-action="Index"><i class="bi bi-clock me-2" aria-hidden="true"></i>@Localizer["Shifts and time slots"]</a></li>
                 <li><a class="dropdown-item @(controller == "Classes" ? "active" : null)" asp-controller="Classes" asp-action="Index"><i class="bi bi-people me-2" aria-hidden="true"></i>@Localizer["Classes and groups"]</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><h6 class="dropdown-header">@Localizer["Curriculum"]</h6></li>
+                <li><a class="dropdown-item @(controller == "Curriculum" ? "active" : null)" asp-controller="Curriculum" asp-action="Index"><i class="bi bi-journal-text me-2" aria-hidden="true"></i>@Localizer["Curriculum plans"]</a></li>
             </ul>
         </div>
     }

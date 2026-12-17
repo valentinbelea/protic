@@ -1,0 +1,59 @@
+@model DocumentPortal.ViewModels.Curriculum.CurriculumPageModel
+@using DocumentPortal.ViewModels.Curriculum
+@{
+    var ctl = ViewContext.RouteData.Values["controller"]!.ToString();
+    ViewData["Title"] = Model.IsAdmin ? Localizer["Global framework plans"] : Localizer["Curriculum plans"];
+    var tabs = Model.IsAdmin
+        ? new List<(string Key, string Label, string Icon)>
+        {
+            (CurriculumTabs.Templates, "Global templates", "bi-journal-text"),
+            (CurriculumTabs.Standard, "Standard nomenclature", "bi-list-ul"),
+            (CurriculumTabs.Components, "Curricular components", "bi-puzzle"),
+            (CurriculumTabs.Areas, "Curricular areas", "bi-grid-1x2")
+        }
+        : new List<(string Key, string Label, string Icon)>
+        {
+            (CurriculumTabs.Catalog, "National catalog", "bi-journal-bookmark"),
+            (CurriculumTabs.Institution, "Templates of the institution", "bi-building")
+        };
+}
+
+<div class="pt-pagehead">
+    <div>
+        @if (Model.IsAdmin)
+        {
+            <span class="pt-hand pt-title__eyebrow">@Localizer["Platform administration"]</span>
+            <h1>@Localizer["Global framework plans"]</h1>
+            <p class="text-muted mb-0">@Localizer["Templates of framework plans available to every institution, the standard nomenclature they use and the curricular components and areas."]</p>
+        }
+        else
+        {
+            <span class="pt-hand pt-title__eyebrow">@Localizer["Timetable"] · @Localizer["Curriculum"]</span>
+            <h1>@Localizer["Curriculum plans"]</h1>
+            <p class="text-muted mb-0">@Localizer["Framework plans of the national catalog and the templates of the institution. Annual plans and class plans come in a later stage."]</p>
+        }
+    </div>
+</div>
+
+<nav class="pt-tabs" aria-label="@ViewData["Title"]">
+    @foreach (var tab in tabs)
+    {
+        var isCurrent = tab.Key == Model.Tab;
+        <a class="pt-tabs__link @(isCurrent ? "is-active" : null)" aria-current="@(isCurrent ? "page" : null)"
+           asp-controller="@ctl" asp-action="Index" asp-route-tab="@tab.Key" data-pt-live-tab="@Url.Action("Content", ctl, new { tab = tab.Key })">
+            <i class="bi @tab.Icon" aria-hidden="true"></i> @Localizer[tab.Label]
+        </a>
+    }
+</nav>
+
+<div id="curriculum-content" data-pt-live data-error-title="@Localizer["The operation is not possible"]" data-src="@Url.Action("Content", ctl)@Context.Request.QueryString">
+    <partial name="~/Views/Curriculum/_List.cshtml" model="Model" />
+</div>
+
+<div class="visually-hidden" role="status" aria-live="polite" data-pt-live-status></div>
+<div hidden>@Html.AntiForgeryToken()</div>
+
+@section Scripts {
+    <script src="~/js/infrastructure.js" asp-append-version="true"></script>
+    <script src="~/js/curriculum.js" asp-append-version="true"></script>
+}

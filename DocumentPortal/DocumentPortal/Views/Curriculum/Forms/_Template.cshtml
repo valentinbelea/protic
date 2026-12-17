@@ -1,0 +1,252 @@
+@model DocumentPortal.ViewModels.Curriculum.TemplateFormModel
+@using DocumentPortal.Models.Curriculum
+@using DocumentPortal.Services.Curriculum
+@{
+    var ctl = ViewContext.RouteData.Values["controller"]!.ToString();
+    var isNew = Model.Id == null;
+    var i = Model.Input;
+    var lk = Model.Lookups;
+    var std = lk.Standard;
+    var chosen = i.Grades.ToHashSet();
+}
+<form action="@(isNew ? Url.Action("Create", ctl) : Url.Action("Edit", ctl, new { id = Model.Id }))" method="post" data-pt-ajax data-cu-template>
+    @Html.AntiForgeryToken()
+    <div class="modal-header">
+        <h2 class="modal-title h5">@(isNew ? (Model.IsGlobal ? Localizer["Add global template"] : Localizer["Add template"]) : Localizer["Edit header"])</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <input type="hidden" asp-for="Input.RowVersion" />
+        @if (Model.IsGlobal)
+        {
+            <p class="form-text mt-0">@Localizer["A global template uses only the standard nomenclature; it never refers to the elements of an institution."]</p>
+        }
+        @if (Model.IsTakenOver)
+        {
+            <p class="alert alert-info small py-2">@Localizer["The template was taken over from the national catalog. After a change it keeps its provenance, but it is no longer presented as official."]</p>
+        }
+        <div class="row g-3">
+            <div class="col-sm-4">
+                <label for="Input_Code" class="form-label pt-required">@Localizer["Code"]</label>
+                <input asp-for="Input.Code" class="form-control text-uppercase" maxlength="30" required />
+                <span asp-validation-for="Input.Code" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-8">
+                <label for="Input_Name" class="form-label pt-required">@Localizer["Name"]</label>
+                <input asp-for="Input.Name" class="form-control" maxlength="200" required />
+                <span asp-validation-for="Input.Name" class="text-danger small"></span>
+            </div>
+            <div class="col-12">
+                <label for="Input_Description" class="form-label">@Localizer["Description"]</label>
+                <textarea asp-for="Input.Description" class="form-control" rows="2" maxlength="1000"></textarea>
+            </div>
+
+            <fieldset class="col-12 row g-3 m-0 p-0">
+                <legend class="form-label fs-6 fw-semibold">@Localizer["Applicability"]</legend>
+                @if (Model.IsGlobal)
+                {
+                    <div class="col-sm-6">
+                        <label for="Input_CycleCode" class="form-label pt-required">@Localizer["Cycle"]</label>
+                        <select asp-for="Input.CycleCode" class="form-select" required data-cu-cycle>
+                            <option value="">—</option>
+                            @foreach (var s in std.OfKind(StandardKind.Cycle).Where(s => s.IsActive || s.Code == i.CycleCode))
+                            {
+                                <option value="@s.Code" data-from="@s.GradeFrom" data-to="@s.GradeTo" selected="@(s.Code == i.CycleCode)">@s.Name</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Input.CycleCode" class="text-danger small"></span>
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="Input_StudyRegimeCode" class="form-label pt-required">@Localizer["Study regime"]</label>
+                        <select asp-for="Input.StudyRegimeCode" class="form-select" required>
+                            @foreach (var s in std.OfKind(StandardKind.StudyRegime).Where(s => s.IsActive || s.Code == i.StudyRegimeCode))
+                            {
+                                <option value="@s.Code" selected="@(s.Code == i.StudyRegimeCode)">@s.Name</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Input.StudyRegimeCode" class="text-danger small"></span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label for="Input_TrackCode" class="form-label">@Localizer["Track"]</label>
+                        <select asp-for="Input.TrackCode" class="form-select" id="cu-track">
+                            <option value="">@Localizer["any"]</option>
+                            @foreach (var s in std.OfKind(StandardKind.Track).Where(s => s.IsActive || s.Code == i.TrackCode))
+                            {
+                                <option value="@s.Code" data-id="@s.Id" selected="@(s.Code == i.TrackCode)">@s.Name</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-sm-4">
+                        <label for="Input_ProfileCode" class="form-label">@Localizer["Profile"]</label>
+                        <select asp-for="Input.ProfileCode" class="form-select" id="cu-profile" data-cu-parent="#cu-track">
+                            <option value="">@Localizer["any"]</option>
+                            @foreach (var s in std.OfKind(StandardKind.Profile).Where(s => s.IsActive || s.Code == i.ProfileCode))
+                            {
+                                <option value="@s.Code" data-id="@s.Id" data-parent="@s.ParentId" selected="@(s.Code == i.ProfileCode)">@s.Name</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-sm-4">
+                        <label for="Input_SpecializationCode" class="form-label">@Localizer["Specialization"]</label>
+                        <select asp-for="Input.SpecializationCode" class="form-select" data-cu-parent="#cu-profile">
+                            <option value="">@Localizer["any"]</option>
+                            @foreach (var s in std.OfKind(StandardKind.Specialization).Where(s => s.IsActive || s.Code == i.SpecializationCode))
+                            {
+                                <option value="@s.Code" data-parent="@s.ParentId" selected="@(s.Code == i.SpecializationCode)">@s.Name</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Input.SpecializationCode" class="text-danger small"></span>
+                    </div>
+                }
+                else
+                {
+                    <div class="col-sm-6">
+                        <label for="Input_CycleId" class="form-label pt-required">@Localizer["Cycle"]</label>
+                        <select asp-for="Input.CycleId" class="form-select" required data-cu-cycle>
+                            <option value="">—</option>
+                            @foreach (var o in lk.Cycles)
+                            {
+                                <option value="@o.Id" data-from="@o.GradeFrom" data-to="@o.GradeTo" selected="@(o.Id == i.CycleId)">@o.Name</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Input.CycleId" class="text-danger small"></span>
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="Input_StudyRegimeId" class="form-label">@Localizer["Study regime"]</label>
+                        <select asp-for="Input.StudyRegimeId" class="form-select">
+                            <option value="">@Localizer["any"]</option>
+                            @foreach (var o in lk.Regimes)
+                            {
+                                <option value="@o.Id" selected="@(o.Id == i.StudyRegimeId)">@o.Name</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-sm-4">
+                        <label for="Input_TrackId" class="form-label">@Localizer["Track"]</label>
+                        <select asp-for="Input.TrackId" class="form-select" id="cu-track">
+                            <option value="">@Localizer["any"]</option>
+                            @foreach (var o in lk.Tracks)
+                            {
+                                <option value="@o.Id" data-id="@o.Id" selected="@(o.Id == i.TrackId)">@o.Name</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-sm-4">
+                        <label for="Input_ProfileId" class="form-label">@Localizer["Profile"]</label>
+                        <select asp-for="Input.ProfileId" class="form-select" id="cu-profile" data-cu-parent="#cu-track">
+                            <option value="">@Localizer["any"]</option>
+                            @foreach (var o in lk.Profiles)
+                            {
+                                <option value="@o.Id" data-id="@o.Id" data-parent="@o.ParentId" selected="@(o.Id == i.ProfileId)">@o.Name</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-sm-4">
+                        <label for="Input_SpecializationId" class="form-label">@Localizer["Specialization"]</label>
+                        <select asp-for="Input.SpecializationId" class="form-select" data-cu-parent="#cu-profile">
+                            <option value="">@Localizer["any"]</option>
+                            @foreach (var o in lk.Specializations)
+                            {
+                                <option value="@o.Id" data-parent="@o.ParentId" selected="@(o.Id == i.SpecializationId)">@o.Name</option>
+                            }
+                        </select>
+                    </div>
+                }
+                <div class="col-sm-6">
+                    <label for="Input_EducationFormCode" class="form-label pt-required">@Localizer["Form of education"]</label>
+                    <select asp-for="Input.EducationFormCode" class="form-select" required>
+                        @foreach (var s in std.OfKind(StandardKind.EducationForm).Where(s => s.IsActive || s.Code == i.EducationFormCode))
+                        {
+                            <option value="@s.Code" selected="@(s.Code == i.EducationFormCode)">@s.Name</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-sm-6">
+                    <label for="Input_TeachingLanguageCode" class="form-label">@Localizer["Teaching language"]</label>
+                    <select asp-for="Input.TeachingLanguageCode" class="form-select">
+                        <option value="">@Localizer["any"]</option>
+                        @foreach (var s in std.OfKind(StandardKind.TeachingLanguage).Where(s => s.IsActive || s.Code == i.TeachingLanguageCode))
+                        {
+                            <option value="@s.Code" selected="@(s.Code == i.TeachingLanguageCode)">@s.Name</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-12">
+                    <span class="form-label d-block pt-required" id="cu-grades-label">@Localizer["Grades of the template"]</span>
+                    <div class="cu-gradepick" role="group" aria-labelledby="cu-grades-label" data-cu-grades>
+                        @for (byte g = 0; g <= 12; g++)
+                        {
+                            <label class="cu-gradepick__item" data-grade="@g"><input type="checkbox" name="Input.Grades" value="@g" checked="@chosen.Contains(g)" /> <span>@CurriculumTemplateService.GradeLabel(g)</span></label>
+                        }
+                    </div>
+                    <span asp-validation-for="Input.Grades" class="text-danger small"></span>
+                </div>
+                <div class="col-sm-4">
+                    <label for="Input_EntryGradeNumber" class="form-label">@Localizer["Entry grade"]</label>
+                    <select asp-for="Input.EntryGradeNumber" class="form-select">
+                        <option value="">@Localizer["first grade of the cycle"]</option>
+                        @for (byte g = 0; g <= 12; g++)
+                        {
+                            <option value="@g" selected="@(i.EntryGradeNumber == g)">@CurriculumTemplateService.GradeLabel(g)</option>
+                        }
+                    </select>
+                    <span asp-validation-for="Input.EntryGradeNumber" class="text-danger small"></span>
+                </div>
+                <div class="col-sm-4">
+                    <label for="Input_ApplicableFromCohortYear" class="form-label">@Localizer["Generations from"]</label>
+                    <input asp-for="Input.ApplicableFromCohortYear" type="number" min="1990" max="2100" class="form-control" placeholder="…" />
+                    <span asp-validation-for="Input.ApplicableFromCohortYear" class="text-danger small"></span>
+                </div>
+                <div class="col-sm-4">
+                    <label for="Input_ApplicableToCohortYear" class="form-label">@Localizer["Generations up to"]</label>
+                    <input asp-for="Input.ApplicableToCohortYear" type="number" min="1990" max="2100" class="form-control" placeholder="…" />
+                    <span asp-validation-for="Input.ApplicableToCohortYear" class="text-danger small"></span>
+                </div>
+                <p class="form-text col-12 mt-0">@Localizer["A generation is the year in which the students entered the entry grade (e.g. 2026 for the students in grade IX in 2026-2027). It is different from the calendar validity below."]</p>
+                <div class="col-sm-6">
+                    <label for="Input_EffectiveFromSchoolYear" class="form-label">@Localizer["Valid from the school year starting in"]</label>
+                    <input asp-for="Input.EffectiveFromSchoolYear" type="number" min="1990" max="2100" class="form-control" placeholder="…" />
+                </div>
+                <div class="col-sm-6">
+                    <label for="Input_EffectiveToSchoolYear" class="form-label">@Localizer["Valid up to the school year starting in"]</label>
+                    <input asp-for="Input.EffectiveToSchoolYear" type="number" min="1990" max="2100" class="form-control" placeholder="…" />
+                    <span asp-validation-for="Input.EffectiveToSchoolYear" class="text-danger small"></span>
+                </div>
+            </fieldset>
+
+            <fieldset class="col-12 row g-3 m-0 p-0">
+                <legend class="form-label fs-6 fw-semibold">@Localizer["Source document"]</legend>
+                <div class="col-sm-8">
+                    <label for="Input_SourceDocumentName" class="form-label">@Localizer["Document"]</label>
+                    <input asp-for="Input.SourceDocumentName" class="form-control" maxlength="300" />
+                </div>
+                <div class="col-sm-4">
+                    <label for="Input_SourceDocumentNumber" class="form-label">@Localizer["Number"]</label>
+                    <input asp-for="Input.SourceDocumentNumber" class="form-control" maxlength="50" />
+                </div>
+                <div class="col-sm-4">
+                    <label for="Input_SourceDocumentDate" class="form-label">@Localizer["Date"]</label>
+                    <input asp-for="Input.SourceDocumentDate" type="date" class="form-control" />
+                </div>
+                <div class="col-sm-8">
+                    <label for="Input_SourceAnnex" class="form-label">@Localizer["Annex"]</label>
+                    <input asp-for="Input.SourceAnnex" class="form-control" maxlength="100" />
+                </div>
+                <div class="col-12">
+                    <label for="Input_SourceUrl" class="form-label">@Localizer["Link to the document"]</label>
+                    <input asp-for="Input.SourceUrl" type="url" class="form-control" maxlength="500" placeholder="https://" />
+                    <span asp-validation-for="Input.SourceUrl" class="text-danger small"></span>
+                </div>
+                <div class="col-12">
+                    <label for="Input_Notes" class="form-label">@Localizer["Notes"]</label>
+                    <textarea asp-for="Input.Notes" class="form-control" rows="2" maxlength="4000"></textarea>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        <button type="submit" class="btn btn-primary">@Localizer["Save"]</button>
+    </div>
+</form>

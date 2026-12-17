@@ -1,0 +1,51 @@
+@model DocumentPortal.ViewModels.Curriculum.CurriculumPageModel
+@using DocumentPortal.ViewModels.Curriculum
+@{
+    var components = Model.Tab == CurriculumTabs.Components;
+    var dash = "—";
+}
+<section class="pt-infra-summary cu-toolbar" aria-label="@Localizer["Summary"]">
+    <p class="small text-muted m-0 cu-toolbar__note"><i class="bi bi-info-circle" aria-hidden="true"></i>
+        @(components
+            ? Localizer["Curricular components of the lines of a plan (e.g. common core, school-based curriculum). Older and newer components coexist: deactivate one instead of deleting it."]
+            : Localizer["Curricular areas used to group the lines of a plan."])</p>
+    <div class="pt-infra-toolbar__actions">
+        <button type="button" class="btn btn-primary" data-pt-modal="@Url.Action("Entry", new { components })">
+            <i class="bi bi-plus-lg" aria-hidden="true"></i> @(components ? Localizer["Add component"] : Localizer["Add area"])
+        </button>
+    </div>
+</section>
+<div class="card"><div class="table-responsive">
+    <table class="table table-hover align-middle mb-0 pt-infra-table">
+        <caption class="visually-hidden">@(components ? Localizer["Curricular components"] : Localizer["Curricular areas"])</caption>
+        <thead>
+            <tr>
+                <th scope="col">@Localizer["Code"]</th>
+                <th scope="col">@Localizer["Name"]</th>
+                <th scope="col">@Localizer["Description"]</th>
+                <th scope="col" class="text-end">@Localizer["Order"]</th>
+                <th scope="col">@Localizer["Status"]</th>
+                <th scope="col"><span class="visually-hidden">@Localizer["Actions"]</span></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var e in Model.Entries)
+            {
+                <tr class="@(e.IsActive ? null : "pt-row--inactive")">
+                    <th scope="row"><code>@e.Code</code></th>
+                    <td>@e.Name</td>
+                    <td class="small">@(e.Description ?? dash)</td>
+                    <td class="text-end">@e.DisplayOrder</td>
+                    <td><partial name="~/Views/Structure/_State.cshtml" model="e.IsActive" /></td>
+                    <td class="text-end text-nowrap">
+                        <button type="button" class="btn btn-sm btn-primary" data-pt-modal="@Url.Action("Entry", new { components, id = e.Id })" aria-label="@Localizer["Edit"] @e.Name">@Localizer["Edit"]</button>
+                        <form method="post" action="@Url.Action("EntryActive", new { components, id = e.Id, active = !e.IsActive })" class="d-inline" data-pt-live-post>
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">@(e.IsActive ? Localizer["Deactivate"] : Localizer["Activate"])</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div></div>

@@ -1,0 +1,29 @@
+@model DocumentPortal.ViewModels.Curriculum.DuplicateFormModel
+@{ var ctl = ViewContext.RouteData.Values["controller"]!.ToString(); }
+<form action="@Url.Action("Duplicate", ctl, new { id = Model.Id })" method="post" data-pt-ajax>
+    @Html.AntiForgeryToken()
+    <div class="modal-header">
+        <h2 class="modal-title h5">@Localizer["Duplicate template"]</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <p class="small">@string.Format(Localizer["A new independent template (draft, version 1) is created from {0}. The original is not changed."].Value, Model.SourceName)</p>
+        <div class="row g-3">
+            <div class="col-sm-5">
+                <label for="Input_Code" class="form-label pt-required">@Localizer["Code"]</label>
+                <input asp-for="Input.Code" class="form-control text-uppercase" maxlength="30" required />
+                <span asp-validation-for="Input.Code" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-7">
+                <label for="Input_Name" class="form-label pt-required">@Localizer["Name"]</label>
+                <input asp-for="Input.Name" class="form-control" maxlength="200" required />
+                <span asp-validation-for="Input.Name" class="text-danger small"></span>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        <button type="submit" class="btn btn-primary">@Localizer["Duplicate"]</button>
+    </div>
+</form>

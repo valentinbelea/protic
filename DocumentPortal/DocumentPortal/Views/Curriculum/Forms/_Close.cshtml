@@ -1,0 +1,31 @@
+@model DocumentPortal.ViewModels.Curriculum.CloseFormModel
+@{ var ctl = ViewContext.RouteData.Values["controller"]!.ToString(); }
+<form action="@Url.Action("Close", ctl, new { id = Model.Id })" method="post" data-pt-ajax>
+    @Html.AntiForgeryToken()
+    <div class="modal-header">
+        <h2 class="modal-title h5">@Localizer["Close the applicability"] <span class="text-muted small">· @Model.Name</span></h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <p class="small">@Localizer["The content of a published version does not change. Only the end of its applicability can be set or brought forward, e.g. when a new plan applies from a later generation."]</p>
+        <div class="row g-3">
+            <div class="col-sm-6">
+                <label for="Input_ApplicableToCohortYear" class="form-label">@Localizer["Last generation"]</label>
+                <input asp-for="Input.ApplicableToCohortYear" type="number" min="1990" max="2100" class="form-control" />
+                <div class="form-text">@Localizer["Current value"]: @(Model.CurrentToCohort?.ToString() ?? Localizer["unlimited"].Value)</div>
+                <span asp-validation-for="Input.ApplicableToCohortYear" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-6">
+                <label for="Input_EffectiveToSchoolYear" class="form-label">@Localizer["Valid up to the school year starting in"]</label>
+                <input asp-for="Input.EffectiveToSchoolYear" type="number" min="1990" max="2100" class="form-control" />
+                <div class="form-text">@Localizer["Current value"]: @(Model.CurrentEffectiveTo?.ToString() ?? Localizer["unlimited"].Value)</div>
+                <span asp-validation-for="Input.EffectiveToSchoolYear" class="text-danger small"></span>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        <button type="submit" class="btn btn-primary">@Localizer["Save"]</button>
+    </div>
+</form>

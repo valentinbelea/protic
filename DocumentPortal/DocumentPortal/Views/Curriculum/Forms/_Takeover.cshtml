@@ -1,0 +1,211 @@
+@model DocumentPortal.ViewModels.Curriculum.TakeoverFormModel
+@using DocumentPortal.ViewModels.Curriculum
+@using DocumentPortal.Services.Curriculum
+@using DocumentPortal.Models.Curriculum
+@{
+    var p = Model.Preview!;
+    var t = p.Template;
+    var step = Model.Input.Step;
+    var steps = new[] { "Template and version", "Grades (heading)", "Associations", "Preview and confirmation" };
+    var dash = "—";
+}
+<form action="@Url.Action("Takeover", "Curriculum")" method="post" data-pt-ajax class="cu-wizard">
+    @Html.AntiForgeryToken()
+    <div class="modal-header">
+        <h2 class="modal-title h5">@Localizer["Take over in the institution"] <span class="text-muted small">· @t.Name</span></h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <ol class="cu-steps" aria-label="@Localizer["Steps"]">
+            @for (var k = 0; k < steps.Length; k++)
+            {
+                <li class="@(k + 1 == step ? "is-current" : k + 1 < step ? "is-done" : null)" aria-current="@(k + 1 == step ? "step" : null)"><span>@(k + 1)</span> @Localizer[steps[k]]</li>
+            }
+        </ol>
+        <partial name="_FormErrors" />
+        @if (p.TakenOverAs != null)
+        {
+            <div class="alert alert-info small py-2">@string.Format(Localizer["This version was already taken over by the institution as {0}. A version can be taken over only once; duplicate the existing copy if you need another one."].Value, p.TakenOverAs)</div>
+        }
+
+        <input type="hidden" name="Input.Step" value="@step" />
+        @if (step != 1)
+        {
+            <input type="hidden" name="Input.TemplateId" value="@t.Id" />
+        }
+        @if (step != 2)
+        {
+            <input type="hidden" name="Input.GradesChosen" value="true" />
+            @foreach (var g in p.SelectedGrades)
+            {
+                <input type="hidden" name="Input.Grades" value="@g" />
+            }
+        }
+        @if (step != 3)
+        {
+            @for (var k = 0; k < p.Rows.Count; k++)
+            {
+                var r = p.Rows[k];
+                <input type="hidden" name="Input.Rows[@k].Kind" value="@((int)r.Kind)" />
+                <input type="hidden" name="Input.Rows[@k].StandardId" value="@r.StandardId" />
+                <input type="hidden" name="Input.Rows[@k].LocalId" value="@r.SelectedId" />
+                <input type="hidden" name="Input.Rows[@k].Create" value="@(r.Create ? "true" : "false")" />
+            }
+        }
+        @if (step != 4)
+        {
+            <input type="hidden" name="Input.Code" value="@p.Code" />
+            <input type="hidden" name="Input.Name" value="@p.Name" />
+        }
+
+        @switch (step)
+        {
+            case 1:
+                <p class="small">@Localizer["Choose the version to take over. The institution receives an independent draft copy: later changes of the global template do not change it, and changes of the copy do not change the global template."]</p>
+                <fieldset>
+                    <legend class="form-label fs-6 fw-semibold">@Localizer["Published versions"]</legend>
+                    @foreach (var v in p.Versions)
+                    {
+                        <label class="cu-option">
+                            <input type="radio" class="form-check-input" name="Input.TemplateId" value="@v.Id" checked="@(v.Id == t.Id)" data-cu-version />
+                            <span><strong>v@(v.VersionNumber)</strong>
+                                @if (v.IsOfficial)
+                                {
+                                    <span class="badge cu-official">@Localizer["Official"]</span>
+                                }
+                                <span class="small text-muted">· @Localizer["Generations"]: @(v.Cohorts == "*" ? Localizer["all generations"].Value : v.Cohorts) · @Localizer["Published at"] @(v.PublishedAt?.ToLocalTime().ToString("d") ?? dash)</span></span>
+                        </label>
+                    }
+                </fieldset>
+                <dl class="cu-facts mt-3">
+                    <div><dt>@Localizer["Code"]</dt><dd>@t.Code</dd></div>
+                    <div><dt>@Localizer["Grades (heading)"]</dt><dd>@CurriculumLabels.Grades(p.AvailableGrades)</dd></div>
+                    <div><dt>@Localizer["Lines"]</dt><dd>@t.Items.Count</dd></div>
+                    <div class="cu-facts__wide"><dt>@Localizer["Source document"]</dt><dd>@(CurriculumTemplateService.SourceDocument(t) ?? Localizer["no source document"].Value)</dd></div>
+                </dl>
+                break;
+            case 2:
+                <input type="hidden" name="Input.GradesChosen" value="true" />
+                <fieldset>
+                    <legend class="form-label fs-6 fw-semibold">@Localizer["Grades to take over"]</legend>
+                    <p class="small mt-0">@Localizer["Only the lines that have hours in the chosen grades are copied."]</p>
+                    <div class="cu-gradepick">
+                        @foreach (var g in p.AvailableGrades)
+                        {
+                            <label class="cu-gradepick__item"><input type="checkbox" name="Input.Grades" value="@g" checked="@p.SelectedGrades.Contains(g)" /> <span>@CurriculumTemplateService.GradeLabel(g)</span></label>
+                        }
+                    </div>
+                    <span asp-validation-for="Input.Grades" class="text-danger small"></span>
+                </fieldset>
+                <p class="small text-muted mt-2">@string.Format(Localizer["{0} line(s) with the chosen grades."].Value, p.LineCount)</p>
+                break;
+            case 3:
+                <p class="small">@Localizer["Each standard element used by the template must correspond to an element of the institution. Associations are proposed only by the standard code or by previous associations; equal names are only suggested. Confirmed associations are remembered for the next takeovers."]</p>
+                <table class="table table-sm align-middle cu-maptable">
+                    <thead>
+                        <tr>
+                            <th scope="col">@Localizer["Standard element"]</th>
+                            <th scope="col">@Localizer["State"]</th>
+                            <th scope="col">@Localizer["Element of the institution"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (var k = 0; k < p.Rows.Count; k++)
+                        {
+                            var r = p.Rows[k];
+                            <tr class="@(r.Required && !r.IsResolved ? "cu-maptable__open" : null)">
+                                <th scope="row">
+                                    <span class="small text-muted d-block">@Localizer[StandardKinds.Label(r.Kind)]</span>
+                                    @r.StandardName <span class="small text-muted">(@r.StandardCode)</span>
+                                    <input type="hidden" name="Input.Rows[@k].Kind" value="@((int)r.Kind)" />
+                                    <input type="hidden" name="Input.Rows[@k].StandardId" value="@r.StandardId" />
+                                </th>
+                                <td>
+                                    <span class="cu-map @CurriculumLabels.MappingCss(r.Status)">@Localizer[CurriculumLabels.Mapping(r.Status)]</span>
+                                    @if (r.Note != null && r.Status is MappingStatus.Ambiguous or MappingStatus.NeedsManual)
+                                    {
+                                        <div class="small text-muted">@r.Note</div>
+                                    }
+                                </td>
+                                <td>
+                                    <select name="Input.Rows[@k].LocalId" class="form-select form-select-sm" aria-label="@Localizer["Element of the institution"]: @r.StandardName" data-cu-refresh>
+                                        <option value="">@Localizer["— choose —"]</option>
+                                        @foreach (var c in r.Candidates)
+                                        {
+                                            var mappedElsewhere = c.StandardItemId != null && c.StandardItemId != r.StandardId;
+                                            <option value="@c.Id" selected="@(c.Id == r.SelectedId)" disabled="@mappedElsewhere">@c.Name (@c.Code)@(c.Id == r.SuggestedId ? " – " + Localizer["suggested"].Value : "")@(mappedElsewhere ? " – " + Localizer["associated with another element"].Value : "")</option>
+                                        }
+                                    </select>
+                                    @if (r.CanCreate)
+                                    {
+                                        <label class="form-check small mt-1"><input type="checkbox" class="form-check-input" name="Input.Rows[@k].Create" value="true" checked="@r.Create" data-cu-refresh />
+                                            @string.Format(Localizer["Create „{0}” in the institution"].Value, r.StandardName)</label>
+                                    }
+                                    else if (r.SelectedId == null && r.Status == MappingStatus.Missing)
+                                    {
+                                        <div class="small text-muted mt-1">@Localizer["It cannot be created here (rights, or an element with the same code or name exists, or the parent element is not resolved)."]</div>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+                <button type="submit" name="Input.Action" value="refresh" class="btn btn-sm btn-outline-secondary" data-cu-refresh-button>@Localizer["Update the check"]</button>
+                @if (p.Unresolved > 0)
+                {
+                    <p class="small text-danger mt-2 mb-0" role="status">@string.Format(Localizer["{0} association(s) still to resolve."].Value, p.Unresolved)</p>
+                }
+                break;
+            default:
+                <div class="row g-3">
+                    <div class="col-sm-5">
+                        <label for="Input_Code" class="form-label pt-required">@Localizer["Code of the copy"]</label>
+                        <input name="Input.Code" id="Input_Code" value="@p.Code" class="form-control text-uppercase" maxlength="30" required />
+                        <span asp-validation-for="Input.Code" class="text-danger small"></span>
+                    </div>
+                    <div class="col-sm-7">
+                        <label for="Input_Name" class="form-label pt-required">@Localizer["Name of the copy"]</label>
+                        <input name="Input.Name" id="Input_Name" value="@p.Name" class="form-control" maxlength="200" required />
+                        <span asp-validation-for="Input.Name" class="text-danger small"></span>
+                    </div>
+                </div>
+                <h3 class="h6 mt-3">@Localizer["Summary"]</h3>
+                <ul class="small">
+                    <li>@Localizer["Version"]: v@(t.VersionNumber) · @Localizer["Grades (heading)"]: @CurriculumLabels.Grades(p.SelectedGrades) · @string.Format(Localizer["{0} line(s)"].Value, p.LineCount)</li>
+                    <li>@Localizer["The copy is created as a draft of the institution, keeps the reference to the global version and is not presented as official."]</li>
+                    @if (p.Creations.Count > 0)
+                    {
+                        <li>@Localizer["Elements created in the institution"]: @string.Join(", ", p.Creations.Select(c => $"{c.Name} ({c.Code})"))</li>
+                    }
+                    @if (p.NewAssociations.Count > 0)
+                    {
+                        <li>@Localizer["New associations remembered"]: @string.Join(", ", p.NewAssociations.Select(r => $"{r.StandardName} → {r.Candidates.First(c => c.Id == r.SelectedId).Name}"))</li>
+                    }
+                </ul>
+                @if (p.Unresolved > 0)
+                {
+                    <div class="alert alert-warning small py-2">@string.Format(Localizer["{0} association(s) still to resolve: go back to the associations."].Value, p.Unresolved)</div>
+                }
+                break;
+        }
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary me-auto" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        @if (step > 1)
+        {
+            <button type="submit" name="Input.Action" value="back" class="btn btn-outline-secondary" formnovalidate>@Localizer["Back"]</button>
+        }
+        @if (step == 1)
+        {
+            <button type="submit" name="Input.Action" value="version" class="btn btn-outline-secondary d-none" data-cu-version-button>@Localizer["Update"]</button>
+        }
+        @if (step < 4)
+        {
+            <button type="submit" name="Input.Action" value="next" class="btn btn-primary" disabled="@(p.TakenOverAs != null)">@Localizer["Next"]</button>
+        }
+        else
+        {
+            <button type="submit" name="Input.Action" value="save" class="btn btn-primary" disabled="@(p.Unresolved > 0 || p.TakenOverAs != null)">@Localizer["Take over"]</button>
+        }
+    </div>
+</form>

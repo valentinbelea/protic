@@ -1,0 +1,89 @@
+@model DocumentPortal.ViewModels.Curriculum.StandardFormModel
+@using DocumentPortal.ViewModels.Curriculum
+@using DocumentPortal.Models.Curriculum
+@using DocumentPortal.Services.Curriculum
+@{
+    var isNew = Model.Id == null;
+    var kind = Model.Input.Kind;
+    var parentKind = StandardKinds.ParentKind(kind);
+}
+<form action="@Url.Action("Standard", "GlobalCurriculum", new { id = Model.Id })" method="post" data-pt-ajax>
+    @Html.AntiForgeryToken()
+    <div class="modal-header">
+        <h2 class="modal-title h5">@(isNew ? Localizer["Add element"] : Localizer["Edit element"]) <span class="text-muted small">· @Localizer[StandardKinds.Label(kind)]</span></h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <input type="hidden" asp-for="Input.Kind" />
+        <input type="hidden" asp-for="Input.RowVersion" />
+        <div class="row g-3">
+            <div class="col-sm-4">
+                <label for="Input_Code" class="form-label pt-required">@Localizer["Standard code"]</label>
+                <input asp-for="Input.Code" class="form-control text-uppercase" maxlength="20" required readonly="@(!isNew)" />
+                @if (!isNew)
+                {
+                    <div class="form-text">@Localizer["The code cannot be changed: templates and associations refer to it."]</div>
+                }
+                <span asp-validation-for="Input.Code" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-8">
+                <label for="Input_Name" class="form-label pt-required">@Localizer["Name"]</label>
+                <input asp-for="Input.Name" class="form-control" maxlength="150" required />
+                <span asp-validation-for="Input.Name" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-4">
+                <label for="Input_ShortName" class="form-label">@Localizer["Short name"]</label>
+                <input asp-for="Input.ShortName" class="form-control" maxlength="30" />
+            </div>
+            @if (parentKind != null)
+            {
+                <div class="col-sm-8">
+                    <label for="Input_ParentId" class="form-label pt-required">@Localizer[parentKind == StandardKind.Track ? "Track" : "Profile"]</label>
+                    <select asp-for="Input.ParentId" class="form-select" required>
+                        <option value="">—</option>
+                        @foreach (var p in Model.Parents)
+                        {
+                            <option value="@p.Id" selected="@(p.Id == Model.Input.ParentId)">@p.Name (@p.Code)</option>
+                        }
+                    </select>
+                    <span asp-validation-for="Input.ParentId" class="text-danger small"></span>
+                </div>
+            }
+            @if (kind == StandardKind.Cycle)
+            {
+                <div class="col-sm-4">
+                    <label for="Input_GradeFrom" class="form-label pt-required">@Localizer["From grade"]</label>
+                    <select asp-for="Input.GradeFrom" class="form-select">
+                        @for (byte g = 0; g <= 12; g++)
+                        {
+                            <option value="@g" selected="@(Model.Input.GradeFrom == g)">@CurriculumTemplateService.GradeLabel(g)</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-sm-4">
+                    <label for="Input_GradeTo" class="form-label pt-required">@Localizer["To grade"]</label>
+                    <select asp-for="Input.GradeTo" class="form-select">
+                        @for (byte g = 0; g <= 12; g++)
+                        {
+                            <option value="@g" selected="@(Model.Input.GradeTo == g)">@CurriculumTemplateService.GradeLabel(g)</option>
+                        }
+                    </select>
+                    <span asp-validation-for="Input.GradeTo" class="text-danger small"></span>
+                </div>
+            }
+            <div class="col-sm-4">
+                <label for="Input_DisplayOrder" class="form-label">@Localizer["Order"]</label>
+                <input asp-for="Input.DisplayOrder" type="number" min="0" max="9999" class="form-control" />
+            </div>
+            <div class="col-12">
+                <label for="Input_Description" class="form-label">@Localizer["Description"]</label>
+                <textarea asp-for="Input.Description" class="form-control" rows="2" maxlength="500"></textarea>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        <button type="submit" class="btn btn-primary">@Localizer["Save"]</button>
+    </div>
+</form>

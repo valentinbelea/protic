@@ -1,0 +1,234 @@
+@model DocumentPortal.Services.Curriculum.TemplateDetail
+@using DocumentPortal.ViewModels.Curriculum
+@using DocumentPortal.Services.Curriculum
+@using DocumentPortal.Services
+@using DocumentPortal.Models.Curriculum
+@{
+    var ctl = ViewContext.RouteData.Values["controller"]!.ToString();
+    var isAdmin = ViewData["IsAdmin"] is true;
+    var t = Model.Template;
+    var c = Model.Card;
+    var dash = "—";
+    var grades = Model.Grades.Select(g => g.GradeNumber).ToList();
+    string Format(ServiceMessage m)
+    {
+        var text = Localizer[m.Key].Value;
+        return m.Args.Length == 0 ? text : string.Format(text, m.Args.Select(a => a is ServiceMessage inner ? Localizer[inner.Key].Value : a).ToArray());
+    }
+    string Years(short? from, short? to) => from == null && to == null ? Localizer["unlimited"].Value : $"{from?.ToString() ?? "…"} – {to?.ToString() ?? "…"}";
+}
+
+<section class="card cu-head">
+    <div class="card-body">
+        <div class="cu-head__badges">
+            <span class="cu-status @CurriculumLabels.StatusCss(t.Status)">@Localizer[CurriculumLabels.Status(t.Status)]</span>
+            <span class="pt-tag">@t.Code · v@(t.VersionNumber)</span>
+            <span class="badge text-bg-light">@(Model.IsGlobal ? Localizer["Global template"] : Localizer["Template of the institution"])</span>
+            @if (t.IsOfficial)
+            {
+                <span class="badge cu-official"><i class="bi bi-patch-check" aria-hidden="true"></i> @Localizer["Official"]</span>
+            }
+            @if (t.IsModifiedFromSource)
+            {
+                <span class="badge text-bg-light">@Localizer["Customized"]</span>
+            }
+        </div>
+        @if (!string.IsNullOrEmpty(t.Description))
+        {
+            <p class="mt-2 mb-0">@t.Description</p>
+        }
+        <dl class="cu-facts">
+            <div><dt>@Localizer["Cycle"]</dt><dd>@(c.CycleName ?? dash)</dd></div>
+            <div><dt>@Localizer["Track"]</dt><dd>@(c.TrackName ?? Localizer["any"].Value)</dd></div>
+            <div><dt>@Localizer["Profile"]</dt><dd>@(c.ProfileName ?? Localizer["any"].Value)</dd></div>
+            <div><dt>@Localizer["Specialization"]</dt><dd>@(c.SpecializationName ?? Localizer["any"].Value)</dd></div>
+            <div><dt>@Localizer["Study regime"]</dt><dd>@(c.RegimeName ?? Localizer["any"].Value)</dd></div>
+            <div><dt>@Localizer["Form of education"]</dt><dd>@(c.FormName ?? dash)</dd></div>
+            <div><dt>@Localizer["Teaching language"]</dt><dd>@(c.LanguageName ?? Localizer["any"].Value)</dd></div>
+            <div><dt>@Localizer["Grades (heading)"]</dt><dd>@CurriculumLabels.Grades(grades) <span class="text-muted small">(@Localizer["entry"]: @CurriculumTemplateService.GradeLabel(t.EntryGradeNumber))</span></dd></div>
+            <div><dt title="@Localizer["Generations (year of entry)"]">@Localizer["Generations"]</dt><dd>@(c.Cohorts == "*" ? Localizer["all generations"].Value : c.Cohorts)</dd></div>
+            <div><dt>@Localizer["Valid in the school years"]</dt><dd>@Years(t.EffectiveFromSchoolYear, t.EffectiveToSchoolYear)</dd></div>
+            <div class="cu-facts__wide"><dt>@Localizer["Source document"]</dt><dd>
+                @(c.SourceDocument ?? Localizer["no source document"].Value)
+                @if (!string.IsNullOrEmpty(t.SourceUrl))
+                {
+                    <a href="@t.SourceUrl" target="_blank" rel="noopener noreferrer" class="ms-1">@Localizer["Open the source document"] <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+                }
+            </dd></div>
+            @if (Model.SourceTemplateLabel != null)
+            {
+                <div class="cu-facts__wide"><dt>@Localizer["Provenance"]</dt><dd>@Localizer["Taken from"] @Model.SourceTemplateLabel
+                    @if (t.IsModifiedFromSource)
+                    {
+                        <span class="text-muted small">· @Localizer["changed by the institution after the takeover; it is not presented as official"]</span>
+                    }
+                </dd></div>
+            }
+            @if (!string.IsNullOrEmpty(t.Notes))
+            {
+                <div class="cu-facts__wide"><dt>@Localizer["Notes"]</dt><dd>@t.Notes</dd></div>
+            }
+        </dl>
+        <div class="cu-actions">
+            @if (Model.CanEdit)
+            {
+                <button type="button" class="btn btn-sm btn-primary" data-pt-modal="@Url.Action("Edit", ctl, new { id = t.Id })"><i class="bi bi-pencil" aria-hidden="true"></i> @Localizer["Edit header"]</button>
+                <button type="button" class="btn btn-sm btn-outline-primary" data-pt-modal="@Url.Action("Item", ctl, new { templateId = t.Id })"><i class="bi bi-plus-lg" aria-hidden="true"></i> @Localizer["Add line"]</button>
+            }
+            @if (Model.CanPublish)
+            {
+                <form method="post" action="@Url.Action("Publish", ctl, new { id = t.Id })" class="d-inline" data-pt-live-post>
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-sm btn-success" data-pt-confirm="@Localizer["Publish this version? Its content can no longer be changed; changes go into a new version."]"><i class="bi bi-send-check" aria-hidden="true"></i> @Localizer["Publish"]</button>
+                </form>
+            }
+            @if (Model.CanTakeOver && !isAdmin)
+            {
+                <button type="button" class="btn btn-sm btn-primary" data-pt-modal="@Url.Action("Takeover", ctl, new { id = t.Id })"><i class="bi bi-box-arrow-in-down" aria-hidden="true"></i> @Localizer["Take over in the institution"]</button>
+            }
+            @if (Model.CanNewVersion)
+            {
+                <form method="post" action="@Url.Action("NewVersion", ctl, new { id = t.Id })" class="d-inline">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-sm btn-outline-primary"><i class="bi bi-layers" aria-hidden="true"></i> @Localizer["New version"]</button>
+                </form>
+            }
+            @if (Model.CanDuplicate)
+            {
+                <button type="button" class="btn btn-sm btn-outline-primary" data-pt-modal="@Url.Action("Duplicate", ctl, new { id = t.Id })"><i class="bi bi-copy" aria-hidden="true"></i> @Localizer["Duplicate"]</button>
+            }
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-pt-modal="@Url.Action("Versions", ctl, new { id = t.Id })"><i class="bi bi-clock-history" aria-hidden="true"></i> @Localizer["See the versions"]</button>
+            @if (Model.CanMarkOfficial && isAdmin)
+            {
+                <form method="post" action="@Url.Action("SetOfficial", ctl, new { id = t.Id, official = !t.IsOfficial })" class="d-inline" data-pt-live-post>
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-sm btn-outline-secondary" data-pt-confirm="@(t.IsOfficial ? null : Localizer["Mark it as official? Do it only after checking the content against the source document."].Value)">
+                        <i class="bi bi-patch-check" aria-hidden="true"></i> @(t.IsOfficial ? Localizer["Remove the official mark"] : Localizer["Mark as official"])
+                    </button>
+                </form>
+            }
+            @if (Model.CanCloseApplicability)
+            {
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-pt-modal="@Url.Action("Close", ctl, new { id = t.Id })"><i class="bi bi-calendar-x" aria-hidden="true"></i> @Localizer["Close the applicability"]</button>
+            }
+            @if (Model.CanArchive)
+            {
+                <form method="post" action="@Url.Action("Archive", ctl, new { id = t.Id })" class="d-inline" data-pt-live-post>
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-sm btn-outline-secondary" data-pt-confirm="@Localizer["Archive this version? The copies already made from it are not affected."]"><i class="bi bi-archive" aria-hidden="true"></i> @Localizer["Archive"]</button>
+                </form>
+            }
+            @if (Model.CanDelete)
+            {
+                <form method="post" action="@Url.Action("Delete", ctl, new { id = t.Id })" class="d-inline">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-sm btn-outline-danger" data-pt-confirm="@Localizer["Delete this draft permanently?"]"><i class="bi bi-trash" aria-hidden="true"></i> @Localizer["Delete"]</button>
+                </form>
+            }
+        </div>
+    </div>
+</section>
+
+@if (t.Status == CurriculumTemplateStatus.Draft && Model.Problems.Count > 0)
+{
+    <div class="alert alert-warning small" role="note">
+        <strong>@Localizer["Before publishing:"]</strong>
+        <ul class="mb-0">
+            @foreach (var problem in Model.Problems)
+            {
+                <li>@Format(problem)</li>
+            }
+        </ul>
+    </div>
+}
+@if (t.Status != CurriculumTemplateStatus.Draft)
+{
+    <p class="small text-muted"><i class="bi bi-lock" aria-hidden="true"></i> @Localizer["Published and archived versions are read only. Changes go into a new version."]</p>
+}
+
+<section class="card" aria-labelledby="cu-lines-title">
+    <div class="card-header d-flex align-items-center gap-2">
+        <h2 class="h6 m-0" id="cu-lines-title">@Localizer["Lines and weekly hours per grade"]</h2>
+        <span class="small text-muted ms-auto">@Localizer["Official hours only: no split into theory and laboratory, no groups. The organization comes later."]</span>
+    </div>
+    @if (Model.Items.Count == 0)
+    {
+        <p class="pt-card__empty p-4 m-0">@Localizer["The template has no lines yet."]</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 cu-matrix">
+                <caption class="visually-hidden">@Localizer["Lines and weekly hours per grade"]</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">@Localizer["Area"]</th>
+                        <th scope="col">@Localizer["Component"]</th>
+                        <th scope="col">@Localizer["Subject / line"]</th>
+                        <th scope="col">@Localizer["Activity"]</th>
+                        @foreach (var g in grades)
+                        {
+                            <th scope="col" class="text-center cu-matrix__grade">@CurriculumTemplateService.GradeLabel(g)</th>
+                        }
+                        @if (Model.CanEdit)
+                        {
+                            <th scope="col"><span class="visually-hidden">@Localizer["Actions"]</span></th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in Model.Items)
+                    {
+                        <tr class="@(row.Requirement == CurriculumRequirement.Optional ? "cu-matrix__optional" : null)">
+                            <td class="small">@(row.AreaName ?? dash)</td>
+                            <td class="small" title="@row.ComponentName">@(row.ComponentCode ?? dash)</td>
+                            <th scope="row">
+                                @row.Title
+                                @if (row.SubjectName != null && row.StandardSubjectName != null && row.StandardSubjectName != row.SubjectName)
+                                {
+                                    <span class="small text-muted">(@row.StandardSubjectName)</span>
+                                }
+                                @if (row.Requirement == CurriculumRequirement.Optional)
+                                {
+                                    <span class="badge text-bg-light">@Localizer["Optional (line)"]</span>
+                                }
+                                @if (!string.IsNullOrEmpty(row.Notes))
+                                {
+                                    <div class="small text-muted">@row.Notes</div>
+                                }
+                            </th>
+                            <td class="small">@(row.ActivityName ?? dash)</td>
+                            @foreach (var g in grades)
+                            {
+                                <td class="text-center">@(row.Hours.TryGetValue(g, out var h) ? h.Text : "")</td>
+                            }
+                            @if (Model.CanEdit)
+                            {
+                                <td class="text-end text-nowrap">
+                                    <button type="button" class="btn btn-sm btn-outline-primary" data-pt-modal="@Url.Action("Item", ctl, new { templateId = t.Id, itemId = row.Id })" aria-label="@Localizer["Edit"] @row.Title"><i class="bi bi-pencil" aria-hidden="true"></i></button>
+                                    <form method="post" action="@Url.Action("DeleteItem", ctl, new { templateId = t.Id, itemId = row.Id })" class="d-inline" data-pt-live-post>
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" aria-label="@Localizer["Delete"] @row.Title" data-pt-confirm="@Localizer["Delete this line?"]"><i class="bi bi-trash" aria-hidden="true"></i></button>
+                                    </form>
+                                </td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th scope="row" colspan="4" class="text-end">@Localizer["Total mandatory hours per week"]</th>
+                        @foreach (var g in grades)
+                        {
+                            <td class="text-center fw-semibold">@(Model.Totals.TryGetValue(g, out var total) ? CurriculumText.Hours(total) : "")</td>
+                        }
+                        @if (Model.CanEdit)
+                        {
+                            <td></td>
+                        }
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    }
+</section>

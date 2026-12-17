@@ -83,7 +83,7 @@ namespace DocumentPortal.ViewModels.Curriculum
             _ => "cu-status--archived"
         };
 
-        public static string Requirement(CurriculumRequirement r) => r == CurriculumRequirement.Optional ? "Optional" : "Mandatory";
+        public static string Requirement(CurriculumRequirement r) => r == CurriculumRequirement.Optional ? "Optional (line)" : "Mandatory";
 
         public static string Mapping(MappingStatus s) => s switch
         {

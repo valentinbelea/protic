@@ -1,0 +1,37 @@
+@model DocumentPortal.ViewModels.Curriculum.EntryFormModel
+@{ var isNew = Model.Id == null; }
+<form action="@Url.Action("Entry", "GlobalCurriculum", new { components = Model.Components, id = Model.Id })" method="post" data-pt-ajax>
+    @Html.AntiForgeryToken()
+    <div class="modal-header">
+        <h2 class="modal-title h5">@(Model.Components ? (isNew ? Localizer["Add component"] : Localizer["Edit component"]) : (isNew ? Localizer["Add area"] : Localizer["Edit area"]))</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+    </div>
+    <div class="modal-body">
+        <partial name="_FormErrors" />
+        <input type="hidden" asp-for="Input.RowVersion" />
+        <div class="row g-3">
+            <div class="col-sm-4">
+                <label for="Input_Code" class="form-label pt-required">@Localizer["Code"]</label>
+                <input asp-for="Input.Code" class="form-control text-uppercase" maxlength="20" required readonly="@(!isNew)" />
+                <span asp-validation-for="Input.Code" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-8">
+                <label for="Input_Name" class="form-label pt-required">@Localizer["Name"]</label>
+                <input asp-for="Input.Name" class="form-control" maxlength="150" required />
+                <span asp-validation-for="Input.Name" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-4">
+                <label for="Input_DisplayOrder" class="form-label">@Localizer["Order"]</label>
+                <input asp-for="Input.DisplayOrder" type="number" min="0" max="9999" class="form-control" />
+            </div>
+            <div class="col-12">
+                <label for="Input_Description" class="form-label">@Localizer["Description"]</label>
+                <textarea asp-for="Input.Description" class="form-control" rows="2" maxlength="500"></textarea>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        <button type="submit" class="btn btn-primary">@Localizer["Save"]</button>
+    </div>
+</form>

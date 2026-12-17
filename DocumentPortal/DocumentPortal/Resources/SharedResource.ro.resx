@@ -4176,4 +4176,799 @@
   <data name="Delete this set with its groups?" xml:space="preserve">
     <value>Ștergeți acest set împreună cu grupele lui?</value>
   </data>
+  <data name="A generation is the year in which the students entered the entry grade (e.g. 2026 for the students in grade IX in 2026-2027). It is different from the calendar validity below." xml:space="preserve">
+    <value>Generația este anul în care elevii au intrat în clasa de intrare (de ex. 2026 pentru elevii din clasa a IX-a în 2026-2027). Este diferită de valabilitatea calendaristică de mai jos.</value>
+  </data>
+  <data name="A global template uses only standard subjects." xml:space="preserve">
+    <value>Un template global folosește doar discipline din nomenclatorul standard.</value>
+  </data>
+  <data name="A global template uses only system activity types." xml:space="preserve">
+    <value>Un template global folosește doar tipuri de activitate ale sistemului.</value>
+  </data>
+  <data name="A global template uses only the standard nomenclature; it never refers to the elements of an institution." xml:space="preserve">
+    <value>Un template global folosește doar nomenclatorul standard; nu face trimitere la elementele vreunei instituții.</value>
+  </data>
+  <data name="A new draft version was created. Change it, then publish it." xml:space="preserve">
+    <value>A fost creată o versiune nouă, în lucru. Modificați-o, apoi publicați-o.</value>
+  </data>
+  <data name="A new independent template (draft, version 1) is created from {0}. The original is not changed." xml:space="preserve">
+    <value>Se creează un template nou, independent (în lucru, versiunea 1), pornind de la {0}. Originalul nu se modifică.</value>
+  </data>
+  <data name="A newer version of this template already exists." xml:space="preserve">
+    <value>Există deja o versiune mai nouă a acestui template.</value>
+  </data>
+  <data name="A template with this code already exists." xml:space="preserve">
+    <value>Există deja un template cu acest cod.</value>
+  </data>
+  <data name="Activity" xml:space="preserve">
+    <value>Activitate</value>
+  </data>
+  <data name="Add a template manually; the official plans are populated later from the published documents." xml:space="preserve">
+    <value>Adăugați un template manual; planurile oficiale se vor încărca ulterior, din documentele publicate.</value>
+  </data>
+  <data name="Add area" xml:space="preserve">
+    <value>Adaugă arie</value>
+  </data>
+  <data name="Add component" xml:space="preserve">
+    <value>Adaugă componentă</value>
+  </data>
+  <data name="Add element" xml:space="preserve">
+    <value>Adaugă element</value>
+  </data>
+  <data name="Add global template" xml:space="preserve">
+    <value>Adaugă template global</value>
+  </data>
+  <data name="Add line" xml:space="preserve">
+    <value>Adaugă rând</value>
+  </data>
+  <data name="Add template" xml:space="preserve">
+    <value>Adaugă template</value>
+  </data>
+  <data name="All grades" xml:space="preserve">
+    <value>Toate clasele</value>
+  </data>
+  <data name="All statuses" xml:space="preserve">
+    <value>Toate stările</value>
+  </data>
+  <data name="Ambiguous" xml:space="preserve">
+    <value>Ambiguu</value>
+  </data>
+  <data name="An archived template cannot be changed." xml:space="preserve">
+    <value>Un template arhivat nu mai poate fi modificat.</value>
+  </data>
+  <data name="Annex" xml:space="preserve">
+    <value>Anexa</value>
+  </data>
+  <data name="Applicability" xml:space="preserve">
+    <value>Aplicabilitate</value>
+  </data>
+  <data name="Applies in {0} to at least one of its grades" xml:space="preserve">
+    <value>Se aplică în {0} pentru cel puțin una dintre clasele sale</value>
+  </data>
+  <data name="Archive this version? The copies already made from it are not affected." xml:space="preserve">
+    <value>Arhivați această versiune? Copiile realizate deja din ea nu sunt afectate.</value>
+  </data>
+  <data name="Archived" xml:space="preserve">
+    <value>Arhivat</value>
+  </data>
+  <data name="Area" xml:space="preserve">
+    <value>Aria</value>
+  </data>
+  <data name="Associated previously" xml:space="preserve">
+    <value>Asociat anterior</value>
+  </data>
+  <data name="Associations" xml:space="preserve">
+    <value>Asocieri</value>
+  </data>
+  <data name="Associations with the standard nomenclature" xml:space="preserve">
+    <value>Asocieri cu nomenclatorul standard</value>
+  </data>
+  <data name="Before publishing:" xml:space="preserve">
+    <value>Înainte de publicare:</value>
+  </data>
+  <data name="Catalog of framework plans, standard nomenclature, curricular components and areas." xml:space="preserve">
+    <value>Catalogul planurilor-cadru, nomenclatorul standard, componentele și ariile curriculare.</value>
+  </data>
+  <data name="Changed by the institution after the takeover" xml:space="preserve">
+    <value>Modificat de instituție după preluare</value>
+  </data>
+  <data name="Choose a subject or write a label." xml:space="preserve">
+    <value>Alegeți o disciplină sau completați o etichetă.</value>
+  </data>
+  <data name="Choose at least one grade." xml:space="preserve">
+    <value>Alegeți cel puțin o clasă.</value>
+  </data>
+  <data name="Choose the parent element." xml:space="preserve">
+    <value>Alegeți elementul părinte.</value>
+  </data>
+  <data name="Choose the version to take over. The institution receives an independent draft copy: later changes of the global template do not change it, and changes of the copy do not change the global template." xml:space="preserve">
+    <value>Alegeți versiunea de preluat. Instituția primește o copie independentă, în lucru: modificările ulterioare ale template-ului global nu o schimbă, iar modificările copiei nu schimbă template-ul global.</value>
+  </data>
+  <data name="Close the applicability" xml:space="preserve">
+    <value>Închide aplicabilitatea</value>
+  </data>
+  <data name="Code of the copy" xml:space="preserve">
+    <value>Codul copiei</value>
+  </data>
+  <data name="Compatible with {0}" xml:space="preserve">
+    <value>Compatibile cu {0}</value>
+  </data>
+  <data name="Component" xml:space="preserve">
+    <value>Componenta</value>
+  </data>
+  <data name="Create „{0}” in the institution" xml:space="preserve">
+    <value>Creează „{0}” în instituție</value>
+  </data>
+  <data name="Current value" xml:space="preserve">
+    <value>Valoarea actuală</value>
+  </data>
+  <data name="Curricular area" xml:space="preserve">
+    <value>Aria curriculară</value>
+  </data>
+  <data name="Curricular areas" xml:space="preserve">
+    <value>Arii curriculare</value>
+  </data>
+  <data name="Curricular areas used to group the lines of a plan." xml:space="preserve">
+    <value>Ariile curriculare după care se grupează rândurile unui plan.</value>
+  </data>
+  <data name="Curricular component" xml:space="preserve">
+    <value>Componenta curriculară</value>
+  </data>
+  <data name="Curricular components" xml:space="preserve">
+    <value>Componente curriculare</value>
+  </data>
+  <data name="Curricular components of the lines of a plan (e.g. common core, school-based curriculum). Older and newer components coexist: deactivate one instead of deleting it." xml:space="preserve">
+    <value>Componentele curriculare ale rândurilor unui plan (de ex. trunchi comun, curriculum la decizia școlii). Componentele vechi și cele noi coexistă: dezactivați o componentă în loc să o ștergeți.</value>
+  </data>
+  <data name="Curriculum" xml:space="preserve">
+    <value>Curriculum</value>
+  </data>
+  <data name="Curriculum plans" xml:space="preserve">
+    <value>Planuri de învățământ</value>
+  </data>
+  <data name="Customized" xml:space="preserve">
+    <value>Personalizat</value>
+  </data>
+  <data name="Delete this draft permanently?" xml:space="preserve">
+    <value>Ștergeți definitiv această versiune în lucru?</value>
+  </data>
+  <data name="Delete this line?" xml:space="preserve">
+    <value>Ștergeți acest rând?</value>
+  </data>
+  <data name="Different education cycle." xml:space="preserve">
+    <value>Alt ciclu de învățământ.</value>
+  </data>
+  <data name="Different form of education." xml:space="preserve">
+    <value>Altă formă de învățământ.</value>
+  </data>
+  <data name="Different profile." xml:space="preserve">
+    <value>Alt profil.</value>
+  </data>
+  <data name="Different specialization." xml:space="preserve">
+    <value>Altă specializare.</value>
+  </data>
+  <data name="Different study regime." xml:space="preserve">
+    <value>Alt regim de studiu.</value>
+  </data>
+  <data name="Different teaching language." xml:space="preserve">
+    <value>Altă limbă de predare.</value>
+  </data>
+  <data name="Different track." xml:space="preserve">
+    <value>Altă filieră.</value>
+  </data>
+  <data name="Document" xml:space="preserve">
+    <value>Documentul</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>În lucru</value>
+  </data>
+  <data name="Duplicate template" xml:space="preserve">
+    <value>Duplicare template</value>
+  </data>
+  <data name="Each element of the institution can be associated with one element of the standard nomenclature, so that the global templates recognize it whatever its own code. Codes and names of the institution are not changed. Names are never associated automatically." xml:space="preserve">
+    <value>Fiecare element al instituției poate fi asociat cu un element al nomenclatorului standard, astfel încât template-urile globale să îl recunoască indiferent de codul propriu. Codurile și denumirile instituției nu se modifică. Denumirile nu se asociază niciodată automat.</value>
+  </data>
+  <data name="Each standard element used by the template must correspond to an element of the institution. Associations are proposed only by the standard code or by previous associations; equal names are only suggested. Confirmed associations are remembered for the next takeovers." xml:space="preserve">
+    <value>Fiecărui element standard folosit de template trebuie să îi corespundă un element al instituției. Asocierile se propun doar după codul standard sau după asocierile anterioare; denumirile identice sunt doar sugerate. Asocierile confirmate sunt reținute pentru preluările următoare.</value>
+  </data>
+  <data name="Edit area" xml:space="preserve">
+    <value>Editare arie</value>
+  </data>
+  <data name="Edit component" xml:space="preserve">
+    <value>Editare componentă</value>
+  </data>
+  <data name="Edit element" xml:space="preserve">
+    <value>Editare element</value>
+  </data>
+  <data name="Edit header" xml:space="preserve">
+    <value>Editează antetul</value>
+  </data>
+  <data name="Edit line" xml:space="preserve">
+    <value>Editare rând</value>
+  </data>
+  <data name="Education cycles" xml:space="preserve">
+    <value>Cicluri de învățământ</value>
+  </data>
+  <data name="Element of the institution" xml:space="preserve">
+    <value>Elementul instituției</value>
+  </data>
+  <data name="Elements created in the institution" xml:space="preserve">
+    <value>Elemente create în instituție</value>
+  </data>
+  <data name="Entry grade" xml:space="preserve">
+    <value>Clasa de intrare</value>
+  </data>
+  <data name="Fill in the source document (name and number or date) before marking the template as official." xml:space="preserve">
+    <value>Completați documentul sursă (denumirea și numărul sau data) înainte de a marca template-ul ca oficial.</value>
+  </data>
+  <data name="Form of education" xml:space="preserve">
+    <value>Forma de învățământ</value>
+  </data>
+  <data name="Forms of education" xml:space="preserve">
+    <value>Forme de învățământ</value>
+  </data>
+  <data name="Found by the standard code" xml:space="preserve">
+    <value>Găsit după codul standard</value>
+  </data>
+  <data name="Fractions are allowed (e.g. 0.5). Fill in the weekly hours or an interval (minimum – maximum); the annual hours are optional. Leave a grade empty if the line does not apply to it." xml:space="preserve">
+    <value>Sunt permise fracții (de ex. 0,5). Completați orele pe săptămână sau un interval (minim – maxim); orele anuale sunt opționale. Lăsați necompletată o clasă dacă rândul nu se aplică la ea.</value>
+  </data>
+  <data name="Framework plans of the national catalog and the templates of the institution. Annual plans and class plans come in a later stage." xml:space="preserve">
+    <value>Planurile-cadru din catalogul național și template-urile instituției. Planurile anuale și cele ale claselor vor veni într-o etapă ulterioară.</value>
+  </data>
+  <data name="Generation" xml:space="preserve">
+    <value>Generația</value>
+  </data>
+  <data name="Generation (year of entry)" xml:space="preserve">
+    <value>Generația (anul intrării)</value>
+  </data>
+  <data name="Generations" xml:space="preserve">
+    <value>Generații</value>
+  </data>
+  <data name="Generations (year of entry)" xml:space="preserve">
+    <value>Generații (anul intrării)</value>
+  </data>
+  <data name="Generations from" xml:space="preserve">
+    <value>Generații de la</value>
+  </data>
+  <data name="Generations up to" xml:space="preserve">
+    <value>Generații până la</value>
+  </data>
+  <data name="Give the interval of grades of the cycle (0–14)." xml:space="preserve">
+    <value>Indicați intervalul de clase al ciclului (0–14).</value>
+  </data>
+  <data name="Global framework plans" xml:space="preserve">
+    <value>Planuri-cadru globale</value>
+  </data>
+  <data name="Global template" xml:space="preserve">
+    <value>Template global</value>
+  </data>
+  <data name="Global templates" xml:space="preserve">
+    <value>Template-uri globale</value>
+  </data>
+  <data name="Global templates refer to these standard codes. Institutions associate their own elements with them, so the same subject is recognized even when its code or id differs between institutions. A code cannot be changed after it is created." xml:space="preserve">
+    <value>Template-urile globale folosesc aceste coduri standard. Instituțiile își asociază propriile elemente cu ele, astfel încât aceeași disciplină este recunoscută chiar dacă are alt cod sau alt identificator în fiecare instituție. Un cod nu mai poate fi modificat după creare.</value>
+  </data>
+  <data name="Grade {0} has no hours." xml:space="preserve">
+    <value>Clasa {0} nu are ore.</value>
+  </data>
+  <data name="Grade {0} is outside the education cycle ({1}–{2})." xml:space="preserve">
+    <value>Clasa {0} este în afara ciclului de învățământ ({1}–{2}).</value>
+  </data>
+  <data name="Grades of the template" xml:space="preserve">
+    <value>Clasele template-ului</value>
+  </data>
+  <data name="Grades to take over" xml:space="preserve">
+    <value>Clasele de preluat</value>
+  </data>
+  <data name="Institution elements associated with it" xml:space="preserve">
+    <value>Elemente ale instituțiilor asociate cu el</value>
+  </data>
+  <data name="Invalid hours for grade {0}: use values between 0 and 60 (e.g. 0.5), the minimum not above the maximum." xml:space="preserve">
+    <value>Ore nevalide la clasa {0}: folosiți valori între 0 și 60 (de ex. 0,5), cu minimul cel mult egal cu maximul.</value>
+  </data>
+  <data name="It cannot be created here (rights, or an element with the same code or name exists, or the parent element is not resolved)." xml:space="preserve">
+    <value>Nu poate fi creat aici (drepturi, există un element cu același cod sau aceeași denumire, ori elementul părinte nu este rezolvat).</value>
+  </data>
+  <data name="Kind" xml:space="preserve">
+    <value>Tipul</value>
+  </data>
+  <data name="Label" xml:space="preserve">
+    <value>Eticheta</value>
+  </data>
+  <data name="Last generation" xml:space="preserve">
+    <value>Ultima generație</value>
+  </data>
+  <data name="Last update" xml:space="preserve">
+    <value>Ultima actualizare</value>
+  </data>
+  <data name="Lines" xml:space="preserve">
+    <value>Rânduri</value>
+  </data>
+  <data name="Lines and weekly hours per grade" xml:space="preserve">
+    <value>Rânduri și ore pe săptămână, pe clase</value>
+  </data>
+  <data name="Link to the document" xml:space="preserve">
+    <value>Legătura către document</value>
+  </data>
+  <data name="Mark as official" xml:space="preserve">
+    <value>Marchează ca oficial</value>
+  </data>
+  <data name="Mark it as official? Do it only after checking the content against the source document." xml:space="preserve">
+    <value>Îl marcați ca oficial? Faceți acest lucru doar după verificarea conținutului cu documentul sursă.</value>
+  </data>
+  <data name="Maximum" xml:space="preserve">
+    <value>Maxim</value>
+  </data>
+  <data name="Minimum" xml:space="preserve">
+    <value>Minim</value>
+  </data>
+  <data name="Missing in the institution" xml:space="preserve">
+    <value>Lipsește din instituție</value>
+  </data>
+  <data name="More actions" xml:space="preserve">
+    <value>Mai multe acțiuni</value>
+  </data>
+  <data name="Name of the copy" xml:space="preserve">
+    <value>Denumirea copiei</value>
+  </data>
+  <data name="Name, code or source document" xml:space="preserve">
+    <value>Denumire, cod sau document sursă</value>
+  </data>
+  <data name="National catalog" xml:space="preserve">
+    <value>Catalog național</value>
+  </data>
+  <data name="Needs a manual association" xml:space="preserve">
+    <value>Necesită asociere manuală</value>
+  </data>
+  <data name="New associations remembered" xml:space="preserve">
+    <value>Asocieri noi reținute</value>
+  </data>
+  <data name="New version" xml:space="preserve">
+    <value>Versiune nouă</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Înainte</value>
+  </data>
+  <data name="No link to the source document" xml:space="preserve">
+    <value>Fără legătură către documentul sursă</value>
+  </data>
+  <data name="No template matches the filters." xml:space="preserve">
+    <value>Niciun template nu corespunde filtrelor.</value>
+  </data>
+  <data name="Number" xml:space="preserve">
+    <value>Numărul</value>
+  </data>
+  <data name="Official" xml:space="preserve">
+    <value>Oficial</value>
+  </data>
+  <data name="Official and unofficial" xml:space="preserve">
+    <value>Oficiale și neoficiale</value>
+  </data>
+  <data name="Official hours only: no split into theory and laboratory, no groups. The organization comes later." xml:space="preserve">
+    <value>Doar orele oficiale: fără împărțire pe teorie și laborator, fără grupe. Organizarea se stabilește ulterior.</value>
+  </data>
+  <data name="Official only" xml:space="preserve">
+    <value>Doar oficiale</value>
+  </data>
+  <data name="Only a draft can be changed. Create a new version to change a published template." xml:space="preserve">
+    <value>Doar o versiune în lucru poate fi modificată. Creați o versiune nouă pentru a modifica un template publicat.</value>
+  </data>
+  <data name="Only a global template can be official." xml:space="preserve">
+    <value>Doar un template global poate fi oficial.</value>
+  </data>
+  <data name="Only a published template can be used." xml:space="preserve">
+    <value>Poate fi folosit doar un template publicat.</value>
+  </data>
+  <data name="Only the lines that have hours in the chosen grades are copied." xml:space="preserve">
+    <value>Se copiază doar rândurile care au ore la clasele alese.</value>
+  </data>
+  <data name="Only when the document states it. Hours are never split automatically." xml:space="preserve">
+    <value>Doar dacă documentul o precizează. Orele nu se împart niciodată automat.</value>
+  </data>
+  <data name="Open the source document" xml:space="preserve">
+    <value>Deschide documentul sursă</value>
+  </data>
+  <data name="Per year" xml:space="preserve">
+    <value>Pe an</value>
+  </data>
+  <data name="Preview and confirmation" xml:space="preserve">
+    <value>Previzualizare și confirmare</value>
+  </data>
+  <data name="Profile / specialization" xml:space="preserve">
+    <value>Profil / specializare</value>
+  </data>
+  <data name="Provenance" xml:space="preserve">
+    <value>Proveniența</value>
+  </data>
+  <data name="Publish this version? Its content can no longer be changed; changes go into a new version." xml:space="preserve">
+    <value>Publicați această versiune? Conținutul ei nu mai poate fi modificat; modificările se fac într-o versiune nouă.</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>Publicat</value>
+  </data>
+  <data name="Published and archived versions are read only. Changes go into a new version." xml:space="preserve">
+    <value>Versiunile publicate și cele arhivate pot fi doar consultate. Modificările se fac într-o versiune nouă.</value>
+  </data>
+  <data name="Published at" xml:space="preserve">
+    <value>Publicat la</value>
+  </data>
+  <data name="Published versions" xml:space="preserve">
+    <value>Versiuni publicate</value>
+  </data>
+  <data name="Remove the official mark" xml:space="preserve">
+    <value>Elimină marcajul de oficial</value>
+  </data>
+  <data name="Required for a line without a subject; otherwise optional." xml:space="preserve">
+    <value>Obligatorie pentru un rând fără disciplină; altfel opțională.</value>
+  </data>
+  <data name="Requirement" xml:space="preserve">
+    <value>Statut</value>
+  </data>
+  <data name="Resolve the required associations before confirming ({0})." xml:space="preserve">
+    <value>Rezolvați asocierile necesare înainte de confirmare ({0}).</value>
+  </data>
+  <data name="See the versions" xml:space="preserve">
+    <value>Vezi versiunile</value>
+  </data>
+  <data name="Source document" xml:space="preserve">
+    <value>Documentul sursă</value>
+  </data>
+  <data name="Standard code" xml:space="preserve">
+    <value>Cod standard</value>
+  </data>
+  <data name="Standard element" xml:space="preserve">
+    <value>Element standard</value>
+  </data>
+  <data name="Standard nomenclature" xml:space="preserve">
+    <value>Nomenclator standard</value>
+  </data>
+  <data name="State" xml:space="preserve">
+    <value>Situația</value>
+  </data>
+  <data name="Subject (standard code)" xml:space="preserve">
+    <value>Disciplina (cod standard)</value>
+  </data>
+  <data name="Subject / line" xml:space="preserve">
+    <value>Disciplina / rândul</value>
+  </data>
+  <data name="Suggestion (same code or name)" xml:space="preserve">
+    <value>Sugestie (același cod sau aceeași denumire)</value>
+  </data>
+  <data name="Take over a template from the national catalog or add one manually." xml:space="preserve">
+    <value>Preluați un template din catalogul național sau adăugați unul manual.</value>
+  </data>
+  <data name="Take over in the institution" xml:space="preserve">
+    <value>Preia în instituție</value>
+  </data>
+  <data name="Taken from" xml:space="preserve">
+    <value>Preluat din</value>
+  </data>
+  <data name="Teaching languages" xml:space="preserve">
+    <value>Limbi de predare</value>
+  </data>
+  <data name="Template" xml:space="preserve">
+    <value>Template</value>
+  </data>
+  <data name="Template and version" xml:space="preserve">
+    <value>Template și versiune</value>
+  </data>
+  <data name="Template of the institution" xml:space="preserve">
+    <value>Template al instituției</value>
+  </data>
+  <data name="Templates of framework plans available to every institution, the standard nomenclature they use and the curricular components and areas." xml:space="preserve">
+    <value>Template-uri de planuri-cadru disponibile tuturor instituțiilor, nomenclatorul standard pe care îl folosesc și componentele și ariile curriculare.</value>
+  </data>
+  <data name="Templates of the institution" xml:space="preserve">
+    <value>Template-urile instituției</value>
+  </data>
+  <data name="The activity type is not available." xml:space="preserve">
+    <value>Tipul de activitate nu este disponibil.</value>
+  </data>
+  <data name="The address must start with http:// or https://." xml:space="preserve">
+    <value>Adresa trebuie să înceapă cu http:// sau https://.</value>
+  </data>
+  <data name="The applicability was closed." xml:space="preserve">
+    <value>Aplicabilitatea a fost închisă.</value>
+  </data>
+  <data name="The associations were saved." xml:space="preserve">
+    <value>Asocierile au fost salvate.</value>
+  </data>
+  <data name="The chosen element is not available." xml:space="preserve">
+    <value>Elementul ales nu este disponibil.</value>
+  </data>
+  <data name="The code cannot be changed: templates and associations refer to it." xml:space="preserve">
+    <value>Codul nu poate fi modificat: template-urile și asocierile îl folosesc.</value>
+  </data>
+  <data name="The code is already used." xml:space="preserve">
+    <value>Codul este deja folosit.</value>
+  </data>
+  <data name="The content of a published version does not change. Only the end of its applicability can be set or brought forward, e.g. when a new plan applies from a later generation." xml:space="preserve">
+    <value>Conținutul unei versiuni publicate nu se modifică. Se poate stabili sau devansa doar sfârșitul aplicabilității, de exemplu când un plan nou se aplică de la o generație ulterioară.</value>
+  </data>
+  <data name="The copy is created as a draft of the institution, keeps the reference to the global version and is not presented as official." xml:space="preserve">
+    <value>Copia se creează ca template în lucru al instituției, păstrează legătura cu versiunea globală și nu este prezentată ca oficială.</value>
+  </data>
+  <data name="The education cycle is required." xml:space="preserve">
+    <value>Ciclul de învățământ este obligatoriu.</value>
+  </data>
+  <data name="The element was activated." xml:space="preserve">
+    <value>Elementul a fost activat.</value>
+  </data>
+  <data name="The element was deactivated." xml:space="preserve">
+    <value>Elementul a fost dezactivat.</value>
+  </data>
+  <data name="The element was saved." xml:space="preserve">
+    <value>Elementul a fost salvat.</value>
+  </data>
+  <data name="The end of applicability can only be set or brought earlier, not after the current end or before the start." xml:space="preserve">
+    <value>Sfârșitul aplicabilității poate fi doar stabilit sau devansat, nu mutat după sfârșitul actual sau înainte de început.</value>
+  </data>
+  <data name="The entry grade is outside the education cycle." xml:space="preserve">
+    <value>Clasa de intrare este în afara ciclului de învățământ.</value>
+  </data>
+  <data name="The family already has a draft version ({0})." xml:space="preserve">
+    <value>Template-ul are deja o versiune în lucru ({0}).</value>
+  </data>
+  <data name="The form of education is required." xml:space="preserve">
+    <value>Forma de învățământ este obligatorie.</value>
+  </data>
+  <data name="The generations interval is invalid." xml:space="preserve">
+    <value>Intervalul generațiilor nu este valid.</value>
+  </data>
+  <data name="The grade is not included in the template." xml:space="preserve">
+    <value>Clasa nu este inclusă în template.</value>
+  </data>
+  <data name="The institution has no curriculum templates yet." xml:space="preserve">
+    <value>Instituția nu are încă template-uri de planuri de învățământ.</value>
+  </data>
+  <data name="The institution has no elements of this kind." xml:space="preserve">
+    <value>Instituția nu are elemente de acest tip.</value>
+  </data>
+  <data name="The line was added." xml:space="preserve">
+    <value>Rândul a fost adăugat.</value>
+  </data>
+  <data name="The line was deleted." xml:space="preserve">
+    <value>Rândul a fost șters.</value>
+  </data>
+  <data name="The line was saved." xml:space="preserve">
+    <value>Rândul a fost salvat.</value>
+  </data>
+  <data name="The line {0} has no hours." xml:space="preserve">
+    <value>Rândul {0} nu are ore.</value>
+  </data>
+  <data name="The name is already used." xml:space="preserve">
+    <value>Denumirea este deja folosită.</value>
+  </data>
+  <data name="The name is required." xml:space="preserve">
+    <value>Denumirea este obligatorie.</value>
+  </data>
+  <data name="The national catalog has no published templates yet." xml:space="preserve">
+    <value>Catalogul național nu are încă template-uri publicate.</value>
+  </data>
+  <data name="The national catalog shows only published templates. Take one over to obtain an independent copy that the institution can adapt." xml:space="preserve">
+    <value>Catalogul național afișează doar template-uri publicate. Preluați unul pentru a obține o copie independentă, pe care instituția o poate adapta.</value>
+  </data>
+  <data name="The official framework plans are added by the platform administrator, from the published documents." xml:space="preserve">
+    <value>Planurile-cadru oficiale sunt adăugate de administratorul platformei, din documentele publicate.</value>
+  </data>
+  <data name="The profile belongs to the track {0}." xml:space="preserve">
+    <value>Profilul aparține filierei {0}.</value>
+  </data>
+  <data name="The specialization belongs to the profile {0}." xml:space="preserve">
+    <value>Specializarea aparține profilului {0}.</value>
+  </data>
+  <data name="The standard element {0} is inactive." xml:space="preserve">
+    <value>Elementul standard {0} este inactiv.</value>
+  </data>
+  <data name="The study regime is required." xml:space="preserve">
+    <value>Regimul de studiu este obligatoriu.</value>
+  </data>
+  <data name="The template does not apply to this generation." xml:space="preserve">
+    <value>Template-ul nu se aplică acestei generații.</value>
+  </data>
+  <data name="The template has no lines yet." xml:space="preserve">
+    <value>Template-ul nu are încă rânduri.</value>
+  </data>
+  <data name="The template has no subjects." xml:space="preserve">
+    <value>Template-ul nu are discipline.</value>
+  </data>
+  <data name="The template is no longer marked as official." xml:space="preserve">
+    <value>Template-ul nu mai este marcat ca oficial.</value>
+  </data>
+  <data name="The template is not published." xml:space="preserve">
+    <value>Template-ul nu este publicat.</value>
+  </data>
+  <data name="The template is not valid in this school year." xml:space="preserve">
+    <value>Template-ul nu este valabil în acest an școlar.</value>
+  </data>
+  <data name="The template is used by other templates (copies or versions) and cannot be deleted." xml:space="preserve">
+    <value>Template-ul este folosit de alte template-uri (copii sau versiuni) și nu poate fi șters.</value>
+  </data>
+  <data name="The template was archived." xml:space="preserve">
+    <value>Template-ul a fost arhivat.</value>
+  </data>
+  <data name="The template was created." xml:space="preserve">
+    <value>Template-ul a fost creat.</value>
+  </data>
+  <data name="The template was deleted." xml:space="preserve">
+    <value>Template-ul a fost șters.</value>
+  </data>
+  <data name="The template was duplicated as a new draft." xml:space="preserve">
+    <value>Template-ul a fost duplicat ca versiune nouă în lucru.</value>
+  </data>
+  <data name="The template was marked as official." xml:space="preserve">
+    <value>Template-ul a fost marcat ca oficial.</value>
+  </data>
+  <data name="The template was published." xml:space="preserve">
+    <value>Template-ul a fost publicat.</value>
+  </data>
+  <data name="The template was saved." xml:space="preserve">
+    <value>Template-ul a fost salvat.</value>
+  </data>
+  <data name="The template was taken over as a draft of the institution." xml:space="preserve">
+    <value>Template-ul a fost preluat ca template în lucru al instituției.</value>
+  </data>
+  <data name="The template was taken over from the national catalog. After a change it keeps its provenance, but it is no longer presented as official." xml:space="preserve">
+    <value>Template-ul a fost preluat din catalogul național. După o modificare își păstrează proveniența, dar nu mai este prezentat ca oficial.</value>
+  </data>
+  <data name="The validity interval is invalid." xml:space="preserve">
+    <value>Intervalul de valabilitate nu este valid.</value>
+  </data>
+  <data name="There are no elements of this kind yet." xml:space="preserve">
+    <value>Nu există încă elemente de acest tip.</value>
+  </data>
+  <data name="There are no global templates yet." xml:space="preserve">
+    <value>Nu există încă template-uri globale.</value>
+  </data>
+  <data name="This version was already taken over by the institution" xml:space="preserve">
+    <value>Această versiune a fost deja preluată de instituție</value>
+  </data>
+  <data name="This version was already taken over by the institution as {0}." xml:space="preserve">
+    <value>Această versiune a fost deja preluată de instituție ca {0}.</value>
+  </data>
+  <data name="This version was already taken over by the institution as {0}. A version can be taken over only once; duplicate the existing copy if you need another one." xml:space="preserve">
+    <value>Această versiune a fost deja preluată de instituție ca {0}. O versiune poate fi preluată o singură dată; duplicați copia existentă dacă aveți nevoie de încă una.</value>
+  </data>
+  <data name="Total mandatory hours per week" xml:space="preserve">
+    <value>Total ore obligatorii pe săptămână</value>
+  </data>
+  <data name="Two elements cannot be associated with the same standard element ({0})." xml:space="preserve">
+    <value>Două elemente nu pot fi asociate cu același element standard ({0}).</value>
+  </data>
+  <data name="Unknown standard code {0} ({1})." xml:space="preserve">
+    <value>Cod standard necunoscut: {0} ({1}).</value>
+  </data>
+  <data name="Unofficial only" xml:space="preserve">
+    <value>Doar neoficiale</value>
+  </data>
+  <data name="Update" xml:space="preserve">
+    <value>Actualizează</value>
+  </data>
+  <data name="Update the check" xml:space="preserve">
+    <value>Actualizează verificarea</value>
+  </data>
+  <data name="Use a year between 1990 and 2100." xml:space="preserve">
+    <value>Folosiți un an între 1990 și 2100.</value>
+  </data>
+  <data name="Valid from the school year starting in" xml:space="preserve">
+    <value>Valabil din anul școlar care începe în</value>
+  </data>
+  <data name="Valid in the school year starting in" xml:space="preserve">
+    <value>Valabil în anul școlar care începe în</value>
+  </data>
+  <data name="Valid in the school years" xml:space="preserve">
+    <value>Valabil în anii școlari</value>
+  </data>
+  <data name="Valid up to the school year starting in" xml:space="preserve">
+    <value>Valabil până în anul școlar care începe în</value>
+  </data>
+  <data name="Verified against the official source document" xml:space="preserve">
+    <value>Verificat cu documentul sursă oficial</value>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>Versiunea</value>
+  </data>
+  <data name="Versions of the same template coexist: each keeps its content, generations and source document." xml:space="preserve">
+    <value>Versiunile aceluiași template coexistă: fiecare își păstrează conținutul, generațiile și documentul sursă.</value>
+  </data>
+  <data name="Weekly" xml:space="preserve">
+    <value>Pe săptămână</value>
+  </data>
+  <data name="Weekly hours per grade" xml:space="preserve">
+    <value>Ore pe săptămână, pe clase</value>
+  </data>
+  <data name="any" xml:space="preserve">
+    <value>oricare</value>
+  </data>
+  <data name="associated with another element" xml:space="preserve">
+    <value>asociat cu alt element</value>
+  </data>
+  <data name="changed by the institution after the takeover; it is not presented as official" xml:space="preserve">
+    <value>modificat de instituție după preluare; nu este prezentat ca oficial</value>
+  </data>
+  <data name="e.g. Modern language 1" xml:space="preserve">
+    <value>de ex. Limba modernă 1</value>
+  </data>
+  <data name="entry" xml:space="preserve">
+    <value>intrare</value>
+  </data>
+  <data name="first grade of the cycle" xml:space="preserve">
+    <value>prima clasă a ciclului</value>
+  </data>
+  <data name="no source document" xml:space="preserve">
+    <value>fără document sursă</value>
+  </data>
+  <data name="published global templates" xml:space="preserve">
+    <value>template-uri globale publicate</value>
+  </data>
+  <data name="suggested" xml:space="preserve">
+    <value>sugerat</value>
+  </data>
+  <data name="unlimited" xml:space="preserve">
+    <value>nelimitat</value>
+  </data>
+  <data name="{0} association(s) still to resolve." xml:space="preserve">
+    <value>{0} asociere(i) de rezolvat.</value>
+  </data>
+  <data name="{0} association(s) still to resolve: go back to the associations." xml:space="preserve">
+    <value>{0} asociere(i) de rezolvat: reveniți la asocieri.</value>
+  </data>
+  <data name="{0} cannot be created: the code or the name is already used, or you are not allowed to create it." xml:space="preserve">
+    <value>{0} nu poate fi creat: codul sau denumirea sunt deja folosite ori nu aveți dreptul să îl creați.</value>
+  </data>
+  <data name="{0} is already associated with the standard element {1}." xml:space="preserve">
+    <value>{0} este deja asociat cu elementul standard {1}.</value>
+  </data>
+  <data name="{0} line(s)" xml:space="preserve">
+    <value>{0} rând(uri)</value>
+  </data>
+  <data name="{0} line(s) with the chosen grades." xml:space="preserve">
+    <value>{0} rând(uri) la clasele alese.</value>
+  </data>
+  <data name="{0} line(s) · {1} version(s) · updated {2}" xml:space="preserve">
+    <value>{0} rând(uri) · {1} versiune(i) · actualizat {2}</value>
+  </data>
+  <data name="{0} of {1} templates" xml:space="preserve">
+    <value>{0} din {1} template-uri</value>
+  </data>
+  <data name="{0} template(s)" xml:space="preserve">
+    <value>{0} template(-uri)</value>
+  </data>
+  <data name="— choose —" xml:space="preserve">
+    <value>— alegeți —</value>
+  </data>
+  <data name="— not associated —" xml:space="preserve">
+    <value>— neasociat —</value>
+  </data>
+  <data name="— only a label —" xml:space="preserve">
+    <value>— doar o etichetă —</value>
+  </data>
+  <data name="Publish" xml:space="preserve">
+    <value>Publică</value>
+  </data>
+  <data name="Archive" xml:space="preserve">
+    <value>Arhivează</value>
+  </data>
+  <data name="Versions" xml:space="preserve">
+    <value>Versiuni</value>
+  </data>
+  <data name="View (action)" xml:space="preserve">
+    <value>Vizualizează</value>
+  </data>
+  <data name="Grades (heading)" xml:space="preserve">
+    <value>Clase</value>
+  </data>
+  <data name="Optional (line)" xml:space="preserve">
+    <value>Opțională</value>
+  </data>
+  <data name="global templates (count)" xml:space="preserve">
+    <value>template-uri globale</value>
+  </data>
+  <data name="templates of the institution (count)" xml:space="preserve">
+    <value>template-uri ale instituției</value>
+  </data>
+  <data name="all generations" xml:space="preserve">
+    <value>toate generațiile</value>
+  </data>
 </root>

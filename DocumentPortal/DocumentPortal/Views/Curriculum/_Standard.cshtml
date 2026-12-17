@@ -1,0 +1,82 @@
+@model DocumentPortal.ViewModels.Curriculum.CurriculumPageModel
+@using DocumentPortal.ViewModels.Curriculum
+@using DocumentPortal.Models.Curriculum
+@{
+    var dash = "—";
+    var isCycle = Model.Kind == StandardKind.Cycle;
+    var parentKind = StandardKinds.ParentKind(Model.Kind);
+}
+<section class="pt-infra-summary cu-toolbar" aria-label="@Localizer["Summary"]">
+    <p class="small text-muted m-0 cu-toolbar__note"><i class="bi bi-info-circle" aria-hidden="true"></i>
+        @Localizer["Global templates refer to these standard codes. Institutions associate their own elements with them, so the same subject is recognized even when its code or id differs between institutions. A code cannot be changed after it is created."]</p>
+    <div class="pt-infra-toolbar__actions">
+        <button type="button" class="btn btn-primary" data-pt-modal="@Url.Action("Standard", new { kind = Model.Kind })">
+            <i class="bi bi-plus-lg" aria-hidden="true"></i> @Localizer["Add element"]
+        </button>
+    </div>
+</section>
+
+<nav class="cu-kinds" aria-label="@Localizer["Standard nomenclature"]">
+    @foreach (var kind in StandardKinds.All)
+    {
+        var current = kind == Model.Kind;
+        <a class="btn btn-sm @(current ? "btn-primary" : "btn-outline-secondary")" href="@Url.Action("Index", new { tab = CurriculumTabs.Standard, kind })" data-pt-live-reset aria-current="@(current ? "true" : null)">@Localizer[StandardKinds.Label(kind)]</a>
+    }
+</nav>
+
+@if (Model.Standards.Count == 0)
+{
+    <div class="card"><p class="pt-card__empty p-4 m-0">@Localizer["There are no elements of this kind yet."]</p></div>
+    return;
+}
+<div class="card"><div class="table-responsive">
+    <table class="table table-hover align-middle mb-0 pt-infra-table">
+        <caption class="visually-hidden">@Localizer[StandardKinds.Label(Model.Kind)]</caption>
+        <thead>
+            <tr>
+                <th scope="col">@Localizer["Code"]</th>
+                <th scope="col">@Localizer["Name"]</th>
+                <th scope="col">@Localizer["Short name"]</th>
+                @if (parentKind != null)
+                {
+                    <th scope="col">@Localizer[parentKind == StandardKind.Track ? "Track" : "Profile"]</th>
+                }
+                @if (isCycle)
+                {
+                    <th scope="col">@Localizer["Grades (heading)"]</th>
+                }
+                <th scope="col" class="text-end" title="@Localizer["Institution elements associated with it"]">@Localizer["Associations"]</th>
+                <th scope="col">@Localizer["Status"]</th>
+                <th scope="col"><span class="visually-hidden">@Localizer["Actions"]</span></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var row in Model.Standards)
+            {
+                var s = row.Item;
+                <tr class="@(s.IsActive ? null : "pt-row--inactive")">
+                    <th scope="row"><code>@s.Code</code></th>
+                    <td>@s.Name</td>
+                    <td>@(s.ShortName ?? dash)</td>
+                    @if (parentKind != null)
+                    {
+                        <td>@(row.ParentName ?? dash)</td>
+                    }
+                    @if (isCycle)
+                    {
+                        <td>@DocumentPortal.Services.Curriculum.CurriculumTemplateService.GradeLabel(s.GradeFrom ?? 0) – @DocumentPortal.Services.Curriculum.CurriculumTemplateService.GradeLabel(s.GradeTo ?? 0)</td>
+                    }
+                    <td class="text-end">@row.Usage</td>
+                    <td><partial name="~/Views/Structure/_State.cshtml" model="s.IsActive" /></td>
+                    <td class="text-end text-nowrap">
+                        <button type="button" class="btn btn-sm btn-primary" data-pt-modal="@Url.Action("Standard", new { id = s.Id })" aria-label="@Localizer["Edit"] @s.Name">@Localizer["Edit"]</button>
+                        <form method="post" action="@Url.Action("StandardActive", new { id = s.Id, active = !s.IsActive, kind = s.Kind })" class="d-inline" data-pt-live-post>
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-outline-secondary" aria-label="@(s.IsActive ? Localizer["Deactivate"] : Localizer["Activate"]) @s.Name">@(s.IsActive ? Localizer["Deactivate"] : Localizer["Activate"])</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div></div>

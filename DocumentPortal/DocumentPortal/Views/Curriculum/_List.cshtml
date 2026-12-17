@@ -1,0 +1,302 @@
+@model DocumentPortal.ViewModels.Curriculum.CurriculumPageModel
+@using DocumentPortal.ViewModels.Curriculum
+@using DocumentPortal.Services.Curriculum
+@using DocumentPortal.Models.Curriculum
+@{
+    var ctl = ViewContext.RouteData.Values["controller"]!.ToString();
+}
+@switch (Model.Tab)
+{
+    case CurriculumTabs.Standard:
+        <partial name="~/Views/Curriculum/_Standard.cshtml" model="Model" />
+        return;
+    case CurriculumTabs.Components:
+    case CurriculumTabs.Areas:
+        <partial name="~/Views/Curriculum/_Entries.cshtml" model="Model" />
+        return;
+}
+@{
+    var list = Model.List!;
+    var f = Model.Filter;
+    var p = Model.Permissions;
+    var dash = "—";
+    var catalog = Model.Tab == CurriculumTabs.Catalog;
+    var own = Model.Tab == CurriculumTabs.Institution;
+    var anyFilter = !string.IsNullOrEmpty(f.Q) || f.Cycle != null || f.Grade != null || f.Track != null || f.Profile != null || f.Specialization != null
+                    || f.Regime != null || f.Cohort != null || f.SchoolYear != null || !string.IsNullOrEmpty(f.Official) && f.Official != "all" || f.Compatible
+                    || !string.IsNullOrEmpty(f.Status) && f.Status != "all";
+    Dictionary<string, string?> Query(string? view = null) => new()
+    {
+        ["tab"] = Model.Tab, ["Q"] = f.Q, ["Cycle"] = f.Cycle, ["Grade"] = f.Grade?.ToString(), ["Track"] = f.Track, ["Profile"] = f.Profile,
+        ["Specialization"] = f.Specialization, ["Regime"] = f.Regime, ["Cohort"] = f.Cohort?.ToString(), ["SchoolYear"] = f.SchoolYear?.ToString(),
+        ["Official"] = f.Official, ["Compatible"] = f.Compatible ? "true" : null, ["Status"] = f.Status, ["View"] = view ?? f.View, ["Sort"] = f.Sort
+    };
+    string Link(Dictionary<string, string?> q) => Url.Action("Index", ctl)! + QueryString.Create(q.Where(x => !string.IsNullOrEmpty(x.Value)));
+    string Years(short? from, short? to) => from == null && to == null ? dash : $"{from?.ToString() ?? "…"} – {to?.ToString() ?? "…"}";
+}
+
+<section class="pt-infra-summary cu-toolbar" aria-label="@Localizer["Summary"]">
+    <div class="pt-infra-summary__stat"><strong>@list.Total</strong><span>@(catalog ? Localizer["published global templates"] : own ? Localizer["templates of the institution (count)"] : Localizer["global templates (count)"])</span></div>
+    @if (catalog)
+    {
+        <p class="small text-muted m-0 cu-toolbar__note"><i class="bi bi-info-circle" aria-hidden="true"></i> @Localizer["The national catalog shows only published templates. Take one over to obtain an independent copy that the institution can adapt."]</p>
+    }
+    <div class="pt-infra-toolbar__actions">
+        @if (own)
+        {
+            <button type="button" class="btn btn-outline-primary" data-pt-modal="@Url.Action("Mappings", ctl)">
+                <i class="bi bi-link-45deg" aria-hidden="true"></i> @Localizer["Associations with the standard nomenclature"]
+            </button>
+            @if (p.CanManage)
+            {
+                <button type="button" class="btn btn-primary" data-pt-modal="@Url.Action("Create", ctl)">
+                    <i class="bi bi-plus-lg" aria-hidden="true"></i> @Localizer["Add template"]
+                </button>
+            }
+        }
+        @if (Model.IsAdmin && p.CanManageGlobal)
+        {
+            <button type="button" class="btn btn-primary" data-pt-modal="@Url.Action("Create", ctl)">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i> @Localizer["Add global template"]
+            </button>
+        }
+    </div>
+</section>
+
+<div class="pt-infra-filters">
+    <form method="get" action="@Url.Action("Index", ctl)" class="pt-filters cu-filters" role="search" data-pt-live-filter>
+        <input type="hidden" name="tab" value="@Model.Tab" />
+        <input type="hidden" name="View" value="@f.View" />
+        <input type="search" name="Q" value="@f.Q" class="form-control" placeholder="@Localizer["Name, code or source document"]" aria-label="@Localizer["Search"]" />
+        <select name="Cycle" class="form-select" aria-label="@Localizer["Cycle"]">
+            <option value="">@Localizer["All cycles"]</option>
+            @foreach (var o in list.Cycles)
+            {
+                <option value="@o.Code" selected="@(f.Cycle == o.Code)">@o.Name</option>
+            }
+        </select>
+        <select name="Grade" class="form-select pt-filters__narrow" aria-label="@Localizer["Grade"]">
+            <option value="">@Localizer["All grades"]</option>
+            @for (byte g = 0; g <= 12; g++)
+            {
+                <option value="@g" selected="@(f.Grade == g)">@CurriculumTemplateService.GradeLabel(g)</option>
+            }
+        </select>
+        <select name="Track" class="form-select" aria-label="@Localizer["Track"]" data-pt-filter-reset="Profile">
+            <option value="">@Localizer["All tracks"]</option>
+            @foreach (var o in list.Tracks)
+            {
+                <option value="@o.Code" selected="@(f.Track == o.Code)">@o.Name</option>
+            }
+        </select>
+        <select name="Profile" class="form-select" aria-label="@Localizer["Profile"]" data-pt-filter-reset="Specialization">
+            <option value="">@Localizer["All profiles"]</option>
+            @foreach (var o in list.Profiles.Where(o => f.Track == null || o.ParentCode == f.Track))
+            {
+                <option value="@o.Code" selected="@(f.Profile == o.Code)">@o.Name</option>
+            }
+        </select>
+        <select name="Specialization" class="form-select" aria-label="@Localizer["Specialization"]">
+            <option value="">@Localizer["All specializations"]</option>
+            @foreach (var o in list.Specializations.Where(o => f.Profile == null || o.ParentCode == f.Profile))
+            {
+                <option value="@o.Code" selected="@(f.Specialization == o.Code)">@o.Name</option>
+            }
+        </select>
+        <select name="Regime" class="form-select" aria-label="@Localizer["Study regime"]">
+            <option value="">@Localizer["All regimes"]</option>
+            @foreach (var o in list.Regimes)
+            {
+                <option value="@o.Code" selected="@(f.Regime == o.Code)">@o.Name</option>
+            }
+        </select>
+        <input type="number" name="Cohort" value="@f.Cohort" class="form-control pt-filters__narrow" min="1990" max="2100" placeholder="@Localizer["Generation"]" aria-label="@Localizer["Generation (year of entry)"]" title="@Localizer["Generation (year of entry)"]" />
+        <input type="number" name="SchoolYear" value="@f.SchoolYear" class="form-control pt-filters__narrow" min="1990" max="2100" placeholder="@Localizer["School year"]" aria-label="@Localizer["Valid in the school year starting in"]" title="@Localizer["Valid in the school year starting in"]" />
+        <select name="Official" class="form-select pt-filters__narrow" aria-label="@Localizer["Official"]">
+            <option value="" selected="@(string.IsNullOrEmpty(f.Official) || f.Official == "all")">@Localizer["Official and unofficial"]</option>
+            <option value="official" selected="@(f.Official == "official")">@Localizer["Official only"]</option>
+            <option value="unofficial" selected="@(f.Official == "unofficial")">@Localizer["Unofficial only"]</option>
+        </select>
+        @if (!catalog)
+        {
+            <select name="Status" class="form-select pt-filters__narrow" aria-label="@Localizer["Status"]">
+                <option value="" selected="@(string.IsNullOrEmpty(f.Status) || f.Status == "all")">@Localizer["All statuses"]</option>
+                <option value="draft" selected="@(f.Status == "draft")">@Localizer["Draft"]</option>
+                <option value="published" selected="@(f.Status == "published")">@Localizer["Published"]</option>
+                <option value="archived" selected="@(f.Status == "archived")">@Localizer["Archived"]</option>
+            </select>
+        }
+        @if (!Model.IsAdmin && Model.SelectedYearName != null)
+        {
+            <label class="form-check pt-filters__check"><input type="checkbox" class="form-check-input" name="Compatible" value="true" checked="@f.Compatible" />
+                @string.Format(Localizer["Compatible with {0}"].Value, Model.SelectedYearName)</label>
+        }
+        @if (anyFilter)
+        {
+            <a class="btn btn-link btn-sm" href="@Url.Action("Index", ctl, new { tab = Model.Tab, View = f.View })" data-pt-live-reset>@Localizer["Reset filters"]</a>
+        }
+    </form>
+</div>
+
+<div class="cl-viewbar">
+    <span class="small text-muted">@string.Format(Localizer["{0} of {1} templates"].Value, list.Items.Count, list.Total)</span>
+    <div class="btn-group btn-group-sm" role="group" aria-label="@Localizer["View"]">
+        <a class="btn @(f.IsTable ? "btn-outline-secondary" : "btn-secondary")" href="@Link(Query(view: "cards"))" data-pt-live-reset aria-current="@(f.IsTable ? null : "true")">
+            <i class="bi bi-grid" aria-hidden="true"></i> @Localizer["Cards"]
+        </a>
+        <a class="btn @(f.IsTable ? "btn-secondary" : "btn-outline-secondary")" href="@Link(Query(view: "table"))" data-pt-live-reset aria-current="@(f.IsTable ? "true" : null)">
+            <i class="bi bi-table" aria-hidden="true"></i> @Localizer["Table"]
+        </a>
+    </div>
+</div>
+
+@if (list.Total == 0)
+{
+    <div class="card"><div class="card-body text-center py-5">
+        @if (catalog)
+        {
+            <p class="mb-2">@Localizer["The national catalog has no published templates yet."]</p>
+            <p class="text-muted small mb-0">@Localizer["The official framework plans are added by the platform administrator, from the published documents."]</p>
+        }
+        else if (own)
+        {
+            <p class="mb-2">@Localizer["The institution has no curriculum templates yet."]</p>
+            <p class="text-muted small mb-0">@Localizer["Take over a template from the national catalog or add one manually."]</p>
+        }
+        else
+        {
+            <p class="mb-2">@Localizer["There are no global templates yet."]</p>
+            <p class="text-muted small mb-0">@Localizer["Add a template manually; the official plans are populated later from the published documents."]</p>
+        }
+    </div></div>
+    return;
+}
+@if (list.Items.Count == 0)
+{
+    <div class="card"><p class="pt-card__empty p-4 m-0">@Localizer["No template matches the filters."]</p></div>
+    return;
+}
+
+@if (f.IsTable)
+{
+    <div class="card"><div class="table-responsive">
+        <table class="table table-hover align-middle mb-0 pt-infra-table cu-table">
+            <caption class="visually-hidden">@ViewData["Title"]</caption>
+            <thead>
+                <tr>
+                    <th scope="col">@Localizer["Template"]</th>
+                    <th scope="col">@Localizer["Cycle"]</th>
+                    <th scope="col">@Localizer["Profile / specialization"]</th>
+                    <th scope="col">@Localizer["Regime"]</th>
+                    <th scope="col">@Localizer["Grades (heading)"]</th>
+                    <th scope="col">@Localizer["Generations"]</th>
+                    <th scope="col">@Localizer["Source document"]</th>
+                    <th scope="col">@Localizer["Status"]</th>
+                    <th scope="col" class="text-end">@Localizer["Lines"]</th>
+                    <th scope="col"><span class="visually-hidden">@Localizer["Actions"]</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var c in list.Items)
+                {
+                    <tr>
+                        <th scope="row">
+                            <a href="@Url.Action("Details", ctl, new { id = c.Id })">@c.Name</a>
+                            <div class="small text-muted">@c.Code · v@(c.VersionNumber)
+                                @if (c.IsOfficial)
+                                {
+                                    <span class="badge cu-official">@Localizer["Official"]</span>
+                                }
+                            </div>
+                        </th>
+                        <td>@(c.CycleName ?? dash)</td>
+                        <td>@(c.ProfileName ?? dash)@if (c.SpecializationName != null) {<span class="text-muted"> · @c.SpecializationName</span>}</td>
+                        <td>@(c.RegimeName ?? dash)</td>
+                        <td>@CurriculumLabels.Grades(c.Grades)</td>
+                        <td>@(c.Cohorts == "*" ? Localizer["all generations"].Value : c.Cohorts)</td>
+                        <td class="small">@(c.SourceDocument ?? dash)</td>
+                        <td><span class="cu-status @CurriculumLabels.StatusCss(c.Status)">@Localizer[CurriculumLabels.Status(c.Status)]</span></td>
+                        <td class="text-end">@c.LineCount</td>
+                        <td class="text-end text-nowrap"><partial name="~/Views/Curriculum/_CardActions.cshtml" model="(c, Model)" /></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div></div>
+    return;
+}
+
+@* Cards grouped by cycle, then track and profile. *@
+<div class="cu-groups">
+@foreach (var cycle in list.Items.GroupBy(c => c.GroupCycle))
+{
+    <section class="card pt-cycle cu-cycle" aria-label="@cycle.Key">
+        <header class="pt-cycle__head">
+            <div class="pt-cycle__title">
+                <h2 class="h5 m-0">@cycle.Key</h2>
+                <span class="small text-muted">@string.Format(Localizer["{0} template(s)"].Value, cycle.Count())</span>
+            </div>
+        </header>
+        @foreach (var group in cycle.GroupBy(c => (c.GroupTrack, c.GroupProfile)))
+        {
+            <div class="cu-group">
+                @if (!string.IsNullOrEmpty(group.Key.GroupTrack) || !string.IsNullOrEmpty(group.Key.GroupProfile))
+                {
+                    <h3 class="cu-group__title">@string.Join(" › ", new[] { group.Key.GroupTrack, group.Key.GroupProfile }.Where(x => !string.IsNullOrEmpty(x)))</h3>
+                }
+                <div class="cu-cards">
+                    @foreach (var c in group)
+                    {
+                        <article class="cu-card @(c.Status == CurriculumTemplateStatus.Archived ? "is-archived" : null)" aria-labelledby="cu-card-@c.Id">
+                            <header class="cu-card__head">
+                                <h4 class="cu-card__name" id="cu-card-@c.Id"><a href="@Url.Action("Details", ctl, new { id = c.Id })">@c.Name</a></h4>
+                                <span class="cu-status @CurriculumLabels.StatusCss(c.Status)">@Localizer[CurriculumLabels.Status(c.Status)]</span>
+                            </header>
+                            <p class="cu-card__code">
+                                <span>@c.Code</span> <span class="pt-tag">v@(c.VersionNumber)</span>
+                                @if (c.IsOfficial)
+                                {
+                                    <span class="badge cu-official" title="@Localizer["Verified against the official source document"]"><i class="bi bi-patch-check" aria-hidden="true"></i> @Localizer["Official"]</span>
+                                }
+                                @if (c.IsModifiedFromSource)
+                                {
+                                    <span class="badge text-bg-light" title="@Localizer["Changed by the institution after the takeover"]">@Localizer["Customized"]</span>
+                                }
+                                @if (c.IsCompatible && Model.SelectedYearName != null && !Model.IsAdmin)
+                                {
+                                    <span class="badge text-bg-success-subtle text-success-emphasis" title="@string.Format(Localizer["Applies in {0} to at least one of its grades"].Value, Model.SelectedYearName)"><i class="bi bi-check2" aria-hidden="true"></i> @Model.SelectedYearName</span>
+                                }
+                            </p>
+                            <ul class="cu-card__facts">
+                                @if (c.SpecializationName != null)
+                                {
+                                    <li><i class="bi bi-mortarboard" aria-hidden="true"></i> @c.SpecializationName</li>
+                                }
+                                <li><i class="bi bi-sliders" aria-hidden="true"></i> @(c.RegimeName ?? dash)@if (c.FormName != null) {<span class="text-muted"> · @c.FormName</span>}@if (c.LanguageName != null) {<span class="text-muted"> · @c.LanguageName</span>}</li>
+                                <li class="cu-card__grades" aria-label="@Localizer["Grades (heading)"]">
+                                    @foreach (var g in c.Grades)
+                                    {
+                                        <span class="pt-gradechip">@CurriculumTemplateService.GradeLabel(g)</span>
+                                    }
+                                </li>
+                                <li title="@Localizer["Generations (year of entry)"]"><i class="bi bi-people" aria-hidden="true"></i> @Localizer["Generations"]: @(c.Cohorts == "*" ? Localizer["all generations"].Value : c.Cohorts)</li>
+                                @if (c.EffectiveFrom != null || c.EffectiveTo != null)
+                                {
+                                    <li><i class="bi bi-calendar-range" aria-hidden="true"></i> @Localizer["Valid in the school years"]: @Years(c.EffectiveFrom, c.EffectiveTo)</li>
+                                }
+                                <li><i class="bi bi-file-earmark-text" aria-hidden="true"></i> @(c.SourceDocument ?? Localizer["no source document"].Value)</li>
+                                @if (c.SourceLabel != null)
+                                {
+                                    <li class="text-muted"><i class="bi bi-diagram-2" aria-hidden="true"></i> @Localizer["Taken from"]: @c.SourceLabel</li>
+                                }
+                                <li class="text-muted small">@string.Format(Localizer["{0} line(s) · {1} version(s) · updated {2}"].Value, c.LineCount, c.VersionCount, c.LastUpdated.ToLocalTime().ToString("d"))</li>
+                            </ul>
+                            <footer class="cu-card__foot"><partial name="~/Views/Curriculum/_CardActions.cshtml" model="(c, Model)" /></footer>
+                        </article>
+                    }
+                </div>
+            </div>
+        }
+    </section>
+}
+</div>

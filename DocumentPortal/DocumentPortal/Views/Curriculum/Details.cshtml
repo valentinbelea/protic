@@ -1,0 +1,25 @@
+@model DocumentPortal.Services.Curriculum.TemplateDetail
+@{
+    var ctl = ViewContext.RouteData.Values["controller"]!.ToString();
+    var isAdmin = ViewData["IsAdmin"] is true;
+    ViewData["Title"] = Model.Template.Name;
+}
+<div class="pt-pagehead">
+    <div>
+        <a class="small" href="@Url.Action("Index", ctl, new { tab = isAdmin ? null : Model.IsGlobal ? "catalog" : "institution" })"><i class="bi bi-arrow-left" aria-hidden="true"></i>
+            @(isAdmin ? Localizer["Global framework plans"] : Model.IsGlobal ? Localizer["National catalog"] : Localizer["Templates of the institution"])</a>
+        <h1 class="mt-1">@Model.Template.Name</h1>
+    </div>
+</div>
+
+<div id="curriculum-detail" data-pt-live data-error-title="@Localizer["The operation is not possible"]" data-src="@Url.Action("DetailContent", ctl, new { id = Model.Template.Id })">
+    <partial name="~/Views/Curriculum/_Detail.cshtml" model="Model" />
+</div>
+
+<div class="visually-hidden" role="status" aria-live="polite" data-pt-live-status></div>
+<div hidden>@Html.AntiForgeryToken()</div>
+
+@section Scripts {
+    <script src="~/js/infrastructure.js" asp-append-version="true"></script>
+    <script src="~/js/curriculum.js" asp-append-version="true"></script>
+}

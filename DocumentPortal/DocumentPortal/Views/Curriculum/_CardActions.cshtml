@@ -1,0 +1,35 @@
+@model (DocumentPortal.Services.Curriculum.TemplateCard Card, DocumentPortal.ViewModels.Curriculum.CurriculumPageModel Page)
+@using DocumentPortal.ViewModels.Curriculum
+@{
+    var c = Model.Card;
+    var ctl = ViewContext.RouteData.Values["controller"]!.ToString();
+    var canTakeOver = Model.Page.Tab == CurriculumTabs.Catalog && Model.Page.Permissions.CanManage;
+}
+<a class="btn btn-sm btn-outline-primary" href="@Url.Action("Details", ctl, new { id = c.Id })" aria-label="@Localizer["View (action)"]: @c.Name"><i class="bi bi-eye" aria-hidden="true"></i> @Localizer["View (action)"]</a>
+@if (canTakeOver)
+{
+    if (c.TakenOverAs != null)
+    {
+        <span class="small text-muted" title="@Localizer["This version was already taken over by the institution"]"><i class="bi bi-check2-circle" aria-hidden="true"></i> @c.TakenOverAs</span>
+    }
+    else
+    {
+        <button type="button" class="btn btn-sm btn-primary" data-pt-modal="@Url.Action("Takeover", ctl, new { id = c.Id })" aria-label="@Localizer["Take over in the institution"]: @c.Name">
+            <i class="bi bi-box-arrow-in-down" aria-hidden="true"></i> @Localizer["Take over in the institution"]
+        </button>
+    }
+}
+<div class="dropdown d-inline-block">
+    <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="dropdown" aria-expanded="false" aria-label="@Localizer["More actions"]: @c.Name"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+    <ul class="dropdown-menu dropdown-menu-end">
+        <li><button type="button" class="dropdown-item" data-pt-modal="@Url.Action("Versions", ctl, new { id = c.Id })"><i class="bi bi-clock-history me-2" aria-hidden="true"></i>@Localizer["See the versions"]</button></li>
+        @if (!string.IsNullOrEmpty(c.SourceUrl))
+        {
+            <li><a class="dropdown-item" href="@c.SourceUrl" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right me-2" aria-hidden="true"></i>@Localizer["Open the source document"]</a></li>
+        }
+        else
+        {
+            <li><span class="dropdown-item disabled"><i class="bi bi-box-arrow-up-right me-2" aria-hidden="true"></i>@Localizer["No link to the source document"]</span></li>
+        }
+    </ul>
+</div>

@@ -1549,3 +1549,73 @@ body.sh-dragging { cursor: ew-resize; user-select: none; }
   .cl-modes { grid-template-columns: minmax(0, 1fr); }
   .pt-filters--classes .form-control, .pt-filters--classes .form-select { max-width: none; flex: 1 1 100%; }
 }
+
+/* ---------------------------------------------------------------------------
+   Curriculum plans (stage 4.1.1): catalog cards, template detail, takeover wizard.
+   --------------------------------------------------------------------------- */
+.cu-toolbar { align-items: center; }
+.cu-toolbar__note { flex: 1 1 320px; max-width: 760px; }
+.cu-filters .form-control[type=search] { min-width: 220px; }
+.cu-groups { display: grid; gap: 16px; }
+.cu-group { padding: 4px 16px 16px; }
+.cu-group + .cu-group { border-top: 1px dashed var(--pt-line); }
+.cu-group__title { margin: 10px 0 8px; font-size: .9rem; font-weight: 600; color: var(--pt-ink-muted); }
+.cu-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+.cu-card {
+  display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 10px 12px;
+  background: #FFFFFF; border: 1px solid var(--pt-line); border-top: 4px solid var(--pt-accent); border-radius: 8px;
+}
+.cu-card.is-archived { opacity: .7; border-top-color: var(--pt-dash); }
+.cu-card__head { display: flex; align-items: flex-start; gap: 8px; }
+.cu-card__name { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.3; flex: 1; min-width: 0; }
+.cu-card__name a { color: inherit; text-decoration: none; }
+.cu-card__name a:hover, .cu-card__name a:focus { text-decoration: underline; }
+.cu-card__code { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; font-size: .85rem; color: var(--pt-ink-muted); }
+.cu-card__facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: .85rem; }
+.cu-card__facts .bi { color: var(--pt-ink-muted); margin-right: 4px; }
+.cu-card__grades { display: flex; flex-wrap: wrap; gap: 4px; }
+.cu-card__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--pt-line); }
+.cu-status { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: .75rem; font-weight: 600; white-space: nowrap; border: 1px solid transparent; }
+.cu-status--draft { background: var(--pt-mark-yellow); color: #6B4E00; }
+.cu-status--published { background: var(--pt-mark-green); color: #1E5B2A; border-color: #B7DDB2; }
+.cu-status--archived { background: var(--pt-locked); color: var(--pt-ink-muted); border-color: var(--pt-line); }
+.cu-official { background: var(--pt-mark-blue); color: var(--pt-accent-dark); font-weight: 600; }
+.cu-kinds { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+
+.cu-head .card-body { display: grid; gap: 8px; }
+.cu-head__badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.cu-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px 16px; margin: 4px 0 0; }
+.cu-facts dt { font-size: .75rem; font-weight: 500; color: var(--pt-ink-muted); text-transform: uppercase; letter-spacing: .02em; }
+.cu-facts dd { margin: 0; }
+.cu-facts__wide { grid-column: 1 / -1; }
+.cu-actions { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 8px; border-top: 1px dashed var(--pt-line); }
+.cu-head + .alert, .cu-head + p { margin-top: 12px; }
+.cu-head { margin-bottom: 12px; }
+.cu-matrix th, .cu-matrix td { vertical-align: middle; }
+.cu-matrix__grade { min-width: 64px; }
+.cu-matrix tbody td.text-center { font-variant-numeric: tabular-nums; }
+.cu-matrix__optional th[scope=row] { font-style: italic; }
+.cu-matrix tfoot th, .cu-matrix tfoot td { border-top: 2px solid var(--pt-dash); background: var(--pt-locked); }
+
+.cu-gradepick { display: flex; flex-wrap: wrap; gap: 6px; }
+.cu-gradepick__item { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border: 1px solid var(--pt-line); border-radius: 6px; background: #FFFFFF; cursor: pointer; }
+.cu-gradepick__item:has(input:checked) { background: var(--pt-mark-blue); border-color: var(--pt-accent); }
+.cu-gradepick__item[hidden] { display: none; }
+.cu-hours input { min-width: 70px; }
+
+.cu-steps { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0 0 14px; font-size: .85rem; }
+.cu-steps li { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px; border-radius: 999px; background: var(--pt-locked); color: var(--pt-ink-muted); }
+.cu-steps li span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; font-weight: 600; }
+.cu-steps .is-current { background: var(--pt-accent); color: #FFFFFF; }
+.cu-steps .is-current span { color: var(--pt-accent); }
+.cu-steps .is-done { background: var(--pt-mark-green); color: #1E5B2A; }
+.cu-option { display: flex; align-items: flex-start; gap: 8px; padding: 6px 8px; border: 1px solid var(--pt-line); border-radius: 6px; margin-bottom: 6px; cursor: pointer; }
+.cu-option:has(input:checked) { border-color: var(--pt-accent); background: var(--pt-mark-blue); }
+.cu-map { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: .75rem; font-weight: 600; }
+.cu-map--ok { background: var(--pt-mark-green); color: #1E5B2A; }
+.cu-map--manual { background: var(--pt-mark-yellow); color: #6B4E00; }
+.cu-map--missing { background: #FDE2DE; color: #9B2C1F; }
+.cu-map--ambiguous { background: #FCE7C8; color: #8A4B08; }
+.cu-maptable__open th[scope=row] { box-shadow: inset 3px 0 0 var(--pt-pen-red); }
+.cu-maptable .form-select { min-width: 200px; }
+.cu-head__badges .pt-tag, .cu-card__code .pt-tag { white-space: nowrap; }
