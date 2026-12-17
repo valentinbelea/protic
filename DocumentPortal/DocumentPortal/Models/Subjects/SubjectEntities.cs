@@ -37,6 +37,8 @@ namespace DocumentPortal.Models.Subjects
         public string Color { get; set; } = "#DCE8FB";
         public int DisplayOrder { get; set; }
         public bool IsActive { get; set; } = true;
+        /// <summary>Standard subject this one is associated with (confirmed mapping, reused by the takeovers of templates).</summary>
+        public int? StandardItemId { get; set; }
 
         public DateTime CreatedAt { get; set; }
         public int? CreatedByUserId { get; set; }

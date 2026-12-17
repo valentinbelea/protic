@@ -27,6 +27,8 @@ namespace DocumentPortal.Models.Structure
     {
         public string Code { get; set; } = string.Empty;
         public string Name { get; set; } = string.Empty;
+        /// <summary>Standard element this one is associated with (confirmed mapping, reused by the takeovers of templates).</summary>
+        public int? StandardItemId { get; set; }
     }
 
     public abstract class DescribedEntity : CodedEntity

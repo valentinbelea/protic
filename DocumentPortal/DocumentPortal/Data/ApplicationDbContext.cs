@@ -11,6 +11,7 @@ using DocumentPortal.Models.Subjects;
 using DocumentPortal.Models.Teachers;
 using DocumentPortal.Models.Shifts;
 using DocumentPortal.Models.Classes;
+using DocumentPortal.Models.Curriculum;
 using DocumentPortal.Models.Institutions;
 using DocumentPortal.Models.SchoolYears;
 using DocumentPortal.Services.Tenancy;
@@ -84,6 +85,13 @@ namespace DocumentPortal.Data
         public DbSet<StudentGroupSet> StudentGroupSets { get; set; }
         public DbSet<StudentGroup> StudentGroups { get; set; }
         public DbSet<StudentGroupSetSubject> StudentGroupSetSubjects { get; set; }
+        public DbSet<StandardNomenclatureItem> StandardNomenclatureItems { get; set; }
+        public DbSet<CurriculumComponent> CurriculumComponents { get; set; }
+        public DbSet<CurriculumArea> CurriculumAreas { get; set; }
+        public DbSet<CurriculumTemplate> CurriculumTemplates { get; set; }
+        public DbSet<CurriculumTemplateGrade> CurriculumTemplateGrades { get; set; }
+        public DbSet<CurriculumTemplateItem> CurriculumTemplateItems { get; set; }
+        public DbSet<CurriculumTemplateItemHours> CurriculumTemplateItemHours { get; set; }
 
         /// <summary>Active institution of the request; used by the global query filters.</summary>
         public int? CurrentInstitutionId => _tenantState.InstitutionId;

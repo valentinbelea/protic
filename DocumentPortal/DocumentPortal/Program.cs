@@ -75,8 +75,35 @@ builder.Services.AddScoped<DocumentPortal.Services.Classes.IStudentClassService,
 builder.Services.AddScoped<DocumentPortal.Services.Classes.IStudentGroupService, DocumentPortal.Services.Classes.StudentGroupService>();
 builder.Services.AddScoped<DocumentPortal.Services.Classes.IClassRoomService, DocumentPortal.Services.Classes.ClassRoomService>();
 builder.Services.AddScoped<DocumentPortal.Services.Classes.IClassPromotionService, DocumentPortal.Services.Classes.ClassPromotionService>();
+builder.Services.AddScoped<DocumentPortal.Services.Curriculum.ICurriculumTemplateService, DocumentPortal.Services.Curriculum.CurriculumTemplateService>();
+builder.Services.AddScoped<DocumentPortal.Services.Curriculum.ICurriculumTemplateEligibilityService, DocumentPortal.Services.Curriculum.CurriculumTemplateEligibilityService>();
+builder.Services.AddScoped<DocumentPortal.Services.Curriculum.ICurriculumTakeoverService, DocumentPortal.Services.Curriculum.CurriculumTakeoverService>();
+builder.Services.AddScoped<DocumentPortal.Services.Curriculum.IStandardMappingService, DocumentPortal.Services.Curriculum.StandardMappingService>();
+builder.Services.AddScoped<DocumentPortal.Services.Curriculum.IStandardNomenclatureService, DocumentPortal.Services.Curriculum.StandardNomenclatureService>();
+builder.Services.AddScoped<DocumentPortal.Services.Curriculum.ICurriculumCatalogImporter, DocumentPortal.Services.Curriculum.CurriculumCatalogImporter>();
 
 var app = builder.Build();
+
+// Catalog population (infrastructure, run by an operator): dotnet DocumentPortal.dll --import-curriculum <file.json>
+// imports the global templates of the file idempotently and exits. Test datasets are refused in Production.
+var importIndex = Array.IndexOf(args, "--import-curriculum");
+if (importIndex >= 0)
+{
+    if (importIndex + 1 >= args.Length)
+    {
+        Console.Error.WriteLine("Usage: --import-curriculum <file.json>");
+        return 2;
+    }
+    var definition = await DocumentPortal.Services.Curriculum.CatalogDefinition.LoadAsync(args[importIndex + 1]);
+    await using var importScope = app.Services.CreateAsyncScope();
+    var importer = importScope.ServiceProvider.GetRequiredService<DocumentPortal.Services.Curriculum.ICurriculumCatalogImporter>();
+    var results = await importer.ImportAsync(definition, allowTestData: !app.Environment.IsProduction());
+    foreach (var r in results)
+    {
+        Console.WriteLine($"{r.Code} v{r.Version}: {r.Outcome}{(r.Messages.Count > 0 ? " - " + string.Join(" ", r.Messages) : "")}");
+    }
+    return results.Any(r => r.Outcome is DocumentPortal.Services.Curriculum.ImportOutcome.Conflict or DocumentPortal.Services.Curriculum.ImportOutcome.Invalid) ? 1 : 0;
+}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
@@ -117,6 +144,7 @@ app.MapControllerRoute(
 
 
 app.Run();
+return 0;
 
 // Exposed for integration tests (WebApplicationFactory).
 public partial class Program { }

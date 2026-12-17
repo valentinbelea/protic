@@ -370,6 +370,1436 @@ namespace DocumentPortal.Migrations
                     b.ToTable("StudentGroupSetSubjects", (string)null);
                 });
 
+            modelBuilder.Entity("DocumentPortal.Models.Curriculum.CurriculumArea", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("CreatedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("DisplayOrder")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("UpdatedByUserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("CurriculumAreas", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_CurriculumAreas_DisplayOrder", "[DisplayOrder] BETWEEN 0 AND 9999");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Code = "LC",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 10,
+                            IsActive = true,
+                            Name = "Limbă și comunicare"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Code = "MSN",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 20,
+                            IsActive = true,
+                            Name = "Matematică și științe ale naturii"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Code = "OS",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 30,
+                            IsActive = true,
+                            Name = "Om și societate"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Code = "ARTE",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 40,
+                            IsActive = true,
+                            Name = "Arte"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Code = "EFS",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 50,
+                            IsActive = true,
+                            Name = "Educație fizică, sport și sănătate"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Code = "TEH",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 60,
+                            IsActive = true,
+                            Name = "Tehnologii"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Code = "CO",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 70,
+                            IsActive = true,
+                            Name = "Consiliere și orientare"
+                        });
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Curriculum.CurriculumComponent", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("CreatedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("DisplayOrder")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("UpdatedByUserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("CurriculumComponents", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_CurriculumComponents_DisplayOrder", "[DisplayOrder] BETWEEN 0 AND 9999");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Code = "TC",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 10,
+                            IsActive = true,
+                            Name = "Trunchi comun"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Code = "CD",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 20,
+                            IsActive = true,
+                            Name = "Curriculum diferențiat"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Code = "CDS",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 30,
+                            IsActive = true,
+                            Name = "Curriculum la decizia școlii"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Code = "CDL",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 40,
+                            IsActive = true,
+                            Name = "Curriculum în dezvoltare locală"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Code = "CS",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 50,
+                            IsActive = true,
+                            Name = "Curriculum de specialitate"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Code = "CDEOS",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 60,
+                            IsActive = true,
+                            Name = "Curriculum la decizia elevului din oferta școlii"
+                        });
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Curriculum.CurriculumTemplate", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<short?>("ApplicableFromCohortYear")
+                        .HasColumnType("smallint");
+
+                    b.Property<short?>("ApplicableToCohortYear")
+                        .HasColumnType("smallint");
+
+                    b.Property<DateTime?>("ArchivedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("CreatedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("EducationCycleCode")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<int?>("EducationCycleId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("EducationFormCode")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("EducationTrackCode")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<int?>("EducationTrackId")
+                        .HasColumnType("int");
+
+                    b.Property<short?>("EffectiveFromSchoolYear")
+                        .HasColumnType("smallint");
+
+                    b.Property<short?>("EffectiveToSchoolYear")
+                        .HasColumnType("smallint");
+
+                    b.Property<byte>("EntryGradeNumber")
+                        .HasColumnType("tinyint");
+
+                    b.Property<int?>("InstitutionId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsModifiedFromSource")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsOfficial")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(4000)
+                        .HasColumnType("nvarchar(4000)");
+
+                    b.Property<int?>("PreviousVersionId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ProfileCode")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<int?>("ProfileId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("PublishedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("PublishedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<string>("SourceAnnex")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTime?>("SourceDocumentDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("SourceDocumentName")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<string>("SourceDocumentNumber")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<int?>("SourceTemplateId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("SourceUrl")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("SpecializationCode")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<int?>("SpecializationId")
+                        .HasColumnType("int");
+
+                    b.Property<byte>("Status")
+                        .HasColumnType("tinyint");
+
+                    b.Property<string>("StudyRegimeCode")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<int?>("StudyRegimeId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TeachingLanguageCode")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("UpdatedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("VersionNumber")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PreviousVersionId")
+                        .IsUnique()
+                        .HasFilter("[PreviousVersionId] IS NOT NULL");
+
+                    b.HasIndex("SourceTemplateId");
+
+                    b.HasIndex("EducationCycleId", "InstitutionId");
+
+                    b.HasIndex("EducationTrackId", "InstitutionId");
+
+                    b.HasIndex("InstitutionId", "SourceTemplateId")
+                        .HasDatabaseName("IX_CurriculumTemplates_Source");
+
+                    b.HasIndex("ProfileId", "InstitutionId");
+
+                    b.HasIndex("SpecializationId", "InstitutionId");
+
+                    b.HasIndex("Status", "EducationCycleCode");
+
+                    b.HasIndex("StudyRegimeId", "InstitutionId");
+
+                    b.HasIndex("InstitutionId", "Code", "VersionNumber")
+                        .IsUnique()
+                        .HasDatabaseName("UX_CurriculumTemplates_Family_Version");
+
+                    b.ToTable("CurriculumTemplates", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_CurriculumTemplates_Cohorts", "[ApplicableFromCohortYear] IS NULL OR [ApplicableToCohortYear] IS NULL OR [ApplicableFromCohortYear] <= [ApplicableToCohortYear]");
+
+                            t.HasCheckConstraint("CK_CurriculumTemplates_Effective", "[EffectiveFromSchoolYear] IS NULL OR [EffectiveToSchoolYear] IS NULL OR [EffectiveFromSchoolYear] <= [EffectiveToSchoolYear]");
+
+                            t.HasCheckConstraint("CK_CurriculumTemplates_EntryGrade", "[EntryGradeNumber] BETWEEN 0 AND 14");
+
+                            t.HasCheckConstraint("CK_CurriculumTemplates_GlobalScope", "[InstitutionId] IS NOT NULL OR ([EducationCycleId] IS NULL AND [EducationTrackId] IS NULL AND [ProfileId] IS NULL AND [SpecializationId] IS NULL AND [StudyRegimeId] IS NULL AND [EducationCycleCode] IS NOT NULL AND [IsModifiedFromSource] = 0)");
+
+                            t.HasCheckConstraint("CK_CurriculumTemplates_InstitutionCycle", "[InstitutionId] IS NULL OR [EducationCycleId] IS NOT NULL");
+
+                            t.HasCheckConstraint("CK_CurriculumTemplates_Official", "[IsOfficial] = 0 OR [InstitutionId] IS NULL");
+
+                            t.HasCheckConstraint("CK_CurriculumTemplates_Status", "[Status] BETWEEN 1 AND 3");
+
+                            t.HasCheckConstraint("CK_CurriculumTemplates_Version", "[VersionNumber] BETWEEN 1 AND 999");
+
+                            t.HasCheckConstraint("CK_CurriculumTemplates_Years", "COALESCE([ApplicableFromCohortYear], 1990) BETWEEN 1990 AND 2100 AND COALESCE([ApplicableToCohortYear], 1990) BETWEEN 1990 AND 2100 AND COALESCE([EffectiveFromSchoolYear], 1990) BETWEEN 1990 AND 2100 AND COALESCE([EffectiveToSchoolYear], 1990) BETWEEN 1990 AND 2100");
+                        });
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Curriculum.CurriculumTemplateGrade", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CurriculumTemplateId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DisplayOrder")
+                        .HasColumnType("int");
+
+                    b.Property<byte>("GradeNumber")
+                        .HasColumnType("tinyint");
+
+                    b.Property<int?>("InstitutionId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CurriculumTemplateId", "GradeNumber")
+                        .IsUnique();
+
+                    b.ToTable("CurriculumTemplateGrades", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_CurriculumTemplateGrades_DisplayOrder", "[DisplayOrder] BETWEEN 0 AND 9999");
+
+                            t.HasCheckConstraint("CK_CurriculumTemplateGrades_GradeNumber", "[GradeNumber] BETWEEN 0 AND 14");
+                        });
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Curriculum.CurriculumTemplateItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("ActivityTypeId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("CreatedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("CurriculumAreaId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("CurriculumComponentId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CurriculumTemplateId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DisplayOrder")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("InstitutionId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Label")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<byte>("Requirement")
+                        .HasColumnType("tinyint");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<int?>("StandardSubjectId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("SubjectId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("UpdatedByUserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ActivityTypeId");
+
+                    b.HasIndex("CurriculumAreaId");
+
+                    b.HasIndex("CurriculumComponentId");
+
+                    b.HasIndex("StandardSubjectId");
+
+                    b.HasIndex("CurriculumTemplateId", "DisplayOrder");
+
+                    b.HasIndex("SubjectId", "InstitutionId");
+
+                    b.ToTable("CurriculumTemplateItems", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_CurriculumTemplateItems_DisplayOrder", "[DisplayOrder] BETWEEN 0 AND 9999");
+
+                            t.HasCheckConstraint("CK_CurriculumTemplateItems_GlobalSubject", "[InstitutionId] IS NOT NULL OR [SubjectId] IS NULL");
+
+                            t.HasCheckConstraint("CK_CurriculumTemplateItems_Requirement", "[Requirement] BETWEEN 1 AND 2");
+
+                            t.HasCheckConstraint("CK_CurriculumTemplateItems_Subject", "[StandardSubjectId] IS NOT NULL OR [SubjectId] IS NOT NULL OR LEN([Label]) > 0");
+                        });
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Curriculum.CurriculumTemplateItemHours", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<short?>("AnnualHours")
+                        .HasColumnType("smallint");
+
+                    b.Property<int>("CurriculumTemplateGradeId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CurriculumTemplateId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CurriculumTemplateItemId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("InstitutionId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal?>("MaxWeeklyHours")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
+
+                    b.Property<decimal?>("MinWeeklyHours")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
+
+                    b.Property<decimal?>("WeeklyHours")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CurriculumTemplateGradeId", "CurriculumTemplateId");
+
+                    b.HasIndex("CurriculumTemplateItemId", "CurriculumTemplateGradeId")
+                        .IsUnique();
+
+                    b.HasIndex("CurriculumTemplateItemId", "CurriculumTemplateId");
+
+                    b.ToTable("CurriculumTemplateItemHours", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_CurriculumTemplateItemHours_Any", "[WeeklyHours] IS NOT NULL OR [MinWeeklyHours] IS NOT NULL OR [MaxWeeklyHours] IS NOT NULL OR [AnnualHours] IS NOT NULL");
+
+                            t.HasCheckConstraint("CK_CurriculumTemplateItemHours_Interval", "([MinWeeklyHours] IS NULL OR [MaxWeeklyHours] IS NULL OR [MinWeeklyHours] <= [MaxWeeklyHours]) AND ([WeeklyHours] IS NULL OR [MinWeeklyHours] IS NULL OR [WeeklyHours] >= [MinWeeklyHours]) AND ([WeeklyHours] IS NULL OR [MaxWeeklyHours] IS NULL OR [WeeklyHours] <= [MaxWeeklyHours])");
+
+                            t.HasCheckConstraint("CK_CurriculumTemplateItemHours_Values", "([WeeklyHours] IS NULL OR [WeeklyHours] BETWEEN 0 AND 60) AND ([MinWeeklyHours] IS NULL OR [MinWeeklyHours] BETWEEN 0 AND 60) AND ([MaxWeeklyHours] IS NULL OR [MaxWeeklyHours] BETWEEN 0 AND 60) AND ([AnnualHours] IS NULL OR [AnnualHours] BETWEEN 0 AND 2000)");
+                        });
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Curriculum.StandardNomenclatureItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("CreatedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("DisplayOrder")
+                        .HasColumnType("int");
+
+                    b.Property<byte?>("GradeFrom")
+                        .HasColumnType("tinyint");
+
+                    b.Property<byte?>("GradeTo")
+                        .HasColumnType("tinyint");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<byte>("Kind")
+                        .HasColumnType("tinyint");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<int?>("ParentId")
+                        .HasColumnType("int");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<string>("ShortName")
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<int?>("UpdatedByUserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ParentId");
+
+                    b.HasIndex("Kind", "Code")
+                        .IsUnique();
+
+                    b.ToTable("StandardNomenclatureItems", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_StandardNomenclatureItems_DisplayOrder", "[DisplayOrder] BETWEEN 0 AND 9999");
+
+                            t.HasCheckConstraint("CK_StandardNomenclatureItems_Grades", "([Kind] = 1 AND [GradeFrom] IS NOT NULL AND [GradeTo] IS NOT NULL AND [GradeFrom] <= [GradeTo] AND [GradeTo] <= 14) OR ([Kind] <> 1 AND [GradeFrom] IS NULL AND [GradeTo] IS NULL)");
+
+                            t.HasCheckConstraint("CK_StandardNomenclatureItems_Kind", "[Kind] BETWEEN 1 AND 8");
+
+                            t.HasCheckConstraint("CK_StandardNomenclatureItems_Parent", "([Kind] IN (3, 4) AND [ParentId] IS NOT NULL) OR ([Kind] NOT IN (3, 4) AND [ParentId] IS NULL)");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Code = "PRI",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 10,
+                            GradeFrom = (byte)0,
+                            GradeTo = (byte)4,
+                            IsActive = true,
+                            Kind = (byte)1,
+                            Name = "Învățământ primar"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Code = "GIM",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 20,
+                            GradeFrom = (byte)5,
+                            GradeTo = (byte)8,
+                            IsActive = true,
+                            Kind = (byte)1,
+                            Name = "Învățământ gimnazial"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Code = "LIC",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 30,
+                            GradeFrom = (byte)9,
+                            GradeTo = (byte)12,
+                            IsActive = true,
+                            Kind = (byte)1,
+                            Name = "Învățământ liceal"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Code = "TEO",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 40,
+                            IsActive = true,
+                            Kind = (byte)2,
+                            Name = "Teoretică"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Code = "TEH",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 50,
+                            IsActive = true,
+                            Kind = (byte)2,
+                            Name = "Tehnologică"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Code = "VOC",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 60,
+                            IsActive = true,
+                            Kind = (byte)2,
+                            Name = "Vocațională"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            Code = "REAL",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 70,
+                            IsActive = true,
+                            Kind = (byte)3,
+                            Name = "Real",
+                            ParentId = 11
+                        },
+                        new
+                        {
+                            Id = 22,
+                            Code = "UMAN",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 80,
+                            IsActive = true,
+                            Kind = (byte)3,
+                            Name = "Umanist",
+                            ParentId = 11
+                        },
+                        new
+                        {
+                            Id = 23,
+                            Code = "TEHNIC",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 90,
+                            IsActive = true,
+                            Kind = (byte)3,
+                            Name = "Tehnic",
+                            ParentId = 12
+                        },
+                        new
+                        {
+                            Id = 24,
+                            Code = "SERV",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 100,
+                            IsActive = true,
+                            Kind = (byte)3,
+                            Name = "Servicii",
+                            ParentId = 12
+                        },
+                        new
+                        {
+                            Id = 25,
+                            Code = "RNPM",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 110,
+                            IsActive = true,
+                            Kind = (byte)3,
+                            Name = "Resurse naturale și protecția mediului",
+                            ParentId = 12
+                        },
+                        new
+                        {
+                            Id = 26,
+                            Code = "ART",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 120,
+                            IsActive = true,
+                            Kind = (byte)3,
+                            Name = "Artistic",
+                            ParentId = 13
+                        },
+                        new
+                        {
+                            Id = 27,
+                            Code = "SPORT",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 130,
+                            IsActive = true,
+                            Kind = (byte)3,
+                            Name = "Sportiv",
+                            ParentId = 13
+                        },
+                        new
+                        {
+                            Id = 28,
+                            Code = "PED",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 140,
+                            IsActive = true,
+                            Kind = (byte)3,
+                            Name = "Pedagogic",
+                            ParentId = 13
+                        },
+                        new
+                        {
+                            Id = 29,
+                            Code = "TEOL",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 150,
+                            IsActive = true,
+                            Kind = (byte)3,
+                            Name = "Teologic",
+                            ParentId = 13
+                        },
+                        new
+                        {
+                            Id = 30,
+                            Code = "MIL",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 160,
+                            IsActive = true,
+                            Kind = (byte)3,
+                            Name = "Militar",
+                            ParentId = 13
+                        },
+                        new
+                        {
+                            Id = 41,
+                            Code = "MI",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 170,
+                            IsActive = true,
+                            Kind = (byte)4,
+                            Name = "Matematică-informatică",
+                            ParentId = 21,
+                            ShortName = "Mate-info"
+                        },
+                        new
+                        {
+                            Id = 42,
+                            Code = "SN",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 180,
+                            IsActive = true,
+                            Kind = (byte)4,
+                            Name = "Științe ale naturii",
+                            ParentId = 21,
+                            ShortName = "Șt. naturii"
+                        },
+                        new
+                        {
+                            Id = 43,
+                            Code = "FIL",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 190,
+                            IsActive = true,
+                            Kind = (byte)4,
+                            Name = "Filologie",
+                            ParentId = 22,
+                            ShortName = "Filologie"
+                        },
+                        new
+                        {
+                            Id = 44,
+                            Code = "SS",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 200,
+                            IsActive = true,
+                            Kind = (byte)4,
+                            Name = "Științe sociale",
+                            ParentId = 22,
+                            ShortName = "Șt. sociale"
+                        },
+                        new
+                        {
+                            Id = 51,
+                            Code = "NORMAL",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 210,
+                            IsActive = true,
+                            Kind = (byte)5,
+                            Name = "Normal"
+                        },
+                        new
+                        {
+                            Id = 52,
+                            Code = "INTENSIV",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 220,
+                            IsActive = true,
+                            Kind = (byte)5,
+                            Name = "Intensiv"
+                        },
+                        new
+                        {
+                            Id = 53,
+                            Code = "BILINGV",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 230,
+                            IsActive = true,
+                            Kind = (byte)5,
+                            Name = "Bilingv"
+                        },
+                        new
+                        {
+                            Id = 201,
+                            Code = "ZI",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 240,
+                            IsActive = true,
+                            Kind = (byte)7,
+                            Name = "Cu frecvență – cursuri de zi"
+                        },
+                        new
+                        {
+                            Id = 202,
+                            Code = "SERAL",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 250,
+                            IsActive = true,
+                            Kind = (byte)7,
+                            Name = "Cu frecvență – cursuri serale"
+                        },
+                        new
+                        {
+                            Id = 203,
+                            Code = "FR",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 260,
+                            IsActive = true,
+                            Kind = (byte)7,
+                            Name = "Cu frecvență redusă"
+                        },
+                        new
+                        {
+                            Id = 101,
+                            Code = "LLR",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 270,
+                            IsActive = true,
+                            Kind = (byte)6,
+                            Name = "Limba și literatura română",
+                            ShortName = "Rom"
+                        },
+                        new
+                        {
+                            Id = 102,
+                            Code = "MATE",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 280,
+                            IsActive = true,
+                            Kind = (byte)6,
+                            Name = "Matematică",
+                            ShortName = "Mat"
+                        },
+                        new
+                        {
+                            Id = 103,
+                            Code = "INFO",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 290,
+                            IsActive = true,
+                            Kind = (byte)6,
+                            Name = "Informatică",
+                            ShortName = "Info"
+                        },
+                        new
+                        {
+                            Id = 104,
+                            Code = "TIC",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 300,
+                            IsActive = true,
+                            Kind = (byte)6,
+                            Name = "Tehnologia informației și a comunicațiilor",
+                            ShortName = "TIC"
+                        },
+                        new
+                        {
+                            Id = 105,
+                            Code = "INFOTIC",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 310,
+                            IsActive = true,
+                            Kind = (byte)6,
+                            Name = "Informatică și TIC",
+                            ShortName = "Info-TIC"
+                        },
+                        new
+                        {
+                            Id = 106,
+                            Code = "FIZ",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 320,
+                            IsActive = true,
+                            Kind = (byte)6,
+                            Name = "Fizică",
+                            ShortName = "Fiz"
+                        },
+                        new
+                        {
+                            Id = 107,
+                            Code = "CHIM",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 330,
+                            IsActive = true,
+                            Kind = (byte)6,
+                            Name = "Chimie",
+                            ShortName = "Chim"
+                        },
+                        new
+                        {
+                            Id = 108,
+                            Code = "BIO",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 340,
+                            IsActive = true,
+                            Kind = (byte)6,
+                            Name = "Biologie",
+                            ShortName = "Bio"
+                        },
+                        new
+                        {
+                            Id = 109,
+                            Code = "IST",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 350,
+                            IsActive = true,
+                            Kind = (byte)6,
+                            Name = "Istorie",
+                            ShortName = "Ist"
+                        },
+                        new
+                        {
+                            Id = 110,
+                            Code = "GEO",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 360,
+                            IsActive = true,
+                            Kind = (byte)6,
+                            Name = "Geografie",
+                            ShortName = "Geo"
+                        },
+                        new
+                        {
+                            Id = 111,
+                            Code = "ENG",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 370,
+                            IsActive = true,
+                            Kind = (byte)6,
+                            Name = "Limba engleză",
+                            ShortName = "Engl"
+                        },
+                        new
+                        {
+                            Id = 112,
+                            Code = "FRA",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 380,
+                            IsActive = true,
+                            Kind = (byte)6,
+                            Name = "Limba franceză",
+                            ShortName = "Fr"
+                        },
+                        new
+                        {
+                            Id = 113,
+                            Code = "GER",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 390,
+                            IsActive = true,
+                            Kind = (byte)6,
+                            Name = "Limba germană",
+                            ShortName = "Germ"
+                        },
+                        new
+                        {
+                            Id = 114,
+                            Code = "SPA",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 400,
+                            IsActive = true,
+                            Kind = (byte)6,
+                            Name = "Limba spaniolă",
+                            ShortName = "Sp"
+                        },
+                        new
+                        {
+                            Id = 115,
+                            Code = "EFS",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 410,
+                            IsActive = true,
+                            Kind = (byte)6,
+                            Name = "Educație fizică și sport",
+                            ShortName = "EFS"
+                        },
+                        new
+                        {
+                            Id = 116,
+                            Code = "MUZ",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 420,
+                            IsActive = true,
+                            Kind = (byte)6,
+                            Name = "Educație muzicală",
+                            ShortName = "Muz"
+                        },
+                        new
+                        {
+                            Id = 117,
+                            Code = "PLAST",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 430,
+                            IsActive = true,
+                            Kind = (byte)6,
+                            Name = "Educație plastică",
+                            ShortName = "Plast"
+                        },
+                        new
+                        {
+                            Id = 118,
+                            Code = "TEHN",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 440,
+                            IsActive = true,
+                            Kind = (byte)6,
+                            Name = "Educație tehnologică",
+                            ShortName = "Tehn"
+                        },
+                        new
+                        {
+                            Id = 119,
+                            Code = "EDSOC",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 450,
+                            IsActive = true,
+                            Kind = (byte)6,
+                            Name = "Educație socială",
+                            ShortName = "Ed.soc"
+                        },
+                        new
+                        {
+                            Id = 120,
+                            Code = "REL",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 460,
+                            IsActive = true,
+                            Kind = (byte)6,
+                            Name = "Religie",
+                            ShortName = "Rel"
+                        },
+                        new
+                        {
+                            Id = 121,
+                            Code = "LOG",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 470,
+                            IsActive = true,
+                            Kind = (byte)6,
+                            Name = "Logică",
+                            ShortName = "Log"
+                        },
+                        new
+                        {
+                            Id = 122,
+                            Code = "PSIH",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 480,
+                            IsActive = true,
+                            Kind = (byte)6,
+                            Name = "Psihologie",
+                            ShortName = "Psih"
+                        },
+                        new
+                        {
+                            Id = 123,
+                            Code = "ECON",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 490,
+                            IsActive = true,
+                            Kind = (byte)6,
+                            Name = "Economie",
+                            ShortName = "Ec"
+                        },
+                        new
+                        {
+                            Id = 124,
+                            Code = "SOC",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 500,
+                            IsActive = true,
+                            Kind = (byte)6,
+                            Name = "Sociologie",
+                            ShortName = "Soc"
+                        },
+                        new
+                        {
+                            Id = 125,
+                            Code = "FIL",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 510,
+                            IsActive = true,
+                            Kind = (byte)6,
+                            Name = "Filosofie",
+                            ShortName = "Fil"
+                        },
+                        new
+                        {
+                            Id = 126,
+                            Code = "CONS",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 520,
+                            IsActive = true,
+                            Kind = (byte)6,
+                            Name = "Consiliere și orientare",
+                            ShortName = "Cons"
+                        },
+                        new
+                        {
+                            Id = 127,
+                            Code = "DIR",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 530,
+                            IsActive = true,
+                            Kind = (byte)6,
+                            Name = "Dirigenție",
+                            ShortName = "Dir"
+                        },
+                        new
+                        {
+                            Id = 301,
+                            Code = "RO",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 540,
+                            IsActive = true,
+                            Kind = (byte)8,
+                            Name = "Română"
+                        },
+                        new
+                        {
+                            Id = 302,
+                            Code = "HU",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 550,
+                            IsActive = true,
+                            Kind = (byte)8,
+                            Name = "Maghiară"
+                        },
+                        new
+                        {
+                            Id = 303,
+                            Code = "DE",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 560,
+                            IsActive = true,
+                            Kind = (byte)8,
+                            Name = "Germană"
+                        },
+                        new
+                        {
+                            Id = 304,
+                            Code = "UK",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 570,
+                            IsActive = true,
+                            Kind = (byte)8,
+                            Name = "Ucraineană"
+                        },
+                        new
+                        {
+                            Id = 305,
+                            Code = "SR",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 580,
+                            IsActive = true,
+                            Kind = (byte)8,
+                            Name = "Sârbă"
+                        },
+                        new
+                        {
+                            Id = 306,
+                            Code = "SK",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 590,
+                            IsActive = true,
+                            Kind = (byte)8,
+                            Name = "Slovacă"
+                        },
+                        new
+                        {
+                            Id = 307,
+                            Code = "CS",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 600,
+                            IsActive = true,
+                            Kind = (byte)8,
+                            Name = "Cehă"
+                        },
+                        new
+                        {
+                            Id = 308,
+                            Code = "HR",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 610,
+                            IsActive = true,
+                            Kind = (byte)8,
+                            Name = "Croată"
+                        },
+                        new
+                        {
+                            Id = 309,
+                            Code = "BG",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 620,
+                            IsActive = true,
+                            Kind = (byte)8,
+                            Name = "Bulgară"
+                        },
+                        new
+                        {
+                            Id = 310,
+                            Code = "TR",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 630,
+                            IsActive = true,
+                            Kind = (byte)8,
+                            Name = "Turcă"
+                        },
+                        new
+                        {
+                            Id = 311,
+                            Code = "EN",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 640,
+                            IsActive = true,
+                            Kind = (byte)8,
+                            Name = "Engleză"
+                        },
+                        new
+                        {
+                            Id = 312,
+                            Code = "FR",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 650,
+                            IsActive = true,
+                            Kind = (byte)8,
+                            Name = "Franceză"
+                        },
+                        new
+                        {
+                            Id = 313,
+                            Code = "ES",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 660,
+                            IsActive = true,
+                            Kind = (byte)8,
+                            Name = "Spaniolă"
+                        },
+                        new
+                        {
+                            Id = 314,
+                            Code = "IT",
+                            CreatedAt = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayOrder = 670,
+                            IsActive = true,
+                            Kind = (byte)8,
+                            Name = "Italiană"
+                        });
+                });
+
             modelBuilder.Entity("DocumentPortal.Models.Document", b =>
                 {
                     b.Property<int>("Id")
@@ -1719,6 +3149,9 @@ namespace DocumentPortal.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
+                    b.Property<int?>("StandardItemId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2(0)");
 
@@ -1727,11 +3160,18 @@ namespace DocumentPortal.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("StandardItemId");
+
                     b.HasIndex("InstitutionId", "Code")
                         .IsUnique();
 
                     b.HasIndex("InstitutionId", "Name")
                         .IsUnique();
+
+                    b.HasIndex("InstitutionId", "StandardItemId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_EducationCycles_StandardItem")
+                        .HasFilter("[StandardItemId] IS NOT NULL");
 
                     b.ToTable("EducationCycles", null, t =>
                         {
@@ -1788,6 +3228,9 @@ namespace DocumentPortal.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
+                    b.Property<int?>("StandardItemId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2(0)");
 
@@ -1796,11 +3239,18 @@ namespace DocumentPortal.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("StandardItemId");
+
                     b.HasIndex("InstitutionId", "Code")
                         .IsUnique();
 
                     b.HasIndex("InstitutionId", "Name")
                         .IsUnique();
+
+                    b.HasIndex("InstitutionId", "StandardItemId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_EducationTracks_StandardItem")
+                        .HasFilter("[StandardItemId] IS NOT NULL");
 
                     b.ToTable("EducationTracks", null, t =>
                         {
@@ -1944,6 +3394,9 @@ namespace DocumentPortal.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
+                    b.Property<int?>("StandardItemId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2(0)");
 
@@ -1952,6 +3405,8 @@ namespace DocumentPortal.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("StandardItemId");
+
                     b.HasIndex("EducationTrackId", "InstitutionId");
 
                     b.HasIndex("EducationTrackId", "Name")
@@ -1959,6 +3414,11 @@ namespace DocumentPortal.Migrations
 
                     b.HasIndex("InstitutionId", "Code")
                         .IsUnique();
+
+                    b.HasIndex("InstitutionId", "StandardItemId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_Profiles_StandardItem")
+                        .HasFilter("[StandardItemId] IS NOT NULL");
 
                     b.ToTable("Profiles", null, t =>
                         {
@@ -2018,6 +3478,9 @@ namespace DocumentPortal.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
+                    b.Property<int?>("StandardItemId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2(0)");
 
@@ -2026,8 +3489,15 @@ namespace DocumentPortal.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("StandardItemId");
+
                     b.HasIndex("InstitutionId", "Code")
                         .IsUnique();
+
+                    b.HasIndex("InstitutionId", "StandardItemId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_Specializations_StandardItem")
+                        .HasFilter("[StandardItemId] IS NOT NULL");
 
                     b.HasIndex("ProfileId", "InstitutionId");
 
@@ -2085,6 +3555,9 @@ namespace DocumentPortal.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
+                    b.Property<int?>("StandardItemId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2(0)");
 
@@ -2093,11 +3566,18 @@ namespace DocumentPortal.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("StandardItemId");
+
                     b.HasIndex("InstitutionId", "Code")
                         .IsUnique();
 
                     b.HasIndex("InstitutionId", "Name")
                         .IsUnique();
+
+                    b.HasIndex("InstitutionId", "StandardItemId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_StudyRegimes_StandardItem")
+                        .HasFilter("[StandardItemId] IS NOT NULL");
 
                     b.ToTable("StudyRegimes", null, t =>
                         {
@@ -2312,6 +3792,9 @@ namespace DocumentPortal.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
+                    b.Property<int?>("StandardItemId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2(0)");
 
@@ -2320,11 +3803,18 @@ namespace DocumentPortal.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("StandardItemId");
+
                     b.HasIndex("InstitutionId", "Code")
                         .IsUnique();
 
                     b.HasIndex("InstitutionId", "Name")
                         .IsUnique();
+
+                    b.HasIndex("InstitutionId", "StandardItemId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_Subjects_StandardItem")
+                        .HasFilter("[StandardItemId] IS NOT NULL");
 
                     b.ToTable("Subjects", null, t =>
                         {
@@ -2890,6 +4380,157 @@ namespace DocumentPortal.Migrations
                     b.Navigation("Subject");
                 });
 
+            modelBuilder.Entity("DocumentPortal.Models.Curriculum.CurriculumTemplate", b =>
+                {
+                    b.HasOne("DocumentPortal.Models.Institutions.Institution", null)
+                        .WithMany()
+                        .HasForeignKey("InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("DocumentPortal.Models.Curriculum.CurriculumTemplate", "PreviousVersion")
+                        .WithMany()
+                        .HasForeignKey("PreviousVersionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("DocumentPortal.Models.Curriculum.CurriculumTemplate", "SourceTemplate")
+                        .WithMany()
+                        .HasForeignKey("SourceTemplateId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("DocumentPortal.Models.Structure.EducationCycle", "EducationCycle")
+                        .WithMany()
+                        .HasForeignKey("EducationCycleId", "InstitutionId")
+                        .HasPrincipalKey("Id", "InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("DocumentPortal.Models.Structure.EducationTrack", "EducationTrack")
+                        .WithMany()
+                        .HasForeignKey("EducationTrackId", "InstitutionId")
+                        .HasPrincipalKey("Id", "InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("DocumentPortal.Models.Structure.Profile", "Profile")
+                        .WithMany()
+                        .HasForeignKey("ProfileId", "InstitutionId")
+                        .HasPrincipalKey("Id", "InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("DocumentPortal.Models.Structure.Specialization", "Specialization")
+                        .WithMany()
+                        .HasForeignKey("SpecializationId", "InstitutionId")
+                        .HasPrincipalKey("Id", "InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("DocumentPortal.Models.Structure.StudyRegime", "StudyRegime")
+                        .WithMany()
+                        .HasForeignKey("StudyRegimeId", "InstitutionId")
+                        .HasPrincipalKey("Id", "InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("EducationCycle");
+
+                    b.Navigation("EducationTrack");
+
+                    b.Navigation("PreviousVersion");
+
+                    b.Navigation("Profile");
+
+                    b.Navigation("SourceTemplate");
+
+                    b.Navigation("Specialization");
+
+                    b.Navigation("StudyRegime");
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Curriculum.CurriculumTemplateGrade", b =>
+                {
+                    b.HasOne("DocumentPortal.Models.Curriculum.CurriculumTemplate", "Template")
+                        .WithMany("Grades")
+                        .HasForeignKey("CurriculumTemplateId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Template");
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Curriculum.CurriculumTemplateItem", b =>
+                {
+                    b.HasOne("DocumentPortal.Models.Subjects.ActivityType", "ActivityType")
+                        .WithMany()
+                        .HasForeignKey("ActivityTypeId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("DocumentPortal.Models.Curriculum.CurriculumArea", "Area")
+                        .WithMany()
+                        .HasForeignKey("CurriculumAreaId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("DocumentPortal.Models.Curriculum.CurriculumComponent", "Component")
+                        .WithMany()
+                        .HasForeignKey("CurriculumComponentId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("DocumentPortal.Models.Curriculum.CurriculumTemplate", "Template")
+                        .WithMany("Items")
+                        .HasForeignKey("CurriculumTemplateId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DocumentPortal.Models.Curriculum.StandardNomenclatureItem", "StandardSubject")
+                        .WithMany()
+                        .HasForeignKey("StandardSubjectId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("DocumentPortal.Models.Subjects.Subject", "Subject")
+                        .WithMany()
+                        .HasForeignKey("SubjectId", "InstitutionId")
+                        .HasPrincipalKey("Id", "InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("ActivityType");
+
+                    b.Navigation("Area");
+
+                    b.Navigation("Component");
+
+                    b.Navigation("StandardSubject");
+
+                    b.Navigation("Subject");
+
+                    b.Navigation("Template");
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Curriculum.CurriculumTemplateItemHours", b =>
+                {
+                    b.HasOne("DocumentPortal.Models.Curriculum.CurriculumTemplateGrade", "Grade")
+                        .WithMany()
+                        .HasForeignKey("CurriculumTemplateGradeId", "CurriculumTemplateId")
+                        .HasPrincipalKey("Id", "CurriculumTemplateId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("DocumentPortal.Models.Curriculum.CurriculumTemplateItem", "Item")
+                        .WithMany("Hours")
+                        .HasForeignKey("CurriculumTemplateItemId", "CurriculumTemplateId")
+                        .HasPrincipalKey("Id", "CurriculumTemplateId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Grade");
+
+                    b.Navigation("Item");
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Curriculum.StandardNomenclatureItem", b =>
+                {
+                    b.HasOne("DocumentPortal.Models.Curriculum.StandardNomenclatureItem", "Parent")
+                        .WithMany()
+                        .HasForeignKey("ParentId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Parent");
+                });
+
             modelBuilder.Entity("DocumentPortal.Models.Document", b =>
                 {
                     b.HasOne("DocumentPortal.Models.Section", "Section")
@@ -3200,6 +4841,11 @@ namespace DocumentPortal.Migrations
                         .HasForeignKey("InstitutionId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.HasOne("DocumentPortal.Models.Curriculum.StandardNomenclatureItem", null)
+                        .WithMany()
+                        .HasForeignKey("StandardItemId")
+                        .OnDelete(DeleteBehavior.Restrict);
                 });
 
             modelBuilder.Entity("DocumentPortal.Models.Structure.EducationTrack", b =>
@@ -3209,6 +4855,11 @@ namespace DocumentPortal.Migrations
                         .HasForeignKey("InstitutionId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.HasOne("DocumentPortal.Models.Curriculum.StandardNomenclatureItem", null)
+                        .WithMany()
+                        .HasForeignKey("StandardItemId")
+                        .OnDelete(DeleteBehavior.Restrict);
                 });
 
             modelBuilder.Entity("DocumentPortal.Models.Structure.EducationTrackCycle", b =>
@@ -3246,6 +4897,11 @@ namespace DocumentPortal.Migrations
 
             modelBuilder.Entity("DocumentPortal.Models.Structure.Profile", b =>
                 {
+                    b.HasOne("DocumentPortal.Models.Curriculum.StandardNomenclatureItem", null)
+                        .WithMany()
+                        .HasForeignKey("StandardItemId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("DocumentPortal.Models.Structure.EducationTrack", "EducationTrack")
                         .WithMany()
                         .HasForeignKey("EducationTrackId", "InstitutionId")
@@ -3258,6 +4914,11 @@ namespace DocumentPortal.Migrations
 
             modelBuilder.Entity("DocumentPortal.Models.Structure.Specialization", b =>
                 {
+                    b.HasOne("DocumentPortal.Models.Curriculum.StandardNomenclatureItem", null)
+                        .WithMany()
+                        .HasForeignKey("StandardItemId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("DocumentPortal.Models.Structure.Profile", "Profile")
                         .WithMany()
                         .HasForeignKey("ProfileId", "InstitutionId")
@@ -3275,6 +4936,11 @@ namespace DocumentPortal.Migrations
                         .HasForeignKey("InstitutionId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.HasOne("DocumentPortal.Models.Curriculum.StandardNomenclatureItem", null)
+                        .WithMany()
+                        .HasForeignKey("StandardItemId")
+                        .OnDelete(DeleteBehavior.Restrict);
                 });
 
             modelBuilder.Entity("DocumentPortal.Models.Subjects.ActivityType", b =>
@@ -3292,6 +4958,11 @@ namespace DocumentPortal.Migrations
                         .HasForeignKey("InstitutionId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.HasOne("DocumentPortal.Models.Curriculum.StandardNomenclatureItem", null)
+                        .WithMany()
+                        .HasForeignKey("StandardItemId")
+                        .OnDelete(DeleteBehavior.Restrict);
                 });
 
             modelBuilder.Entity("DocumentPortal.Models.Subjects.SubjectActivityType", b =>
@@ -3418,6 +5089,18 @@ namespace DocumentPortal.Migrations
                     b.Navigation("Groups");
 
                     b.Navigation("Subjects");
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Curriculum.CurriculumTemplate", b =>
+                {
+                    b.Navigation("Grades");
+
+                    b.Navigation("Items");
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Curriculum.CurriculumTemplateItem", b =>
+                {
+                    b.Navigation("Hours");
                 });
 
             modelBuilder.Entity("DocumentPortal.Models.Institutions.Institution", b =>

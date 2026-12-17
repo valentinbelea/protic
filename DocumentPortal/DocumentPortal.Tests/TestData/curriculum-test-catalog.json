@@ -1,0 +1,47 @@
+{
+  // FICTITIOUS TEST DATA. Not an official framework plan: names, hours and documents are invented for tests only.
+  "dataset": "test",
+  "templates": [
+    {
+      "code": "TEST-DEMO",
+      "version": 1,
+      "name": "Plan fictiv de test – liceu, versiunea 1",
+      "cycle": "LIC",
+      "track": "TEO",
+      "profile": "REAL",
+      "specialization": "MI",
+      "regime": "NORMAL",
+      "form": "ZI",
+      "entryGrade": 9,
+      "grades": [ 9, 10 ],
+      "applicableToCohort": 2099,
+      "source": { "name": "Document fictiv de test", "number": "0/TEST" },
+      "notes": "Date fictive, folosite doar de testele automate.",
+      "publish": true,
+      "items": [
+        { "area": "MSN", "component": "TC", "subject": "MATE", "hours": { "9": { "weekly": 3 }, "10": { "weekly": 3 } } },
+        { "area": "MSN", "component": "TC", "subject": "INFO", "hours": { "9": { "weekly": 0.5 }, "10": { "weekly": 1.5 } } },
+        { "area": "LC", "component": "TC", "label": "Limbă modernă fictivă", "hours": { "9": { "weekly": 1, "min": 1, "max": 2 }, "10": { "weekly": 1 } } }
+      ]
+    },
+    {
+      "code": "TEST-DEMO",
+      "version": 2,
+      "name": "Plan fictiv de test – liceu, versiunea 2",
+      "cycle": "LIC",
+      "track": "TEO",
+      "profile": "REAL",
+      "specialization": "MI",
+      "regime": "NORMAL",
+      "form": "ZI",
+      "entryGrade": 9,
+      "grades": [ 9, 10 ],
+      "applicableFromCohort": 2100,
+      "publish": true,
+      "items": [
+        { "area": "MSN", "component": "TC", "subject": "MATE", "hours": { "9": { "weekly": 2.5 }, "10": { "weekly": 2.5 } } },
+        { "area": "MSN", "component": "CS", "subject": "INFO", "requirement": "Optional", "hours": { "9": { "weekly": 1 }, "10": { "weekly": 1 } } }
+      ]
+    }
+  ]
+}

@@ -7,6 +7,7 @@ using DocumentPortal.Services.Structure;
 using DocumentPortal.Services.Subjects;
 using DocumentPortal.Services.Teachers;
 using DocumentPortal.Services.Classes;
+using DocumentPortal.Services.Curriculum;
 using DocumentPortal.Services.Shifts;
 using DocumentPortal.Services.Institutions;
 using DocumentPortal.Services.SchoolYears;
@@ -101,6 +102,12 @@ namespace DocumentPortal.Tests
             services.AddScoped<IStudentGroupService, StudentGroupService>();
             services.AddScoped<IClassRoomService, ClassRoomService>();
             services.AddScoped<IClassPromotionService, ClassPromotionService>();
+            services.AddScoped<ICurriculumTemplateService, CurriculumTemplateService>();
+            services.AddScoped<ICurriculumTemplateEligibilityService, CurriculumTemplateEligibilityService>();
+            services.AddScoped<ICurriculumTakeoverService, CurriculumTakeoverService>();
+            services.AddScoped<IStandardMappingService, StandardMappingService>();
+            services.AddScoped<IStandardNomenclatureService, StandardNomenclatureService>();
+            services.AddScoped<ICurriculumCatalogImporter, CurriculumCatalogImporter>();
             return services.BuildServiceProvider();
         }
 
@@ -155,6 +162,12 @@ namespace DocumentPortal.Tests
         public IStudentGroupService Groups => Services.GetRequiredService<IStudentGroupService>();
         public IClassRoomService ClassRooms => Services.GetRequiredService<IClassRoomService>();
         public IClassPromotionService Promotion => Services.GetRequiredService<IClassPromotionService>();
+        public ICurriculumTemplateService Templates => Services.GetRequiredService<ICurriculumTemplateService>();
+        public ICurriculumTemplateEligibilityService Eligibility => Services.GetRequiredService<ICurriculumTemplateEligibilityService>();
+        public ICurriculumTakeoverService Takeover => Services.GetRequiredService<ICurriculumTakeoverService>();
+        public IStandardMappingService Mappings => Services.GetRequiredService<IStandardMappingService>();
+        public IStandardNomenclatureService Standards => Services.GetRequiredService<IStandardNomenclatureService>();
+        public ICurriculumCatalogImporter Importer => Services.GetRequiredService<ICurriculumCatalogImporter>();
 
         public static async Task<UserScope> CreateAsync(ServiceProvider provider, User user, int? activeInstitutionId = null)
         {
