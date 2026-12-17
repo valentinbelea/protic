@@ -4971,4 +4971,709 @@
   <data name="all generations" xml:space="preserve">
     <value>toate generațiile</value>
   </data>
+  <data name="A global template does not distribute the hours on activity types." xml:space="preserve">
+    <value>Un template global nu distribuie orele pe tipuri de activitate.</value>
+  </data>
+  <data name="A row has neither a subject nor a label." xml:space="preserve">
+    <value>Un rând nu are nici disciplină, nici etichetă.</value>
+  </data>
+  <data name="A row of the plan no longer exists. Reload the editor." xml:space="preserve">
+    <value>Un rând al planului nu mai există. Reîncărcați editorul.</value>
+  </data>
+  <data name="Grade {0} has no subject with hours." xml:space="preserve">
+    <value>Clasa {0} nu are nicio disciplină cu ore.</value>
+  </data>
+  <data name="Header: {0}" xml:space="preserve">
+    <value>Antet: {0}</value>
+  </data>
+  <data name="Invalid reference total for grade {0}." xml:space="preserve">
+    <value>Total de referință invalid pentru clasa {0}.</value>
+  </data>
+  <data name="The area {0} has no subjects." xml:space="preserve">
+    <value>Aria {0} nu are discipline.</value>
+  </data>
+  <data name="The component is not available." xml:space="preserve">
+    <value>Componenta nu este disponibilă.</value>
+  </data>
+  <data name="The curricular area is not available." xml:space="preserve">
+    <value>Aria curriculară nu este disponibilă.</value>
+  </data>
+  <data name="The plan has no subjects." xml:space="preserve">
+    <value>Planul nu are discipline.</value>
+  </data>
+  <data name="Unknown generic position." xml:space="preserve">
+    <value>Poziție generică necunoscută.</value>
+  </data>
+  <data name="{0} appears {1} times in the same area (explained in the notes)." xml:space="preserve">
+    <value>{0} apare de {1} ori în aceeași arie (explicat în observații).</value>
+  </data>
+  <data name="{0} appears {1} times in the same area." xml:space="preserve">
+    <value>{0} apare de {1} ori în aceeași arie.</value>
+  </data>
+  <data name="{0} has no hours." xml:space="preserve">
+    <value>{0} nu are ore.</value>
+  </data>
+  <data name="{0}, grade {1}: a fixed value also has interval limits." xml:space="preserve">
+    <value>{0}, clasa {1}: o valoare fixă are și limite de interval.</value>
+  </data>
+  <data name="{0}, grade {1}: an annual volume also has weekly hours." xml:space="preserve">
+    <value>{0}, clasa {1}: un volum anual are și ore săptămânale.</value>
+  </data>
+  <data name="{0}, grade {1}: an interval also has a fixed weekly value." xml:space="preserve">
+    <value>{0}, clasa {1}: un interval are și o valoare săptămânală fixă.</value>
+  </data>
+  <data name="{0}, grade {1}: at most 60 weekly hours and 2000 annual hours." xml:space="preserve">
+    <value>{0}, clasa {1}: cel mult 60 de ore săptămânale și 2000 de ore anuale.</value>
+  </data>
+  <data name="{0}, grade {1}: invalid value. Use hours between 0 and 60 (e.g. 0.5), an interval with the minimum not above the maximum, or at most 2000 annual hours." xml:space="preserve">
+    <value>{0}, clasa {1}: valoare invalidă. Folosiți ore între 0 și 60 (de ex. 0,5), un interval cu minimul cel mult egal cu maximul sau cel mult 2000 de ore anuale.</value>
+  </data>
+  <data name="{0}, grade {1}: negative values are not allowed." xml:space="preserve">
+    <value>{0}, clasa {1}: valorile negative nu sunt permise.</value>
+  </data>
+  <data name="{0}, grade {1}: only a fixed weekly value can be distributed on activities." xml:space="preserve">
+    <value>{0}, clasa {1}: doar o valoare săptămânală fixă se poate distribui pe activități.</value>
+  </data>
+  <data name="{0}, grade {1}: the activities add up to {2} hours, more than the {3} hours of the subject." xml:space="preserve">
+    <value>{0}, clasa {1}: activitățile însumează {2} ore, mai mult decât cele {3} ore ale disciplinei.</value>
+  </data>
+  <data name="{0}, grade {1}: the cell is given twice." xml:space="preserve">
+    <value>{0}, clasa {1}: celula este transmisă de două ori.</value>
+  </data>
+  <data name="{0}, grade {1}: the minimum is greater than the maximum." xml:space="preserve">
+    <value>{0}, clasa {1}: minimul este mai mare decât maximul.</value>
+  </data>
+  <data name="{0}, grade {1}: the value required by the type of the cell is missing." xml:space="preserve">
+    <value>{0}, clasa {1}: lipsește valoarea cerută de tipul celulei.</value>
+  </data>
+  <data name="{0}, grade {1}: weekly and annual hours are both given; they are not converted into each other." xml:space="preserve">
+    <value>{0}, clasa {1}: sunt completate și ore săptămânale, și ore anuale; ele nu se convertesc unele în altele.</value>
+  </data>
+  <data name="{0}, grade {1}: {2} of {3} hours are distributed on activities." xml:space="preserve">
+    <value>{0}, clasa {1}: {2} din {3} ore sunt distribuite pe activități.</value>
+  </data>
+  <data name="{0}: a global template does not distribute the hours on activity types." xml:space="preserve">
+    <value>{0}: un template global nu distribuie orele pe tipuri de activitate.</value>
+  </data>
+  <data name="{0}: a text is too long." xml:space="preserve">
+    <value>{0}: un text este prea lung.</value>
+  </data>
+  <data name="{0}: grade {1} is not among the grades of the plan." xml:space="preserve">
+    <value>{0}: clasa {1} nu este printre clasele planului.</value>
+  </data>
+  <data name="{0}: the activity type {1} is not defined for the subject." xml:space="preserve">
+    <value>{0}: tipul de activitate {1} nu este definit pentru disciplină.</value>
+  </data>
+  <data name="{0}: the component {1} is inactive." xml:space="preserve">
+    <value>{0}: componenta {1} este inactivă.</value>
+  </data>
+  <data name="{0}: the component {1} is not among the components of the plan." xml:space="preserve">
+    <value>{0}: componenta {1} nu este printre componentele planului.</value>
+  </data>
+  <data name="{0}: the standard subject is not associated with a subject of the institution." xml:space="preserve">
+    <value>{0}: disciplina standard nu este asociată cu o disciplină a instituției.</value>
+  </data>
+  <data name="{0}: the subject is inactive." xml:space="preserve">
+    <value>{0}: disciplina este inactivă.</value>
+  </data>
+  <data name="{0}: the subject of the institution is not associated with a standard subject." xml:space="preserve">
+    <value>{0}: disciplina instituției nu este asociată cu o disciplină standard.</value>
+  </data>
+  <data name="{0}: {1} hours entered, more than the {2} of the reference (difference +{3})." xml:space="preserve">
+    <value>{0}: {1} ore introduse, mai mult decât {2} din referință (diferență +{3}).</value>
+  </data>
+  <data name="{0}: {1} hours entered, {2} in the reference (difference {3})." xml:space="preserve">
+    <value>{0}: {1} ore introduse, {2} în referință (diferență {3}).</value>
+  </data>
+  <data name="Edit content" xml:space="preserve">
+    <value>Editează conținut</value>
+  </data>
+  <data name="View content" xml:space="preserve">
+    <value>Vizualizează conținut</value>
+  </data>
+  <data name="yr (per year)" xml:space="preserve">
+    <value>an</value>
+  </data>
+  <data name="Without component" xml:space="preserve">
+    <value>Fără componentă</value>
+  </data>
+  <data name="Without curricular area" xml:space="preserve">
+    <value>Fără arie curriculară</value>
+  </data>
+  <data name="You do not have the right to do this." xml:space="preserve">
+    <value>Nu aveți dreptul să efectuați această operație.</value>
+  </data>
+  <data name="The template no longer exists." xml:space="preserve">
+    <value>Template-ul nu mai există.</value>
+  </data>
+  <data name="The operation is not possible." xml:space="preserve">
+    <value>Operația nu este posibilă.</value>
+  </data>
+  <data name="The server cannot be reached. Check the connection and try again." xml:space="preserve">
+    <value>Serverul nu poate fi contactat. Verificați conexiunea și încercați din nou.</value>
+  </data>
+  <data name="Keyboard shortcuts" xml:space="preserve">
+    <value>Scurtături de tastatură</value>
+  </data>
+  <data name="Maximize / restore" xml:space="preserve">
+    <value>Maximizează / restaurează</value>
+  </data>
+  <data name="Editor tools" xml:space="preserve">
+    <value>Instrumentele editorului</value>
+  </data>
+  <data name="Add curricular area" xml:space="preserve">
+    <value>Adaugă arie curriculară în plan</value>
+  </data>
+  <data name="Configure grades" xml:space="preserve">
+    <value>Configurează nivelurile</value>
+  </data>
+  <data name="Configure components" xml:space="preserve">
+    <value>Configurează componentele curriculare</value>
+  </data>
+  <data name="Display" xml:space="preserve">
+    <value>Afișare</value>
+  </data>
+  <data name="Compact: one total per grade" xml:space="preserve">
+    <value>Compact: un singur total pe clasă</value>
+  </data>
+  <data name="Compact" xml:space="preserve">
+    <value>Compact</value>
+  </data>
+  <data name="Detailed: one column per component" xml:space="preserve">
+    <value>Detaliat: câte o coloană pentru fiecare componentă</value>
+  </data>
+  <data name="Detailed" xml:space="preserve">
+    <value>Detaliat</value>
+  </data>
+  <data name="Fill right" xml:space="preserve">
+    <value>Completează la dreapta</value>
+  </data>
+  <data name="Fill down" xml:space="preserve">
+    <value>Completează în jos</value>
+  </data>
+  <data name="Same value in the whole selection" xml:space="preserve">
+    <value>Aceeași valoare în toată selecția</value>
+  </data>
+  <data name="Clear the selection" xml:space="preserve">
+    <value>Golește selecția</value>
+  </data>
+  <data name="Search subject" xml:space="preserve">
+    <value>Caută disciplina</value>
+  </data>
+  <data name="Check the plan" xml:space="preserve">
+    <value>Verifică planul</value>
+  </data>
+  <data name="Matrix of the plan" xml:space="preserve">
+    <value>Matricea planului</value>
+  </data>
+  <data name="weekly hours (heading)" xml:space="preserve">
+    <value>ore pe săptămână</value>
+  </data>
+  <data name="Show the components of the grade" xml:space="preserve">
+    <value>Afișează componentele clasei</value>
+  </data>
+  <data name="Show only the total of the grade" xml:space="preserve">
+    <value>Afișează doar totalul clasei</value>
+  </data>
+  <data name="Total of the grade (calculated)" xml:space="preserve">
+    <value>Totalul clasei (calculat)</value>
+  </data>
+  <data name="No subject matches the search." xml:space="preserve">
+    <value>Nicio disciplină nu corespunde căutării.</value>
+  </data>
+  <data name="The plan has no subjects yet." xml:space="preserve">
+    <value>Planul nu are încă discipline.</value>
+  </data>
+  <data name="Optional (cell)" xml:space="preserve">
+    <value>Opțional (celulă)</value>
+  </data>
+  <data name="Mandatory (cell)" xml:space="preserve">
+    <value>Obligatoriu (celulă)</value>
+  </data>
+  <data name="Methodological notes" xml:space="preserve">
+    <value>Note metodologice</value>
+  </data>
+  <data name="Drag to move the subject" xml:space="preserve">
+    <value>Trageți pentru a muta disciplina</value>
+  </data>
+  <data name="Distribution on activity types" xml:space="preserve">
+    <value>Distribuirea pe tipuri de activitate</value>
+  </data>
+  <data name="Optional subject or position" xml:space="preserve">
+    <value>Disciplină sau poziție opțională</value>
+  </data>
+  <data name="Opt." xml:space="preserve">
+    <value>Opț.</value>
+  </data>
+  <data name="Generic position of the plan" xml:space="preserve">
+    <value>Poziție generică a planului</value>
+  </data>
+  <data name="pos." xml:space="preserve">
+    <value>poz.</value>
+  </data>
+  <data name="Actions of the row" xml:space="preserve">
+    <value>Acțiunile rândului</value>
+  </data>
+  <data name="{0} hours not distributed on activities" xml:space="preserve">
+    <value>{0} ore nedistribuite pe activități</value>
+  </data>
+  <data name="The activities add up to {0} hours, more than the subject" xml:space="preserve">
+    <value>Activitățile însumează {0} ore, mai mult decât disciplina</value>
+  </data>
+  <data name="Drag to move the area" xml:space="preserve">
+    <value>Trageți pentru a muta aria</value>
+  </data>
+  <data name="Expand" xml:space="preserve">
+    <value>Extinde</value>
+  </data>
+  <data name="Collapse" xml:space="preserve">
+    <value>Restrânge</value>
+  </data>
+  <data name="Number of subjects" xml:space="preserve">
+    <value>Numărul de discipline</value>
+  </data>
+  <data name="Add a subject in this area" xml:space="preserve">
+    <value>Adaugă o disciplină în această arie</value>
+  </data>
+  <data name="Actions of the area" xml:space="preserve">
+    <value>Acțiunile ariei</value>
+  </data>
+  <data name="Subtotal of the area" xml:space="preserve">
+    <value>Subtotalul ariei</value>
+  </data>
+  <data name="Reference of the area" xml:space="preserve">
+    <value>Referința ariei</value>
+  </data>
+  <data name="Click to set a reference (e.g. a budget of optional hours)." xml:space="preserve">
+    <value>Faceți clic pentru a stabili o referință (de ex. un buget de ore opționale).</value>
+  </data>
+  <data name="Weekly hours" xml:space="preserve">
+    <value>Ore săptămânale</value>
+  </data>
+  <data name="Total of the weekly hours: an interval counts with its minimum and its maximum" xml:space="preserve">
+    <value>Totalul orelor săptămânale: un interval contează cu minimul și cu maximul lui</value>
+  </data>
+  <data name="Annual hours" xml:space="preserve">
+    <value>Ore anuale</value>
+  </data>
+  <data name="Annual volumes, never converted into weekly hours" xml:space="preserve">
+    <value>Volume anuale, niciodată transformate în ore săptămânale</value>
+  </data>
+  <data name="Number of subjects with hours" xml:space="preserve">
+    <value>Numărul disciplinelor cu ore</value>
+  </data>
+  <data name="Not distributed" xml:space="preserve">
+    <value>Nedistribuite</value>
+  </data>
+  <data name="Hours not yet distributed on activity types (allowed)" xml:space="preserve">
+    <value>Ore încă nedistribuite pe tipuri de activitate (permis)</value>
+  </data>
+  <data name="Reference" xml:space="preserve">
+    <value>Referință</value>
+  </data>
+  <data name="Reference total of the framework plan (not added to the subjects)" xml:space="preserve">
+    <value>Totalul de referință al planului-cadru (nu se adună la discipline)</value>
+  </data>
+  <data name="Click to set the reference total." xml:space="preserve">
+    <value>Faceți clic pentru a stabili totalul de referință.</value>
+  </data>
+  <data name="Difference" xml:space="preserve">
+    <value>Diferență</value>
+  </data>
+  <data name="Entered hours compared with the reference" xml:space="preserve">
+    <value>Orele introduse comparate cu referința</value>
+  </data>
+  <data name="Within the reference" xml:space="preserve">
+    <value>În limita referinței</value>
+  </data>
+  <data name="Below the reference" xml:space="preserve">
+    <value>Sub referință</value>
+  </data>
+  <data name="Above the reference" xml:space="preserve">
+    <value>Peste referință</value>
+  </data>
+  <data name="Properties of the cell" xml:space="preserve">
+    <value>Proprietățile celulei</value>
+  </data>
+  <data name="empty (cell)" xml:space="preserve">
+    <value>gol</value>
+  </data>
+  <data name="Undone." xml:space="preserve">
+    <value>Anulat.</value>
+  </data>
+  <data name="Redone." xml:space="preserve">
+    <value>Refăcut.</value>
+  </data>
+  <data name="{0} cells did not accept the value (e.g. activities need a fixed weekly value of the subject)." xml:space="preserve">
+    <value>{0} celule nu au acceptat valoarea (de ex. activitățile au nevoie de o valoare săptămânală fixă a disciplinei).</value>
+  </data>
+  <data name="Negative values are not allowed." xml:space="preserve">
+    <value>Valorile negative nu sunt permise.</value>
+  </data>
+  <data name="At most 60 weekly hours and 2000 annual hours." xml:space="preserve">
+    <value>Cel mult 60 de ore săptămânale și 2000 de ore anuale.</value>
+  </data>
+  <data name="Invalid value. Examples: 2, 0,5, 1-3 (interval), 36/an (annual), x (does not apply)." xml:space="preserve">
+    <value>Valoare invalidă. Exemple: 2, 0,5, 1-3 (interval), 36/an (anual), x (nu se aplică).</value>
+  </data>
+  <data name="The activities take fixed weekly hours (e.g. 1 or 0,5)." xml:space="preserve">
+    <value>Activitățile primesc ore săptămânale fixe (de ex. 1 sau 0,5).</value>
+  </data>
+  <data name="The totals are calculated. Edit the components, or use the compact mode." xml:space="preserve">
+    <value>Totalurile se calculează. Modificați componentele sau folosiți modul compact.</value>
+  </data>
+  <data name="Activities are distributed only from a fixed weekly value of the subject." xml:space="preserve">
+    <value>Activitățile se distribuie doar dintr-o valoare săptămânală fixă a disciplinei.</value>
+  </data>
+  <data name="Select at least two rows to fill down." xml:space="preserve">
+    <value>Selectați cel puțin două rânduri pentru completarea în jos.</value>
+  </data>
+  <data name="Select at least two columns to fill right." xml:space="preserve">
+    <value>Selectați cel puțin două coloane pentru completarea la dreapta.</value>
+  </data>
+  <data name="The selection has no editable cells." xml:space="preserve">
+    <value>Selecția nu are celule editabile.</value>
+  </data>
+  <data name="Value" xml:space="preserve">
+    <value>Valoare</value>
+  </data>
+  <data name="{0} cells. An empty value clears them." xml:space="preserve">
+    <value>{0} celule. O valoare goală le golește.</value>
+  </data>
+  <data name="Cut." xml:space="preserve">
+    <value>Decupat.</value>
+  </data>
+  <data name="Copied." xml:space="preserve">
+    <value>Copiat.</value>
+  </data>
+  <data name="{0} pasted values are not valid hours; nothing was pasted." xml:space="preserve">
+    <value>{0} valori lipite nu sunt ore valide; nu s-a lipit nimic.</value>
+  </data>
+  <data name="Pasted." xml:space="preserve">
+    <value>Lipit.</value>
+  </data>
+  <data name="The row was removed." xml:space="preserve">
+    <value>Rândul a fost eliminat.</value>
+  </data>
+  <data name="Remove {0} and its hours from the plan?" xml:space="preserve">
+    <value>Eliminați {0} și orele ei din plan?</value>
+  </data>
+  <data name="Only an area without subjects can be removed from the plan." xml:space="preserve">
+    <value>Doar o arie fără discipline poate fi eliminată din plan.</value>
+  </data>
+  <data name="Properties of the row" xml:space="preserve">
+    <value>Proprietățile rândului</value>
+  </data>
+  <data name="Hide the activities" xml:space="preserve">
+    <value>Ascunde activitățile</value>
+  </data>
+  <data name="Distribute on activities" xml:space="preserve">
+    <value>Distribuie pe activități</value>
+  </data>
+  <data name="Move up" xml:space="preserve">
+    <value>Mută mai sus</value>
+  </data>
+  <data name="Move down" xml:space="preserve">
+    <value>Mută mai jos</value>
+  </data>
+  <data name="Remove from the plan" xml:space="preserve">
+    <value>Elimină din plan</value>
+  </data>
+  <data name="Remove the area from the plan" xml:space="preserve">
+    <value>Elimină aria din plan</value>
+  </data>
+  <data name="Optional (row)" xml:space="preserve">
+    <value>opțional</value>
+  </data>
+  <data name="Mandatory (row)" xml:space="preserve">
+    <value>obligatoriu</value>
+  </data>
+  <data name="Type of value" xml:space="preserve">
+    <value>Tipul valorii</value>
+  </data>
+  <data name="Fixed weekly hours" xml:space="preserve">
+    <value>Ore săptămânale fixe</value>
+  </data>
+  <data name="Weekly interval (min–max)" xml:space="preserve">
+    <value>Interval săptămânal (min–max)</value>
+  </data>
+  <data name="Annual volume" xml:space="preserve">
+    <value>Volum anual</value>
+  </data>
+  <data name="Does not apply" xml:space="preserve">
+    <value>Nu se aplică</value>
+  </data>
+  <data name="Empty" xml:space="preserve">
+    <value>Gol</value>
+  </data>
+  <data name="Annual hours are never converted into weekly hours." xml:space="preserve">
+    <value>Orele anuale nu se transformă niciodată în ore săptămânale.</value>
+  </data>
+  <data name="Mandatory / optional" xml:space="preserve">
+    <value>Obligatoriu / opțional</value>
+  </data>
+  <data name="As the row ({0})" xml:space="preserve">
+    <value>Ca rândul ({0})</value>
+  </data>
+  <data name="Optional (requirement)" xml:space="preserve">
+    <value>Opțional</value>
+  </data>
+  <data name="Enter the weekly hours (between 0 and 60, e.g. 0,5)." xml:space="preserve">
+    <value>Introduceți orele săptămânale (între 0 și 60, de ex. 0,5).</value>
+  </data>
+  <data name="Enter the minimum and/or the maximum (between 0 and 60)." xml:space="preserve">
+    <value>Introduceți minimul și/sau maximul (între 0 și 60).</value>
+  </data>
+  <data name="The minimum is greater than the maximum." xml:space="preserve">
+    <value>Minimul este mai mare decât maximul.</value>
+  </data>
+  <data name="Enter the annual hours (a whole number, at most 2000)." xml:space="preserve">
+    <value>Introduceți orele anuale (număr întreg, cel mult 2000).</value>
+  </data>
+  <data name="hours on components" xml:space="preserve">
+    <value>ore pe componente</value>
+  </data>
+  <data name="The total is never split automatically: enter the hours of each component." xml:space="preserve">
+    <value>Totalul nu se împarte niciodată automat: introduceți orele fiecărei componente.</value>
+  </data>
+  <data name="Reference total" xml:space="preserve">
+    <value>Total de referință</value>
+  </data>
+  <data name="Weekly hours (e.g. 30 or 28-30)" xml:space="preserve">
+    <value>Ore săptămânale (de ex. 30 sau 28-30)</value>
+  </data>
+  <data name="A reference is only compared with the hours entered; it is never added to the subjects." xml:space="preserve">
+    <value>O referință doar se compară cu orele introduse; nu se adună niciodată la discipline.</value>
+  </data>
+  <data name="Enter weekly hours: a value or an interval (e.g. 30 or 28-30)." xml:space="preserve">
+    <value>Introduceți ore săptămânale: o valoare sau un interval (de ex. 30 sau 28-30).</value>
+  </data>
+  <data name="Confirmation" xml:space="preserve">
+    <value>Confirmare</value>
+  </data>
+  <data name="Continue" xml:space="preserve">
+    <value>Continuă</value>
+  </data>
+  <data name="All areas" xml:space="preserve">
+    <value>Toate ariile</value>
+  </data>
+  <data name="not yet in the plan" xml:space="preserve">
+    <value>încă nu este în plan</value>
+  </data>
+  <data name="Used in the area" xml:space="preserve">
+    <value>Folosită în aria</value>
+  </data>
+  <data name="Standard subjects" xml:space="preserve">
+    <value>Discipline standard</value>
+  </data>
+  <data name="Subjects of the institution" xml:space="preserve">
+    <value>Disciplinele instituției</value>
+  </data>
+  <data name="Not associated with a standard subject" xml:space="preserve">
+    <value>Neasociată cu o disciplină standard</value>
+  </data>
+  <data name="already in the plan" xml:space="preserve">
+    <value>deja în plan</value>
+  </data>
+  <data name="Generic positions" xml:space="preserve">
+    <value>Poziții generice</value>
+  </data>
+  <data name="Other position (label)" xml:space="preserve">
+    <value>Altă poziție (etichetă)</value>
+  </data>
+  <data name="e.g. Optional subject 2" xml:space="preserve">
+    <value>de ex. Disciplină opțională 2</value>
+  </data>
+  <data name="Destination area" xml:space="preserve">
+    <value>Aria de destinație</value>
+  </data>
+  <data name="Choose at least one subject or position." xml:space="preserve">
+    <value>Alegeți cel puțin o disciplină sau o poziție.</value>
+  </data>
+  <data name="{0} rows were added." xml:space="preserve">
+    <value>Au fost adăugate {0} rânduri.</value>
+  </data>
+  <data name="{0} selected." xml:space="preserve">
+    <value>{0} selectate.</value>
+  </data>
+  <data name="All the curricular areas are already in the plan." xml:space="preserve">
+    <value>Toate ariile curriculare sunt deja în plan.</value>
+  </data>
+  <data name="The order of the areas is kept in this plan only; the nomenclature does not change." xml:space="preserve">
+    <value>Ordinea ariilor se păstrează doar în acest plan; nomenclatorul nu se modifică.</value>
+  </data>
+  <data name="The grades of the plan are the columns of the matrix. Removing a grade removes its hours and references." xml:space="preserve">
+    <value>Clasele planului sunt coloanele matricei. Eliminarea unei clase îi elimină orele și referințele.</value>
+  </data>
+  <data name="The hours and references of grade {0} will be removed. Continue?" xml:space="preserve">
+    <value>Orele și referințele clasei {0} vor fi eliminate. Continuați?</value>
+  </data>
+  <data name="The components of the plan are the columns of each grade, in this order. Removing a component removes its hours." xml:space="preserve">
+    <value>Componentele planului sunt coloanele fiecărei clase, în această ordine. Eliminarea unei componente îi elimină orele.</value>
+  </data>
+  <data name="Choose at least one component." xml:space="preserve">
+    <value>Alegeți cel puțin o componentă.</value>
+  </data>
+  <data name="The hours of the component {0} will be removed. Continue?" xml:space="preserve">
+    <value>Orele componentei {0} vor fi eliminate. Continuați?</value>
+  </data>
+  <data name="Standard subject" xml:space="preserve">
+    <value>Disciplina standard</value>
+  </data>
+  <data name="Label in the plan" xml:space="preserve">
+    <value>Eticheta în plan</value>
+  </data>
+  <data name="Duplicate subjects in the same area should be explained in the notes." xml:space="preserve">
+    <value>Disciplinele repetate în aceeași arie se explică în observații.</value>
+  </data>
+  <data name="Move; with Shift, extend the selection" xml:space="preserve">
+    <value>Deplasare; cu Shift, extinde selecția</value>
+  </data>
+  <data name="Next / previous cell" xml:space="preserve">
+    <value>Celula următoare / anterioară</value>
+  </data>
+  <data name="Confirm and go down / up" xml:space="preserve">
+    <value>Confirmă și coboară / urcă</value>
+  </data>
+  <data name="double click" xml:space="preserve">
+    <value>dublu clic</value>
+  </data>
+  <data name="Edit the value of the cell" xml:space="preserve">
+    <value>Editează valoarea celulei</value>
+  </data>
+  <data name="A digit" xml:space="preserve">
+    <value>O cifră</value>
+  </data>
+  <data name="Start typing a new value" xml:space="preserve">
+    <value>Începe introducerea unei valori noi</value>
+  </data>
+  <data name="Cancel the editing" xml:space="preserve">
+    <value>Anulează editarea</value>
+  </data>
+  <data name="Clear the selected cells" xml:space="preserve">
+    <value>Golește celulele selectate</value>
+  </data>
+  <data name="Fill down / fill right" xml:space="preserve">
+    <value>Completează în jos / la dreapta</value>
+  </data>
+  <data name="Copy / cut / paste (also from a spreadsheet)" xml:space="preserve">
+    <value>Copiere / decupare / lipire (și dintr-o foaie de calcul)</value>
+  </data>
+  <data name="Undo / redo" xml:space="preserve">
+    <value>Anulează / refă</value>
+  </data>
+  <data name="Values" xml:space="preserve">
+    <value>Valori</value>
+  </data>
+  <data name="2 or 0,5 (fixed) · 1-3 (interval) · 36/an (annual volume) · x (does not apply) · empty. An explicit 0 differs from an empty cell." xml:space="preserve">
+    <value>2 sau 0,5 (fix) · 1-3 (interval) · 36/an (volum anual) · x (nu se aplică) · gol. Un 0 explicit diferă de o celulă goală.</value>
+  </data>
+  <data name="Errors" xml:space="preserve">
+    <value>Erori</value>
+  </data>
+  <data name="Warnings" xml:space="preserve">
+    <value>Avertizări</value>
+  </data>
+  <data name="Information" xml:space="preserve">
+    <value>Informații</value>
+  </data>
+  <data name="Check of the plan" xml:space="preserve">
+    <value>Verificarea planului</value>
+  </data>
+  <data name="No problems found." xml:space="preserve">
+    <value>Nu s-au găsit probleme.</value>
+  </data>
+  <data name="The check helps to find mistakes; it does not certify the legal conformity of the plan. Compare it with the source document." xml:space="preserve">
+    <value>Verificarea ajută la găsirea greșelilor; nu certifică conformitatea legală a planului. Comparați-l cu documentul-sursă.</value>
+  </data>
+  <data name="Grade {0}: {1} weekly hours, {2} subjects" xml:space="preserve">
+    <value>Clasa {0}: {1} ore săptămânale, {2} discipline</value>
+  </data>
+  <data name="{0} errors" xml:space="preserve">
+    <value>{0} erori</value>
+  </data>
+  <data name="{0} warnings" xml:space="preserve">
+    <value>{0} avertizări</value>
+  </data>
+  <data name="Checking…" xml:space="preserve">
+    <value>Se verifică…</value>
+  </data>
+  <data name="You can only view this draft." xml:space="preserve">
+    <value>Puteți doar vizualiza această ciornă.</value>
+  </data>
+  <data name="Unsaved changes ({0})" xml:space="preserve">
+    <value>Modificări nesalvate ({0})</value>
+  </data>
+  <data name="All the changes are saved" xml:space="preserve">
+    <value>Toate modificările sunt salvate</value>
+  </data>
+  <data name="Discard the changes" xml:space="preserve">
+    <value>Anulează modificările</value>
+  </data>
+  <data name="Create a new version" xml:space="preserve">
+    <value>Creează versiune nouă</value>
+  </data>
+  <data name="The changes were saved." xml:space="preserve">
+    <value>Modificările au fost salvate.</value>
+  </data>
+  <data name="The plan was changed meanwhile" xml:space="preserve">
+    <value>Planul a fost modificat între timp</value>
+  </data>
+  <data name="Your changes were not saved, so nobody else&#x27;s work was overwritten. Reload the plan to see the saved version (your unsaved changes are lost), or keep editing to note them first." xml:space="preserve">
+    <value>Modificările dvs. nu au fost salvate, astfel încât munca altcuiva nu a fost suprascrisă. Reîncărcați planul pentru a vedea versiunea salvată (modificările nesalvate se pierd) sau continuați editarea pentru a le nota mai întâi.</value>
+  </data>
+  <data name="Reload the plan" xml:space="preserve">
+    <value>Reîncarcă planul</value>
+  </data>
+  <data name="Keep editing" xml:space="preserve">
+    <value>Continuă editarea</value>
+  </data>
+  <data name="Discard all the unsaved changes and return to the last saved version?" xml:space="preserve">
+    <value>Renunțați la toate modificările nesalvate și reveniți la ultima versiune salvată?</value>
+  </data>
+  <data name="The changes were discarded." xml:space="preserve">
+    <value>S-a renunțat la modificări.</value>
+  </data>
+  <data name="Publishing is blocked by {0} errors. Correct them first." xml:space="preserve">
+    <value>Publicarea este blocată de {0} erori. Corectați-le mai întâi.</value>
+  </data>
+  <data name="Publish this version with {0} warnings? Its content can no longer be changed; changes go into a new version." xml:space="preserve">
+    <value>Publicați această versiune cu {0} avertizări? Conținutul ei nu se mai poate modifica; modificările se fac într-o versiune nouă.</value>
+  </data>
+  <data name="The unsaved changes are saved first. Continue?" xml:space="preserve">
+    <value>Modificările nesalvate se salvează mai întâi. Continuați?</value>
+  </data>
+  <data name="Save and publish" xml:space="preserve">
+    <value>Salvează și publică</value>
+  </data>
+  <data name="Create a new draft version, a full copy of this one, and open it in the editor?" xml:space="preserve">
+    <value>Creați o versiune nouă de lucru, copie completă a acesteia, și o deschideți în editor?</value>
+  </data>
+  <data name="The plan has unsaved changes. What do you want to do?" xml:space="preserve">
+    <value>Planul are modificări nesalvate. Ce doriți să faceți?</value>
+  </data>
+  <data name="Save and close" xml:space="preserve">
+    <value>Salvează și închide</value>
+  </data>
+  <data name="Close without saving" xml:space="preserve">
+    <value>Închide fără salvare</value>
+  </data>
+  <data name="Stay in the editor" xml:space="preserve">
+    <value>Rămâi în editor</value>
+  </data>
+  <data name="Modern language 1" xml:space="preserve">
+    <value>Limba modernă 1</value>
+  </data>
+  <data name="Modern language 2" xml:space="preserve">
+    <value>Limba modernă 2</value>
+  </data>
+  <data name="Optional subject" xml:space="preserve">
+    <value>Disciplină opțională</value>
+  </data>
+  <data name="Integrated optional" xml:space="preserve">
+    <value>Opțional integrat</value>
+  </data>
+  <data name="Position of the plan" xml:space="preserve">
+    <value>Poziție a planului</value>
+  </data>
 </root>

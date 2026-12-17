@@ -64,22 +64,24 @@ namespace DocumentPortal.Migrations
 
             // Existing data: the kind of each cell follows from its values; the lines of a subject (one per component)
             // become one row of the matrix. Duplicated lines (same subject, area, activity and component) get separate rows.
-            migrationBuilder.Sql(@"UPDATE [CurriculumTemplateItemHours]
+            // The data statements run through EXEC: in the SQL script they share a batch with the ALTER TABLE that adds
+            // their columns, and SQL Server would refuse to compile them before the columns exist.
+            migrationBuilder.Sql(@"EXEC(N'UPDATE [CurriculumTemplateItemHours]
 SET [ValueKind] = CASE WHEN [MinWeeklyHours] IS NOT NULL OR [MaxWeeklyHours] IS NOT NULL THEN 2
-                       WHEN [WeeklyHours] IS NULL AND [AnnualHours] IS NOT NULL THEN 3 ELSE 1 END;");
+                       WHEN [WeeklyHours] IS NULL AND [AnnualHours] IS NOT NULL THEN 3 ELSE 1 END;');");
 
-            migrationBuilder.Sql(@"WITH [x] AS (
+            migrationBuilder.Sql(@"EXEC(N'WITH [x] AS (
     SELECT [Id], [CurriculumTemplateId], [StandardSubjectId], [SubjectId], [Label], [CurriculumAreaId], [ActivityTypeId],
            ROW_NUMBER() OVER (PARTITION BY [CurriculumTemplateId], [StandardSubjectId], [SubjectId], [Label], [CurriculumAreaId],
                                            [ActivityTypeId], [CurriculumComponentId] ORDER BY [DisplayOrder], [Id]) AS [Dup]
     FROM [CurriculumTemplateItems]),
 [y] AS (
     SELECT [Id], DENSE_RANK() OVER (PARTITION BY [CurriculumTemplateId]
-               ORDER BY ISNULL([StandardSubjectId], 0), ISNULL([SubjectId], 0), ISNULL([Label], N''), ISNULL([CurriculumAreaId], 0),
+               ORDER BY ISNULL([StandardSubjectId], 0), ISNULL([SubjectId], 0), ISNULL([Label], N''''), ISNULL([CurriculumAreaId], 0),
                         ISNULL([ActivityTypeId], 0), [Dup]) AS [RowNumber]
     FROM [x])
 UPDATE [i] SET [RowNumber] = [y].[RowNumber]
-FROM [CurriculumTemplateItems] AS [i] JOIN [y] ON [y].[Id] = [i].[Id];");
+FROM [CurriculumTemplateItems] AS [i] JOIN [y] ON [y].[Id] = [i].[Id];');");
 
             migrationBuilder.AddUniqueConstraint(
                 name: "AK_CurriculumTemplateItemHours_Id_CurriculumTemplateId",
@@ -321,7 +323,7 @@ FROM [CurriculumTemplateItems] AS [i] JOIN [y] ON [y].[Id] = [i].[Id];");
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             // Cells marked "not applicable" have no hours: the previous schema cannot keep them.
-            migrationBuilder.Sql(@"DELETE FROM [CurriculumTemplateItemHours] WHERE [IsNotApplicable] = 1;");
+            migrationBuilder.Sql(@"EXEC(N'DELETE FROM [CurriculumTemplateItemHours] WHERE [IsNotApplicable] = 1;');");
 
             migrationBuilder.DropTable(
                 name: "CurriculumTemplateActivityHours");

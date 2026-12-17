@@ -741,7 +741,7 @@ izolare pe instituție.
 | WeekType | tinyint NOT NULL DEFAULT 0 | 0 = ambele, 1 = A, 2 = B |
 | Reason | nvarchar(200) | |
 
-### 4.8 Planuri de învățământ *(nivelurile 1–2, catalogul de template-uri: implementate în etapa 4.1.1)*
+### 4.8 Planuri de învățământ *(nivelurile 1–2, catalogul de template-uri: implementate în etapa 4.1.1; editorul matriceal: etapa 4.1.2)*
 
 Configurarea are patru niveluri:
 1. **template global** (platformă), întreținut de administratorul platformei;
@@ -868,6 +868,22 @@ Stările asocierii unui element standard:
 | Secretariat, Teacher, Viewer | Vizualizare |
 
 Instituțiile văd doar template-urile globale publicate și pe ale lor. Scrierea unui rând global în afara contextului de platformă este refuzată chiar de `DbContext`.
+
+**Editorul matriceal al conținutului** *(etapa 4.1.2)*. Butonul „Editează conținut” (versiuni Draft, pentru cine are dreptul de editare) sau „Vizualizează conținut” (versiuni publicate sau arhivate, ori fără drept de editare) deschide, din catalogul global și din template-urile instituției, aceeași componentă (`wwwroot/js/curriculum-editor.js` + `curriculum-editor-core.js`), editabilă sau doar pentru citire.
+- Dialog suprapus (~95% din ecran, maximizare/restaurare), cu antet fix, bară de instrumente (disciplină, arie, clase, componente, mod compact/detaliat, extindere/restrângere, căutare, undo/redo, verificare), matrice și subsol fix (sumar, numărul de erori și avertizări, modificări nesalvate, renunțare, salvare, publicare).
+- Matricea are antet pe două niveluri (clasă › componente); în modul compact, totalul unei clase se editează direct dacă provine dintr-o singură componentă, altfel se deschide distribuția pe componente. Rândurile sunt grupate pe arii, reordonabile prin tragere (ordinea se reține doar în template).
+- Editare ca în Excel: tastare directă, F2/dublu clic, Tab/Enter/săgeți/Esc/Delete, Ctrl+Z/Y; virgulă sau punct zecimal, pași de 0,5, fără valori negative; se disting celula goală, 0, valoarea fixă, intervalul, orele anuale și „nu se aplică”. Selecție dreptunghiulară, copiere/lipire (inclusiv din Excel, TSV), o valoare pentru toată selecția, umplere la dreapta/în jos. Proprietățile celulei (tip, caracter, observații, note metodologice) într-un popover; orele anuale nu se transformă niciodată în ore săptămânale.
+- Totaluri recalculate imediat (săptămânal, cu minim/maxim pentru intervale, anual, număr de discipline), rânduri fixe de referință și diferențe colorate (verde = conform, portocaliu = incomplet, roșu = depășit).
+- Distribuirea orelor pe tipuri de activitate, doar la template-urile instituțiilor, în subrânduri; nu se adună de două ori la totaluri și poate rămâne parțială (rândul „nedistribuit”).
+- Panoul de verificare (erori, avertizări, informații) duce la celula în cauză. O versiune Draft incompletă se poate salva; publicarea este blocată de erori.
+- Salvare AJAX doar a modificărilor (`EditorSave`), cu `RowVersion` al template-ului: o modificare concurentă dă 409 și dialogul de conflict (reîncărcare). Avertizare la închiderea cu modificări nesalvate; „Creează versiune nouă” deschide editorul pe noua versiune.
+
+Completări de model (migrația `AddCurriculumTemplateEditor`):
+- `CurriculumTemplateItems`: `RowNumber` (rândul matricei; liniile aceleiași discipline pe componente diferite au același număr, **UNIQUE filtrat (TemplateId, RowNumber, ComponentId)**) și `PositionCode` (poziții generice LM1, LM2, OPT, OPTI, POS);
+- `CurriculumTemplateItemHours`: `ValueKind` (1 fix, 2 interval, 3 anual), `IsNotApplicable`, `Requirement` pe celulă (NULL = ca rândul), `Notes`, `MethodNotes`; CHECK-urile acceptă celulele „nu se aplică” fără ore;
+- tabele noi: `CurriculumTemplateAreas` și `CurriculumTemplateComponents` (ariile și componentele planului, cu ordinea lor), `CurriculumTemplateReferenceTotals` (totaluri de referință pe clasă, componentă sau arie; doar comparate, nu adunate), `CurriculumTemplateActivityHours` (distribuirea pe tipuri de activitate).
+- Serviciile: `ICurriculumEditorService` (încărcare, salvarea diferențelor, `keyMap` pentru rândurile noi), `ICurriculumValidationService`, `CurriculumMatrix` (calculul totalurilor). Copiile, preluările și versiunile noi preiau tot conținutul.
+- Migrația completează pe datele existente `ValueKind` și `RowNumber`. Instrucțiunile de date rulează prin `EXEC(N'…')`, deoarece în scriptul SQL idempotent sunt în același lot cu `ALTER TABLE` care adaugă coloanele.
 
 **Niveluri ulterioare (3–4), propunerea inițială revizuită.** Planul anual (`CurriculumPlans`, legat de `SchoolYearId`) va porni dintr-un template instituțional publicat și va adăuga organizarea:
 - orele de teorie și laborator;
@@ -1334,7 +1350,8 @@ UI „Generare” ──► GenerationService.Enqueue() ──► GenerationRuns
 | 3.1 | Schimburi și intervale orare **(implementată)** | `Shifts`, `ShiftBreaks` (pauze speciale), `TimeSlots` (program standard + programe particularizate pe zile, intervale modificate manual), `ShiftGradeLevels` (schimbul implicit al nivelurilor); generare cu previzualizare și regenerare cu puncte fixe; editorul vizual (timeline interactiv + tabel sincronizat, undo/redo); „Preia schimburile din anul anterior”; Orar › Configurare › Schimburi și intervale orare | 2.1, 2.3 |
 | 3.2 | Clase și grupe **(implementată)** | `StudentClasses` (schimb moștenit/personalizat, sală de bază, diriginte, legătura cu anul anterior), `StudentGroupSets`, `StudentGroups`, `StudentGroupSetSubjects`, `IStudentGroupConflictService`; generarea claselor (total dorit, completarea golurilor, previzualizare editabilă), generarea grupelor (după număr, capacitate sau sală), bare segmentate editabile prin tragere, repartizarea sălilor de bază, „Preia clasele din anul anterior”; Orar › Configurare › Clase și grupe | 3.1 |
 | 4.1.1 | Catalogul de template-uri pentru planurile de învățământ **(implementată)** | `StandardNomenclatureItems` (identificatori standard) și asocierile `StandardItemId` din nomenclatoarele instituției, `CurriculumComponents`, `CurriculumAreas`, `CurriculumTemplates` (globale și instituționale, versiuni, proveniență, generații), `CurriculumTemplateGrades`, `CurriculumTemplateItems`, `CurriculumTemplateItemHours`; `ICurriculumTemplateEligibilityService` (aplicabilitate progresivă pe generații), preluarea în instituție cu asocieri, importul idempotent al catalogului (doar date fictive de test; catalogul oficial este o cerință separată); Administrare › Planuri-cadru globale; Orar › Planuri de învățământ (Catalog național, Template-urile instituției) | 2.3, 2.4 |
-| 4 | Planuri anuale, particularizări și încadrare | Planul anual pornind din template-ul instituțional, particularizările pe clasă, încadrarea cu validări și totaluri | 3, 4.1.1 |
+| 4.1.2 | Editorul matriceal al template-urilor **(implementată)** | Editorul suprapus (editabil sau doar citire) din catalogul global și din template-urile instituției: matrice clase × componente, arii reordonabile, editare ca în Excel (selecție, copiere/lipire, umplere, undo/redo), proprietăți pe celulă (fix, interval, anual, nu se aplică), totaluri și referințe, distribuirea pe activități (doar instituțional), panoul de verificare, salvarea diferențelor cu `RowVersion`, publicare și versiune nouă; `CurriculumTemplateAreas`, `CurriculumTemplateComponents`, `CurriculumTemplateReferenceTotals`, `CurriculumTemplateActivityHours`, coloanele noi pe linii și ore | 4.1.1 |
+| 4 | Planuri anuale, particularizări și încadrare | Planul anual pornind din template-ul instituțional, particularizările pe clasă, încadrarea cu validări și totaluri | 3, 4.1.2 |
 | 5 | Disponibilități și reguli | `AvailabilityRules` (pe `TeacherInstitutionId`), `ConstraintDefinitions` (seed) și `ScheduleRules`; folosește limitele din `TeacherYearSettings` (etapa 2.5) | 4 |
 | 6 | Orar manual și validator | `Timetables`, `TimetableEntries`, `TimetableValidator`, grile de vizualizare, editare manuală, blocare | 5 |
 | 7 | Prototipul motorului CP-SAT | Proiect separat de test/consolă pe date reale; calibrare | 5 (paralel cu 6) |

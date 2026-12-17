@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using DocumentPortal.Authorization;
@@ -8,9 +9,12 @@ using DocumentPortal.Services;
 using DocumentPortal.Services.Curriculum;
 using DocumentPortal.Services.SchoolYears;
 using DocumentPortal.ViewModels.Curriculum;
+using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace DocumentPortal.Controllers
 {
@@ -23,8 +27,16 @@ namespace DocumentPortal.Controllers
         public const string ChangedEvent = InfrastructureController.ChangedEvent;
         protected const string Views = "~/Views/Curriculum/";
         protected readonly ICurriculumTemplateService Templates;
+        protected readonly ICurriculumEditorService Editor;
+        protected readonly ICurriculumValidationService Validation;
 
-        protected CurriculumTemplatesControllerBase(ICurriculumTemplateService templates) => Templates = templates;
+        protected CurriculumTemplatesControllerBase(ICurriculumTemplateService templates, ICurriculumEditorService editor,
+            ICurriculumValidationService validation)
+        {
+            Templates = templates;
+            Editor = editor;
+            Validation = validation;
+        }
 
         /// <summary>True for the administration (global templates), false for the institution pages.</summary>
         protected abstract bool IsAdmin { get; }
@@ -273,6 +285,97 @@ namespace DocumentPortal.Controllers
             return ModalEvent(ChangedEvent, "The applicability was closed.", DetailsUrl(id));
         }
 
+        // ---- Matrix editor (stage 4.1.2): JSON for curriculum-editor.js ----
+
+        /// <summary>Content, rights, choices and texts of the editor. The administration opens only global templates.</summary>
+        [HttpGet]
+        public async Task<IActionResult> EditorData(int id)
+        {
+            var (_, error) = await FindAsync(id);
+            if (error != null) return error;
+            var view = await Editor.GetAsync(id);
+            if (!view.Succeeded) return FatalResult(view) ?? NotFound();
+            var antiforgery = HttpContext.RequestServices.GetRequiredService<IAntiforgery>();
+            return Json(new
+            {
+                view = view.Value,
+                texts = CurriculumEditorTexts.Keys.Distinct().ToDictionary(k => k, k => L[k].Value),
+                decimalSeparator = CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator,
+                token = antiforgery.GetAndStoreTokens(HttpContext).RequestToken,
+                urls = EditorUrls(id)
+            });
+        }
+
+        private object EditorUrls(int id) => new
+        {
+            data = Url.Action("EditorData", new { id }), save = Url.Action("EditorSave", new { id }), check = Url.Action("EditorCheck", new { id }),
+            publish = Url.Action("EditorPublish", new { id }), newVersion = Url.Action("EditorNewVersion", new { id }), details = DetailsUrl(id)
+        };
+
+        /// <summary>Error of an editor request as JSON: 404/403 as such, a conflict (409) or a refused change (400) with its message.</summary>
+        private IActionResult EditorFailure(ServiceResult result)
+        {
+            var fatal = FatalResult(result);
+            if (fatal != null) return fatal;
+            var conflict = result.ErrorKind == ServiceErrorKind.Conflict;
+            Response.StatusCode = conflict ? StatusCodes.Status409Conflict : StatusCodes.Status400BadRequest;
+            return Json(new { error = Message(result), details = result.Details.Select(Format).ToList(), conflict });
+        }
+
+        /// <summary>Saves the changes of the editor (only what changed), in one transaction, checking the row version of the template.</summary>
+        [HttpPost]
+        public async Task<IActionResult> EditorSave(int id, [FromBody] EditorChanges? changes)
+        {
+            var (_, error) = await FindAsync(id);
+            if (error != null) return error;
+            if (changes == null) return BadRequest();
+            var result = await Editor.SaveAsync(id, changes);
+            if (!result.Succeeded) return EditorFailure(result);
+            return Json(new { document = result.Value!.Document, keyMap = result.Value.KeyMap.ToDictionary(k => k.Key.ToString(CultureInfo.InvariantCulture), k => k.Value) });
+        }
+
+        /// <summary>Checks the plan as shown in the editor (saved or not). Nothing is saved.</summary>
+        [HttpPost]
+        public async Task<IActionResult> EditorCheck(int id, [FromBody] EditorDocument? document)
+        {
+            var (_, error) = await FindAsync(id);
+            if (error != null) return error;
+            if (document != null) document.TemplateId = id;
+            var check = await Validation.CheckAsync(id, document);
+            if (!check.Succeeded) return EditorFailure(check);
+            var c = check.Value!;
+            return Json(new
+            {
+                errors = c.Errors, warnings = c.Warnings, infos = c.Infos,
+                issues = c.Issues.Select(i => new
+                {
+                    severity = (int)i.Severity, text = Format(new ServiceMessage(i.Key, i.Args)),
+                    rowKey = i.RowKey, grade = i.Grade, componentId = i.ComponentId, areaId = i.AreaId
+                })
+            });
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> EditorPublish(int id)
+        {
+            var (_, error) = await FindAsync(id);
+            if (error != null) return error;
+            var result = await Templates.PublishAsync(id);
+            if (!result.Succeeded) return EditorFailure(result);
+            return Json(new { message = L["The template was published."].Value });
+        }
+
+        /// <summary>A new draft version, a full copy of a published one; the editor opens on it.</summary>
+        [HttpPost]
+        public async Task<IActionResult> EditorNewVersion(int id)
+        {
+            var (_, error) = await FindAsync(id);
+            if (error != null) return error;
+            var result = await Templates.NewVersionAsync(id);
+            if (!result.Succeeded) return EditorFailure(result);
+            return Json(new { id = result.Value, urls = EditorUrls(result.Value), message = L["A new draft version was created. Change it, then publish it."].Value });
+        }
+
         [HttpGet]
         public async Task<IActionResult> Versions(int id)
         {
@@ -295,8 +398,9 @@ namespace DocumentPortal.Controllers
         private readonly ISchoolYearSelection _selection;
         private readonly ApplicationDbContext _db;
 
-        public CurriculumController(ICurriculumTemplateService templates, ICurriculumTakeoverService takeover, IStandardMappingService mappings,
-            ISchoolYearSelection selection, ApplicationDbContext db) : base(templates)
+        public CurriculumController(ICurriculumTemplateService templates, ICurriculumEditorService editor, ICurriculumValidationService validation,
+            ICurriculumTakeoverService takeover, IStandardMappingService mappings, ISchoolYearSelection selection, ApplicationDbContext db)
+            : base(templates, editor, validation)
         {
             _takeover = takeover;
             _mappings = mappings;
@@ -433,7 +537,8 @@ namespace DocumentPortal.Controllers
     {
         private readonly IStandardNomenclatureService _standards;
 
-        public GlobalCurriculumController(ICurriculumTemplateService templates, IStandardNomenclatureService standards) : base(templates) =>
+        public GlobalCurriculumController(ICurriculumTemplateService templates, ICurriculumEditorService editor, ICurriculumValidationService validation,
+            IStandardNomenclatureService standards) : base(templates, editor, validation) =>
             _standards = standards;
 
         protected override bool IsAdmin => true;

@@ -72,6 +72,14 @@
         <div class="cu-actions">
             @if (Model.CanEdit)
             {
+                <button type="button" class="btn btn-sm btn-primary" data-cu-editor="@Url.Action("EditorData", ctl, new { id = t.Id })"><i class="bi bi-grid-3x3" aria-hidden="true"></i> @Localizer["Edit content"]</button>
+            }
+            else
+            {
+                <button type="button" class="btn btn-sm btn-outline-primary" data-cu-editor="@Url.Action("EditorData", ctl, new { id = t.Id })"><i class="bi bi-grid-3x3" aria-hidden="true"></i> @Localizer["View content"]</button>
+            }
+            @if (Model.CanEdit)
+            {
                 <button type="button" class="btn btn-sm btn-primary" data-pt-modal="@Url.Action("Edit", ctl, new { id = t.Id })"><i class="bi bi-pencil" aria-hidden="true"></i> @Localizer["Edit header"]</button>
                 <button type="button" class="btn btn-sm btn-outline-primary" data-pt-modal="@Url.Action("Item", ctl, new { templateId = t.Id })"><i class="bi bi-plus-lg" aria-hidden="true"></i> @Localizer["Add line"]</button>
             }

@@ -7,6 +7,7 @@
    Profiles, Specializations, StudyRegimes și Subjects – se pierd asocierile cu identificatorii standard
    (rândurile din aceste tabele nu se șterg).
    Rulați doar dacă trebuie anulată instalarea și după backup.
+   Precondiție: rollback-ul etapei 4.1.2 a fost rulat mai întâi.
    Readuce baza la migrația 20261216125956_AddStudentClassesAndGroups.
    ============================================================================= */
 SET NOCOUNT ON;
@@ -23,6 +24,13 @@ GO
 IF OBJECT_ID(N'[dbo].[__EFMigrationsHistory]', N'U') IS NULL
 BEGIN
     RAISERROR(N'Precondiție neîndeplinită: tabela __EFMigrationsHistory nu există. Rulați mai întâi 00_BaselineMigrationsHistory.sql.', 16, 1);
+    SET NOEXEC ON;   -- nu se mai execută nimic din script
+END;
+GO
+
+IF EXISTS (SELECT 1 FROM [dbo].[__EFMigrationsHistory] WHERE [MigrationId] = N'20261217084954_AddCurriculumTemplateEditor')
+BEGIN
+    RAISERROR(N'Rulați mai întâi rollback/10_Rollback_AddCurriculumTemplateEditor.sql (migrația 20261217084954_AddCurriculumTemplateEditor este încă aplicată).', 16, 1);
     SET NOEXEC ON;   -- nu se mai execută nimic din script
 END;
 GO

@@ -6,6 +6,11 @@ using DocumentPortal.Services.Curriculum;
 using DocumentPortal.ViewModels.Curriculum;
 using DocumentPortal.ViewModels.Structure;
 using DocumentPortal.ViewModels.Subjects;
+using System.Net;
+using System.Net.Http.Json;
+using System.Text.Json;
+using System.Text.RegularExpressions;
+using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 
 namespace DocumentPortal.Tests
@@ -324,6 +329,107 @@ namespace DocumentPortal.Tests
                 await using var o = await UserScope.CreateAsync(sp, viewer, other);
                 Assert.Equal(ServiceErrorKind.NotFound, (await o.Editor.GetAsync(id)).ErrorKind);
                 Assert.Equal(ServiceErrorKind.NotFound, (await o.Editor.SaveAsync(id, new EditorChanges { RowVersion = "AAAAAAAAAAA=" })).ErrorKind);
+            }
+        }
+    
+
+        [Fact]
+        public async Task Editor_endpoints_need_the_antiforgery_token_and_refuse_a_stale_row_version()
+        {
+            await using var sp = _db.BuildServices();
+            var admin = TestData.Unique("padmin");
+            int id;
+            await using (var scope = await UserScope.CreateAsync(sp, await _db.CreateUserAsync(admin, "Admin")))
+            {
+                id = await Ok(scope.Templates.CreateAsync(true, new TemplateInput
+                {
+                    Code = Code(), Name = "Plan de test", CycleCode = "LIC", StudyRegimeCode = "NORMAL", EducationFormCode = "ZI",
+                    EntryGradeNumber = 9, Grades = { 9, 10 }
+                }));
+            }
+
+            using var factory = new PortalFactory(_db);
+            var client = factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+            var login = await client.PostAsync("/Account/Login", new FormUrlEncodedContent(new Dictionary<string, string> { ["username"] = admin, ["password"] = "pass" }));
+            Assert.Equal(HttpStatusCode.Redirect, login.StatusCode);
+
+            // The content, the rights and the texts of the editor (in Romanian, the default language).
+            using var data = JsonDocument.Parse(await client.GetStringAsync($"/GlobalCurriculum/EditorData/{id}"));
+            var root = data.RootElement;
+            Assert.True(root.GetProperty("view").GetProperty("canEdit").GetBoolean());
+            Assert.Equal("Verifică planul", root.GetProperty("texts").GetProperty("Check the plan").GetString());
+            Assert.Equal(",", root.GetProperty("decimalSeparator").GetString());
+            var token = root.GetProperty("token").GetString()!;
+            var rowVersion = root.GetProperty("view").GetProperty("document").GetProperty("rowVersion").GetString()!;
+
+            HttpRequestMessage Post(string action, object body, bool withToken = true)
+            {
+                var request = new HttpRequestMessage(HttpMethod.Post, $"/GlobalCurriculum/{action}/{id}") { Content = JsonContent.Create(body) };
+                request.Headers.Add("X-Requested-With", "XMLHttpRequest");
+                if (withToken) request.Headers.Add("RequestVerificationToken", token);
+                return request;
+            }
+            var changes = new
+            {
+                rowVersion,
+                rows = new[] { new { key = -1, areaId = (int?)null, label = "Disciplina de test", requirement = 1, order = 10,
+                    cells = new[] { new { componentId = TC, grade = 9, kind = 1, weekly = 0.5m } } } }
+            };
+            // Without the token nothing is saved.
+            Assert.Equal(HttpStatusCode.BadRequest, (await client.SendAsync(Post("EditorSave", changes, false))).StatusCode);
+            var saved = await client.SendAsync(Post("EditorSave", changes));
+            Assert.Equal(HttpStatusCode.OK, saved.StatusCode);
+            using var savedJson = JsonDocument.Parse(await saved.Content.ReadAsStringAsync());
+            var newKey = savedJson.RootElement.GetProperty("keyMap").GetProperty("-1").GetInt32();
+            var row = savedJson.RootElement.GetProperty("document").GetProperty("rows").EnumerateArray().Single();
+            Assert.Equal(newKey, row.GetProperty("key").GetInt32());
+            Assert.Equal(0.5m, row.GetProperty("cells")[0].GetProperty("weekly").GetDecimal());
+
+            // The same row version a second time: another save happened meanwhile, so it is refused (409), not overwritten.
+            var stale = await client.SendAsync(Post("EditorSave", changes));
+            Assert.Equal(HttpStatusCode.Conflict, stale.StatusCode);
+            using var staleJson = JsonDocument.Parse(await stale.Content.ReadAsStringAsync());
+            Assert.True(staleJson.RootElement.GetProperty("conflict").GetBoolean());
+
+            // The check of the content shown (not saved): a grade without subjects is an error, with its place.
+            var check = await client.SendAsync(Post("EditorCheck", savedJson.RootElement.GetProperty("document")));
+            Assert.Equal(HttpStatusCode.OK, check.StatusCode);
+            using var checkJson = JsonDocument.Parse(await check.Content.ReadAsStringAsync());
+            Assert.True(checkJson.RootElement.GetProperty("errors").GetInt32() > 0);
+            Assert.Contains(checkJson.RootElement.GetProperty("issues").EnumerateArray(),
+                i => i.GetProperty("severity").GetInt32() == 1 && i.GetProperty("grade").ValueKind == JsonValueKind.Number && i.GetProperty("grade").GetInt32() == 10
+                     && i.GetProperty("text").GetString()!.StartsWith("Clasa", StringComparison.Ordinal));
+            // Publishing is refused while the plan has errors.
+            Assert.Equal(HttpStatusCode.BadRequest, (await client.SendAsync(Post("EditorPublish", new { }))).StatusCode);
+
+            // An institution member without the platform role does not reach the global editor.
+            var other = factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+            var user = await _db.CreateUserAsync(TestData.Unique("user"));
+            await other.PostAsync("/Account/Login", new FormUrlEncodedContent(new Dictionary<string, string> { ["username"] = user.Username, ["password"] = "pass" }));
+            var denied = await other.GetAsync($"/GlobalCurriculum/EditorData/{id}");
+            Assert.NotEqual(HttpStatusCode.OK, denied.StatusCode);
+        }
+
+        /// <summary>Every text of curriculum-editor.js is sent by the server and translated in Romanian and English.</summary>
+        [Fact]
+        public void Editor_texts_cover_the_script_and_are_translated()
+        {
+            var dir = new DirectoryInfo(AppContext.BaseDirectory);
+            while (dir != null && !File.Exists(Path.Combine(dir.FullName, "DocumentPortal", "wwwroot", "js", "curriculum-editor.js"))) dir = dir.Parent;
+            Assert.NotNull(dir);
+            var web = Path.Combine(dir!.FullName, "DocumentPortal");
+            var script = File.ReadAllText(Path.Combine(web, "wwwroot", "js", "curriculum-editor.js"));
+            var used = Regex.Matches(script, @"\b[TF]\(\s*'((?:[^'\\]|\\.)*)'").Select(m => m.Groups[1].Value.Replace("\\'", "'")).ToHashSet();
+            var positions = Regex.Match(script, @"POSITION_NAMES = \{(.*?)\};", RegexOptions.Singleline).Groups[1].Value;
+            foreach (Match m in Regex.Matches(positions, @":\s*'([^']*)'")) used.Add(m.Groups[1].Value);
+            Assert.True(used.Count > 100);
+            Assert.Empty(used.Except(CurriculumEditorTexts.Keys));
+            foreach (var culture in new[] { "ro", "en" })
+            {
+                var resx = System.Xml.Linq.XDocument.Load(Path.Combine(web, "Resources", $"SharedResource.{culture}.resx"));
+                var names = resx.Root!.Elements("data").Select(e => (string)e.Attribute("name")!).ToList();
+                Assert.Equal(names.Count, names.Distinct(StringComparer.OrdinalIgnoreCase).Count());
+                Assert.Empty(CurriculumEditorTexts.Keys.Except(names));
             }
         }
     }

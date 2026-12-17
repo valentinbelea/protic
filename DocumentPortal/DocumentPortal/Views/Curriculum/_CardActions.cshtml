@@ -4,8 +4,18 @@
     var c = Model.Card;
     var ctl = ViewContext.RouteData.Values["controller"]!.ToString();
     var canTakeOver = Model.Page.Tab == CurriculumTabs.Catalog && Model.Page.Permissions.CanManage;
+    // The matrix editor: editable for a draft the user may change, read only otherwise.
+    var canEditContent = c.Status == DocumentPortal.Models.Curriculum.CurriculumTemplateStatus.Draft && Model.Page.Permissions.CanEdit(c.InstitutionId);
 }
 <a class="btn btn-sm btn-outline-primary" href="@Url.Action("Details", ctl, new { id = c.Id })" aria-label="@Localizer["View (action)"]: @c.Name"><i class="bi bi-eye" aria-hidden="true"></i> @Localizer["View (action)"]</a>
+@if (canEditContent)
+{
+    <button type="button" class="btn btn-sm btn-primary" data-cu-editor="@Url.Action("EditorData", ctl, new { id = c.Id })" aria-label="@Localizer["Edit content"]: @c.Name"><i class="bi bi-grid-3x3" aria-hidden="true"></i> @Localizer["Edit content"]</button>
+}
+else
+{
+    <button type="button" class="btn btn-sm btn-outline-secondary" data-cu-editor="@Url.Action("EditorData", ctl, new { id = c.Id })" aria-label="@Localizer["View content"]: @c.Name"><i class="bi bi-grid-3x3" aria-hidden="true"></i> @Localizer["View content"]</button>
+}
 @if (canTakeOver)
 {
     if (c.TakenOverAs != null)
