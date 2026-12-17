@@ -1,6 +1,6 @@
 # Scripturi SQL – branch `master_task_03` (modulul Orar, etapele 1, 2.1, 2.2, 2.3, 2.4, 2.5, 3.1, 3.2, 4.1.1, 4.1.2 și 4.1.3)
 
-Scripturile `01`–`11` sunt generate din migrațiile EF Core ale proiectului (`dotnet ef migrations script --idempotent`)
+Scripturile `01`–`12` sunt generate din migrațiile EF Core ale proiectului (`dotnet ef migrations script --idempotent`)
 și completate cu verificări de siguranță. Aplicația **nu** aplică migrații la pornire, deci baza de producție
 trebuie actualizată cu aceste scripturi **înainte** de publicarea versiunii noi.
 
@@ -18,6 +18,7 @@ trebuie actualizată cu aceste scripturi **înainte** de publicarea versiunii no
 | 9 | `09_AddCurriculumTemplates.sql` | `20261216145726_AddCurriculumTemplates` | Creează `StandardNomenclatureItems` (identificatorii standard pentru cicluri, filiere, profiluri, specializări, regimuri, discipline, forme și limbi; 67 de elemente de sistem), `CurriculumComponents` (6 componente de sistem, coduri TC, CD, CDS, CDL, CS, CDEOS), `CurriculumAreas` (7 arii curriculare de sistem), `CurriculumTemplates` (template-urile globale și ale instituțiilor, cu versiuni), `CurriculumTemplateGrades`, `CurriculumTemplateItems`, `CurriculumTemplateItemHours`; template-urile pornesc goale (catalogul oficial **nu** este populat). Adaugă coloana opțională `StandardItemId` (NULL, cu index și cheie străină) în `EducationCycles`, `EducationTracks`, `Profiles`, `Specializations`, `StudyRegimes`, `Subjects` |
 | 10 | `10_AddCurriculumTemplateEditor.sql` | `20261217084954_AddCurriculumTemplateEditor` | Pentru editorul matriceal: creează `CurriculumTemplateAreas` (ariile planului și ordinea lor), `CurriculumTemplateComponents` (componentele/coloanele planului și ordinea lor), `CurriculumTemplateReferenceTotals` (totaluri de referință, doar pentru comparație), `CurriculumTemplateActivityHours` (distribuirea orelor pe tipuri de activitate, doar la template-urile instituțiilor); toate pornesc goale. Adaugă în `CurriculumTemplateItems` coloanele `PositionCode` și `RowNumber` (cu constrângere și index unic filtrat) și în `CurriculumTemplateItemHours` coloanele `ValueKind`, `IsNotApplicable`, `Requirement`, `Notes`, `MethodNotes` (cu constrângeri CHECK și cheia alternativă (Id, CurriculumTemplateId)); completează `ValueKind` și `RowNumber` pe liniile existente |
 | 11 | `11_AddCurriculumCatalogSync.sql` | `20261217125246_AddCurriculumCatalogSync` | Pentru sincronizarea catalogului global cu planurile-cadru OMEC 4350/2025: adaugă în `CurriculumTemplates` coloanele opționale `SourceContentHash` (amprenta conținutului importat), `ContentVerifiedAt` și `ContentVerifiedByUserId` (confirmarea conținutului de către administrator); elimină constrângerea `CK_CurriculumTemplateReferenceTotals_Scope`, ca un total de referință să poată fi pe arie **și** componentă (subtotalurile ariilor din anexe). Planurile-cadru **nu** sunt populate de script: se importă din aplicație |
+| 12 | `12_AddCurriculumSourceIssues.sql` | `20261217134840_AddCurriculumSourceIssues` | Pentru catalogul național de planuri-cadru predefinite (etapa 4.1.3.A–F): adaugă în `CurriculumTemplates` coloana opțională `SourceIssues` (problemele deschise ale sursei oficiale; cât timp este completată, conținutul nu poate fi confirmat sau publicat) și în `CurriculumTemplateItems` coloana opțională `TeacherGroupCode` (grupul de predare al rândului, de ex. `INV` la primar). Nu populează date |
 
 Scripturile **doar adaugă** tabele noi; nu modifică și nu șterg tabele sau date existente. Singurele modificări
 ale unor tabele existente sunt constrângerea unică `AK_Rooms_Id_InstitutionId` adăugată de `08` în `Rooms`
@@ -27,11 +28,12 @@ adăugate de `10` în liniile și orele template-urilor. `10` completează pe r�
 `ValueKind` (2 dacă orele au minim/maxim, 3 dacă au doar ore anuale, altfel 1) și `RowNumber` (liniile aceleiași
 discipline pe componente diferite primesc același rând); orele, liniile și template-urile existente nu se modifică.
 `11` adaugă trei coloane opționale (pornesc `NULL`) și elimină o constrângere CHECK; nu modifică date.
+`12` adaugă două coloane opționale (pornesc `NULL`); nu modifică date.
 
 ## De ce există scriptul 00 (baseline)
 
 Baza de producție a fost creată fără migrații EF, deci nu are tabela `__EFMigrationsHistory`, în care EF
-ține evidența migrațiilor aplicate. Scripturile `01`–`11` se bazează pe această evidență. Scriptul `00`:
+ține evidența migrațiilor aplicate. Scripturile `01`–`12` se bazează pe această evidență. Scriptul `00`:
 
 1. verifică întâi că schema existentă corespunde exact migrației `20260326075724_AddQuizSubmissions`
    (toate tabelele și coloanele, cu tipul, lungimea și nulabilitatea așteptate; cheia primară `Users.Id`)
@@ -44,9 +46,9 @@ scriptul afișează un mesaj și nu face nimic. Tabelele sau coloanele în plus 
 
 ## Proprietăți
 
-- **Precondiții:** fără `__EFMigrationsHistory`, `01`–`11` și rollback-urile se opresc cu mesajul
+- **Precondiții:** fără `__EFMigrationsHistory`, `01`–`12` și rollback-urile se opresc cu mesajul
   „rulați mai întâi 00_BaselineMigrationsHistory.sql”. `01` rulează doar dacă baza este la
-  `20260326075724_AddQuizSubmissions`, `02` doar după `01`, `03` doar după `02`, `04` doar după `03`, `05` doar după `04`, `06` doar după `05`, `07` doar după `06`, `08` doar după `07`, `09` doar după `08`, `10` doar după `09`, iar `11` doar după `10`.
+  `20260326075724_AddQuizSubmissions`, `02` doar după `01`, `03` doar după `02`, `04` doar după `03`, `05` doar după `04`, `06` doar după `05`, `07` doar după `06`, `08` doar după `07`, `09` doar după `08`, `10` doar după `09`, `11` doar după `10`, iar `12` doar după `11`.
   Când o precondiție nu este îndeplinită, scriptul afișează un mesaj și nu execută nimic.
 - **Idempotente:** pot fi rulate de mai multe ori; pașii deja aplicați sunt săriți.
 - **Tranzacționale** (`XACT_ABORT ON`): la orice eroare nu rămâne nimic aplicat.
@@ -61,7 +63,7 @@ scriptul afișează un mesaj și nu face nimic. Tabelele sau coloanele în plus 
    ```sql
    SELECT OBJECT_ID(N'[dbo].[__EFMigrationsHistory]', N'U') AS [HistoryTable];
    ```
-   - `NULL` (tabela nu există, cazul producției actuale) → rulați `00`, apoi `01`, `02`, `03`, `04`, `05`, `06`, `07`, `08`, `09`, `10`, `11`;
+   - `NULL` (tabela nu există, cazul producției actuale) → rulați `00`, apoi `01`, `02`, `03`, `04`, `05`, `06`, `07`, `08`, `09`, `10`, `11`, `12`;
    - altfel, vedeți ultima migrație aplicată și continuați cu scriptul următor:
      ```sql
      SELECT [MigrationId] FROM [dbo].[__EFMigrationsHistory] ORDER BY [MigrationId];
@@ -107,7 +109,10 @@ scriptul afișează un mesaj și nu face nimic. Tabelele sau coloanele în plus 
      ```bash
      sqlcmd -S <server> -d <baza> -U <utilizator> -P <parola> -b -i 11_AddCurriculumCatalogSync.sql
      ```
-4. Verificați că lista finală se termină cu `20261217125246_AddCurriculumCatalogSync` și că există cele 10 tipuri
+     ```bash
+     sqlcmd -S <server> -d <baza> -U <utilizator> -P <parola> -b -i 12_AddCurriculumSourceIssues.sql
+     ```
+4. Verificați că lista finală se termină cu `20261217134840_AddCurriculumSourceIssues` și că există cele 10 tipuri
    de sală, cele 6 tipuri de activitate de sistem, iar nomenclatoarele planurilor au 67 / 6 / 7 elemente:
    ```sql
    SELECT [Code], [Name], [Color] FROM [dbo].[RoomTypes] WHERE [IsSystem] = 1 ORDER BY [Id];
@@ -120,7 +125,7 @@ scriptul afișează un mesaj și nu face nimic. Tabelele sau coloanele în plus 
           (SELECT COUNT(*) FROM [dbo].[CurriculumComponents]) AS [Components],
           (SELECT COUNT(*) FROM [dbo].[CurriculumAreas]) AS [Areas];
    ```
-5. Publicați aplicația. Planurile-cadru OMEC 4350/2025 se importă apoi din aplicație, de un administrator global
+5. Publicați aplicația. Planurile-cadru predefinite (familiile din `Data/Seed/Curriculum`) se importă apoi din aplicație, de un administrator global
    (Administrare › Planuri-cadru globale › *Sincronizează planurile predefinite*); importul creează doar versiuni Draft.
 
 Utilizatorul SQL folosit trebuie să aibă drept de creare a tabelelor (de ex. `db_ddladmin` + `db_datawriter`).
@@ -130,41 +135,45 @@ Utilizatorul SQL folosit trebuie să aibă drept de creare a tabelelor (de ex. `
 În `rollback/`, de rulat **în ordine inversă** și doar după backup. Rollback-urile **șterg** tabelele noi
 împreună cu datele lor; fiecare refuză să ruleze dacă o etapă ulterioară este încă aplicată:
 
-1. `rollback/11_Rollback_AddCurriculumCatalogSync.sql` – elimină coloanele `SourceContentHash`, `ContentVerifiedAt`,
+1. `rollback/12_Rollback_AddCurriculumSourceIssues.sql` – elimină coloanele `SourceIssues` din `CurriculumTemplates` (se pierd
+   problemele deschise ale surselor; după reaplicare sincronizați din nou planurile predefinite) și `TeacherGroupCode` din
+   `CurriculumTemplateItems` (se pierde gruparea rândurilor pe cadrul didactic); template-urile, liniile și orele rămân.
+2. `rollback/11_Rollback_AddCurriculumCatalogSync.sql` – elimină coloanele `SourceContentHash`, `ContentVerifiedAt`,
    `ContentVerifiedByUserId` (se pierd amprenta importului și confirmările conținutului; template-urile rămân), **șterge
    totalurile de referință pe arie și componentă** (de ex. subtotalurile ariilor din planurile OMEC importate) și recreează
    constrângerea `CK_CurriculumTemplateReferenceTotals_Scope`.
-2. `rollback/10_Rollback_AddCurriculumTemplateEditor.sql` – șterge `CurriculumTemplateActivityHours`, `CurriculumTemplateReferenceTotals`,
+3. `rollback/10_Rollback_AddCurriculumTemplateEditor.sql` – șterge `CurriculumTemplateActivityHours`, `CurriculumTemplateReferenceTotals`,
    `CurriculumTemplateComponents`, `CurriculumTemplateAreas` (distribuirea pe activități, totalurile de referință, ordinea
    componentelor și ariilor din planuri), șterge celulele marcate „nu se aplică” și elimină coloanele adăugate de `10`
    (se pierd tipul valorilor, cerința și observațiile pe celule, pozițiile generice și gruparea pe rânduri; liniile și orele rămân).
-3. `rollback/09_Rollback_AddCurriculumTemplates.sql` – șterge `CurriculumTemplateItemHours`, `CurriculumTemplateItems`,
+4. `rollback/09_Rollback_AddCurriculumTemplates.sql` – șterge `CurriculumTemplateItemHours`, `CurriculumTemplateItems`,
    `CurriculumTemplateGrades`, `CurriculumTemplates`, `CurriculumAreas`, `CurriculumComponents`,
    `StandardNomenclatureItems` (template-urile globale și ale instituțiilor cu toate versiunile, componentele și ariile,
    identificatorii standard) și elimină coloana `StandardItemId` din cele șase tabele (se pierd asocierile cu
    identificatorii standard; rândurile rămân).
-4. `rollback/08_Rollback_AddStudentClassesAndGroups.sql` – șterge `StudentGroups`, `StudentGroupSetSubjects`,
+5. `rollback/08_Rollback_AddStudentClassesAndGroups.sql` – șterge `StudentGroups`, `StudentGroupSetSubjects`,
    `StudentGroupSets`, `StudentClasses` (clasele din toți anii școlari, cu sălile de bază, diriginții și legăturile
    cu anul anterior; seturile de grupe și grupele) și elimină constrângerea `AK_Rooms_Id_InstitutionId` (sălile rămân).
-5. `rollback/07_Rollback_AddShiftsAndTimeSlots.sql` – șterge `ShiftGradeLevels`, `TimeSlots`, `ShiftBreaks`, `Shifts`
+6. `rollback/07_Rollback_AddShiftsAndTimeSlots.sql` – șterge `ShiftGradeLevels`, `TimeSlots`, `ShiftBreaks`, `Shifts`
    (schimburile din toți anii școlari, pauzele speciale, intervalele orare standard și particularizate,
    schimbul implicit al nivelurilor).
-6. `rollback/06_Rollback_AddTeachers.sql` – șterge `TeacherSubjects`, `TeacherYearSettings`, `TeacherInstitutions`,
+7. `rollback/06_Rollback_AddTeachers.sql` – șterge `TeacherSubjects`, `TeacherYearSettings`, `TeacherInstitutions`,
    `Teachers` (profesorii, legăturile cu conturile, disciplinele predate, normele și limitele din toți anii;
    conturile de utilizator rămân).
-7. `rollback/05_Rollback_AddSubjectsAndActivityTypes.sql` – șterge `SubjectRoomRequirements`, `SubjectActivityTypes`,
+8. `rollback/05_Rollback_AddSubjectsAndActivityTypes.sql` – șterge `SubjectRoomRequirements`, `SubjectActivityTypes`,
    `ActivityTypes`, `Subjects` (disciplinele, activitățile lor, compatibilitățile cu sălile și tipurile de activitate,
    inclusiv cele de sistem).
-8. `rollback/04_Rollback_AddEducationStructure.sql` – șterge `Specializations`, `Profiles`, `EducationTrackCycles`,
+9. `rollback/04_Rollback_AddEducationStructure.sql` – șterge `Specializations`, `Profiles`, `EducationTrackCycles`,
    `EducationTracks`, `GradeLevels`, `EducationCycles`, `StudyRegimes` (structura de învățământ configurată).
-9. `rollback/03_Rollback_AddBuildingsAndRooms.sql` – șterge `BuildingDistances`, `Rooms`, `Buildings`, `RoomTypes`
+10. `rollback/03_Rollback_AddBuildingsAndRooms.sql` – șterge `BuildingDistances`, `Rooms`, `Buildings`, `RoomTypes`
    (clădirile, timpii de deplasare, sălile și tipurile de sală, inclusiv cele de sistem).
-10. `rollback/02_Rollback_AddSchoolYearsAndCalendar.sql` – șterge `CalendarPeriods`, `SchoolYears`.
-11. `rollback/01_Rollback_AddInstitutions.sql` – șterge tabelele etapei 1.
-12. `rollback/00_Rollback_BaselineMigrationsHistory.sql` – șterge doar tabela `__EFMigrationsHistory`
+11. `rollback/02_Rollback_AddSchoolYearsAndCalendar.sql` – șterge `CalendarPeriods`, `SchoolYears`.
+12. `rollback/01_Rollback_AddInstitutions.sql` – șterge tabelele etapei 1.
+13. `rollback/00_Rollback_BaselineMigrationsHistory.sql` – șterge doar tabela `__EFMigrationsHistory`
    (de regulă nu este nevoie; o păstrați pentru scripturile viitoare).
 
-Pentru a anula doar etapa 4.1.3 rulați numai `rollback/11_Rollback_AddCurriculumCatalogSync.sql`; pentru 4.1.2, apoi și
+Pentru a anula doar etapa 4.1.3.A–F rulați numai `rollback/12_Rollback_AddCurriculumSourceIssues.sql`; pentru 4.1.3, apoi și
+`rollback/11_Rollback_AddCurriculumCatalogSync.sql`; pentru 4.1.2, apoi și
 `rollback/10_Rollback_AddCurriculumTemplateEditor.sql`; pentru 4.1.1, apoi și
 `rollback/09_Rollback_AddCurriculumTemplates.sql`.
 După rollback trebuie republicată versiunea anterioară a aplicației.
@@ -174,8 +183,8 @@ După rollback trebuie republicată versiunea anterioară a aplicației.
 Scripturile au fost testate pe SQL Server 2022, în trei situații:
 
 - **ca pe producție** (schema de la `AddQuizSubmissions`, fără `__EFMigrationsHistory`):
-  - `01`–`11` și rollback-urile se opresc curat, cu mesaj, fără nicio eroare „Invalid object name”;
-  - `00` urmat de `01`–`11` produce o schemă identică cu cea creată de `dotnet ef database update`
+  - `01`–`12` și rollback-urile se opresc curat, cu mesaj, fără nicio eroare „Invalid object name”;
+  - `00` urmat de `01`–`12` produce o schemă identică cu cea creată de `dotnet ef database update`
     (coloane, indecși și coloanele lor, constrângeri CHECK, chei străine și coloanele lor, rolurile,
     tipurile de sală și tipurile de activitate de sistem, identificatorii standard, componentele și ariile inserate,
     lista migrațiilor);
@@ -184,7 +193,7 @@ Scripturile au fost testate pe SQL Server 2022, în trei situații:
   - EF nu mai raportează migrații în așteptare;
 - **schemă diferită** (o coloană lipsă, o lungime diferită, o tabelă nouă deja existentă): `00` listează
   diferențele și nu modifică nimic;
-- **bază creată cu migrații** (are deja `__EFMigrationsHistory`): `00` nu face nimic, `01`–`11` funcționează;
+- **bază creată cu migrații** (are deja `__EFMigrationsHistory`): `00` nu face nimic, `01`–`12` funcționează;
 - **bază aflată deja la etapa 2.5** (scripturile `00`–`06` rulate): doar `07` se aplică; rollback-ul `07` și
   reaplicarea dau aceeași schemă ca EF (inclusiv indexul unic `UX_TimeSlots_Shift_Day_Lesson`, fără filtru,
   care tratează și programul standard cu `DayOfWeek` NULL), iar rularea repetată a lui `07` păstrează datele introduse;
@@ -204,7 +213,10 @@ Scripturile au fost testate pe SQL Server 2022, în trei situații:
 - **bază aflată deja la etapa 4.1.2** (scripturile `00`–`10` rulate, cu un template care are totaluri de referință pe clasă,
   pe componentă, pe arie și pe arie + componentă, amprentă și confirmare): doar `11` se aplică; rollback-ul `10` îl refuză cât
   timp `11` este aplicat; rollback-ul `11` șterge doar totalul pe arie + componentă (celelalte și template-ul rămân),
-  rularea lui de două ori și reaplicarea dau aceeași schemă ca EF; `dotnet ef database update` în jos și în sus funcționează.
+  rularea lui de două ori și reaplicarea dau aceeași schemă ca EF; `dotnet ef database update` în jos și în sus funcționează;
+- **bază aflată deja la etapa 4.1.3** (scripturile `00`–`11` rulate, cu template-uri și totaluri de referință): doar `12` se
+  aplică; rollback-ul `11` îl refuză cât timp `12` este aplicat; rollback-ul `12` (rulat și de două ori) și reaplicarea dau
+  aceeași schemă ca EF, datele rămân; `dotnet ef migrations list` nu raportează migrații în așteptare.
 
 ## Regenerare
 
@@ -241,6 +253,9 @@ dotnet ef migrations script AddCurriculumTemplates AddCurriculumTemplateEditor -
 ```
 ```bash
 dotnet ef migrations script AddCurriculumTemplateEditor AddCurriculumCatalogSync --idempotent -o 11.sql
+```
+```bash
+dotnet ef migrations script AddCurriculumCatalogSync AddCurriculumSourceIssues --idempotent -o 12.sql
 ```
 Rollback-urile se generează în sens invers (de ex. `AddShiftsAndTimeSlots AddTeachers`).
 
@@ -323,3 +338,13 @@ Scripturile `00`–`10` nu au fost rulate pe producție, deci au fost completate
 - `rollback/00_Rollback_BaselineMigrationsHistory.sql`: mesajul indică și rollback-ul `11`.
 
 Pe o bază unde `00`–`10` au fost deja rulate (de ex. baza de dezvoltare) se rulează doar `11`.
+
+## Modificări aduse scripturilor existente (etapa 4.1.3.A–F)
+
+Scripturile `00`–`11` nu au fost rulate pe producție, deci au fost completate (fără schimbări ale corpului EF):
+
+- `00_BaselineMigrationsHistory.sql`: mesajul indică scripturile `01`–`12` (etapa nu adaugă tabele noi);
+- `rollback/11_Rollback_AddCurriculumCatalogSync.sql` refuză să ruleze cât timp etapa 4.1.3.A–F este aplicată;
+- `rollback/00_Rollback_BaselineMigrationsHistory.sql`: mesajul indică și rollback-ul `12`.
+
+Pe o bază unde `00`–`11` au fost deja rulate (de ex. baza de dezvoltare) se rulează doar `12`.

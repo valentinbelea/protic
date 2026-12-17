@@ -31,7 +31,8 @@ namespace DocumentPortal.Services.Curriculum
         string? RegimeName, string? FormName, string? LanguageName,
         IReadOnlyList<byte> Grades, short? FromCohort, short? ToCohort, short? EffectiveFrom, short? EffectiveTo, string Cohorts,
         string? SourceDocument, string? SourceUrl, int LineCount, DateTime LastUpdated, int VersionCount,
-        string? SourceLabel, string? TakenOverAs, bool IsCompatible)
+        string? SourceLabel, string? TakenOverAs, bool IsCompatible,
+        TemplateLifecycle Lifecycle = TemplateLifecycle.Current, string? Order = null)
     {
         public string GroupCycle => CycleName ?? CycleCode ?? "—";
         public string GroupTrack => TrackName ?? "";
@@ -39,6 +40,23 @@ namespace DocumentPortal.Services.Curriculum
     }
 
     public sealed record FilterOption(string Code, string Name, string? ParentCode = null);
+
+    /// <summary>Situation of a template in a school year (the reference year of the list).</summary>
+    public enum TemplateLifecycle
+    {
+        /// <summary>Published; the generation entering the entry grade this year follows it.</summary>
+        Current = 1,
+        /// <summary>Published; no longer for the entering generation, still followed by generations in higher grades.</summary>
+        Transitional = 2,
+        /// <summary>Published; applies to later generations only.</summary>
+        Upcoming = 3,
+        /// <summary>Archived, or no generation in school follows it any more.</summary>
+        Historical = 4,
+        /// <summary>Global draft (being transcribed or checked).</summary>
+        InReview = 5,
+        /// <summary>A template of an institution (its own or a copy it adapted).</summary>
+        Custom = 6
+    }
 
     public sealed class TemplateList
     {
@@ -49,7 +67,11 @@ namespace DocumentPortal.Services.Curriculum
         public IReadOnlyList<FilterOption> Profiles { get; init; } = Array.Empty<FilterOption>();
         public IReadOnlyList<FilterOption> Specializations { get; init; } = Array.Empty<FilterOption>();
         public IReadOnlyList<FilterOption> Regimes { get; init; } = Array.Empty<FilterOption>();
+        /// <summary>Ministerial orders of the templates (number/year).</summary>
+        public IReadOnlyList<string> Orders { get; init; } = Array.Empty<string>();
         public int? SelectedYearStart { get; init; }
+        /// <summary>School year (start year) the situations of the templates refer to.</summary>
+        public int ReferenceYear { get; init; }
     }
 
     public sealed record HoursCell(int? Id, decimal? Weekly, decimal? Min, decimal? Max, short? Annual)
@@ -71,7 +93,7 @@ namespace DocumentPortal.Services.Curriculum
         int Id, string? AreaName, int? AreaId, string? ComponentCode, string? ComponentName, int? ComponentId,
         int? StandardSubjectId, string? StandardSubjectName, int? SubjectId, string? SubjectName, string? Label,
         int? ActivityTypeId, string? ActivityName, CurriculumRequirement Requirement, int DisplayOrder, string? Notes,
-        IReadOnlyDictionary<byte, HoursCell> Hours, string RowVersion)
+        IReadOnlyDictionary<byte, HoursCell> Hours, string RowVersion, string? TeacherGroup = null)
     {
         public string Title => SubjectName ?? StandardSubjectName ?? Label ?? "—";
     }
@@ -184,7 +206,10 @@ namespace DocumentPortal.Services.Curriculum
             }
             var templates = await q.ToListAsync();
             var std = await StandardLookup.LoadAsync(_db);
-            var cards = await CardsAsync(templates, std, selectedYearStart);
+            var reference = filter.SchoolYear ?? selectedYearStart ?? CurrentSchoolYearStart(DateTime.Today);
+            var byIdAll = templates.ToDictionary(t => t.Id);
+            var cards = (await CardsAsync(templates, std, selectedYearStart))
+                .Select(c => c with { Lifecycle = LifecycleOf(byIdAll[c.Id], reference), Order = OrderOf(byIdAll[c.Id]) }).ToList();
 
             IEnumerable<TemplateCard> items = cards;
             var text = filter.Q?.Trim();
@@ -200,6 +225,9 @@ namespace DocumentPortal.Services.Curriculum
                 items = items.Where(c => (c.FromCohort == null || c.FromCohort <= filter.Cohort) && (c.ToCohort == null || c.ToCohort >= filter.Cohort));
             if (filter.SchoolYear != null) items = items.Where(c => AppliesIn(byId[c.Id], filter.SchoolYear.Value));
             if (filter.Compatible && selectedYearStart != null) items = items.Where(c => c.IsCompatible);
+            if (!string.IsNullOrWhiteSpace(filter.Order)) items = items.Where(c => string.Equals(c.Order, filter.Order.Trim(), StringComparison.OrdinalIgnoreCase));
+            if (Enum.TryParse<TemplateLifecycle>(filter.Lifecycle, true, out var lifecycle) && Enum.IsDefined(lifecycle))
+                items = items.Where(c => c.Lifecycle == lifecycle);
             items = filter.Official switch
             {
                 "official" => items.Where(c => c.IsOfficial),
@@ -225,13 +253,72 @@ namespace DocumentPortal.Services.Curriculum
             FilterOption Opt(StandardNomenclatureItem i) => new(i.Code, i.Name, i.ParentId != null && std.ById.TryGetValue(i.ParentId.Value, out var parent) ? parent.Code : null);
             return new TemplateList
             {
-                Items = items.ToList(), Total = cards.Count, SelectedYearStart = selectedYearStart,
+                Items = items.ToList(), Total = cards.Count, SelectedYearStart = selectedYearStart, ReferenceYear = reference,
+                Orders = cards.Where(c => c.Order != null).Select(c => c.Order!).Distinct(StringComparer.OrdinalIgnoreCase)
+                    .OrderBy(o => o.Length > 5 ? o[^4..] : o, StringComparer.Ordinal).ThenBy(o => o, StringComparer.Ordinal).ToList(),
                 Cycles = std.OfKind(StandardKind.Cycle).Select(Opt).ToList(),
                 Tracks = std.OfKind(StandardKind.Track).Select(Opt).ToList(),
                 Profiles = std.OfKind(StandardKind.Profile).Select(Opt).ToList(),
                 Specializations = std.OfKind(StandardKind.Specialization).Select(Opt).ToList(),
                 Regimes = std.OfKind(StandardKind.StudyRegime).Select(Opt).ToList()
             };
+        }
+
+        /// <summary>
+        /// A published global template of another family eligible for the same classes as t: same cycle, track, profile,
+        /// specialization, regime, form and language (an empty characteristic means "any"), intersecting generations, calendar
+        /// validity and grades. Versions of the same family are left to the versioning (a new version replaces the old one).
+        /// </summary>
+        public static async Task<CurriculumTemplate?> FindOverlapAsync(ApplicationDbContext db, CurriculumTemplate t, IEnumerable<byte> templateGrades)
+        {
+            var others = await db.CurriculumTemplates.AsNoTracking().Include(x => x.Grades)
+                .Where(x => x.InstitutionId == null && x.Id != t.Id && x.Code != t.Code && x.Status == CurriculumTemplateStatus.Published
+                            && x.EducationCycleCode == t.EducationCycleCode && x.EducationFormCode == t.EducationFormCode)
+                .ToListAsync();
+            static bool Same(string? a, string? b) => a == null || b == null || string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
+            static bool Intersect(short? from1, short? to1, short? from2, short? to2) =>
+                (from1 ?? short.MinValue) <= (to2 ?? short.MaxValue) && (from2 ?? short.MinValue) <= (to1 ?? short.MaxValue);
+            var grades = templateGrades.ToHashSet();
+            return others.FirstOrDefault(o => Same(o.EducationTrackCode, t.EducationTrackCode) && Same(o.ProfileCode, t.ProfileCode)
+                && Same(o.SpecializationCode, t.SpecializationCode) && string.Equals(o.StudyRegimeCode, t.StudyRegimeCode, StringComparison.OrdinalIgnoreCase)
+                && Same(o.TeachingLanguageCode, t.TeachingLanguageCode) && o.EntryGradeNumber == t.EntryGradeNumber
+                && Intersect(o.ApplicableFromCohortYear, o.ApplicableToCohortYear, t.ApplicableFromCohortYear, t.ApplicableToCohortYear)
+                && Intersect(o.EffectiveFromSchoolYear, o.EffectiveToSchoolYear, t.EffectiveFromSchoolYear, t.EffectiveToSchoolYear)
+                && o.Grades.Any(g => grades.Contains(g.GradeNumber)));
+        }
+
+        /// <summary>Start year of the school year of a date (a school year starts on 1 September).</summary>
+        public static int CurrentSchoolYearStart(DateTime date) => date.Month >= 9 ? date.Year : date.Year - 1;
+
+        /// <summary>The ministerial order of the source document: "number/year" (e.g. "4350/2025"), or the number alone.</summary>
+        public static string? OrderOf(CurriculumTemplate t)
+        {
+            var number = t.SourceDocumentNumber?.Trim();
+            if (string.IsNullOrEmpty(number)) return null;
+            return t.SourceDocumentDate == null || number.Contains('/') ? number : $"{number}/{t.SourceDocumentDate.Value.Year}";
+        }
+
+        /// <summary>
+        /// Situation of a template in a school year: an institution's template is custom, a global draft is in review, an archived
+        /// version historical; a published one is current when the generation entering its entry grade that year follows it,
+        /// transitional when only generations in higher grades still do, upcoming when it starts later, historical otherwise.
+        /// </summary>
+        public static TemplateLifecycle LifecycleOf(CurriculumTemplate t, int yearStart)
+        {
+            if (t.InstitutionId != null) return TemplateLifecycle.Custom;
+            if (t.Status == CurriculumTemplateStatus.Draft) return TemplateLifecycle.InReview;
+            if (t.Status == CurriculumTemplateStatus.Archived) return TemplateLifecycle.Historical;
+            var e = EligibilityTemplate.Of(t);
+            bool Applies(byte grade) => CurriculumTemplateEligibilityService.EvaluateStatic(e, new EligibilityQuery
+            {
+                SchoolYearStartYear = yearStart, GradeNumber = grade, CycleCode = t.EducationCycleCode, TrackCode = t.EducationTrackCode,
+                ProfileCode = t.ProfileCode, SpecializationCode = t.SpecializationCode, StudyRegimeCode = t.StudyRegimeCode,
+                EducationFormCode = t.EducationFormCode, TeachingLanguageCode = t.TeachingLanguageCode, IncludeUnpublished = true
+            }).IsEligible;
+            if (t.Grades.Any(g => g.GradeNumber == t.EntryGradeNumber) && Applies(t.EntryGradeNumber)) return TemplateLifecycle.Current;
+            if (t.Grades.Any(g => Applies(g.GradeNumber))) return TemplateLifecycle.Transitional;
+            if (t.ApplicableFromCohortYear > yearStart || t.EffectiveFromSchoolYear > yearStart) return TemplateLifecycle.Upcoming;
+            return TemplateLifecycle.Historical;
         }
 
         /// <summary>At least one grade of the template applies in the school year (generation and calendar validity).</summary>
@@ -343,7 +430,7 @@ namespace DocumentPortal.Services.Curriculum
                 i.ActivityTypeId, i.ActivityType?.Name, i.Requirement, i.DisplayOrder, i.Notes,
                 i.Hours.Where(h => gradeById.ContainsKey(h.CurriculumTemplateGradeId))
                     .ToDictionary(h => gradeById[h.CurriculumTemplateGradeId].GradeNumber, h => new HoursCell(h.Id, h.WeeklyHours, h.MinWeeklyHours, h.MaxWeeklyHours, h.AnnualHours)),
-                Convert.ToBase64String(i.RowVersion))).ToList();
+                Convert.ToBase64String(i.RowVersion), i.TeacherGroupCode)).ToList();
             var totals = grades.ToDictionary(g => g.GradeNumber, g => items.Where(i => i.Requirement == CurriculumRequirement.Mandatory)
                 .Sum(i => i.Hours.TryGetValue(g.GradeNumber, out var h) ? h.Weekly ?? h.Min ?? 0m : 0m));
 
@@ -1113,7 +1200,7 @@ namespace DocumentPortal.Services.Curriculum
                 {
                     InstitutionId = institutionId, CurriculumAreaId = i.CurriculumAreaId, CurriculumComponentId = i.CurriculumComponentId,
                     StandardSubjectId = i.StandardSubjectId, SubjectId = institutionId == null ? null : subjectId, Label = i.Label,
-                    PositionCode = i.PositionCode, RowNumber = i.RowNumber,
+                    PositionCode = i.PositionCode, RowNumber = i.RowNumber, TeacherGroupCode = i.TeacherGroupCode,
                     ActivityTypeId = i.ActivityTypeId, Requirement = i.Requirement, DisplayOrder = i.DisplayOrder, Notes = i.Notes,
                     CreatedAt = now, CreatedByUserId = _tenant.UserId
                 };

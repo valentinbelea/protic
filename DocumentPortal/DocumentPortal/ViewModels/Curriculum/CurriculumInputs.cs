@@ -103,6 +103,10 @@ namespace DocumentPortal.ViewModels.Curriculum
         public bool Compatible { get; set; }
         /// <summary>all / draft / published / archived (own templates and the administration).</summary>
         public string? Status { get; set; }
+        /// <summary>Ministerial order of the source document ("number/year").</summary>
+        public string? Order { get; set; }
+        /// <summary>Situation in the reference school year (<see cref="Services.Curriculum.TemplateLifecycle"/>).</summary>
+        public string? Lifecycle { get; set; }
         /// <summary>cards / table.</summary>
         public string? View { get; set; }
         public string? Sort { get; set; }

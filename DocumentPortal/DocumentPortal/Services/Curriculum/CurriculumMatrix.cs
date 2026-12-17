@@ -37,6 +37,8 @@ namespace DocumentPortal.Services.Curriculum
         public CurriculumRequirement Requirement { get; set; } = CurriculumRequirement.Mandatory;
         public string? Notes { get; set; }
         public int Order { get; set; }
+        /// <summary>Teacher group of the row (read only in the editor: it comes from the predefined plans).</summary>
+        public string? TeacherGroup { get; set; }
         public List<EditorCell> Cells { get; set; } = new();
     }
 

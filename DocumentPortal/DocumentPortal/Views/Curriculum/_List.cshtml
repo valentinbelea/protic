@@ -24,12 +24,13 @@
     var own = Model.Tab == CurriculumTabs.Institution;
     var anyFilter = !string.IsNullOrEmpty(f.Q) || f.Cycle != null || f.Grade != null || f.Track != null || f.Profile != null || f.Specialization != null
                     || f.Regime != null || f.Cohort != null || f.SchoolYear != null || !string.IsNullOrEmpty(f.Official) && f.Official != "all" || f.Compatible
-                    || !string.IsNullOrEmpty(f.Status) && f.Status != "all";
+                    || !string.IsNullOrEmpty(f.Status) && f.Status != "all" || !string.IsNullOrEmpty(f.Order) || !string.IsNullOrEmpty(f.Lifecycle);
     Dictionary<string, string?> Query(string? view = null) => new()
     {
         ["tab"] = Model.Tab, ["Q"] = f.Q, ["Cycle"] = f.Cycle, ["Grade"] = f.Grade?.ToString(), ["Track"] = f.Track, ["Profile"] = f.Profile,
         ["Specialization"] = f.Specialization, ["Regime"] = f.Regime, ["Cohort"] = f.Cohort?.ToString(), ["SchoolYear"] = f.SchoolYear?.ToString(),
-        ["Official"] = f.Official, ["Compatible"] = f.Compatible ? "true" : null, ["Status"] = f.Status, ["View"] = view ?? f.View, ["Sort"] = f.Sort
+        ["Official"] = f.Official, ["Compatible"] = f.Compatible ? "true" : null, ["Status"] = f.Status, ["Order"] = f.Order, ["Lifecycle"] = f.Lifecycle,
+        ["View"] = view ?? f.View, ["Sort"] = f.Sort
     };
     string Link(Dictionary<string, string?> q) => Url.Action("Index", ctl)! + QueryString.Create(q.Where(x => !string.IsNullOrEmpty(x.Value)));
     string Years(short? from, short? to) => from == null && to == null ? dash : $"{from?.ToString() ?? "…"} – {to?.ToString() ?? "…"}";
@@ -129,6 +130,25 @@
                 <option value="archived" selected="@(f.Status == "archived")">@Localizer["Archived"]</option>
             </select>
         }
+        @if (list.Orders.Count > 0)
+        {
+            <select name="Order" class="form-select pt-filters__narrow" aria-label="@Localizer["Ministerial order"]">
+                <option value="">@Localizer["All orders"]</option>
+                @foreach (var o in list.Orders)
+                {
+                    <option value="@o" selected="@(string.Equals(f.Order, o, StringComparison.OrdinalIgnoreCase))">@Localizer["Order {0}", o]</option>
+                }
+            </select>
+        }
+        <select name="Lifecycle" class="form-select pt-filters__narrow" aria-label="@Localizer["Situation in {0}–{1}", list.ReferenceYear, list.ReferenceYear + 1]"
+                title="@Localizer["Situation in {0}–{1}", list.ReferenceYear, list.ReferenceYear + 1]">
+            <option value="">@Localizer["All situations"]</option>
+            @foreach (var l in Enum.GetValues<TemplateLifecycle>().Where(l => catalog ? l is not (TemplateLifecycle.InReview or TemplateLifecycle.Custom)
+                                                                           : own ? l != TemplateLifecycle.InReview : l != TemplateLifecycle.Custom))
+            {
+                <option value="@l" selected="@(string.Equals(f.Lifecycle, l.ToString(), StringComparison.OrdinalIgnoreCase))">@Localizer[CurriculumLabels.Lifecycle(l)]</option>
+            }
+        </select>
         @if (!Model.IsAdmin && Model.SelectedYearName != null)
         {
             <label class="form-check pt-filters__check"><input type="checkbox" class="form-check-input" name="Compatible" value="true" checked="@f.Compatible" />
@@ -206,9 +226,14 @@
                         <th scope="row">
                             <a href="@Url.Action("Details", ctl, new { id = c.Id })">@c.Name</a>
                             <div class="small text-muted">@c.Code · v@(c.VersionNumber)
+                                <span class="@CurriculumLabels.LifecycleCss(c.Lifecycle)" title="@Localizer[CurriculumLabels.LifecycleHint(c.Lifecycle)]">@Localizer[CurriculumLabels.Lifecycle(c.Lifecycle)]</span>
                                 @if (c.IsOfficial)
                                 {
                                     <span class="badge cu-official">@Localizer["Official"]</span>
+                                }
+                                @if (c.Order != null)
+                                {
+                                    <span>· @Localizer["Order {0}", c.Order]</span>
                                 }
                             </div>
                         </th>
@@ -257,6 +282,7 @@
                             </header>
                             <p class="cu-card__code">
                                 <span>@c.Code</span> <span class="pt-tag">v@(c.VersionNumber)</span>
+                                <span class="@CurriculumLabels.LifecycleCss(c.Lifecycle)" title="@Localizer[CurriculumLabels.LifecycleHint(c.Lifecycle)]">@Localizer[CurriculumLabels.Lifecycle(c.Lifecycle)]</span>
                                 @if (c.IsOfficial)
                                 {
                                     <span class="badge cu-official" title="@Localizer["Verified against the official source document"]"><i class="bi bi-patch-check" aria-hidden="true"></i> @Localizer["Official"]</span>

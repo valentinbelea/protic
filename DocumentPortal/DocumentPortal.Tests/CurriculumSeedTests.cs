@@ -50,13 +50,31 @@ namespace DocumentPortal.Tests
         {
             var target = Path.Combine(Path.GetTempPath(), "protic-seed-" + Guid.NewGuid().ToString("N")[..8]);
             Directory.CreateDirectory(target);
-            foreach (var file in Directory.EnumerateFiles(SeedDirectory(), "*.json", SearchOption.AllDirectories))
+            var source = SeedDirectory();
+            foreach (var file in Directory.EnumerateFiles(source, "*.json", SearchOption.AllDirectories))
             {
+                // The folders are kept: the first one is the family of the plan.
+                var path = Path.Combine(target, Path.GetRelativePath(source, file));
+                Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+                if (string.Equals(Path.GetFileName(file), SeedFamily.FileName, StringComparison.OrdinalIgnoreCase))
+                {
+                    File.Copy(file, path);
+                    continue;
+                }
                 var json = JsonNode.Parse(File.ReadAllText(file))!.AsObject();
                 change?.Invoke(json["code"]!.GetValue<string>(), json);
-                File.WriteAllText(Path.Combine(target, Path.GetFileName(file)), json.ToJsonString());
+                File.WriteAllText(path, json.ToJsonString());
             }
             return target;
+        }
+
+        /// <summary>
+        /// Marks the source of a plan as verified, as an administrator would after checking it against the approved
+        /// order: the official files of annexes 2–5 are still waiting for the text of OMEC 4152/2026.
+        /// </summary>
+        private static void Verify(string code, JsonObject json, string target)
+        {
+            if (code == target) json["verification"] = new JsonObject { ["status"] = "verified" };
         }
 
         private sealed class Session : IAsyncDisposable
@@ -116,7 +134,8 @@ namespace DocumentPortal.Tests
                 // Dry analysis: four new plans, nothing written.
                 var entries = await Ok(s.Seed.AnalyzeAsync());
                 Assert.Equal(4, entries.Count);
-                foreach (var e in entries) Assert.True(e.Status is SeedStatus.New or SeedStatus.Existing, Describe(e));
+                // The other tests of the class may have already imported the plans and changed the social sciences plan (SS).
+                foreach (var e in entries.Where(e => e.Code != SS)) Assert.True(e.Status is SeedStatus.New or SeedStatus.Existing, Describe(e));
                 Assert.Equal(All.OrderBy(c => c), entries.Select(e => e.Code).OrderBy(c => c));
                 Assert.Equal(new[] { "Anexa nr. 2", "Anexa nr. 3", "Anexa nr. 4", "Anexa nr. 5" },
                     entries.OrderBy(e => e.FileName).Select(e => e.Annex));
@@ -126,6 +145,7 @@ namespace DocumentPortal.Tests
                 Assert.Equal(0, report.Errors);
                 var created = report.Inserted;
                 Assert.True(created is 0 or 4);
+                var untouched = created == 4 ? All : All.Where(c => c != SS).ToArray();
 
                 // Totals of the acceptance table, computed from the saved content.
                 var expected = new Dictionary<string, (decimal Tc, decimal Cs, decimal CdMin, decimal CdMax)[]>
@@ -133,7 +153,7 @@ namespace DocumentPortal.Tests
                     ["REAL"] = new[] { (19m, 8m, 1m, 3m), (20m, 8m, 1m, 3m), (14m, 14m, 2m, 5m), (13m, 13m, 3m, 6m) },
                     ["UMAN"] = new[] { (19m, 8m, 1m, 3m), (20m, 8m, 1m, 3m), (14m, 13m, 3m, 6m), (13m, 13m, 3m, 6m) }
                 };
-                foreach (var code in All)
+                foreach (var code in untouched)
                 {
                     var id = await Id(s.Scope, code, 1);
                     var t = await s.Scope.Db.CurriculumTemplates.AsNoTracking().SingleAsync(x => x.Id == id);
@@ -185,11 +205,11 @@ namespace DocumentPortal.Tests
 
                 // A second analysis finds everything existing; a second run changes nothing.
                 var again = await Ok(s.Seed.AnalyzeAsync());
-                Assert.All(again, e => Assert.True(e.Status == SeedStatus.Existing && e.Action == SeedAction.None, Describe(e)));
+                Assert.All(again.Where(e => untouched.Contains(e.Code)), e => Assert.True(e.Status == SeedStatus.Existing && e.Action == SeedAction.None, Describe(e)));
                 var before = await s.Scope.Db.CurriculumTemplates.CountAsync();
                 var subjectsBefore = await s.Scope.Db.StandardNomenclatureItems.CountAsync();
-                var second = await Ok(s.Seed.ApplyAsync(All));
-                Assert.Equal((0, 0, 0, 4, 0), (second.Inserted, second.NewVersions, second.UpdatedDrafts, second.Ignored, second.SubjectsAdded));
+                var second = await Ok(s.Seed.ApplyAsync(untouched));
+                Assert.Equal((0, 0, 0, untouched.Length, 0), (second.Inserted, second.NewVersions, second.UpdatedDrafts, second.Ignored, second.SubjectsAdded));
                 Assert.Equal(before, await s.Scope.Db.CurriculumTemplates.CountAsync());
                 Assert.Equal(subjectsBefore, await s.Scope.Db.StandardNomenclatureItems.CountAsync());
                 // Standard subjects are never duplicated.
@@ -211,9 +231,34 @@ namespace DocumentPortal.Tests
                 await using (var s = await AdminAsync(sp)) await Ok(s.Seed.ApplyAsync(All));
                 int v1;
                 string hashV1;
+                // The official file of the plan is not verified yet: its content can never be confirmed.
                 await using (var s = await AdminAsync(sp))
                 {
                     v1 = await Id(s.Scope, SS, 1);
+                    var t = await s.Scope.Db.CurriculumTemplates.AsNoTracking().SingleAsync(x => x.Id == v1);
+                    if (t.Status == CurriculumTemplateStatus.Draft)
+                    {
+                        Assert.False(string.IsNullOrEmpty(t.SourceIssues));
+                        Assert.Equal(CurriculumSeedMessages.ConfirmUnverified, (await s.Seed.ConfirmContentAsync(v1, true)).MessageKey);
+                        Assert.Equal(CurriculumSeedMessages.ConfirmRequired, (await s.Scope.Templates.PublishAsync(v1)).MessageKey);
+                    }
+                }
+                // Once the file is verified, the unchanged draft is updated in place and can be confirmed.
+                var verified = CopySeed((code, json) => Verify(code, json, SS));
+                await using (var s = await AdminAsync(sp, verified))
+                {
+                    var t = await s.Scope.Db.CurriculumTemplates.AsNoTracking().SingleAsync(x => x.Id == v1);
+                    if (t.Status == CurriculumTemplateStatus.Draft)
+                    {
+                        var entry = (await Ok(s.Seed.AnalyzeAsync())).Single(e => e.Code == SS);
+                        Assert.True(entry.Action == SeedAction.UpdateDraft, Describe(entry));
+                        await Ok(s.Seed.ApplyAsync(SS));
+                        Assert.Null((await s.Scope.Db.CurriculumTemplates.AsNoTracking().SingleAsync(x => x.Id == v1)).SourceIssues);
+                        Assert.Equal(1, await s.Scope.Db.CurriculumTemplates.CountAsync(x => x.InstitutionId == null && x.Code == SS));
+                    }
+                }
+                await using (var s = await AdminAsync(sp, verified))
+                {
                     // No publishing nor official mark before the content is confirmed.
                     var t = await s.Scope.Db.CurriculumTemplates.AsNoTracking().SingleAsync(x => x.Id == v1);
                     if (t.Status == CurriculumTemplateStatus.Draft)
@@ -260,6 +305,7 @@ namespace DocumentPortal.Tests
                 var changed = CopySeed((code, json) =>
                 {
                     if (code != SS) return;
+                    Verify(code, json, SS);
                     json["notes"]!.AsArray().Add(new JsonObject { ["title"] = "Test", ["source"] = "Test", ["text"] = "Precizare de test." });
                 });
                 await using (var s = await AdminAsync(sp, changed))
@@ -284,6 +330,7 @@ namespace DocumentPortal.Tests
                     var edited = CopySeed((code, json) =>
                     {
                         if (code != SS) return;
+                        Verify(code, json, SS);
                         json["notes"]!.AsArray().Add(new JsonObject { ["title"] = "Test", ["source"] = "Test", ["text"] = "Altă precizare de test." });
                     });
                     await using var s2 = await AdminAsync(sp, edited);

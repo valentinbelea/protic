@@ -5940,4 +5940,151 @@
   <data name="Standard subjects added to the nomenclature: {0}." xml:space="preserve">
     <value>Standard subjects added to the nomenclature: {0}.</value>
   </data>
+  <data name="All orders" xml:space="preserve">
+    <value>All orders</value>
+  </data>
+  <data name="All situations" xml:space="preserve">
+    <value>All situations</value>
+  </data>
+  <data name="All the families" xml:space="preserve">
+    <value>All the families</value>
+  </data>
+  <data name="Applies to later generations." xml:space="preserve">
+    <value>Applies to later generations.</value>
+  </data>
+  <data name="Archived, or no generation in school follows it any more." xml:space="preserve">
+    <value>Archived, or no generation in school follows it any more.</value>
+  </data>
+  <data name="Change of the base plan: no row {0}." xml:space="preserve">
+    <value>Change of the base plan: no row {0}.</value>
+  </data>
+  <data name="In force" xml:space="preserve">
+    <value>In force</value>
+  </data>
+  <data name="Customized by the institution" xml:space="preserve">
+    <value>Customized by the institution</value>
+  </data>
+  <data name="Derived from {0}" xml:space="preserve">
+    <value>Derived from {0}</value>
+  </data>
+  <data name="Draft of the global catalog, not published yet." xml:space="preserve">
+    <value>Draft of the global catalog, not published yet.</value>
+  </data>
+  <data name="Family of plans" xml:space="preserve">
+    <value>Family of plans</value>
+  </data>
+  <data name="Files: {0}" xml:space="preserve">
+    <value>Files: {0}</value>
+  </data>
+  <data name="Followed by the generation entering the entry grade in the reference school year." xml:space="preserve">
+    <value>Followed by the generation entering the entry grade in the reference school year.</value>
+  </data>
+  <data name="Historical" xml:space="preserve">
+    <value>Historical</value>
+  </data>
+  <data name="Imported templates no longer among the files" xml:space="preserve">
+    <value>Imported templates no longer among the files</value>
+  </data>
+  <data name="Legal basis and coverage" xml:space="preserve">
+    <value>Legal basis and coverage</value>
+  </data>
+  <data name="Ministerial order" xml:space="preserve">
+    <value>Ministerial order</value>
+  </data>
+  <data name="Needed: {0}" xml:space="preserve">
+    <value>Needed: {0}</value>
+  </data>
+  <data name="No longer among the predefined plans; it is kept (never deleted automatically)." xml:space="preserve">
+    <value>No longer among the predefined plans; it is kept (never deleted automatically).</value>
+  </data>
+  <data name="No longer for the entering generation; still followed by generations in higher grades." xml:space="preserve">
+    <value>No longer for the entering generation; still followed by generations in higher grades.</value>
+  </data>
+  <data name="Not verified: {0}" xml:space="preserve">
+    <value>Not verified: {0}</value>
+  </data>
+  <data name="Order {0}" xml:space="preserve">
+    <value>Order {0}</value>
+  </data>
+  <data name="Planned: {0}" xml:space="preserve">
+    <value>Planned: {0}</value>
+  </data>
+  <data name="Rows of the same teacher group are normally taught by the same teacher." xml:space="preserve">
+    <value>Rows of the same teacher group are normally taught by the same teacher.</value>
+  </data>
+  <data name="Select the plans of the family" xml:space="preserve">
+    <value>Select the plans of the family</value>
+  </data>
+  <data name="Situation in {0}–{1}" xml:space="preserve">
+    <value>Situation in {0}–{1}</value>
+  </data>
+  <data name="Teacher group {0}" xml:space="preserve">
+    <value>Teacher group {0}</value>
+  </data>
+  <data name="Template of an institution, independent of the global catalog." xml:space="preserve">
+    <value>Template of an institution, independent of the global catalog.</value>
+  </data>
+  <data name="The base plan {0} is not among the predefined plans." xml:space="preserve">
+    <value>The base plan {0} is not among the predefined plans.</value>
+  </data>
+  <data name="The base plans form a cycle ({0})." xml:space="preserve">
+    <value>The base plans form a cycle ({0}).</value>
+  </data>
+  <data name="The changes were written for version v{1} of the base plan {0}, the file has v{2}." xml:space="preserve">
+    <value>The changes were written for version v{1} of the base plan {0}, the file has v{2}.</value>
+  </data>
+  <data name="The content cannot be confirmed or published until the predefined plan file is corrected and synchronized again." xml:space="preserve">
+    <value>The content cannot be confirmed or published until the predefined plan file is corrected and synchronized again.</value>
+  </data>
+  <data name="The family manifest cannot be read: {0}" xml:space="preserve">
+    <value>The family manifest cannot be read: {0}</value>
+  </data>
+  <data name="The published template {0} v{1} applies to the same combination, generations and grades: check that both are meant to coexist (e.g. a pilot or a special section), otherwise close or archive one of them or narrow the generations." xml:space="preserve">
+    <value>The published template {0} v{1} applies to the same combination, generations and grades: check that both are meant to coexist (e.g. a pilot or a special section), otherwise close or archive one of them or narrow the generations.</value>
+  </data>
+  <data name="The source of this plan is not verified" xml:space="preserve">
+    <value>The source of this plan is not verified</value>
+  </data>
+  <data name="The source of this template is not verified ({0}); its content cannot be confirmed. Correct the predefined plan file and synchronize again." xml:space="preserve">
+    <value>The source of this template is not verified ({0}); its content cannot be confirmed. Correct the predefined plan file and synchronize again.</value>
+  </data>
+  <data name="Transitional" xml:space="preserve">
+    <value>Transitional</value>
+  </data>
+  <data name="Under review" xml:space="preserve">
+    <value>Under review</value>
+  </data>
+  <data name="Upcoming" xml:space="preserve">
+    <value>Upcoming</value>
+  </data>
+  <data name="Without source: {0}" xml:space="preserve">
+    <value>Without source: {0}</value>
+  </data>
+  <data name="the data of the file were not verified against the applicable official text." xml:space="preserve">
+    <value>the data of the file were not verified against the applicable official text.</value>
+  </data>
+  <data name="Source not available" xml:space="preserve">
+    <value>Source not available</value>
+  </data>
+  <data name="Transcribed, not verified" xml:space="preserve">
+    <value>Transcribed, not verified</value>
+  </data>
+  <data name="Verified" xml:space="preserve">
+    <value>Verified</value>
+  </data>
+  <data name="identified, text not accessed" xml:space="preserve">
+    <value>identified, text not accessed</value>
+  </data>
+  <data name="to identify" xml:space="preserve">
+    <value>to identify</value>
+  </data>
+  <data name="{0}, {1}, grade {2}: invalid annual value &quot;{3}&quot;." xml:space="preserve">
+    <value>{0}, {1}, grade {2}: invalid annual value "{3}".</value>
+  </data>
+  <data name="{0}: invalid teacher group &quot;{1}&quot;." xml:space="preserve">
+    <value>{0}: invalid teacher group "{1}".</value>
+  </data>
+  <data name="The framework plans are read from the files of the application, grouped by family of plans (ministerial order); nothing is downloaded. This analysis has not changed anything yet." xml:space="preserve">
+    <value>The framework plans are read from the files of the application, grouped by family of plans (ministerial order); nothing is downloaded. This analysis has not changed anything yet.</value>
+  </data>
 </root>

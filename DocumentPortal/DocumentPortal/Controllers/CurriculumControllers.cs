@@ -590,14 +590,16 @@ namespace DocumentPortal.Controllers
         [HttpGet]
         public async Task<IActionResult> Sync()
         {
-            var result = await _seed.AnalyzeAsync();
+            var result = await _seed.OverviewAsync();
             if (!result.Succeeded) return FatalResult(result) ?? NotFound();
+            SeedSyncRow Row(SeedEntry e) => new(e, CurriculumLabels.SeedStatus(e.Status), Format(CurriculumLabels.SeedAction(e.Action, e.CatalogVersion)),
+                SeedLines(e.Messages.Concat(e.Warnings.Where(w => w.Key == CurriculumSeedMessages.SubjectWillBeAdded))),
+                e.Warnings.Where(w => w.Key != CurriculumSeedMessages.SubjectWillBeAdded).Select(Format).ToList(),
+                e.TemplateId == null ? null : DetailsUrl(e.TemplateId.Value));
             var model = new SeedSyncModel
             {
-                Entries = result.Value!.Select(e => new SeedSyncRow(e, CurriculumLabels.SeedStatus(e.Status), Format(CurriculumLabels.SeedAction(e.Action, e.CatalogVersion)),
-                    SeedLines(e.Messages.Concat(e.Warnings.Where(w => w.Key == CurriculumSeedMessages.SubjectWillBeAdded))),
-                    e.Warnings.Where(w => w.Key != CurriculumSeedMessages.SubjectWillBeAdded).Select(Format).ToList(),
-                    e.TemplateId == null ? null : DetailsUrl(e.TemplateId.Value))).ToList()
+                Families = result.Value!.Families.Select(f => new SeedSyncFamily(f, f.Entries.Select(Row).ToList())).ToList(),
+                Orphans = result.Value.Orphans.Select(o => new SeedSyncOrphan(o, DetailsUrl(o.TemplateId))).ToList()
             };
             return ModalForm(Views + "Forms/_Sync.cshtml", model);
         }

@@ -102,21 +102,43 @@
         if (dialog) dialog.classList.toggle('modal-xl', !!modal.querySelector('[data-pt-wide]'));
     }).observe(modal.querySelector('.modal-content'), { childList: true });
 
-    function boxes(root) { return Array.prototype.slice.call(root.querySelectorAll('input[name=codes]:not(:disabled)')); }
+    // The plans that can be applied, in the families shown (a family hidden by the filter is never applied).
+    function boxes(scope) {
+        return Array.prototype.slice.call(scope.querySelectorAll('input[name=codes]:not(:disabled)')).filter(function (b) {
+            var group = b.closest('[data-cu-sync-group]');
+            return !group || !group.hidden;
+        });
+    }
+
+    function mark(box, list) {
+        if (!box) return;
+        var checked = list.filter(function (b) { return b.checked; }).length;
+        box.checked = checked > 0 && checked === list.length;
+        box.indeterminate = checked > 0 && checked < list.length;
+    }
 
     function refreshSelection(root) {
-        var all = root.querySelector('[data-cu-sync-all]');
         var list = boxes(root);
-        var checked = list.filter(function (b) { return b.checked; }).length;
-        if (all) { all.checked = checked > 0 && checked === list.length; all.indeterminate = checked > 0 && checked < list.length; }
+        mark(root.querySelector('[data-cu-sync-all]'), list);
+        root.querySelectorAll('[data-cu-sync-group]').forEach(function (group) {
+            mark(group.querySelector('[data-cu-sync-family-all]'), boxes(group));
+        });
         var apply = modal.querySelector('[data-cu-sync-apply]');
-        if (apply) apply.disabled = checked === 0;
+        if (apply && !apply.dataset.done) apply.disabled = list.filter(function (b) { return b.checked; }).length === 0;
     }
 
     modal.addEventListener('change', function (event) {
         var root = event.target.closest('[data-cu-sync]');
         if (!root) return;
         if (event.target.matches('[data-cu-sync-all]')) boxes(root).forEach(function (b) { b.checked = event.target.checked; });
+        if (event.target.matches('[data-cu-sync-family-all]'))
+            boxes(event.target.closest('[data-cu-sync-group]')).forEach(function (b) { b.checked = event.target.checked; });
+        if (event.target.matches('[data-cu-sync-family]')) {
+            var wanted = event.target.value;
+            root.querySelectorAll('[data-cu-sync-group]').forEach(function (group) {
+                group.hidden = wanted !== '' && group.getAttribute('data-cu-sync-group') !== wanted;
+            });
+        }
         refreshSelection(root);
     });
 
@@ -135,6 +157,7 @@
         var counts = { inserted: 0, version: 0, updated: 0, ignored: 0, subjects: 0, warnings: 0, error: 0 };
         button.disabled = true;
         root.querySelectorAll('input[type=checkbox]').forEach(function (b) { b.disabled = true; });
+        root.querySelectorAll('select').forEach(function (b) { b.disabled = true; });
         progress.hidden = false;
         root.setAttribute('aria-busy', 'true');
 

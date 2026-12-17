@@ -29,6 +29,8 @@ namespace DocumentPortal.Data.Configurations.Curriculum
         public const int Label = 150;
         public const int ItemNotes = 1000;
         public const int PositionCode = 10;
+        public const int TeacherGroupCode = 20;
+        public const int SourceIssues = 2000;
         public const int CellNotes = 500;
         public const int MethodNotes = 1000;
         public const int MaxDisplayOrder = 9999;
@@ -144,6 +146,7 @@ namespace DocumentPortal.Data.Configurations.Curriculum
             b.Property(x => x.Description).HasMaxLength(CurriculumLimits.TemplateDescription);
             b.Property(x => x.Status).HasConversion<byte>();
             b.Property(x => x.SourceContentHash).HasMaxLength(64).IsUnicode(false).IsFixedLength();
+            b.Property(x => x.SourceIssues).HasMaxLength(CurriculumLimits.SourceIssues);
             foreach (var p in new[] { nameof(CurriculumTemplate.EducationCycleCode), nameof(CurriculumTemplate.EducationTrackCode),
                          nameof(CurriculumTemplate.ProfileCode), nameof(CurriculumTemplate.SpecializationCode),
                          nameof(CurriculumTemplate.StudyRegimeCode), nameof(CurriculumTemplate.TeachingLanguageCode) })
@@ -223,6 +226,7 @@ namespace DocumentPortal.Data.Configurations.Curriculum
             b.Property(x => x.Requirement).HasConversion<byte>();
             b.Property(x => x.Label).HasMaxLength(CurriculumLimits.Label);
             b.Property(x => x.PositionCode).HasMaxLength(CurriculumLimits.PositionCode);
+            b.Property(x => x.TeacherGroupCode).HasMaxLength(CurriculumLimits.TeacherGroupCode);
             b.Property(x => x.Notes).HasMaxLength(CurriculumLimits.ItemNotes);
             b.Property(x => x.CreatedAt).HasColumnType("datetime2(0)");
             b.Property(x => x.UpdatedAt).HasColumnType("datetime2(0)");

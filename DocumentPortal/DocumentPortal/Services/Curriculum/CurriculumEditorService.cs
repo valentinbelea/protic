@@ -144,7 +144,8 @@ namespace DocumentPortal.Services.Curriculum
                 {
                     Key = g.Key, AreaId = first.CurriculumAreaId, StandardSubjectId = first.StandardSubjectId, SubjectId = first.SubjectId,
                     Label = first.Label, PositionCode = first.PositionCode, ActivityTypeId = first.ActivityTypeId, Requirement = first.Requirement,
-                    Notes = items.Select(i => i.Notes).FirstOrDefault(n => !string.IsNullOrEmpty(n)), Order = items.Min(i => i.DisplayOrder)
+                    Notes = items.Select(i => i.Notes).FirstOrDefault(n => !string.IsNullOrEmpty(n)), Order = items.Min(i => i.DisplayOrder),
+                    TeacherGroup = items.Select(i => i.TeacherGroupCode).FirstOrDefault(c => !string.IsNullOrEmpty(c))
                 };
                 foreach (var item in items)
                 foreach (var h in item.Hours.Where(h => gradeById.ContainsKey(h.CurriculumTemplateGradeId)).OrderBy(h => gradeById[h.CurriculumTemplateGradeId]))
@@ -536,6 +537,7 @@ namespace DocumentPortal.Services.Curriculum
             }
             foreach (var c in wantedComponents.Where(c => c != 0 && !ctx.Components.Contains(c))) ctx.Components.Add(c);
 
+            var teacherGroup = items.Select(i => i.TeacherGroupCode).FirstOrDefault(c => c != null);
             foreach (var item in items.Where(i => !wantedComponents.Contains(i.CurriculumComponentId ?? 0)).ToList())
             {
                 RemoveItem(t, item);
@@ -549,7 +551,9 @@ namespace DocumentPortal.Services.Curriculum
                     item = new CurriculumTemplateItem
                     {
                         CurriculumTemplateId = t.Id, InstitutionId = t.InstitutionId, RowNumber = rowNumber,
-                        CurriculumComponentId = compId == 0 ? null : compId, CreatedAt = DateTime.UtcNow, CreatedByUserId = _tenant.UserId
+                        CurriculumComponentId = compId == 0 ? null : compId, CreatedAt = DateTime.UtcNow, CreatedByUserId = _tenant.UserId,
+                        // A new line of an existing row keeps the teacher group of the row (not edited in the editor).
+                        TeacherGroupCode = teacherGroup
                     };
                     t.Items.Add(item);
                     items.Add(item);

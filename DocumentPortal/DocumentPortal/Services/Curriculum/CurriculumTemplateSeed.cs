@@ -40,6 +40,14 @@ namespace DocumentPortal.Services.Curriculum
         public SeedReferences? References { get; set; }
         public List<SeedNote> Notes { get; set; } = new();
         public SeedOptionalExamples? OptionalExamples { get; set; }
+        /// <summary>State of the transcription: "verified" against the applicable official text, otherwise the open issues.</summary>
+        public SeedVerification? Verification { get; set; }
+        /// <summary>
+        /// A plan derived from another predefined plan (e.g. an intensive regime from the standard plan): the rows of the base
+        /// are taken and changed by <see cref="Changes"/>. The official reference totals are never inherited.
+        /// </summary>
+        public SeedExtends? Extends { get; set; }
+        public SeedChanges? Changes { get; set; }
 
         private static readonly JsonSerializerOptions Options = new()
         {
@@ -49,6 +57,47 @@ namespace DocumentPortal.Services.Curriculum
         };
 
         public static SeedFile Parse(string json) => JsonSerializer.Deserialize<SeedFile>(json, Options) ?? new SeedFile();
+    }
+
+    public sealed class SeedVerification
+    {
+        public const string Verified = "verified";
+        /// <summary>"verified" or "unverified".</summary>
+        public string? Status { get; set; }
+        public List<string> Issues { get; set; } = new();
+    }
+
+    public sealed class SeedExtends
+    {
+        public string? Code { get; set; }
+        /// <summary>Version of the base file the changes were written for (optional; checked when given).</summary>
+        public int? TemplateVersion { get; set; }
+    }
+
+    /// <summary>Changes of a derived plan: rows removed, rows changed (same identity) or added.</summary>
+    public sealed class SeedChanges
+    {
+        public List<SeedRowRef> RemoveRows { get; set; } = new();
+        /// <summary>A row with the identity of a base row changes it (hours merged per component and grade); otherwise it is added.</summary>
+        public List<SeedRow> Rows { get; set; } = new();
+    }
+
+    /// <summary>Identity of a row: its subject, or its position and label (the area narrows it when given).</summary>
+    public sealed class SeedRowRef
+    {
+        public string? Area { get; set; }
+        public string? Subject { get; set; }
+        public string? Position { get; set; }
+        public string? Label { get; set; }
+
+        public bool Matches(SeedRow r) =>
+            (string.IsNullOrWhiteSpace(Area) || string.Equals(Area.Trim(), r.Area?.Trim(), StringComparison.OrdinalIgnoreCase))
+            && (!string.IsNullOrWhiteSpace(Subject)
+                ? string.Equals(Subject.Trim(), r.Subject?.Trim(), StringComparison.OrdinalIgnoreCase)
+                : !string.IsNullOrWhiteSpace(Position) && string.Equals(Position.Trim(), r.Position?.Trim(), StringComparison.OrdinalIgnoreCase)
+                  && (string.IsNullOrWhiteSpace(Label) || string.Equals(Label.Trim(), r.Label?.Trim(), StringComparison.Ordinal)));
+
+        public override string ToString() => Subject ?? $"{Position} {Label}".Trim();
     }
 
     public sealed class SeedSource
@@ -112,6 +161,10 @@ namespace DocumentPortal.Services.Curriculum
         public Dictionary<string, Dictionary<string, string>>? CellNotes { get; set; }
         /// <summary>Structure of a budget row (kept in the file; summarized in the methodological notes of the cells).</summary>
         public JsonElement? Budget { get; set; }
+        /// <summary>Rows with the same teacher group are normally taught by the same teacher (e.g. "INV" in primary education).</summary>
+        public string? TeacherGroup { get; set; }
+        /// <summary>Derived plans: a new row is inserted after this row of the base (otherwise after the last row of its area).</summary>
+        public SeedRowRef? After { get; set; }
     }
 
     public sealed class SeedReferences
@@ -180,6 +233,16 @@ namespace DocumentPortal.Services.Curriculum
         public const string NotFound = "No predefined plan has the code {0}.";
         public const string ConfirmRequired = "Confirm the content of the imported template (checked against the official document) before publishing it or marking it as official.";
         public const string ConfirmOnlyDraft = "Only a draft can be confirmed.";
+        public const string Unverified = "Not verified: {0}";
+        public const string UnverifiedGeneric = "the data of the file were not verified against the applicable official text.";
+        public const string ConfirmUnverified = "The source of this template is not verified ({0}); its content cannot be confirmed. Correct the predefined plan file and synchronize again.";
+        public const string BaseMissing = "The base plan {0} is not among the predefined plans.";
+        public const string BaseVersion = "The changes were written for version v{1} of the base plan {0}, the file has v{2}.";
+        public const string BaseCycle = "The base plans form a cycle ({0}).";
+        public const string ChangeNoRow = "Change of the base plan: no row {0}.";
+        public const string AnnualInvalid = "{0}, {1}, grade {2}: invalid annual value \"{3}\".";
+        public const string TeacherGroupInvalid = "{0}: invalid teacher group \"{1}\".";
+        public const string AbsentFromFiles = "No longer among the predefined plans; it is kept (never deleted automatically).";
     }
 
     /// <summary>Codes and ids the content of a template is resolved with (subjects not in the nomenclature get negative ids).</summary>
@@ -216,6 +279,15 @@ namespace DocumentPortal.Services.Curriculum
         public static bool TryValue(JsonElement e, out EditorCell cell)
         {
             cell = new EditorCell();
+            if (e.ValueKind == JsonValueKind.Object)
+            {
+                // {"annual": n}: hours per school year (practical training, stages…), never spread over the weeks.
+                if (!e.TryGetProperty("annual", out var annual) || e.EnumerateObject().Count() != 1 || annual.ValueKind != JsonValueKind.Number
+                    || !annual.TryGetInt16(out var hours) || hours < 0 || hours > CurriculumLimits.MaxAnnualHours) return false;
+                cell.Kind = CurriculumValueKind.Annual;
+                cell.Annual = hours;
+                return true;
+            }
             if (e.ValueKind == JsonValueKind.Number)
             {
                 if (!e.TryGetDecimal(out var d) || d < 0 || d > CurriculumLimits.MaxWeeklyHours || decimal.Round(d, 2) != d) return false;
@@ -290,6 +362,15 @@ namespace DocumentPortal.Services.Curriculum
             header.VersionNumber = Math.Max(1, f.TemplateVersion);
             if (!string.Equals(f.Completeness, "complete", StringComparison.OrdinalIgnoreCase))
                 b.Incomplete.Add(new ServiceMessage(CurriculumSeedMessages.MarkedIncomplete, f.Completeness ?? "—"));
+            // Not verified against the applicable official text: imported as a draft, but its content cannot be confirmed.
+            if (f.Verification != null && !string.Equals(f.Verification.Status, SeedVerification.Verified, StringComparison.OrdinalIgnoreCase))
+            {
+                var issues = f.Verification.Issues.Select(CurriculumText.Trim).Where(i => i != null).Select(i => i!).ToList();
+                header.SourceIssues = issues.Count == 0 ? CurriculumSeedMessages.UnverifiedGeneric : string.Join("\n", issues);
+                foreach (var issue in issues.DefaultIfEmpty(null))
+                    b.Warnings.Add(issue == null ? new ServiceMessage(CurriculumSeedMessages.Unverified, new ServiceMessage(CurriculumSeedMessages.UnverifiedGeneric))
+                                                 : new ServiceMessage(CurriculumSeedMessages.Unverified, issue));
+            }
 
             var s = f.Source;
             header.SourceDocumentName = CurriculumText.Trim(s?.DocumentName);
@@ -350,6 +431,7 @@ namespace DocumentPortal.Services.Curriculum
             Length("source.annex", header.SourceAnnex, CurriculumLimits.Annex);
             Length("source.url", header.SourceUrl, CurriculumLimits.Url);
             Length("notes", header.Notes, CurriculumLimits.TemplateNotes);
+            Length("verification.issues", header.SourceIssues, CurriculumLimits.SourceIssues);
 
             // Grades, components and areas of the plan.
             if (f.Grades.Count == 0) Missing("grades");
@@ -451,8 +533,10 @@ namespace DocumentPortal.Services.Curriculum
                 {
                     Key = i + 1, Order = (i + 1) * 10, AreaId = areaId, StandardSubjectId = subject != null ? SubjectId(subject) : null,
                     Label = subject != null ? null : label, PositionCode = position, Requirement = CurriculumRequirement.Mandatory,
-                    Notes = CurriculumText.Trim(r.Notes)
+                    Notes = CurriculumText.Trim(r.Notes), TeacherGroup = CurriculumText.Code(r.TeacherGroup)
                 };
+                if (row.TeacherGroup != null && (row.TeacherGroup.Length > CurriculumLimits.TeacherGroupCode || !CurriculumText.ValidCode(row.TeacherGroup)))
+                    Error(CurriculumSeedMessages.TeacherGroupInvalid, rowName, r.TeacherGroup!);
                 foreach (var (compCode, grades) in r.Hours)
                 {
                     if (!components.TryGetValue(compCode.Trim(), out var compId)) { Error(CurriculumSeedMessages.RowUnknownComponent, rowName, compCode); continue; }
@@ -465,7 +549,8 @@ namespace DocumentPortal.Services.Curriculum
                         }
                         if (!TryValue(value, out var cell))
                         {
-                            Error(CurriculumSeedMessages.ValueInvalid, rowName, compCode, gradeKey, value.ToString());
+                            Error(value.ValueKind == JsonValueKind.Object ? CurriculumSeedMessages.AnnualInvalid : CurriculumSeedMessages.ValueInvalid,
+                                rowName, compCode, gradeKey, value.ToString());
                             continue;
                         }
                         cell.ComponentId = compId;
@@ -525,6 +610,121 @@ namespace DocumentPortal.Services.Curriculum
             return b;
         }
 
+        // ------------------------------------------------------------------ derived plans
+
+        private static SeedRow Clone(SeedRow r) => new()
+        {
+            Area = r.Area, Subject = r.Subject, Position = r.Position, Label = r.Label, DerivedFrom = r.DerivedFrom, Notes = r.Notes,
+            Budget = r.Budget, TeacherGroup = r.TeacherGroup,
+            Hours = r.Hours.ToDictionary(c => c.Key, c => new Dictionary<string, JsonElement>(c.Value), StringComparer.OrdinalIgnoreCase),
+            CellNotes = r.CellNotes?.ToDictionary(c => c.Key, c => new Dictionary<string, string>(c.Value), StringComparer.OrdinalIgnoreCase)
+        };
+
+        /// <summary>
+        /// The complete, independent plan of a file: the file itself, or, for a derived plan (<c>extends</c>), the rows of its base
+        /// (recursively) with the changes applied. Grades, components and areas come from the derived file when given, otherwise from
+        /// the base; standard subjects are merged; notes are those of the derived file when given. The official reference totals
+        /// are never inherited: a derived plan states its own, taken from its document. Problems go to errors.
+        /// </summary>
+        public static SeedFile Materialize(SeedFile f, Func<string, SeedFile?> find, List<ServiceMessage> errors, List<ServiceMessage> incomplete)
+        {
+            var chain = new List<string> { CurriculumText.Code(f.Code) ?? "?" };
+            return Materialize(f, find, errors, incomplete, chain);
+        }
+
+        private static SeedFile Materialize(SeedFile f, Func<string, SeedFile?> find, List<ServiceMessage> errors, List<ServiceMessage> incomplete, List<string> chain)
+        {
+            if (f.Extends == null) return f;
+            var baseCode = CurriculumText.Code(f.Extends.Code);
+            if (baseCode == null) { incomplete.Add(new ServiceMessage(CurriculumSeedMessages.FieldMissing, "extends.code")); return f; }
+            if (chain.Contains(baseCode, StringComparer.OrdinalIgnoreCase) || chain.Count > 5)
+            {
+                errors.Add(new ServiceMessage(CurriculumSeedMessages.BaseCycle, string.Join(" → ", chain.Append(baseCode))));
+                return f;
+            }
+            var baseFile = find(baseCode);
+            if (baseFile == null) { incomplete.Add(new ServiceMessage(CurriculumSeedMessages.BaseMissing, baseCode)); return f; }
+            if (f.Extends.TemplateVersion != null && f.Extends.TemplateVersion != baseFile.TemplateVersion)
+                errors.Add(new ServiceMessage(CurriculumSeedMessages.BaseVersion, baseCode, f.Extends.TemplateVersion, baseFile.TemplateVersion));
+            chain.Add(baseCode);
+            var b = Materialize(baseFile, find, errors, incomplete, chain);
+
+            var rows = b.Rows.Select(Clone).ToList();
+            foreach (var remove in f.Changes?.RemoveRows ?? new List<SeedRowRef>())
+            {
+                var hit = rows.FindIndex(remove.Matches);
+                if (hit < 0) errors.Add(new ServiceMessage(CurriculumSeedMessages.ChangeNoRow, remove.ToString()));
+                else rows.RemoveAt(hit);
+            }
+            foreach (var change in f.Changes?.Rows ?? new List<SeedRow>())
+            {
+                var identity = new SeedRowRef { Subject = change.Subject, Position = change.Position, Label = change.Label };
+                var existing = rows.FirstOrDefault(identity.Matches);
+                if (existing != null)
+                {
+                    if (change.Area != null) existing.Area = change.Area;
+                    if (change.Notes != null) existing.Notes = change.Notes;
+                    if (change.DerivedFrom != null) existing.DerivedFrom = change.DerivedFrom;
+                    if (change.TeacherGroup != null) existing.TeacherGroup = change.TeacherGroup;
+                    if (change.Budget != null) existing.Budget = change.Budget;
+                    foreach (var (comp, grades) in change.Hours)
+                    {
+                        if (!existing.Hours.TryGetValue(comp, out var mine)) existing.Hours[comp] = mine = new Dictionary<string, JsonElement>();
+                        foreach (var (grade, value) in grades) mine[grade] = value;
+                    }
+                    foreach (var (comp, notes) in change.CellNotes ?? new Dictionary<string, Dictionary<string, string>>())
+                    {
+                        existing.CellNotes ??= new Dictionary<string, Dictionary<string, string>>(StringComparer.OrdinalIgnoreCase);
+                        if (!existing.CellNotes.TryGetValue(comp, out var mine)) existing.CellNotes[comp] = mine = new Dictionary<string, string>();
+                        foreach (var (grade, text) in notes) mine[grade] = text;
+                    }
+                    continue;
+                }
+                var added = Clone(change);
+                added.After = null;
+                int at;
+                if (change.After != null)
+                {
+                    at = rows.FindIndex(change.After.Matches);
+                    if (at < 0) { errors.Add(new ServiceMessage(CurriculumSeedMessages.ChangeNoRow, change.After.ToString())); at = rows.Count - 1; }
+                }
+                else at = rows.FindLastIndex(r => string.Equals(r.Area, change.Area, StringComparison.OrdinalIgnoreCase));
+                rows.Insert(at < 0 ? rows.Count : at + 1, added);
+            }
+
+            var subjects = b.StandardSubjects.Where(x => f.StandardSubjects.All(y => !string.Equals(y.Code, x.Code, StringComparison.OrdinalIgnoreCase)))
+                .Concat(f.StandardSubjects).ToList();
+            var bc = b.Classification ?? new SeedClassification();
+            var fc = f.Classification ?? new SeedClassification();
+            var ba = b.Applicability ?? new SeedApplicability();
+            var fa = f.Applicability ?? new SeedApplicability();
+            return new SeedFile
+            {
+                Format = f.Format, FormatVersion = f.FormatVersion, Code = f.Code, Name = f.Name, Description = f.Description,
+                TemplateVersion = f.TemplateVersion, DataVersion = f.DataVersion, Completeness = f.Completeness, Source = f.Source,
+                Classification = new SeedClassification
+                {
+                    Cycle = fc.Cycle ?? bc.Cycle, Track = fc.Track ?? bc.Track, Profile = fc.Profile ?? bc.Profile,
+                    Specialization = fc.Specialization ?? bc.Specialization, Form = fc.Form ?? bc.Form, Regime = fc.Regime ?? bc.Regime,
+                    Language = fc.Language ?? bc.Language
+                },
+                Applicability = new SeedApplicability
+                {
+                    EntryGrade = fa.EntryGrade ?? ba.EntryGrade, FromCohort = fa.FromCohort ?? ba.FromCohort, ToCohort = fa.ToCohort ?? ba.ToCohort,
+                    EffectiveFrom = fa.EffectiveFrom ?? ba.EffectiveFrom, EffectiveTo = fa.EffectiveTo ?? ba.EffectiveTo, Basis = fa.Basis ?? ba.Basis
+                },
+                Grades = f.Grades.Count > 0 ? f.Grades : b.Grades,
+                Components = f.Components.Count > 0 ? f.Components : b.Components,
+                Areas = f.Areas.Count > 0 ? f.Areas : b.Areas,
+                StandardSubjects = subjects, Rows = rows,
+                // Never inherited: the official totals of the derived plan come from its own document.
+                References = f.References,
+                Notes = f.Notes.Count > 0 ? f.Notes : b.Notes,
+                OptionalExamples = f.OptionalExamples ?? b.OptionalExamples,
+                Verification = f.Verification
+            };
+        }
+
         /// <summary>The notes of the template: the methodological notes of the file, then the examples of optional subjects.</summary>
         public static string? ComposeNotes(SeedFile f)
         {
@@ -571,6 +771,7 @@ namespace DocumentPortal.Services.Curriculum
             t.Notes = h.Notes;
             // Imported as a draft, never official nor verified: the administrator checks it against the document first.
             t.IsOfficial = false;
+            t.SourceIssues = h.SourceIssues;
             t.SourceContentHash = b.Hash;
             t.ContentVerifiedAt = null;
             t.ContentVerifiedByUserId = null;
@@ -601,7 +802,7 @@ namespace DocumentPortal.Services.Curriculum
                     CurriculumAreaId = r.AreaId, CurriculumComponentId = compId,
                     StandardSubjectId = r.StandardSubjectId == null ? null : subjectIds[r.StandardSubjectId.Value],
                     Label = r.Label, PositionCode = r.PositionCode, RowNumber = r.Key, Requirement = r.Requirement,
-                    DisplayOrder = r.Order, Notes = r.Notes, CreatedAt = now, CreatedByUserId = userId
+                    DisplayOrder = r.Order, Notes = r.Notes, TeacherGroupCode = r.TeacherGroup, CreatedAt = now, CreatedByUserId = userId
                 };
                 foreach (var c in r.Cells.Where(x => x.ComponentId == compId).OrderBy(x => d.Grades.IndexOf(x.Grade)))
                     item.Hours.Add(new CurriculumTemplateItemHours
@@ -637,13 +838,19 @@ namespace DocumentPortal.Services.Curriculum
             Line("S", T(h.SourceDocumentName), T(h.SourceDocumentNumber), h.SourceDocumentDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
                 T(h.SourceAnnex), T(h.SourceUrl));
             Line("N", T(h.Notes));
+            // Added only when set: the fingerprint of the versions imported before these fields existed does not change.
+            if (!string.IsNullOrEmpty(h.SourceIssues)) Line("V", T(h.SourceIssues));
             Line("G", string.Join(",", d.Grades));
             Line("C", string.Join(",", d.Components.Select(c => C(c))));
             Line("A", string.Join(",", d.Areas.Select(a => A(a))));
             var index = 0;
             foreach (var r in d.Rows.OrderBy(r => r.Order).ThenBy(r => r.Key))
             {
-                Line("R", ++index, A(r.AreaId), S(r.StandardSubjectId), r.SubjectId, T(r.Label), r.PositionCode, r.ActivityTypeId, (int)r.Requirement, T(r.Notes));
+                if (string.IsNullOrEmpty(r.TeacherGroup))
+                    Line("R", ++index, A(r.AreaId), S(r.StandardSubjectId), r.SubjectId, T(r.Label), r.PositionCode, r.ActivityTypeId, (int)r.Requirement, T(r.Notes));
+                else
+                    Line("R", ++index, A(r.AreaId), S(r.StandardSubjectId), r.SubjectId, T(r.Label), r.PositionCode, r.ActivityTypeId, (int)r.Requirement, T(r.Notes),
+                        "T:" + r.TeacherGroup);
                 foreach (var c in r.Cells.OrderBy(c => d.Components.IndexOf(c.ComponentId)).ThenBy(c => c.Grade))
                     Line("c", C(c.ComponentId), c.Grade, c.NotApplicable ? "NA" : ((int)c.Kind).ToString(CultureInfo.InvariantCulture),
                         c.NotApplicable ? "" : H(c.Weekly), c.NotApplicable ? "" : H(c.Min), c.NotApplicable ? "" : H(c.Max), c.NotApplicable ? null : c.Annual,

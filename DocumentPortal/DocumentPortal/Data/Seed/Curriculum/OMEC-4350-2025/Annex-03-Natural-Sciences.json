@@ -5,8 +5,14 @@
   "name": "Liceu, filiera teoretică, profil real, științe ale naturii – OMEC 4350/2025",
   "description": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera teoretică, profilul real, specializarea științe ale naturii, clasele a IX-a – a XII-a (Anexa nr. 3 la OMEC nr. 4.350/20.06.2025).",
   "templateVersion": 1,
-  "dataVersion": 1,
+  "dataVersion": 2,
   "completeness": "complete",
+  "verification": {
+    "status": "unverified",
+    "issues": [
+      "Anexa nr. 3 a fost înlocuită prin OMEC nr. 4.152/17.06.2026 (M. Of. nr. 565 bis din 09.07.2026), înainte de prima aplicare; valorile transcrise sunt cele din forma inițială (2025). Necesar: Anexa nr. 3 în forma aprobată prin OMEC nr. 4.152/2026. Sursele secundare indică modificarea orelor de Limba modernă 2 (clasele X–XII); nu s-a aplicat nicio valoare fără textul oficial."
+    ]
+  },
   "source": {
     "documentName": "Ordinul ministrului educației și cercetării nr. 4.350/20.06.2025 privind aprobarea planurilor-cadru pentru învățământul liceal cu frecvență zi",
     "number": "4350",
@@ -30,7 +36,7 @@
       }
     ],
     "retrievedAt": "2026-12-17",
-    "amendments": "Nicio modificare publicată pe pagina oficială a ordinului la data preluării (2026-12-17)."
+    "amendments": "OMEC nr. 4.152/17.06.2026 (M. Of. nr. 565 și 565 bis din 09.07.2026) înlocuiește anexele nr. 1–38 ale ordinului; textul aprobat nu a fost accesibil la data verificării (2026-12-17). Acest fișier conține forma inițială a anexei."
   },
   "classification": {
     "cycle": "LIC",

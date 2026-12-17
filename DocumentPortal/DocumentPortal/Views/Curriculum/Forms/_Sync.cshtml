@@ -3,6 +3,20 @@
 @{
     var ctl = ViewContext.RouteData.Values["controller"]!.ToString();
     var applicable = Model.Entries.Count(e => e.Entry.CanApply);
+    string CoverageLabel(string? status) => status?.ToLowerInvariant() switch
+    {
+        "verified" => "Verified",
+        "unverified" => "Transcribed, not verified",
+        "missing-source" => "Source not available",
+        _ => status ?? "—"
+    };
+    string ActLabel(string? status) => status?.ToLowerInvariant() switch
+    {
+        "transcribed" => "transcribed",
+        "identified" => "identified, text not accessed",
+        "to-identify" => "to identify",
+        _ => status ?? "—"
+    };
 }
 <div class="modal-header">
     <h2 class="modal-title h5" id="cu-sync-title">@Localizer["Synchronize the predefined plans"]</h2>
@@ -13,10 +27,23 @@
      data-text-failed="@Localizer["The request failed."]">
     @Html.AntiForgeryToken()
     <p class="small text-muted">
-        @Localizer["The framework plans are read from the files of the application (OMEC 4350/2025, annexes 2–5); nothing is downloaded. This analysis has not changed anything yet."]
+        @Localizer["The framework plans are read from the files of the application, grouped by family of plans (ministerial order); nothing is downloaded. This analysis has not changed anything yet."]
         @Localizer["Imported plans are created as drafts: they are never published or marked as official automatically, and published versions and the copies of the institutions are never changed."]
     </p>
-    @if (Model.Entries.Count == 0)
+    @if (Model.Families.Count > 1)
+    {
+        <div class="cu-sync__family-filter">
+            <label class="form-label small mb-1" for="cu-sync-family">@Localizer["Family of plans"]</label>
+            <select id="cu-sync-family" class="form-select form-select-sm" data-cu-sync-family>
+                <option value="">@Localizer["All the families"] (@Model.Families.Count)</option>
+                @foreach (var fam in Model.Families)
+                {
+                    <option value="@fam.View.Code">@fam.View.Name (@fam.Rows.Count / @fam.View.Planned)</option>
+                }
+            </select>
+        </div>
+    }
+    @if (!Model.Entries.Any() && Model.Families.Count == 0)
     {
         <div class="alert alert-warning" role="alert">@Localizer["No predefined plan was found among the files of the application."]</div>
     }
@@ -36,8 +63,63 @@
                     <th scope="col">@Localizer["Action"]</th>
                 </tr>
             </thead>
-            <tbody>
-                @foreach (var r in Model.Entries)
+            @foreach (var fam in Model.Families)
+            {
+                var v = fam.View;
+                var famApplicable = fam.Rows.Count(r => r.Entry.CanApply);
+            <tbody data-cu-sync-group="@v.Code">
+                <tr class="cu-sync__family">
+                    <td class="cu-sync__check">
+                        <input type="checkbox" class="form-check-input" data-cu-sync-family-all checked="@(famApplicable > 0)" disabled="@(famApplicable == 0)"
+                               aria-label="@Localizer["Select the plans of the family"]: @v.Name" />
+                    </td>
+                    <th scope="rowgroup" colspan="5">
+                        <span class="fw-semibold">@v.Name</span>
+                        @if (!string.IsNullOrEmpty(v.Manifest?.Stage))
+                        {
+                            <span class="badge text-bg-light border ms-1">@v.Manifest!.Stage</span>
+                        }
+                        <span class="d-block small text-muted">
+                            @Localizer["Files: {0}", fam.Rows.Count] · @Localizer["Planned: {0}", v.Planned] · @Localizer["Without source: {0}", v.MissingSource]
+                        </span>
+                        @if (v.ManifestError != null)
+                        {
+                            <span class="d-block small text-danger">@Localizer["The family manifest cannot be read: {0}", v.ManifestError]</span>
+                        }
+                        @if (v.Manifest != null)
+                        {
+                            <details class="cu-sync__coverage small">
+                                <summary>@Localizer["Legal basis and coverage"]</summary>
+                                @if (!string.IsNullOrEmpty(v.Manifest.Applicability))
+                                {
+                                    <p class="mb-1">@v.Manifest.Applicability</p>
+                                }
+                                <ul class="mb-1">
+                                    @foreach (var act in v.Manifest.LegalBasis)
+                                    {
+                                        <li>
+                                            @act.Title
+                                            @if (!string.IsNullOrEmpty(act.Publication)) { <span class="text-muted">(@act.Publication)</span> }
+                                            <span class="cu-sync__act">— @Localizer[ActLabel(act.Status)]</span>
+                                            @if (!string.IsNullOrEmpty(act.Notes)) { <span class="d-block text-muted">@act.Notes</span> }
+                                        </li>
+                                    }
+                                </ul>
+                                <ul class="mb-0">
+                                    @foreach (var c in v.Manifest.Coverage)
+                                    {
+                                        <li>
+                                            @(c.Annex != null ? c.Annex + ": " : "")@c.Title
+                                            <span class="cu-sync__act">— @Localizer[CoverageLabel(c.Status)]</span>
+                                            @if (!string.IsNullOrEmpty(c.Missing)) { <span class="d-block text-muted">@Localizer["Needed: {0}", c.Missing]</span> }
+                                        </li>
+                                    }
+                                </ul>
+                            </details>
+                        }
+                    </th>
+                </tr>
+                @foreach (var r in fam.Rows)
                 {
                     var e = r.Entry;
                     <tr data-cu-sync-row="@e.Code">
@@ -48,6 +130,10 @@
                         <th scope="row" class="fw-normal">
                             <span class="fw-semibold">@e.Name</span>
                             <span class="d-block small text-muted">@e.Code · @e.FileName</span>
+                            @if (e.BaseCode != null)
+                            {
+                                <span class="d-block small text-muted">@Localizer["Derived from {0}", e.BaseCode]</span>
+                            }
                             @foreach (var m in r.Messages)
                             {
                                 <span class="d-block small cu-sync__message">@m</span>
@@ -83,7 +169,21 @@
                     </tr>
                 }
             </tbody>
+            }
         </table>
+    }
+    @if (Model.Orphans.Count > 0)
+    {
+        <section class="cu-sync__orphans small" aria-labelledby="cu-sync-orphans-title">
+            <h3 class="h6" id="cu-sync-orphans-title">@Localizer["Imported templates no longer among the files"]</h3>
+            <p class="text-muted mb-1">@Localizer["No longer among the predefined plans; it is kept (never deleted automatically)."]</p>
+            <ul class="mb-0">
+                @foreach (var o in Model.Orphans)
+                {
+                    <li><a href="@o.DetailsUrl">@o.Orphan.Name</a> <span class="text-muted">@o.Orphan.Code · v@(o.Orphan.Version) · @Localizer[CurriculumLabels.Status(o.Orphan.Status)]</span></li>
+                }
+            </ul>
+        </section>
     }
 
     <div class="cu-sync__progress" data-cu-sync-progress hidden>

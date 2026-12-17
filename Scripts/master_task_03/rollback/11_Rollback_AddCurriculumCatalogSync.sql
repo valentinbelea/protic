@@ -6,6 +6,7 @@
    planurile OMEC importate), apoi recreează constrângerea CK_CurriculumTemplateReferenceTotals_Scope.
    Template-urile importate, liniile și orele lor nu se șterg.
    Rulați doar dacă trebuie anulată instalarea și după backup.
+   Precondiție: rollback-ul 12 (etapa 4.1.3.A–F) a fost rulat mai întâi.
    Readuce baza la migrația 20261217084954_AddCurriculumTemplateEditor.
    ============================================================================= */
 SET NOCOUNT ON;
@@ -22,6 +23,13 @@ GO
 IF OBJECT_ID(N'[dbo].[__EFMigrationsHistory]', N'U') IS NULL
 BEGIN
     RAISERROR(N'Precondiție neîndeplinită: tabela __EFMigrationsHistory nu există. Rulați mai întâi 00_BaselineMigrationsHistory.sql.', 16, 1);
+    SET NOEXEC ON;   -- nu se mai execută nimic din script
+END;
+GO
+
+IF EXISTS (SELECT 1 FROM [dbo].[__EFMigrationsHistory] WHERE [MigrationId] = N'20261217134840_AddCurriculumSourceIssues')
+BEGIN
+    RAISERROR(N'Rulați mai întâi rollback/12_Rollback_AddCurriculumSourceIssues.sql (migrația 20261217134840_AddCurriculumSourceIssues este încă aplicată).', 16, 1);
     SET NOEXEC ON;   -- nu se mai execută nimic din script
 END;
 GO

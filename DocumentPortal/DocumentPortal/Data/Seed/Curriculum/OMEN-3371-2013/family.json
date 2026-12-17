@@ -1,0 +1,35 @@
+{
+  "format": "protic-curriculum-family",
+  "formatVersion": 1,
+  "code": "OMEN-3371-2013",
+  "name": "Învățământ primar – planurile-cadru (OMEN 3371/2013)",
+  "stage": "4.1.3.E",
+  "description": "Planul-cadru pentru învățământul primar, clasa pregătitoare (clasa 0) și clasele I–IV, regim normal, predare în limba română. Disciplinele predate de învățător poartă grupa de predare „INV”.",
+  "applicability": "De stabilit din textul ordinului și al modificărilor.",
+  "legalBasis": [
+    {
+      "role": "base",
+      "number": "3371",
+      "date": "2013-03-12",
+      "title": "Ordinul ministrului educației naționale nr. 3.371/12.03.2013 privind aprobarea planurilor-cadru de învățământ pentru învățământul primar și a Metodologiei privind aplicarea planurilor-cadru",
+      "status": "identified",
+      "notes": "Textul aprobat nu a fost accesibil din mediul de lucru."
+    },
+    {
+      "role": "amendment",
+      "title": "Modificările și completările ulterioare",
+      "status": "to-identify"
+    }
+  ],
+  "coverage": [
+    {
+      "code": "RO-PRI-NORMAL-RO-3371-2013",
+      "title": "Învățământ primar, clasa pregătitoare – clasa a IV-a, predare în limba română",
+      "status": "missing-source",
+      "missing": "OMEN nr. 3.371/2013, anexa planului-cadru pentru predare în limba română, și modificările ulterioare."
+    }
+  ],
+  "notes": [
+    "Clasa pregătitoare este nivelul 0 al ciclului primar (nomenclatorul: 0–4)."
+  ]
+}

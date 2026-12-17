@@ -103,7 +103,16 @@ namespace DocumentPortal.Services.Curriculum
             if (!loaded.Succeeded) return ServiceResult<CurriculumCheck>.From(loaded);
             var (template, saved) = loaded.Value;
             var context = await ContextAsync(template);
-            return ServiceResult<CurriculumCheck>.Ok(Check(unsaved ?? saved, context));
+            var document = unsaved ?? saved;
+            var check = Check(document, context);
+            // A global draft eligible for the same classes as a published template of another family: the choice becomes ambiguous.
+            if (template.InstitutionId == null && template.Status == CurriculumTemplateStatus.Draft
+                && await CurriculumTemplateService.FindOverlapAsync(_db, template, document.Grades) is { } other)
+                check = new CurriculumCheck
+                {
+                    Issues = check.Issues.Append(new CurriculumIssue(IssueSeverity.Warning, CurriculumMessages.EligibleOverlap, new object[] { other.Code, other.VersionNumber })).ToList()
+                };
+            return ServiceResult<CurriculumCheck>.Ok(check);
         }
 
         internal async Task<CurriculumValidationContext> ContextAsync(CurriculumTemplate template)

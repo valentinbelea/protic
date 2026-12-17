@@ -1,0 +1,275 @@
+{
+  "format": "protic-curriculum-family",
+  "formatVersion": 1,
+  "code": "OMEC-4350-2025-TEH-VOC",
+  "name": "Liceu, filierele tehnologică și vocațională – planurile-cadru noi (OMEC 4350/2025, modificat prin OMEC 4152/2026)",
+  "stage": "4.1.3.F",
+  "description": "Anexele 6–38 ale OMEC 4350/2025: filiera tehnologică (tehnic, resurse naturale și protecția mediului, servicii) și filiera vocațională (artistic, militar, pedagogic, sportiv, teologic).",
+  "applicability": "Generațiile care intră în clasa a IX-a începând cu 2026–2027 (art. 39–40).",
+  "legalBasis": [
+    {
+      "role": "base",
+      "number": "4350",
+      "date": "2025-06-20",
+      "title": "Ordinul ministrului educației și cercetării nr. 4.350/20.06.2025 privind aprobarea planurilor-cadru pentru învățământul liceal cu frecvență zi",
+      "url": "https://www.edu.ro/OMEC_4350_2025_planuri_cadru_liceu_frecventa_zi",
+      "status": "transcribed",
+      "notes": "Anexele 2–5 transcrise din PDF-urile publicate pe edu.ro (forma inițială)."
+    },
+    {
+      "role": "amendment",
+      "number": "4152",
+      "date": "2026-06-17",
+      "title": "Ordinul ministrului educației și cercetării nr. 4.152/17.06.2026 pentru modificarea anexelor nr. 1–38 la OMEC nr. 4.350/2025",
+      "publication": "Monitorul Oficial al României, Partea I, nr. 565 și 565 bis din 09.07.2026",
+      "status": "identified",
+      "notes": "Înlocuiește anexele nr. 1–38 înainte de prima aplicare (2026–2027). Textul aprobat nu este publicat pe edu.ro; rocnee.eu nu a fost accesibil din mediul de lucru. Pe edu.ro există doar proiectul supus consultării publice, care nu se folosește."
+    },
+    {
+      "role": "transitional",
+      "number": "4350",
+      "date": "2025-06-20",
+      "title": "OMEC nr. 4.350/2025, art. 39–40 (aplicarea progresivă)",
+      "status": "transcribed",
+      "notes": "2025–2026: se mențin planurile valabile în 2024–2025; 2026–2027: clasa a IX-a; 2027–2028: IX–X; 2028–2029: IX–XI; din 2029–2030: IX–XII."
+    }
+  ],
+  "coverage": [
+    {
+      "code": null,
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera tehnologică, profilul tehnic, toate specializările/calificările profesionale, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 6",
+      "status": "missing-source",
+      "missing": "Anexa nr. 6 în forma aprobată prin OMEC nr. 4.152/2026 (forma din 2025, publicată pe edu.ro, a fost înlocuită înainte de aplicare)."
+    },
+    {
+      "code": null,
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera tehnologică, profilul resurse naturale și protecția mediului, toate specializările/calificările profesionale, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 7",
+      "status": "missing-source",
+      "missing": "Anexa nr. 7 în forma aprobată prin OMEC nr. 4.152/2026 (forma din 2025, publicată pe edu.ro, a fost înlocuită înainte de aplicare)."
+    },
+    {
+      "code": null,
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera tehnologică, profilul servicii, domeniul de pregătire de bază economic, toate specializările/calificările profesionale, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 8",
+      "status": "missing-source",
+      "missing": "Anexa nr. 8 în forma aprobată prin OMEC nr. 4.152/2026 (forma din 2025, publicată pe edu.ro, a fost înlocuită înainte de aplicare)."
+    },
+    {
+      "code": null,
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera tehnologică, profilul servicii, domeniile de pregătire de bază comerț, turism și alimentație, respectiv estetica și igiena corpului omenesc, toate specializările/calificările profesionale, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 9",
+      "status": "missing-source",
+      "missing": "Anexa nr. 9 în forma aprobată prin OMEC nr. 4.152/2026 (forma din 2025, publicată pe edu.ro, a fost înlocuită înainte de aplicare)."
+    },
+    {
+      "code": null,
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera vocațională, profilul artistic, specializarea muzică, toate secțiile și subsecțiile, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 10",
+      "status": "missing-source",
+      "missing": "Anexa nr. 10 în forma aprobată prin OMEC nr. 4.152/2026 (forma din 2025, publicată pe edu.ro, a fost înlocuită înainte de aplicare)."
+    },
+    {
+      "code": null,
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera vocațională, profilul artistic, specializarea conservare – restaurare bunuri culturale, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 11",
+      "status": "missing-source",
+      "missing": "Anexa nr. 11 în forma aprobată prin OMEC nr. 4.152/2026 (forma din 2025, publicată pe edu.ro, a fost înlocuită înainte de aplicare)."
+    },
+    {
+      "code": null,
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera vocațională, profilul artistic, specializarea arte plastice, arte decorative și design, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 12",
+      "status": "missing-source",
+      "missing": "Anexa nr. 12 în forma aprobată prin OMEC nr. 4.152/2026 (forma din 2025, publicată pe edu.ro, a fost înlocuită înainte de aplicare)."
+    },
+    {
+      "code": null,
+      "title": "Planul-cadru pentru învățământul liceal cu frecvență zi, filiera vocațională, profilul artistic, specializarea arhitectură, arte ambientale și design, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 13",
+      "status": "missing-source",
+      "missing": "Anexa nr. 13 în forma aprobată prin OMEC nr. 4.152/2026 (forma din 2025, publicată pe edu.ro, a fost înlocuită înainte de aplicare)."
+    },
+    {
+      "code": null,
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera vocațională, profilul artistic, specializarea coregrafie, toate secțiile, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 14",
+      "status": "missing-source",
+      "missing": "Anexa nr. 14 în forma aprobată prin OMEC nr. 4.152/2026 (forma din 2025, publicată pe edu.ro, a fost înlocuită înainte de aplicare)."
+    },
+    {
+      "code": null,
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera vocațională, profilul artistic, specializarea arta actorului, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 15",
+      "status": "missing-source",
+      "missing": "Anexa nr. 15 în forma aprobată prin OMEC nr. 4.152/2026 (forma din 2025, publicată pe edu.ro, a fost înlocuită înainte de aplicare)."
+    },
+    {
+      "code": null,
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera vocațională, profilul militar, specializarea matematică-informatică militară, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 16",
+      "status": "missing-source",
+      "missing": "Anexa nr. 16 în forma aprobată prin OMEC nr. 4.152/2026 (forma din 2025, publicată pe edu.ro, a fost înlocuită înainte de aplicare)."
+    },
+    {
+      "code": null,
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera vocațională, profilul pedagogic, specializarea pedagogia educației timpurii, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 17",
+      "status": "missing-source",
+      "missing": "Anexa nr. 17 în forma aprobată prin OMEC nr. 4.152/2026 (forma din 2025, publicată pe edu.ro, a fost înlocuită înainte de aplicare)."
+    },
+    {
+      "code": null,
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera vocațională, profilul pedagogic, specializarea pedagogia învățământului primar, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 18",
+      "status": "missing-source",
+      "missing": "Anexa nr. 18 în forma aprobată prin OMEC nr. 4.152/2026 (forma din 2025, publicată pe edu.ro, a fost înlocuită înainte de aplicare)."
+    },
+    {
+      "code": null,
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera vocațională, profilul pedagogic, specializarea pedagogia educației nonformale, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 19",
+      "status": "missing-source",
+      "missing": "Anexa nr. 19 în forma aprobată prin OMEC nr. 4.152/2026 (forma din 2025, publicată pe edu.ro, a fost înlocuită înainte de aplicare)."
+    },
+    {
+      "code": null,
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera vocațională, profilul pedagogic, specializarea mediere școlară, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 20",
+      "status": "missing-source",
+      "missing": "Anexa nr. 20 în forma aprobată prin OMEC nr. 4.152/2026 (forma din 2025, publicată pe edu.ro, a fost înlocuită înainte de aplicare)."
+    },
+    {
+      "code": null,
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera vocațională, profilul pedagogic, specializarea pedagogie generală, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 21",
+      "status": "missing-source",
+      "missing": "Anexa nr. 21 în forma aprobată prin OMEC nr. 4.152/2026 (forma din 2025, publicată pe edu.ro, a fost înlocuită înainte de aplicare)."
+    },
+    {
+      "code": null,
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera vocațională, profilul sportiv, toate specializările, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 22",
+      "status": "missing-source",
+      "missing": "Anexa nr. 22 în forma aprobată prin OMEC nr. 4.152/2026 (forma din 2025, publicată pe edu.ro, a fost înlocuită înainte de aplicare)."
+    },
+    {
+      "code": null,
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera vocațională, profilul teologic, cultul ortodox, specializarea teologie ortodoxă, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 23",
+      "status": "missing-source",
+      "missing": "Anexa nr. 23 în forma aprobată prin OMEC nr. 4.152/2026 (forma din 2025, publicată pe edu.ro, a fost înlocuită înainte de aplicare)."
+    },
+    {
+      "code": null,
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera vocațională, profilul teologic, cultul ortodox, specializarea ghid turism religios, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 24",
+      "status": "missing-source",
+      "missing": "Anexa nr. 24 în forma aprobată prin OMEC nr. 4.152/2026 (forma din 2025, publicată pe edu.ro, a fost înlocuită înainte de aplicare)."
+    },
+    {
+      "code": null,
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera vocațională, profilul teologic, cultul ortodox, specializarea patrimoniu cultural, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 25",
+      "status": "missing-source",
+      "missing": "Anexa nr. 25 în forma aprobată prin OMEC nr. 4.152/2026 (forma din 2025, publicată pe edu.ro, a fost înlocuită înainte de aplicare)."
+    },
+    {
+      "code": null,
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera vocațională, profilul teologic, cultul ortodox, specializarea muzică bisericească, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 26",
+      "status": "missing-source",
+      "missing": "Anexa nr. 26 în forma aprobată prin OMEC nr. 4.152/2026 (forma din 2025, publicată pe edu.ro, a fost înlocuită înainte de aplicare)."
+    },
+    {
+      "code": null,
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera vocațională, profilul teologic, cultul romano-catolic de limba română, specializarea teologie romano-catolică, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 27",
+      "status": "missing-source",
+      "missing": "Anexa nr. 27 în forma aprobată prin OMEC nr. 4.152/2026 (forma din 2025, publicată pe edu.ro, a fost înlocuită înainte de aplicare)."
+    },
+    {
+      "code": null,
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera vocațională, profilul teologic, cultul romano-catolic de limba română, specializarea ghid turism religios, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 28",
+      "status": "missing-source",
+      "missing": "Anexa nr. 28 în forma aprobată prin OMEC nr. 4.152/2026 (forma din 2025, publicată pe edu.ro, a fost înlocuită înainte de aplicare)."
+    },
+    {
+      "code": null,
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera vocațională, profilul teologic, cultul greco-catolic, specializarea teologie greco-catolică, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 29",
+      "status": "missing-source",
+      "missing": "Anexa nr. 29 în forma aprobată prin OMEC nr. 4.152/2026 (forma din 2025, publicată pe edu.ro, a fost înlocuită înainte de aplicare)."
+    },
+    {
+      "code": null,
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera vocațională, profilul teologic, cultul greco-catolic, specializarea ghid turism religios, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 30",
+      "status": "missing-source",
+      "missing": "Anexa nr. 30 în forma aprobată prin OMEC nr. 4.152/2026 (forma din 2025, publicată pe edu.ro, a fost înlocuită înainte de aplicare)."
+    },
+    {
+      "code": null,
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera vocațională, profilul teologic, cultul romano-catolic de limbă maghiară, specializarea teologie romano-catolică, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 31",
+      "status": "missing-source",
+      "missing": "Anexa nr. 31 în forma aprobată prin OMEC nr. 4.152/2026 (forma din 2025, publicată pe edu.ro, a fost înlocuită înainte de aplicare)."
+    },
+    {
+      "code": null,
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera vocațională, profilul teologic, cultul romano-catolic de limbă maghiară, specializarea ghid turism religios, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 32",
+      "status": "missing-source",
+      "missing": "Anexa nr. 32 în forma aprobată prin OMEC nr. 4.152/2026 (forma din 2025, publicată pe edu.ro, a fost înlocuită înainte de aplicare)."
+    },
+    {
+      "code": null,
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera vocațională, profilul teologic, cultul reformat, specializarea teologie reformată, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 33",
+      "status": "missing-source",
+      "missing": "Anexa nr. 33 în forma aprobată prin OMEC nr. 4.152/2026 (forma din 2025, publicată pe edu.ro, a fost înlocuită înainte de aplicare)."
+    },
+    {
+      "code": null,
+      "title": "Planul-cadru pentru învățământul liceal cu frecvență zi, filiera vocațională, profilul teologic, cultul baptist, specializarea teologie baptistă, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 34",
+      "status": "missing-source",
+      "missing": "Anexa nr. 34 în forma aprobată prin OMEC nr. 4.152/2026 (forma din 2025, publicată pe edu.ro, a fost înlocuită înainte de aplicare)."
+    },
+    {
+      "code": null,
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera vocațională, profilul teologic, cultul adventist, specializarea teologie adventistă, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 35",
+      "status": "missing-source",
+      "missing": "Anexa nr. 35 în forma aprobată prin OMEC nr. 4.152/2026 (forma din 2025, publicată pe edu.ro, a fost înlocuită înainte de aplicare)."
+    },
+    {
+      "code": null,
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera vocațională, profilul teologic, cultul musulman, specializarea teologie musulmană, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 36",
+      "status": "missing-source",
+      "missing": "Anexa nr. 36 în forma aprobată prin OMEC nr. 4.152/2026 (forma din 2025, publicată pe edu.ro, a fost înlocuită înainte de aplicare)."
+    },
+    {
+      "code": null,
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera vocațională, profilul teologic, cultul penticostal, specializarea teologie penticostală, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 37",
+      "status": "missing-source",
+      "missing": "Anexa nr. 37 în forma aprobată prin OMEC nr. 4.152/2026 (forma din 2025, publicată pe edu.ro, a fost înlocuită înainte de aplicare)."
+    },
+    {
+      "code": null,
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera vocațională, profilul teologic, cultul unitarian, specializarea teologie unitariană, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 38",
+      "status": "missing-source",
+      "missing": "Anexa nr. 38 în forma aprobată prin OMEC nr. 4.152/2026 (forma din 2025, publicată pe edu.ro, a fost înlocuită înainte de aplicare)."
+    }
+  ],
+  "notes": [
+    "Orele anuale (instruire practică, stagii de pregătire practică, laborator tehnologic) se transcriu ca valori anuale („annual”), fără împărțire pe săptămâni.",
+    "Modulele care depind de calificarea clasei rămân poziții generice, completate ulterior.",
+    "Nu se generează combinații de profil și specializare care nu apar în anexe."
+  ]
+}

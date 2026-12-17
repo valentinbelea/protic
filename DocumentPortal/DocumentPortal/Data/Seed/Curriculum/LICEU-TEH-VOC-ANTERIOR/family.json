@@ -1,0 +1,40 @@
+{
+  "format": "protic-curriculum-family",
+  "formatVersion": 1,
+  "code": "LICEU-TEH-VOC-ANTERIOR",
+  "name": "Liceu, filierele tehnologică și vocațională – planurile-cadru anterioare",
+  "stage": "4.1.3.F",
+  "description": "Planurile aplicate generațiilor care au intrat în clasa a IX-a până în 2025–2026 inclusiv.",
+  "applicability": "Generațiile anterioare (art. 40 din OMEC 4350/2025).",
+  "legalBasis": [
+    {
+      "role": "base",
+      "number": "3410",
+      "date": "2009-03-16",
+      "title": "OMECI nr. 3.410/2009 – filiera vocațională (anexele 1 și 2)",
+      "status": "identified",
+      "notes": "Specializările și anexele de stabilit din textul oficial; modificări ulterioare (ex. profilul pedagogic) de identificat."
+    },
+    {
+      "role": "base",
+      "title": "Planurile-cadru pentru filiera tehnologică, clasele IX–XII, aplicabile generațiilor anterioare",
+      "status": "to-identify",
+      "notes": "Ordinele nu au fost identificate cu certitudine; nu se completează din memorie."
+    }
+  ],
+  "coverage": [
+    {
+      "code": null,
+      "title": "Filiera tehnologică – profilurile tehnic, servicii, resurse naturale și protecția mediului (generații anterioare)",
+      "status": "missing-source",
+      "missing": "Ordinele și anexele aplicabile (de identificat)."
+    },
+    {
+      "code": null,
+      "title": "Filiera vocațională – profilurile artistic, sportiv, pedagogic, teologic, militar (generații anterioare)",
+      "status": "missing-source",
+      "missing": "OMECI nr. 3.410/2009 și modificările ulterioare; specializările de identificat."
+    }
+  ],
+  "notes": []
+}

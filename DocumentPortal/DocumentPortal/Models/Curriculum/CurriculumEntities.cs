@@ -170,6 +170,11 @@ namespace DocumentPortal.Models.Curriculum
         /// <summary>The platform administrator confirmed the content against the source document (reset when the content changes).</summary>
         public DateTime? ContentVerifiedAt { get; set; }
         public int? ContentVerifiedByUserId { get; set; }
+        /// <summary>
+        /// Open problems of the source of an imported version (e.g. an amendment of the order not transcribed yet), one per
+        /// line; NULL when the predefined plan file declares its data verified. While set, the content cannot be confirmed.
+        /// </summary>
+        public string? SourceIssues { get; set; }
 
         // Own nomenclature of the institution (institutional templates only).
         public int? EducationCycleId { get; set; }
@@ -290,6 +295,11 @@ namespace DocumentPortal.Models.Curriculum
         public CurriculumRequirement Requirement { get; set; } = CurriculumRequirement.Mandatory;
         public int DisplayOrder { get; set; }
         public string? Notes { get; set; }
+        /// <summary>
+        /// Rows with the same code are normally taught by the same teacher in a class (e.g. "INV": the primary school teacher
+        /// teaches the integrated subjects). Only information for the later assignment of teachers; NULL = no grouping.
+        /// </summary>
+        public string? TeacherGroupCode { get; set; }
 
         public DateTime CreatedAt { get; set; }
         public int? CreatedByUserId { get; set; }

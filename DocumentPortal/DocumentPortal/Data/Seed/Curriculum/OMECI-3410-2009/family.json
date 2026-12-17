@@ -1,0 +1,62 @@
+{
+  "format": "protic-curriculum-family",
+  "formatVersion": 1,
+  "code": "OMECI-3410-2009",
+  "name": "Liceu, filiera teoretică – planurile-cadru anterioare (OMECI 3410/2009)",
+  "stage": "4.1.3.B",
+  "description": "Planurile-cadru aplicate generațiilor care au intrat în clasa a IX-a până în 2025–2026 inclusiv: TC, CD (curriculum diferențiat) și CDȘ (curriculum la decizia școlii).",
+  "applicability": "Generațiile care au intrat în clasa a IX-a până în 2025–2026 (art. 40 din OMEC 4350/2025): în 2026–2027 clasele X–XII, în 2027–2028 XI–XII, în 2028–2029 clasa a XII-a.",
+  "legalBasis": [
+    {
+      "role": "base",
+      "number": "3410",
+      "date": "2009-03-16",
+      "title": "Ordinul ministrului educației, cercetării și inovării nr. 3.410/16.03.2009 privind aprobarea planurilor-cadru de învățământ pentru clasele a IX-a – a XII-a, filierele teoretică și vocațională (Anexa 1: IX–X; Anexa 2: XI–XII)",
+      "status": "identified",
+      "notes": "Textul aprobat nu a fost accesibil (nu este pe www.edu.ro; rocnee.eu inaccesibil din mediul de lucru)."
+    },
+    {
+      "role": "amendment",
+      "title": "Modificările ulterioare privind introducerea disciplinelor „Istoria evreilor. Holocaustul” și „Istoria comunismului din România”",
+      "status": "to-identify",
+      "notes": "Numerele, datele și modul de alocare a orelor trebuie stabilite din textele oficiale."
+    },
+    {
+      "role": "transitional",
+      "number": "4350",
+      "date": "2025-06-20",
+      "title": "OMEC nr. 4.350/2025, art. 40",
+      "status": "transcribed",
+      "notes": "În 2026–2027 noile planuri se aplică doar la clasa a IX-a; la celelalte clase rămân planurile anterioare."
+    }
+  ],
+  "coverage": [
+    {
+      "code": "RO-LIC-TEO-REAL-MI-3410-2009",
+      "title": "Liceu, filiera teoretică, profilul real, specializarea matematică-informatică, clasele IX–XII",
+      "status": "missing-source",
+      "missing": "OMECI nr. 3.410/2009, anexele 1 și 2, cu modificările ulterioare."
+    },
+    {
+      "code": "RO-LIC-TEO-REAL-SN-3410-2009",
+      "title": "Liceu, filiera teoretică, profilul real, specializarea științe ale naturii, clasele IX–XII",
+      "status": "missing-source",
+      "missing": "OMECI nr. 3.410/2009, anexele 1 și 2, cu modificările ulterioare."
+    },
+    {
+      "code": "RO-LIC-TEO-UMAN-SS-3410-2009",
+      "title": "Liceu, filiera teoretică, profilul umanist, specializarea științe sociale, clasele IX–XII",
+      "status": "missing-source",
+      "missing": "OMECI nr. 3.410/2009, anexele 1 și 2, cu modificările ulterioare."
+    },
+    {
+      "code": "RO-LIC-TEO-UMAN-FIL-3410-2009",
+      "title": "Liceu, filiera teoretică, profilul umanist, specializarea filologie, clasele IX–XII",
+      "status": "missing-source",
+      "missing": "OMECI nr. 3.410/2009, anexele 1 și 2, cu modificările ulterioare."
+    }
+  ],
+  "notes": [
+    "Componentele TC, CD și CDȘ există deja în nomenclatorul componentelor (etapa 4.1.1) sau se adaugă la transcriere; nu se reutilizează structura TC/CS/CDEOȘ a planurilor noi."
+  ]
+}

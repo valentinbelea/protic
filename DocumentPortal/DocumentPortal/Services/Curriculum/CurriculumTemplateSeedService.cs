@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
@@ -46,9 +47,88 @@ namespace DocumentPortal.Services.Curriculum
         UpdateDraft = 3
     }
 
+    /// <summary>
+    /// Manifest of a family of predefined plans (<c>family.json</c> in its folder, format "protic-curriculum-family"): the legal
+    /// basis (base order, amendments, transitional provisions) and the coverage of the catalog, including the plans not
+    /// transcribed yet and why. Only information: the templates are the other files of the folder.
+    /// </summary>
+    public sealed class SeedFamily
+    {
+        public const string FormatName = "protic-curriculum-family";
+        public const string FileName = "family.json";
+
+        public string? Format { get; set; }
+        public int FormatVersion { get; set; }
+        public string? Code { get; set; }
+        public string? Name { get; set; }
+        /// <summary>Stage of the implementation plan (e.g. "4.1.3.A").</summary>
+        public string? Stage { get; set; }
+        public string? Description { get; set; }
+        public string? Applicability { get; set; }
+        public List<SeedLegalAct> LegalBasis { get; set; } = new();
+        public List<SeedCoverageItem> Coverage { get; set; } = new();
+        public List<string> Notes { get; set; } = new();
+
+        private static readonly JsonSerializerOptions Options = new()
+        {
+            PropertyNameCaseInsensitive = true, ReadCommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true
+        };
+
+        public static SeedFamily Parse(string json) => JsonSerializer.Deserialize<SeedFamily>(json, Options) ?? new SeedFamily();
+    }
+
+    public sealed class SeedLegalAct
+    {
+        /// <summary>"base", "amendment" or "transitional".</summary>
+        public string? Role { get; set; }
+        public string? Number { get; set; }
+        public string? Date { get; set; }
+        public string? Title { get; set; }
+        public string? Publication { get; set; }
+        public string? Url { get; set; }
+        /// <summary>"transcribed", "identified" (known, not accessed) or "to-identify".</summary>
+        public string? Status { get; set; }
+        public string? Notes { get; set; }
+    }
+
+    public sealed class SeedCoverageItem
+    {
+        public string? Code { get; set; }
+        public string? Title { get; set; }
+        public string? Annex { get; set; }
+        /// <summary>"verified", "unverified" (transcribed, open issues) or "missing-source" (no data).</summary>
+        public string? Status { get; set; }
+        /// <summary>The document or information missing.</summary>
+        public string? Missing { get; set; }
+    }
+
+    /// <summary>A family with the analysis of its files.</summary>
+    public sealed class SeedFamilyView
+    {
+        public string Code { get; init; } = string.Empty;
+        public string Name { get; init; } = string.Empty;
+        public SeedFamily? Manifest { get; init; }
+        public string? ManifestError { get; init; }
+        public IReadOnlyList<SeedEntry> Entries { get; init; } = Array.Empty<SeedEntry>();
+        public int Planned => Manifest?.Coverage.Count ?? Entries.Count;
+        public int MissingSource => Manifest?.Coverage.Count(c => string.Equals(c.Status, "missing-source", StringComparison.OrdinalIgnoreCase)) ?? 0;
+    }
+
+    /// <summary>A global template imported from a predefined plan whose file no longer exists: kept, never deleted.</summary>
+    public sealed record SeedOrphan(int TemplateId, string Code, string Name, int Version, CurriculumTemplateStatus Status);
+
+    public sealed class SeedOverview
+    {
+        public IReadOnlyList<SeedFamilyView> Families { get; init; } = Array.Empty<SeedFamilyView>();
+        public IReadOnlyList<SeedOrphan> Orphans { get; init; } = Array.Empty<SeedOrphan>();
+        public IEnumerable<SeedEntry> Entries => Families.SelectMany(f => f.Entries);
+    }
+
     public sealed class SeedEntry
     {
         public string FileName { get; init; } = string.Empty;
+        /// <summary>Family of the plan: the first folder under Data/Seed/Curriculum.</summary>
+        public string FamilyCode { get; init; } = string.Empty;
         public string Code { get; init; } = string.Empty;
         public string Name { get; init; } = string.Empty;
         public string? Annex { get; init; }
@@ -66,6 +146,10 @@ namespace DocumentPortal.Services.Curriculum
         public IReadOnlyList<ServiceMessage> Warnings { get; init; } = Array.Empty<ServiceMessage>();
         /// <summary>Standard subjects the action adds to the nomenclature (codes).</summary>
         public IReadOnlyList<string> SubjectsToAdd { get; init; } = Array.Empty<string>();
+        /// <summary>Base plan of a derived plan (extends).</summary>
+        public string? BaseCode { get; init; }
+        /// <summary>Open problems of the source declared by the file (the template is imported, but cannot be confirmed).</summary>
+        public string? SourceIssues { get; init; }
         public bool CanApply => Action != SeedAction.None;
     }
 
@@ -101,6 +185,8 @@ namespace DocumentPortal.Services.Curriculum
     public interface ICurriculumTemplateSeedService
     {
         Task<ServiceResult<IReadOnlyList<SeedEntry>>> AnalyzeAsync();
+        /// <summary>The analysis grouped by family, with the manifests and the imported templates whose file no longer exists.</summary>
+        Task<ServiceResult<SeedOverview>> OverviewAsync();
         Task<ServiceResult<SeedApplyResult>> ApplyAsync(string code);
         Task<ServiceResult<SeedReport>> ApplyAsync(IEnumerable<string> codes);
         /// <summary>Confirms that the content of a global Draft was checked against the official document.</summary>
@@ -124,7 +210,16 @@ namespace DocumentPortal.Services.Curriculum
 
         // ------------------------------------------------------------------ files
 
-        private sealed record LoadedFile(string FileName, SeedFile? File, string? ReadError);
+        private sealed record LoadedFile(string FileName, SeedFile? File, string? ReadError)
+        {
+            public string Family => FamilyOf(FileName);
+        }
+
+        private static string FamilyOf(string relativePath)
+        {
+            var slash = relativePath.IndexOf('/');
+            return slash < 0 ? string.Empty : relativePath[..slash];
+        }
 
         private List<LoadedFile> ReadFiles()
         {
@@ -132,6 +227,7 @@ namespace DocumentPortal.Services.Curriculum
             if (string.IsNullOrEmpty(_options.Directory) || !System.IO.Directory.Exists(_options.Directory)) return list;
             foreach (var path in System.IO.Directory.EnumerateFiles(_options.Directory, "*.json", SearchOption.AllDirectories).OrderBy(p => p, StringComparer.Ordinal))
             {
+                if (string.Equals(Path.GetFileName(path), SeedFamily.FileName, StringComparison.OrdinalIgnoreCase)) continue;
                 var name = Path.GetRelativePath(_options.Directory, path).Replace('\\', '/');
                 try
                 {
@@ -144,6 +240,34 @@ namespace DocumentPortal.Services.Curriculum
             }
             return list;
         }
+
+        private List<(string Folder, SeedFamily? Manifest, string? Error)> ReadFamilies()
+        {
+            var list = new List<(string, SeedFamily?, string?)>();
+            if (string.IsNullOrEmpty(_options.Directory) || !System.IO.Directory.Exists(_options.Directory)) return list;
+            foreach (var dir in System.IO.Directory.EnumerateDirectories(_options.Directory).OrderBy(p => p, StringComparer.Ordinal))
+            {
+                var folder = Path.GetFileName(dir);
+                var path = Path.Combine(dir, SeedFamily.FileName);
+                if (!File.Exists(path)) { list.Add((folder, null, null)); continue; }
+                try
+                {
+                    var m = SeedFamily.Parse(File.ReadAllText(path));
+                    list.Add(m.Format == SeedFamily.FormatName ? (folder, m, null)
+                        : (folder, null, string.Format(CultureInfo.InvariantCulture, "{0} {1}", SeedFamily.FileName, m.Format)));
+                }
+                catch (Exception ex) when (ex is JsonException or IOException or NotSupportedException or InvalidOperationException)
+                {
+                    list.Add((folder, null, ex.Message));
+                }
+            }
+            return list;
+        }
+
+        /// <summary>The complete plan of a file (derived plans materialized from their base).</summary>
+        private static SeedFile Materialize(LoadedFile lf, IReadOnlyList<LoadedFile> files, List<ServiceMessage> errors, List<ServiceMessage> incomplete) =>
+            CurriculumSeed.Materialize(lf.File!, code => files.FirstOrDefault(x => x.File != null && CurriculumText.Code(x.File.Code) == code)?.File,
+                errors, incomplete);
 
         private async Task<SeedLookups> LookupsAsync() => new()
         {
@@ -171,23 +295,56 @@ namespace DocumentPortal.Services.Curriculum
             var codes = files.Where(f => f.File != null).GroupBy(f => CurriculumText.Code(f.File!.Code) ?? "")
                 .Where(g => g.Key.Length > 0 && g.Count() > 1).ToDictionary(g => g.Key, g => string.Join(", ", g.Select(f => f.FileName)));
             var entries = new List<SeedEntry>();
-            foreach (var f in files) entries.Add(await AnalyzeAsync(f, lk, codes));
+            foreach (var f in files) entries.Add(await AnalyzeAsync(f, files, lk, codes));
             return ServiceResult<IReadOnlyList<SeedEntry>>.Ok(entries);
         }
 
-        private async Task<SeedEntry> AnalyzeAsync(LoadedFile lf, SeedLookups lk, IReadOnlyDictionary<string, string> duplicates) =>
-            (await AnalyzeFullAsync(lf, lk, duplicates)).Entry;
+        public async Task<ServiceResult<SeedOverview>> OverviewAsync()
+        {
+            var analysis = await AnalyzeAsync();
+            if (!analysis.Succeeded) return ServiceResult<SeedOverview>.From(analysis);
+            var entries = analysis.Value!;
+            var manifests = ReadFamilies();
+            // In the order of the stages of the plan (A, B, …), then by folder; files outside a folder last.
+            var families = manifests.Select(m => m.Folder).Concat(entries.Select(e => e.FamilyCode)).Distinct(StringComparer.Ordinal)
+                .Select(folder =>
+                {
+                    var m = manifests.FirstOrDefault(x => x.Folder == folder);
+                    return new SeedFamilyView
+                    {
+                        Code = folder, Name = CurriculumText.Trim(m.Manifest?.Name) ?? folder, Manifest = m.Manifest, ManifestError = m.Error,
+                        Entries = entries.Where(e => e.FamilyCode == folder).ToList()
+                    };
+                })
+                .OrderBy(f => f.Code.Length == 0 ? 1 : 0).ThenBy(f => CurriculumText.Trim(f.Manifest?.Stage) ?? "~", StringComparer.Ordinal)
+                .ThenBy(f => f.Code, StringComparer.Ordinal).ToList();
+            // Imported templates whose file disappeared: listed, never deleted.
+            var codes = entries.Select(e => e.Code).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var imported = await _db.CurriculumTemplates.AsNoTracking().Where(t => t.InstitutionId == null && t.SourceContentHash != null)
+                .Select(t => new { t.Id, t.Code, t.Name, t.VersionNumber, t.Status }).ToListAsync();
+            var orphans = imported.Where(t => !codes.Contains(t.Code)).OrderBy(t => t.Code).ThenBy(t => t.VersionNumber)
+                .Select(t => new SeedOrphan(t.Id, t.Code, t.Name, t.VersionNumber, t.Status)).ToList();
+            return ServiceResult<SeedOverview>.Ok(new SeedOverview { Families = families, Orphans = orphans });
+        }
 
-        private async Task<(SeedEntry Entry, SeedBuild? Build)> AnalyzeFullAsync(LoadedFile lf, SeedLookups lk, IReadOnlyDictionary<string, string> duplicates)
+        private async Task<SeedEntry> AnalyzeAsync(LoadedFile lf, IReadOnlyList<LoadedFile> files, SeedLookups lk, IReadOnlyDictionary<string, string> duplicates) =>
+            (await AnalyzeFullAsync(lf, files, lk, duplicates)).Entry;
+
+        private async Task<(SeedEntry Entry, SeedBuild? Build)> AnalyzeFullAsync(LoadedFile lf, IReadOnlyList<LoadedFile> files, SeedLookups lk,
+            IReadOnlyDictionary<string, string> duplicates)
         {
             if (lf.File == null)
                 return (new SeedEntry
                 {
-                    FileName = lf.FileName, Code = Path.GetFileNameWithoutExtension(lf.FileName), Name = lf.FileName, Status = SeedStatus.Invalid,
-                    Messages = new[] { new ServiceMessage(CurriculumSeedMessages.FileUnreadable, lf.ReadError ?? "") }
+                    FileName = lf.FileName, FamilyCode = lf.Family, Code = Path.GetFileNameWithoutExtension(lf.FileName), Name = lf.FileName,
+                    Status = SeedStatus.Invalid, Messages = new[] { new ServiceMessage(CurriculumSeedMessages.FileUnreadable, lf.ReadError ?? "") }
                 }, null);
-            var f = lf.File;
+            var baseErrors = new List<ServiceMessage>();
+            var baseIncomplete = new List<ServiceMessage>();
+            var f = Materialize(lf, files, baseErrors, baseIncomplete);
             var b = CurriculumSeed.Build(f, lk, lf.FileName);
+            b.Errors.AddRange(baseErrors);
+            b.Incomplete.AddRange(baseIncomplete);
             var code = b.Header.Code;
             if (duplicates.TryGetValue(code, out var others)) b.Errors.Add(new ServiceMessage(CurriculumSeedMessages.DuplicateFile, code, others));
 
@@ -196,7 +353,8 @@ namespace DocumentPortal.Services.Curriculum
 
             SeedEntry Entry(SeedStatus status, SeedAction action, int? version, int? templateId, params ServiceMessage[] messages) => new()
             {
-                FileName = lf.FileName, Code = code, Name = b.Header.Name.Length > 0 ? b.Header.Name : lf.FileName, Annex = b.Header.SourceAnnex,
+                FileName = lf.FileName, FamilyCode = lf.Family, Code = code, Name = b.Header.Name.Length > 0 ? b.Header.Name : lf.FileName,
+                Annex = b.Header.SourceAnnex, BaseCode = CurriculumText.Code(lf.File.Extends?.Code), SourceIssues = b.Header.SourceIssues,
                 SourceUrl = b.Header.SourceUrl, FileVersion = f.TemplateVersion, DataVersion = f.DataVersion, CatalogVersion = version,
                 TemplateId = templateId, Status = status, Action = action, Hash = b.Hash,
                 Messages = messages.Concat(status == SeedStatus.Invalid ? b.Errors : status == SeedStatus.Incomplete ? b.Incomplete.Concat(b.Errors) : Enumerable.Empty<ServiceMessage>()).ToList(),
@@ -323,7 +481,7 @@ namespace DocumentPortal.Services.Curriculum
             {
                 _db.ChangeTracker.Clear();
                 var lk = await LookupsAsync();
-                var (entry, build) = await AnalyzeFullAsync(file, lk, duplicates);
+                var (entry, build) = await AnalyzeFullAsync(file, files, lk, duplicates);
                 if (!entry.CanApply || build == null)
                 {
                     outcome = new SeedApplyResult { Entry = entry, Messages = entry.Messages.Count > 0 ? entry.Messages : new[] { new ServiceMessage(CurriculumSeedMessages.NothingToDo) } };
@@ -423,6 +581,9 @@ namespace DocumentPortal.Services.Curriculum
                 var t = await _db.CurriculumTemplates.FirstOrDefaultAsync(x => x.Id == templateId && x.InstitutionId == null);
                 if (t == null) return ServiceResult.NotFound();
                 if (t.Status != CurriculumTemplateStatus.Draft) return ServiceResult.Fail(ServiceErrorKind.Conflict, CurriculumSeedMessages.ConfirmOnlyDraft);
+                // The file declares open problems of its source: the content cannot be confirmed (nor published) until they are solved.
+                if (confirmed && !string.IsNullOrEmpty(t.SourceIssues))
+                    return ServiceResult.Fail(ServiceErrorKind.Validation, new ServiceMessage(CurriculumSeedMessages.ConfirmUnverified, t.SourceIssues.Replace("\n", "; ")));
                 t.ContentVerifiedAt = confirmed ? DateTime.UtcNow : null;
                 t.ContentVerifiedByUserId = confirmed ? _tenant.UserId : null;
                 using (_db.BeginPlatformScope()) await _db.SaveChangesAsync();

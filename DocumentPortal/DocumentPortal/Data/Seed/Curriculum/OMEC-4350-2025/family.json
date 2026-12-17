@@ -1,0 +1,70 @@
+{
+  "format": "protic-curriculum-family",
+  "formatVersion": 1,
+  "code": "OMEC-4350-2025",
+  "name": "Liceu, filiera teoretică – planurile-cadru noi (OMEC 4350/2025, modificat prin OMEC 4152/2026)",
+  "stage": "4.1.3.A",
+  "description": "Planurile-cadru pentru liceu, filiera teoretică, frecvență zi, regim normal, clasele IX–XII: profilul real (matematică-informatică, științe ale naturii) și profilul umanist (științe sociale, filologie).",
+  "applicability": "Generațiile care intră în clasa a IX-a începând cu 2026–2027 (art. 39–40).",
+  "legalBasis": [
+    {
+      "role": "base",
+      "number": "4350",
+      "date": "2025-06-20",
+      "title": "Ordinul ministrului educației și cercetării nr. 4.350/20.06.2025 privind aprobarea planurilor-cadru pentru învățământul liceal cu frecvență zi",
+      "url": "https://www.edu.ro/OMEC_4350_2025_planuri_cadru_liceu_frecventa_zi",
+      "status": "transcribed",
+      "notes": "Anexele 2–5 transcrise din PDF-urile publicate pe edu.ro (forma inițială)."
+    },
+    {
+      "role": "amendment",
+      "number": "4152",
+      "date": "2026-06-17",
+      "title": "Ordinul ministrului educației și cercetării nr. 4.152/17.06.2026 pentru modificarea anexelor nr. 1–38 la OMEC nr. 4.350/2025",
+      "publication": "Monitorul Oficial al României, Partea I, nr. 565 și 565 bis din 09.07.2026",
+      "status": "identified",
+      "notes": "Înlocuiește anexele nr. 1–38 înainte de prima aplicare (2026–2027). Textul aprobat nu este publicat pe edu.ro; rocnee.eu nu a fost accesibil din mediul de lucru. Pe edu.ro există doar proiectul supus consultării publice, care nu se folosește."
+    },
+    {
+      "role": "transitional",
+      "number": "4350",
+      "date": "2025-06-20",
+      "title": "OMEC nr. 4.350/2025, art. 39–40 (aplicarea progresivă)",
+      "status": "transcribed",
+      "notes": "2025–2026: se mențin planurile valabile în 2024–2025; 2026–2027: clasa a IX-a; 2027–2028: IX–X; 2028–2029: IX–XI; din 2029–2030: IX–XII."
+    }
+  ],
+  "coverage": [
+    {
+      "code": "RO-LIC-TEO-REAL-MI-4350-2025",
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera teoretică, profilul real, specializarea matematică-informatică, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 2",
+      "status": "unverified",
+      "missing": "Anexa nr. 2 în forma aprobată prin OMEC nr. 4.152/2026 (M. Of. nr. 565 bis/2026)."
+    },
+    {
+      "code": "RO-LIC-TEO-REAL-SN-4350-2025",
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera teoretică, profilul real, specializarea științe ale naturii, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 3",
+      "status": "unverified",
+      "missing": "Anexa nr. 3 în forma aprobată prin OMEC nr. 4.152/2026 (M. Of. nr. 565 bis/2026)."
+    },
+    {
+      "code": "RO-LIC-TEO-UMAN-SS-4350-2025",
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera teoretică, profilul umanist, specializarea științe sociale, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 4",
+      "status": "unverified",
+      "missing": "Anexa nr. 4 în forma aprobată prin OMEC nr. 4.152/2026 (M. Of. nr. 565 bis/2026)."
+    },
+    {
+      "code": "RO-LIC-TEO-UMAN-FIL-4350-2025",
+      "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera teoretică, profilul umanist, specializarea filologie, clasele a IX-a - a XII-a",
+      "annex": "Anexa nr. 5",
+      "status": "unverified",
+      "missing": "Anexa nr. 5 în forma aprobată prin OMEC nr. 4.152/2026 (M. Of. nr. 565 bis/2026)."
+    }
+  ],
+  "notes": [
+    "Fișierele conțin transcrierea fidelă a formei inițiale (2025). Se importă ca ciorne, dar nu pot fi confirmate sau publicate până la actualizarea după OMEC 4152/2026."
+  ]
+}

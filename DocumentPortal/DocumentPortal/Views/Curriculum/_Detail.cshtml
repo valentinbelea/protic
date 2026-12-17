@@ -76,6 +76,7 @@
         @if (isAdmin && Model.IsGlobal && t.SourceContentHash != null && t.Status == CurriculumTemplateStatus.Draft)
         {
             var confirmed = t.ContentVerifiedAt != null;
+            var issues = string.IsNullOrEmpty(t.SourceIssues) ? Array.Empty<string>() : t.SourceIssues.Split('\n', StringSplitOptions.RemoveEmptyEntries);
             <section class="cu-review @(confirmed ? "cu-review--ok" : null)" aria-labelledby="cu-review-title">
                 <h2 class="h6 mb-1" id="cu-review-title"><i class="bi @(confirmed ? "bi-check2-circle" : "bi-clipboard-check")" aria-hidden="true"></i> @Localizer["Review of the imported plan"]</h2>
                 <p class="small mb-2">
@@ -88,6 +89,19 @@
                         @Localizer["Imported as a draft. Compare it with the official document (subjects, hours, totals, notes), then confirm the content. Until then it cannot be published or marked as official."]
                     }
                 </p>
+                @if (issues.Length > 0)
+                {
+                    <div class="alert alert-warning small py-2 mb-2" role="note">
+                        <strong>@Localizer["The source of this plan is not verified"]</strong>
+                        <ul class="cu-issues">
+                            @foreach (var issue in issues)
+                            {
+                                <li>@issue</li>
+                            }
+                        </ul>
+                        <span class="d-block mt-1">@Localizer["The content cannot be confirmed or published until the predefined plan file is corrected and synchronized again."]</span>
+                    </div>
+                }
                 <ol class="cu-review__steps small">
                     <li>
                         @if (!string.IsNullOrEmpty(t.SourceUrl))
@@ -109,7 +123,7 @@
                             }
                             else
                             {
-                                <button type="submit" class="btn btn-sm btn-primary" data-pt-confirm="@Localizer["Confirm that the content was checked against the official document?"]"><i class="bi bi-check2-square" aria-hidden="true"></i> @Localizer["Confirm the content"]</button>
+                                <button type="submit" class="btn btn-sm btn-primary" disabled="@(issues.Length > 0)" data-pt-confirm="@Localizer["Confirm that the content was checked against the official document?"]"><i class="bi bi-check2-square" aria-hidden="true"></i> @Localizer["Confirm the content"]</button>
                             }
                         </form>
                     </li>
@@ -252,6 +266,10 @@
                                 @if (row.Requirement == CurriculumRequirement.Optional)
                                 {
                                     <span class="badge text-bg-light">@Localizer["Optional (line)"]</span>
+                                }
+                                @if (!string.IsNullOrEmpty(row.TeacherGroup))
+                                {
+                                    <span class="badge text-bg-light border" title="@Localizer["Rows of the same teacher group are normally taught by the same teacher."]">@Localizer["Teacher group {0}", row.TeacherGroup]</span>
                                 }
                                 @if (!string.IsNullOrEmpty(row.Notes))
                                 {

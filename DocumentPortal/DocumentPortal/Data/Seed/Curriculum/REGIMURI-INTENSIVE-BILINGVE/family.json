@@ -1,0 +1,92 @@
+{
+  "format": "protic-curriculum-family",
+  "formatVersion": 1,
+  "code": "REGIMURI-INTENSIVE-BILINGVE",
+  "name": "Regimuri intensive și bilingve (gimnaziu și liceu)",
+  "stage": "4.1.3.D",
+  "description": "Planuri derivate din planurile standard (fișiere cu „extends” și „changes”): informatică intensiv, limbă modernă intensiv, limbă modernă bilingv, alte regimuri reglementate. Limba modernă rămâne parametru (poziția LM1/LM2), fără un template pentru fiecare limbă.",
+  "applicability": "Separat pentru generațiile anterioare și noile planuri.",
+  "legalBasis": [
+    {
+      "role": "base",
+      "number": "6932",
+      "date": "2025",
+      "title": "OMEC nr. 6.932/2025 – planuri-cadru pentru liceu: predare în limbile minorităților naționale, învățământ special, regimuri intensive/bilingve",
+      "publication": "Monitorul Oficial, Partea I, nr. 5 bis/2026",
+      "status": "identified",
+      "notes": "Identificat din surse secundare; conținutul exact (inclusiv ce regimuri acoperă) trebuie verificat în textul oficial. Planurile pentru minorități nu aparțin acestei familii."
+    },
+    {
+      "role": "base",
+      "number": "3590",
+      "date": "2016",
+      "title": "OMENCS nr. 3.590/2016 – planurile-cadru pentru gimnaziu în regim intensiv/bilingv (anexele de identificat)",
+      "status": "to-identify"
+    },
+    {
+      "role": "base",
+      "title": "Planurile-cadru pentru liceu în regim intensiv/bilingv aplicabile generațiilor anterioare (ordinele de identificat)",
+      "status": "to-identify"
+    }
+  ],
+  "coverage": [
+    {
+      "code": "RO-GIM-INTENSIV-INFO",
+      "title": "Gimnaziu, regim intensiv informatică",
+      "status": "missing-source",
+      "missing": "Anexa corespunzătoare din OMENCS 3590/2016 și modificări; existența regimului de verificat."
+    },
+    {
+      "code": "RO-GIM-INTENSIV-LM",
+      "title": "Gimnaziu, regim intensiv limbă modernă",
+      "status": "missing-source",
+      "missing": "Anexa corespunzătoare din OMENCS 3590/2016 și modificări."
+    },
+    {
+      "code": "RO-GIM-BILINGV-LM",
+      "title": "Gimnaziu, regim bilingv limbă modernă",
+      "status": "missing-source",
+      "missing": "Anexa corespunzătoare din OMENCS 3590/2016 și modificări; existența regimului de verificat."
+    },
+    {
+      "code": "RO-LIC-INTENSIV-INFO-NOU",
+      "title": "Liceu, regim intensiv informatică (planuri noi)",
+      "status": "missing-source",
+      "missing": "OMEC nr. 6.932/2025, anexa corespunzătoare."
+    },
+    {
+      "code": "RO-LIC-INTENSIV-LM-NOU",
+      "title": "Liceu, regim intensiv limbă modernă (planuri noi)",
+      "status": "missing-source",
+      "missing": "OMEC nr. 6.932/2025, anexa corespunzătoare."
+    },
+    {
+      "code": "RO-LIC-BILINGV-LM-NOU",
+      "title": "Liceu, regim bilingv limbă modernă (planuri noi)",
+      "status": "missing-source",
+      "missing": "OMEC nr. 6.932/2025, anexa corespunzătoare."
+    },
+    {
+      "code": "RO-LIC-INTENSIV-INFO-ANT",
+      "title": "Liceu, regim intensiv informatică (generații anterioare)",
+      "status": "missing-source",
+      "missing": "Ordinul aplicabil generațiilor anterioare (de identificat)."
+    },
+    {
+      "code": "RO-LIC-INTENSIV-LM-ANT",
+      "title": "Liceu, regim intensiv limbă modernă (generații anterioare)",
+      "status": "missing-source",
+      "missing": "Ordinul aplicabil generațiilor anterioare (de identificat)."
+    },
+    {
+      "code": "RO-LIC-BILINGV-LM-ANT",
+      "title": "Liceu, regim bilingv limbă modernă (generații anterioare)",
+      "status": "missing-source",
+      "missing": "Ordinul aplicabil generațiilor anterioare (de identificat)."
+    }
+  ],
+  "notes": [
+    "Regimul bilingv nu se confundă cu predarea în limbile minorităților naționale (alt regim, altă familie).",
+    "Un plan intensiv nu se obține automat prin adăugarea de ore: modificările (realocări, reducerea opționalelor, discipline suplimentare, predare în limbă străină, grupe) se descriu explicit în „changes”, iar totalurile oficiale ale planului derivat se transcriu separat."
+  ]
+}

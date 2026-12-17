@@ -1,0 +1,46 @@
+{
+  "format": "protic-curriculum-family",
+  "formatVersion": 1,
+  "code": "OMENCS-3590-2016",
+  "name": "Gimnaziu – planurile-cadru (OMENCS 3590/2016)",
+  "stage": "4.1.3.C",
+  "description": "Planul-cadru pentru învățământul gimnazial, clasele V–VIII, regim normal, predare în limba română.",
+  "applicability": "De stabilit din textul ordinului și al modificărilor.",
+  "legalBasis": [
+    {
+      "role": "base",
+      "number": "3590",
+      "date": "2016",
+      "title": "Ordinul ministrului educației naționale și cercetării științifice nr. 3.590/2016 privind aprobarea planurilor-cadru de învățământ pentru învățământul gimnazial",
+      "status": "identified",
+      "notes": "Textul aprobat nu a fost accesibil din mediul de lucru."
+    },
+    {
+      "role": "amendment",
+      "number": "4828",
+      "date": "2018",
+      "title": "Ordinul nr. 4.828/2018 (modificare)",
+      "status": "identified",
+      "notes": "Data și conținutul de verificat în textul oficial."
+    },
+    {
+      "role": "amendment",
+      "number": "5086",
+      "date": "2019",
+      "title": "Ordinul nr. 5.086/2019 (modificare)",
+      "status": "identified",
+      "notes": "Data și conținutul de verificat în textul oficial."
+    }
+  ],
+  "coverage": [
+    {
+      "code": "RO-GIM-NORMAL-RO-3590-2016",
+      "title": "Gimnaziu, clasele V–VIII, predare în limba română",
+      "status": "missing-source",
+      "missing": "OMENCS nr. 3.590/2016 (anexa planului-cadru pentru predare în limba română) și modificările 4.828/2018, 5.086/2019."
+    }
+  ],
+  "notes": [
+    "Pozițiile la alegerea școlii (opționale, CDȘ) rămân poziții generice; nu se introduc discipline concrete."
+  ]
+}

@@ -42,6 +42,7 @@ namespace DocumentPortal.Services.Curriculum
         public const string YearInvalid = "Use a year between 1990 and 2100.";
         public const string NewerVersionExists = "A newer version of this template already exists.";
         public const string DraftExists = "The family already has a draft version ({0}).";
+        public const string EligibleOverlap = "The published template {0} v{1} applies to the same combination, generations and grades: check that both are meant to coexist (e.g. a pilot or a special section), otherwise close or archive one of them or narrow the generations.";
         public const string HasDependents = "The template is used by other templates (copies or versions) and cannot be deleted.";
         public const string NotPublished = "Only a published template can be used.";
         public const string NotGlobal = "Only a global template can be official.";

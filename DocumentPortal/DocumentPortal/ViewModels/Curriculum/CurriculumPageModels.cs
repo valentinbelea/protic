@@ -114,6 +114,36 @@ namespace DocumentPortal.ViewModels.Curriculum
             _ => "Validation error"
         };
 
+        public static string Lifecycle(TemplateLifecycle l) => l switch
+        {
+            TemplateLifecycle.Current => "In force",
+            TemplateLifecycle.Transitional => "Transitional",
+            TemplateLifecycle.Upcoming => "Upcoming",
+            TemplateLifecycle.Historical => "Historical",
+            TemplateLifecycle.InReview => "Under review",
+            _ => "Customized by the institution"
+        };
+
+        public static string LifecycleHint(TemplateLifecycle l) => l switch
+        {
+            TemplateLifecycle.Current => "Followed by the generation entering the entry grade in the reference school year.",
+            TemplateLifecycle.Transitional => "No longer for the entering generation; still followed by generations in higher grades.",
+            TemplateLifecycle.Upcoming => "Applies to later generations.",
+            TemplateLifecycle.Historical => "Archived, or no generation in school follows it any more.",
+            TemplateLifecycle.InReview => "Draft of the global catalog, not published yet.",
+            _ => "Template of an institution, independent of the global catalog."
+        };
+
+        public static string LifecycleCss(TemplateLifecycle l) => "cu-lc cu-lc--" + l switch
+        {
+            TemplateLifecycle.Current => "current",
+            TemplateLifecycle.Transitional => "transitional",
+            TemplateLifecycle.Upcoming => "upcoming",
+            TemplateLifecycle.Historical => "historical",
+            TemplateLifecycle.InReview => "review",
+            _ => "custom"
+        };
+
         public static string SeedStatusCss(SeedStatus s) => s switch
         {
             Services.Curriculum.SeedStatus.New => "cu-seed--new",
@@ -134,9 +164,15 @@ namespace DocumentPortal.ViewModels.Curriculum
     /// <summary>A row of the synchronization dialog (texts already localized).</summary>
     public sealed record SeedSyncRow(SeedEntry Entry, string StatusKey, string Action, IReadOnlyList<string> Messages, IReadOnlyList<string> Warnings, string? DetailsUrl);
 
+    public sealed record SeedSyncFamily(SeedFamilyView View, IReadOnlyList<SeedSyncRow> Rows);
+
+    public sealed record SeedSyncOrphan(SeedOrphan Orphan, string DetailsUrl);
+
     public sealed class SeedSyncModel
     {
-        public IReadOnlyList<SeedSyncRow> Entries { get; init; } = Array.Empty<SeedSyncRow>();
+        public IReadOnlyList<SeedSyncFamily> Families { get; init; } = Array.Empty<SeedSyncFamily>();
+        public IReadOnlyList<SeedSyncOrphan> Orphans { get; init; } = Array.Empty<SeedSyncOrphan>();
+        public IEnumerable<SeedSyncRow> Entries => Families.SelectMany(f => f.Rows);
     }
 
     public class TemplateFormModel

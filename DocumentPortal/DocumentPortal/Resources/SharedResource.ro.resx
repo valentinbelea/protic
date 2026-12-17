@@ -5940,4 +5940,151 @@
   <data name="Standard subjects added to the nomenclature: {0}." xml:space="preserve">
     <value>Discipline standard adăugate în nomenclator: {0}.</value>
   </data>
+  <data name="All orders" xml:space="preserve">
+    <value>Toate ordinele</value>
+  </data>
+  <data name="All situations" xml:space="preserve">
+    <value>Toate situațiile</value>
+  </data>
+  <data name="All the families" xml:space="preserve">
+    <value>Toate familiile</value>
+  </data>
+  <data name="Applies to later generations." xml:space="preserve">
+    <value>Se aplică generațiilor viitoare.</value>
+  </data>
+  <data name="Archived, or no generation in school follows it any more." xml:space="preserve">
+    <value>Arhivat sau nicio generație aflată în școală nu îl mai urmează.</value>
+  </data>
+  <data name="Change of the base plan: no row {0}." xml:space="preserve">
+    <value>Modificare a planului de bază: nu există rândul {0}.</value>
+  </data>
+  <data name="In force" xml:space="preserve">
+    <value>Curent</value>
+  </data>
+  <data name="Customized by the institution" xml:space="preserve">
+    <value>Personalizat de unitate</value>
+  </data>
+  <data name="Derived from {0}" xml:space="preserve">
+    <value>Derivat din {0}</value>
+  </data>
+  <data name="Draft of the global catalog, not published yet." xml:space="preserve">
+    <value>Ciornă a catalogului național, încă nepublicată.</value>
+  </data>
+  <data name="Family of plans" xml:space="preserve">
+    <value>Familia de planuri</value>
+  </data>
+  <data name="Files: {0}" xml:space="preserve">
+    <value>Fișiere: {0}</value>
+  </data>
+  <data name="Followed by the generation entering the entry grade in the reference school year." xml:space="preserve">
+    <value>Urmat de generația care intră în clasa de început în anul școlar de referință.</value>
+  </data>
+  <data name="Historical" xml:space="preserve">
+    <value>Istoric</value>
+  </data>
+  <data name="Imported templates no longer among the files" xml:space="preserve">
+    <value>Template-uri importate care nu mai sunt printre fișiere</value>
+  </data>
+  <data name="Legal basis and coverage" xml:space="preserve">
+    <value>Baza legală și acoperirea</value>
+  </data>
+  <data name="Ministerial order" xml:space="preserve">
+    <value>Ordinul ministrului</value>
+  </data>
+  <data name="Needed: {0}" xml:space="preserve">
+    <value>Necesar: {0}</value>
+  </data>
+  <data name="No longer among the predefined plans; it is kept (never deleted automatically)." xml:space="preserve">
+    <value>Nu mai este printre planurile predefinite; se păstrează (nu se șterge niciodată automat).</value>
+  </data>
+  <data name="No longer for the entering generation; still followed by generations in higher grades." xml:space="preserve">
+    <value>Nu mai este pentru generația care intră; îl urmează încă generațiile din clasele mari.</value>
+  </data>
+  <data name="Not verified: {0}" xml:space="preserve">
+    <value>Neverificat: {0}</value>
+  </data>
+  <data name="Order {0}" xml:space="preserve">
+    <value>Ordinul {0}</value>
+  </data>
+  <data name="Planned: {0}" xml:space="preserve">
+    <value>Planificate: {0}</value>
+  </data>
+  <data name="Rows of the same teacher group are normally taught by the same teacher." xml:space="preserve">
+    <value>Rândurile aceluiași grup de predare sunt predate, de regulă, de același cadru didactic.</value>
+  </data>
+  <data name="Select the plans of the family" xml:space="preserve">
+    <value>Selectează planurile familiei</value>
+  </data>
+  <data name="Situation in {0}–{1}" xml:space="preserve">
+    <value>Situația în {0}–{1}</value>
+  </data>
+  <data name="Teacher group {0}" xml:space="preserve">
+    <value>Grup de predare {0}</value>
+  </data>
+  <data name="Template of an institution, independent of the global catalog." xml:space="preserve">
+    <value>Template al unității, independent de catalogul național.</value>
+  </data>
+  <data name="The base plan {0} is not among the predefined plans." xml:space="preserve">
+    <value>Planul de bază {0} nu este printre planurile predefinite.</value>
+  </data>
+  <data name="The base plans form a cycle ({0})." xml:space="preserve">
+    <value>Planurile de bază formează un ciclu ({0}).</value>
+  </data>
+  <data name="The changes were written for version v{1} of the base plan {0}, the file has v{2}." xml:space="preserve">
+    <value>Modificările au fost scrise pentru versiunea v{1} a planului de bază {0}, iar fișierul are v{2}.</value>
+  </data>
+  <data name="The content cannot be confirmed or published until the predefined plan file is corrected and synchronized again." xml:space="preserve">
+    <value>Conținutul nu poate fi confirmat sau publicat până când fișierul planului predefinit nu este corectat și sincronizat din nou.</value>
+  </data>
+  <data name="The family manifest cannot be read: {0}" xml:space="preserve">
+    <value>Fișierul de descriere a familiei nu poate fi citit: {0}</value>
+  </data>
+  <data name="The published template {0} v{1} applies to the same combination, generations and grades: check that both are meant to coexist (e.g. a pilot or a special section), otherwise close or archive one of them or narrow the generations." xml:space="preserve">
+    <value>Template-ul publicat {0} v{1} se aplică aceleiași combinații, generații și clase: verifică dacă cele două trebuie să coexiste (de ex. un plan pilot sau o secție specială); altfel închide sau arhivează unul dintre ele ori restrânge generațiile.</value>
+  </data>
+  <data name="The source of this plan is not verified" xml:space="preserve">
+    <value>Sursa acestui plan nu este verificată</value>
+  </data>
+  <data name="The source of this template is not verified ({0}); its content cannot be confirmed. Correct the predefined plan file and synchronize again." xml:space="preserve">
+    <value>Sursa acestui template nu este verificată ({0}); conținutul nu poate fi confirmat. Corectează fișierul planului predefinit și sincronizează din nou.</value>
+  </data>
+  <data name="Transitional" xml:space="preserve">
+    <value>Tranzitoriu</value>
+  </data>
+  <data name="Under review" xml:space="preserve">
+    <value>În verificare</value>
+  </data>
+  <data name="Upcoming" xml:space="preserve">
+    <value>Viitor</value>
+  </data>
+  <data name="Without source: {0}" xml:space="preserve">
+    <value>Fără sursă: {0}</value>
+  </data>
+  <data name="the data of the file were not verified against the applicable official text." xml:space="preserve">
+    <value>datele fișierului nu au fost verificate față de textul oficial aplicabil.</value>
+  </data>
+  <data name="Source not available" xml:space="preserve">
+    <value>Sursă indisponibilă</value>
+  </data>
+  <data name="Transcribed, not verified" xml:space="preserve">
+    <value>Transcris, neverificat</value>
+  </data>
+  <data name="Verified" xml:space="preserve">
+    <value>Verificat</value>
+  </data>
+  <data name="identified, text not accessed" xml:space="preserve">
+    <value>identificat, text neconsultat</value>
+  </data>
+  <data name="to identify" xml:space="preserve">
+    <value>de identificat</value>
+  </data>
+  <data name="{0}, {1}, grade {2}: invalid annual value &quot;{3}&quot;." xml:space="preserve">
+    <value>{0}, {1}, clasa {2}: valoare anuală invalidă „{3}”.</value>
+  </data>
+  <data name="{0}: invalid teacher group &quot;{1}&quot;." xml:space="preserve">
+    <value>{0}: grup de predare invalid „{1}”.</value>
+  </data>
+  <data name="The framework plans are read from the files of the application, grouped by family of plans (ministerial order); nothing is downloaded. This analysis has not changed anything yet." xml:space="preserve">
+    <value>Planurile-cadru se citesc din fișierele aplicației, grupate pe familii de planuri (ordine ale ministrului); nu se descarcă nimic. Această analiză nu a modificat încă nimic.</value>
+  </data>
 </root>

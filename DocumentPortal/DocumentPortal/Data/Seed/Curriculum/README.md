@@ -93,7 +93,22 @@ aprobate prin OMEC nr. 4.350/20.06.2025 (pagina oficială: <https://www.edu.ro/O
 Toate sunt template-uri globale (fără instituție), clasa de intrare a IX-a, clasele IX–XII, forma ZI, regimul NORMAL,
 aplicabile generațiilor care intră în clasa a IX-a începând cu 2026 (art. 39–40 din ordin: 2026–2027 clasa a IX-a,
 2027–2028 IX–X, 2028–2029 IX–XI, 2029–2030 IX–XII). Valorile sunt transcrise din PDF-urile oficiale (amprenta SHA-256
-a fiecărui PDF este în `source.sha256`); la data transcrierii (17.12.2026) nu au fost găsite modificări oficiale ale anexelor.
+a fiecărui PDF este în `source.sha256`).
+
+**Stare (17.12.2026): neverificate.** OMEC nr. 4.152/17.06.2026 (M. Of. nr. 565 și 565 bis din 09.07.2026) înlocuiește
+anexele nr. 1–38 ale ordinului înainte de prima aplicare. Textul aprobat nu este publicat pe edu.ro (acolo este doar
+proiectul, care nu se folosește), iar rocnee.eu nu a fost accesibil. Fișierele păstrează forma din 2025, cu
+`verification.status` = `unverified` și problema descrisă: se importă ca ciorne, dar conținutul lor nu poate fi confirmat
+și nu pot fi publicate până când nu sunt actualizate după anexele aprobate prin OMEC 4152/2026.
+
+# Familii de planuri (etapa 4.1.3.A–F)
+
+Fiecare subfolder este o **familie** (un ordin sau un grup de ordine), cu un fișier `family.json`
+(`"format": "protic-curriculum-family"`): denumirea, etapa, aplicabilitatea, baza legală (`legalBasis`: ordinul de bază,
+modificările, prevederile tranzitorii, fiecare cu starea `transcribed` / `identified` / `to-identify`) și acoperirea
+(`coverage`: planurile prevăzute, cu starea `verified` / `unverified` / `missing-source` și documentul lipsă).
+Manifestul este doar informativ; template-urile sunt celelalte fișiere din folder. Inventarul, sursele și ce lipsește
+sunt în `docs/ORAR-CURRICULUM-CATALOG.md`. Nu se adaugă planuri fără textul oficial aprobat.
 
 ## Sincronizarea
 
@@ -121,14 +136,28 @@ nimic la pornire. Sincronizarea se face din **Administrare › Planuri-cadru glo
 
 - `code`, `name`, `description`, `templateVersion` (versiunea din catalog), `dataVersion` (revizia transcrierii),
   `completeness` (`complete`; altă valoare blochează aplicarea).
+- `verification` (opțional): `status` `verified` sau `unverified`, cu `issues` (problemele deschise ale sursei: ce lipsește
+  și documentul necesar). Un plan neverificat se importă ca ciornă, cu problemele salvate în `SourceIssues`; conținutul nu
+  poate fi confirmat și nici publicat până la o nouă sincronizare cu fișierul corectat. Lipsa blocului înseamnă verificat.
 - `source`: denumirea, numărul și data ordinului, anexa, titlul, URL-ul PDF-ului și al paginii, SHA-256, numărul de pagini,
   documentele conexe, data preluării și modificările oficiale verificate.
 - `classification` (ciclu, filieră, profil, specializare, formă, regim) și `applicability` (clasa de intrare, prima generație, temeiul).
 - `grades`, `components` (`TC`, `CS`, `CDEOS`), `areas` (în ordinea din anexă), `standardSubjects`.
 - `rows`, în ordinea din anexă: `area`, `subject` (cod standard) sau `position` + `label` (rânduri fără disciplină concretă),
-  `notes`, `hours[componentă][clasă]` = număr (`0.5`), interval (`"1-3"`) sau `"-"` (nu se aplică), `cellNotes` opționale.
+  `notes`, `hours[componentă][clasă]` = număr (`0.5`), interval (`"1-3"`), `"-"` (nu se aplică) sau `{"annual": n}`
+  (ore anuale, de ex. instruire practică, stagii: nu se transformă niciodată în ore săptămânale și nu intră în totalurile
+  săptămânale), `cellNotes` opționale, `teacherGroup` opțional (de ex. `INV`: disciplinele predate de învățătorul clasei).
 - `references`: totalul pe clasă, totalurile pe componentă și subtotalurile ariilor pe componentă, așa cum apar în anexă.
 - `notes` (notele anexei) și `optionalExamples` (exemplele de opționale, doar ca text).
+- **Plan derivat** (regimuri intensive și bilingve, variante): `extends` (`code` al planului de bază, opțional
+  `templateVersion`) și `changes` (`removeRows`: referințe la rânduri prin `area`/`subject`/`position`/`label`; `rows`:
+  rânduri noi sau ore care înlocuiesc orele rândului existent, pe componentă și clasă, cu `after` pentru poziție).
+  La sincronizare planul se **materializează**: rezultă o matrice completă și independentă (o modificare ulterioară a
+  bazei nu schimbă versiunile deja importate). Clasificarea și aplicabilitatea lipsă se preiau din bază (de regulă se dă
+  doar regimul); clasele, componentele și ariile la fel; **totalurile de referință nu se moștenesc** – fiecare plan derivat
+  are totalurile din documentul lui. Limba (intensiv/bilingv) nu se fixează în plan: rămâne poziție generică.
+  Regimul bilingv nu se confundă cu predarea în limbile minorităților naționale.
+- **Clasa pregătitoare** este clasa 0 a ciclului primar.
 
 ## Decizii de reprezentare
 
