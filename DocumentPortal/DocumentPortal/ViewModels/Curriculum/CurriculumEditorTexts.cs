@@ -240,6 +240,7 @@ namespace DocumentPortal.ViewModels.Curriculum
             "Optional subject",
             "Integrated optional",
             "Position of the plan",
+            "Budget of hours",
         };
     }
 }

@@ -79,3 +79,133 @@
         }
     });
 })();
+
+// ---------------------------------------------------------------------------
+// Administration › Global framework plans › Synchronize the predefined plans.
+// The dialog shows the dry analysis made by the server; the chosen plans are
+// applied one per request (each in its own transaction), so the progress is
+// real. Nothing is decided in the browser: each answer gives the result.
+// ---------------------------------------------------------------------------
+(function () {
+    'use strict';
+
+    var modal = document.getElementById('ptModal');
+    if (!modal) return;
+
+    function format(text, args) {
+        return (text || '').replace(/\{(\d+)\}/g, function (m, i) { return args[i] !== undefined ? args[i] : m; });
+    }
+
+    // Wide dialogs (data-pt-wide in the content).
+    new MutationObserver(function () {
+        var dialog = modal.querySelector('.modal-dialog');
+        if (dialog) dialog.classList.toggle('modal-xl', !!modal.querySelector('[data-pt-wide]'));
+    }).observe(modal.querySelector('.modal-content'), { childList: true });
+
+    function boxes(root) { return Array.prototype.slice.call(root.querySelectorAll('input[name=codes]:not(:disabled)')); }
+
+    function refreshSelection(root) {
+        var all = root.querySelector('[data-cu-sync-all]');
+        var list = boxes(root);
+        var checked = list.filter(function (b) { return b.checked; }).length;
+        if (all) { all.checked = checked > 0 && checked === list.length; all.indeterminate = checked > 0 && checked < list.length; }
+        var apply = modal.querySelector('[data-cu-sync-apply]');
+        if (apply) apply.disabled = checked === 0;
+    }
+
+    modal.addEventListener('change', function (event) {
+        var root = event.target.closest('[data-cu-sync]');
+        if (!root) return;
+        if (event.target.matches('[data-cu-sync-all]')) boxes(root).forEach(function (b) { b.checked = event.target.checked; });
+        refreshSelection(root);
+    });
+
+    modal.addEventListener('click', function (event) {
+        var button = event.target.closest('[data-cu-sync-apply]');
+        if (!button) return;
+        var root = modal.querySelector('[data-cu-sync]');
+        if (!root) return;
+        var codes = boxes(root).filter(function (b) { return b.checked; }).map(function (b) { return b.value; });
+        if (codes.length === 0) return;
+
+        var token = root.querySelector('input[name=__RequestVerificationToken]').value;
+        var progress = root.querySelector('[data-cu-sync-progress]');
+        var bar = progress.querySelector('.progress-bar');
+        var text = root.querySelector('[data-cu-sync-progress-text]');
+        var counts = { inserted: 0, version: 0, updated: 0, ignored: 0, subjects: 0, warnings: 0, error: 0 };
+        button.disabled = true;
+        root.querySelectorAll('input[type=checkbox]').forEach(function (b) { b.disabled = true; });
+        progress.hidden = false;
+        root.setAttribute('aria-busy', 'true');
+
+        function step(i) {
+            var pct = Math.round(i * 100 / codes.length);
+            bar.style.width = pct + '%';
+            progress.querySelector('[role=progressbar]').setAttribute('aria-valuenow', String(pct));
+            if (i >= codes.length) return Promise.resolve();
+            var row = root.querySelector('[data-cu-sync-row="' + codes[i] + '"]');
+            var name = row ? row.querySelector('th .fw-semibold').textContent : codes[i];
+            text.textContent = format(root.dataset.textProgress, [i + 1, codes.length, name]);
+            var body = new URLSearchParams();
+            body.append('code', codes[i]);
+            body.append('__RequestVerificationToken', token);
+            return fetch(root.dataset.url, {
+                method: 'POST', body: body, credentials: 'same-origin',
+                headers: { 'X-Requested-With': 'XMLHttpRequest', 'RequestVerificationToken': token }
+            })
+                .then(function (r) { return r.json().catch(function () { return { error: root.dataset.textFailed }; }); })
+                .then(function (data) {
+                    var status = row && row.querySelector('[data-cu-sync-status]');
+                    var action = row && row.querySelector('[data-cu-sync-action]');
+                    if (data.error) {
+                        counts.error++;
+                        if (action) action.textContent = data.error;
+                        if (status) status.className = 'cu-seed cu-seed--error';
+                        return;
+                    }
+                    counts[data.kind] = (counts[data.kind] || 0) + 1;
+                    counts.subjects += data.addedSubjects || 0;
+                    counts.warnings += (data.warnings || []).length;
+                    if (status) {
+                        status.textContent = data.status;
+                        status.className = 'cu-seed ' + (data.applied ? 'cu-seed--done' : data.kind === 'error' ? 'cu-seed--error' : 'cu-seed--existing');
+                    }
+                    if (data.applied && row) row.querySelectorAll('.cu-sync__message').forEach(function (m) { m.remove(); });
+                    if (action) {
+                        action.textContent = '';
+                        (data.messages || []).forEach(function (m) {
+                            var line = document.createElement('span');
+                            line.className = 'd-block';
+                            line.textContent = m;
+                            action.appendChild(line);
+                        });
+                        if (data.url) {
+                            var link = document.createElement('a');
+                            link.href = data.url;
+                            link.className = 'd-block small';
+                            link.textContent = button.dataset.openText || '↗';
+                            action.appendChild(link);
+                        }
+                    }
+                })
+                .catch(function () { counts.error++; })
+                .then(function () { return step(i + 1); });
+        }
+
+        step(0).then(function () {
+            root.removeAttribute('aria-busy');
+            bar.classList.remove('progress-bar-animated');
+            text.textContent = root.dataset.textDone;
+            var summary = root.querySelector('[data-cu-sync-summary]');
+            Object.keys(counts).forEach(function (k) {
+                var cell = summary.querySelector('[data-cu-count="' + k + '"]');
+                if (cell) cell.textContent = String(counts[k]);
+            });
+            summary.hidden = false;
+            summary.focus();
+            button.hidden = true;
+            // The list behind the dialog shows the new drafts.
+            document.dispatchEvent(new CustomEvent('pt:live-changed', { detail: {} }));
+        });
+    });
+})();

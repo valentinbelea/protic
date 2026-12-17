@@ -143,6 +143,7 @@ namespace DocumentPortal.Data.Configurations.Curriculum
             b.Property(x => x.Name).HasMaxLength(CurriculumLimits.TemplateName).IsRequired();
             b.Property(x => x.Description).HasMaxLength(CurriculumLimits.TemplateDescription);
             b.Property(x => x.Status).HasConversion<byte>();
+            b.Property(x => x.SourceContentHash).HasMaxLength(64).IsUnicode(false).IsFixedLength();
             foreach (var p in new[] { nameof(CurriculumTemplate.EducationCycleCode), nameof(CurriculumTemplate.EducationTrackCode),
                          nameof(CurriculumTemplate.ProfileCode), nameof(CurriculumTemplate.SpecializationCode),
                          nameof(CurriculumTemplate.StudyRegimeCode), nameof(CurriculumTemplate.TeachingLanguageCode) })
@@ -325,8 +326,8 @@ namespace DocumentPortal.Data.Configurations.Curriculum
                     + $" AND ([MaxWeeklyHours] IS NULL OR [MaxWeeklyHours] BETWEEN 0 AND {max})"
                     + " AND ([MinWeeklyHours] IS NULL OR [MaxWeeklyHours] IS NULL OR [MinWeeklyHours] <= [MaxWeeklyHours])"
                     + " AND ([WeeklyHours] IS NOT NULL OR [MinWeeklyHours] IS NOT NULL OR [MaxWeeklyHours] IS NOT NULL)");
-                // A reference is the total of a grade, of a component or of an area, never of both.
-                t.HasCheckConstraint("CK_CurriculumTemplateReferenceTotals_Scope", "[CurriculumComponentId] IS NULL OR [CurriculumAreaId] IS NULL");
+                // A reference is the total of a grade, of a component, of an area or of a component of an area
+                // (e.g. the TC and CS subtotals of an area in the source document).
             });
             b.HasKey(x => x.Id);
             b.Property(x => x.WeeklyHours).HasPrecision(5, 2);

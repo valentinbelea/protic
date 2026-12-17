@@ -83,6 +83,9 @@ builder.Services.AddScoped<DocumentPortal.Services.Curriculum.IStandardNomenclat
 builder.Services.AddScoped<DocumentPortal.Services.Curriculum.ICurriculumCatalogImporter, DocumentPortal.Services.Curriculum.CurriculumCatalogImporter>();
 builder.Services.AddScoped<DocumentPortal.Services.Curriculum.ICurriculumEditorService, DocumentPortal.Services.Curriculum.CurriculumEditorService>();
 builder.Services.AddScoped<DocumentPortal.Services.Curriculum.ICurriculumValidationService, DocumentPortal.Services.Curriculum.CurriculumValidationService>();
+// Predefined framework plans (OMEC 4350/2025…): read from the files deployed with the application, imported only on request.
+builder.Services.AddSingleton(new DocumentPortal.Services.Curriculum.CurriculumSeedOptions { Directory = Path.Combine(builder.Environment.ContentRootPath, "Data", "Seed", "Curriculum") });
+builder.Services.AddScoped<DocumentPortal.Services.Curriculum.ICurriculumTemplateSeedService, DocumentPortal.Services.Curriculum.CurriculumTemplateSeedService>();
 
 var app = builder.Build();
 

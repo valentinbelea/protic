@@ -17,9 +17,11 @@
     var core = window.CuEditorCore;
     if (!core) return;
 
-    var POSITIONS = ['LM1', 'LM2', 'OPT', 'OPTI'];
+    // BUG: a budget of hours of the plan (e.g. flexible CS, the CDEOȘ range), distributed by the school; not a subject.
+    var POSITIONS = ['LM1', 'LM2', 'OPT', 'OPTI', 'BUG'];
     var POSITION_NAMES = {
-        LM1: 'Modern language 1', LM2: 'Modern language 2', OPT: 'Optional subject', OPTI: 'Integrated optional', POS: 'Position of the plan'
+        LM1: 'Modern language 1', LM2: 'Modern language 2', OPT: 'Optional subject', OPTI: 'Integrated optional', POS: 'Position of the plan',
+        BUG: 'Budget of hours'
     };
     var MODE_KEY = 'cu-editor-mode';
     var current = null;

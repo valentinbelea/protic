@@ -108,7 +108,12 @@ namespace DocumentPortal.Models.Curriculum
         public const string Optional = "OPT";
         public const string IntegratedOptional = "OPTI";
         public const string Custom = "POS";
-        public static readonly string[] All = { ModernLanguage1, ModernLanguage2, Optional, IntegratedOptional, Custom };
+        /// <summary>
+        /// Budget of hours that the institution distributes (e.g. "CS flexibil", the CDEOȘ interval): counted in the totals
+        /// like any line, but it is not a subject.
+        /// </summary>
+        public const string Budget = "BUG";
+        public static readonly string[] All = { ModernLanguage1, ModernLanguage2, Optional, IntegratedOptional, Custom, Budget };
     }
 
     /// <summary>
@@ -156,6 +161,15 @@ namespace DocumentPortal.Models.Curriculum
         public string? SourceAnnex { get; set; }
         public string? SourceUrl { get; set; }
         public string? Notes { get; set; }
+
+        /// <summary>
+        /// SHA-256 (hex) of the normalized content of the predefined plan file the version was imported from; NULL for a
+        /// template not imported from a file. Detects the files already imported and the drafts changed after the import.
+        /// </summary>
+        public string? SourceContentHash { get; set; }
+        /// <summary>The platform administrator confirmed the content against the source document (reset when the content changes).</summary>
+        public DateTime? ContentVerifiedAt { get; set; }
+        public int? ContentVerifiedByUserId { get; set; }
 
         // Own nomenclature of the institution (institutional templates only).
         public int? EducationCycleId { get; set; }

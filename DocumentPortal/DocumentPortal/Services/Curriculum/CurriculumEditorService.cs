@@ -283,6 +283,7 @@ namespace DocumentPortal.Services.Curriculum
                 if (failure != null) return failure;
                 t.UpdatedAt = DateTime.UtcNow;
                 t.UpdatedByUserId = _tenant.UserId;
+                t.ContentVerifiedAt = null; t.ContentVerifiedByUserId = null;
                 if (t.SourceTemplateId != null && t.InstitutionId != null) t.IsModifiedFromSource = true;
                 using (t.InstitutionId == null ? _db.BeginPlatformScope() : null) await _db.SaveChangesAsync();
                 return ServiceResult.Ok();
@@ -620,7 +621,7 @@ namespace DocumentPortal.Services.Curriculum
                 var max = Round(r.Max);
                 var empty = weekly == null && min == null && max == null;
                 if (empty) continue;
-                if (!ctx.Grades.ContainsKey(r.Grade) || r.ComponentId != null && r.AreaId != null
+                if (!ctx.Grades.ContainsKey(r.Grade)
                     || r.ComponentId != null && r.ComponentId != 0 && !ctx.Components.Contains(r.ComponentId.Value)
                     || r.AreaId != null && !ctx.Areas.Contains(r.AreaId.Value)
                     || !ValidHours(weekly) || !ValidHours(min) || !ValidHours(max) || min > max

@@ -1,0 +1,118 @@
+@model DocumentPortal.ViewModels.Curriculum.SeedSyncModel
+@using DocumentPortal.ViewModels.Curriculum
+@{
+    var ctl = ViewContext.RouteData.Values["controller"]!.ToString();
+    var applicable = Model.Entries.Count(e => e.Entry.CanApply);
+}
+<div class="modal-header">
+    <h2 class="modal-title h5" id="cu-sync-title">@Localizer["Synchronize the predefined plans"]</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
+</div>
+<div class="modal-body" data-pt-wide data-cu-sync data-url="@Url.Action("SyncApply", ctl)"
+     data-text-progress="@Localizer.GetString("Applying {0} of {1}: {2}").Value" data-text-done="@Localizer["Synchronization finished."]"
+     data-text-failed="@Localizer["The request failed."]">
+    @Html.AntiForgeryToken()
+    <p class="small text-muted">
+        @Localizer["The framework plans are read from the files of the application (OMEC 4350/2025, annexes 2–5); nothing is downloaded. This analysis has not changed anything yet."]
+        @Localizer["Imported plans are created as drafts: they are never published or marked as official automatically, and published versions and the copies of the institutions are never changed."]
+    </p>
+    @if (Model.Entries.Count == 0)
+    {
+        <div class="alert alert-warning" role="alert">@Localizer["No predefined plan was found among the files of the application."]</div>
+    }
+    else
+    {
+        <table class="table table-sm align-middle cu-sync">
+            <caption class="visually-hidden">@Localizer["Predefined plans and their state in the global catalog"]</caption>
+            <thead>
+                <tr>
+                    <th scope="col" class="cu-sync__check">
+                        <input type="checkbox" class="form-check-input" data-cu-sync-all checked="@(applicable > 0)" disabled="@(applicable == 0)" aria-label="@Localizer["Select all the plans that can be applied"]" />
+                    </th>
+                    <th scope="col">@Localizer["Plan"]</th>
+                    <th scope="col">@Localizer["Annex"]</th>
+                    <th scope="col">@Localizer["Version"]</th>
+                    <th scope="col">@Localizer["Status"]</th>
+                    <th scope="col">@Localizer["Action"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model.Entries)
+                {
+                    var e = r.Entry;
+                    <tr data-cu-sync-row="@e.Code">
+                        <td class="cu-sync__check">
+                            <input type="checkbox" class="form-check-input" name="codes" value="@e.Code" checked="@e.CanApply" disabled="@(!e.CanApply)"
+                                   aria-label="@Localizer["Apply"]: @e.Name" />
+                        </td>
+                        <th scope="row" class="fw-normal">
+                            <span class="fw-semibold">@e.Name</span>
+                            <span class="d-block small text-muted">@e.Code · @e.FileName</span>
+                            @foreach (var m in r.Messages)
+                            {
+                                <span class="d-block small cu-sync__message">@m</span>
+                            }
+                            @foreach (var w in r.Warnings)
+                            {
+                                <span class="d-block small text-warning-emphasis"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> @w</span>
+                            }
+                        </th>
+                        <td>
+                            @(e.Annex ?? "—")
+                            @if (!string.IsNullOrEmpty(e.SourceUrl))
+                            {
+                                <a href="@e.SourceUrl" target="_blank" rel="noopener noreferrer" class="d-block small">@Localizer["Official document"] <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+                            }
+                        </td>
+                        <td class="text-nowrap">
+                            <span class="d-block">@Localizer["file"] v@(e.FileVersion)</span>
+                            @if (e.CatalogVersion != null && !e.CanApply)
+                            {
+                                <span class="d-block small text-muted">@Localizer["catalog"] v@(e.CatalogVersion)</span>
+                            }
+                            <span class="d-block small text-muted">@Localizer["data"] @e.DataVersion</span>
+                        </td>
+                        <td><span class="cu-seed @CurriculumLabels.SeedStatusCss(e.Status)" data-cu-sync-status>@Localizer[r.StatusKey]</span></td>
+                        <td data-cu-sync-action>
+                            @r.Action
+                            @if (r.DetailsUrl != null)
+                            {
+                                <a href="@r.DetailsUrl" class="d-block small">@Localizer["Open the template"]</a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+    <div class="cu-sync__progress" data-cu-sync-progress hidden>
+        <div class="progress" role="progressbar" aria-labelledby="cu-sync-progress-text" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 0%"></div>
+        </div>
+        <p class="small mt-1 mb-0" id="cu-sync-progress-text" data-cu-sync-progress-text aria-live="polite"></p>
+    </div>
+
+    <section class="cu-sync__summary" data-cu-sync-summary hidden aria-labelledby="cu-sync-summary-title" tabindex="-1">
+        <h3 class="h6" id="cu-sync-summary-title">@Localizer["Synchronization summary"]</h3>
+        <dl class="cu-sync__counts">
+            <div><dt>@Localizer["Inserted"]</dt><dd data-cu-count="inserted">0</dd></div>
+            <div><dt>@Localizer["New versions"]</dt><dd data-cu-count="version">0</dd></div>
+            <div><dt>@Localizer["Drafts updated"]</dt><dd data-cu-count="updated">0</dd></div>
+            <div><dt>@Localizer["Ignored"]</dt><dd data-cu-count="ignored">0</dd></div>
+            <div><dt>@Localizer["Standard subjects added"]</dt><dd data-cu-count="subjects">0</dd></div>
+            <div><dt>@Localizer["Warnings"]</dt><dd data-cu-count="warnings">0</dd></div>
+            <div><dt>@Localizer["Errors"]</dt><dd data-cu-count="error">0</dd></div>
+        </dl>
+        <p class="small text-muted mb-0">@Localizer["Review each imported plan against the official document, confirm its content, then mark it as official and publish it."]</p>
+    </section>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Close"]</button>
+    @if (applicable > 0)
+    {
+        <button type="button" class="btn btn-primary" data-cu-sync-apply data-open-text="@Localizer["Open the template"]">
+            <i class="bi bi-arrow-repeat" aria-hidden="true"></i> @Localizer["Apply the selected plans"]
+        </button>
+    }
+</div>

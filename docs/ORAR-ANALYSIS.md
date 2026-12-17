@@ -741,7 +741,7 @@ izolare pe instituție.
 | WeekType | tinyint NOT NULL DEFAULT 0 | 0 = ambele, 1 = A, 2 = B |
 | Reason | nvarchar(200) | |
 
-### 4.8 Planuri de învățământ *(nivelurile 1–2, catalogul de template-uri: implementate în etapa 4.1.1; editorul matriceal: etapa 4.1.2)*
+### 4.8 Planuri de învățământ *(nivelurile 1–2, catalogul de template-uri: implementate în etapa 4.1.1; editorul matriceal: etapa 4.1.2; planurile-cadru predefinite: etapa 4.1.3)*
 
 Configurarea are patru niveluri:
 1. **template global** (platformă), întreținut de administratorul platformei;
@@ -856,7 +856,7 @@ Stările asocierii unui element standard:
   - o versiune Draft se înlocuiește;
   - o versiune publicată sau arhivată nu se modifică niciodată: rezultatul este „neschimbat” sau „conflict”.
 - Setul `test` conține exclusiv date fictive: coduri `TEST-`, niciodată oficiale, refuzate în mediul Production.
-- **Catalogul oficial nu este populat**: încărcarea planurilor-cadru oficiale (sursa viitoare: anexele 2–5 ale OMEC 4350/2025, pe edu.ro) este o cerință separată. Nu se introduc valori aproximative.
+- **Catalogul oficial** se populează în etapa 4.1.3 cu planurile-cadru din anexele 2–5 ale OMEC 4350/2025 (vezi mai jos, „Planurile-cadru predefinite”). Nu se introduc valori aproximative.
 
 **Drepturi:**
 
@@ -884,6 +884,11 @@ Completări de model (migrația `AddCurriculumTemplateEditor`):
 - tabele noi: `CurriculumTemplateAreas` și `CurriculumTemplateComponents` (ariile și componentele planului, cu ordinea lor), `CurriculumTemplateReferenceTotals` (totaluri de referință pe clasă, componentă sau arie; doar comparate, nu adunate), `CurriculumTemplateActivityHours` (distribuirea pe tipuri de activitate).
 - Serviciile: `ICurriculumEditorService` (încărcare, salvarea diferențelor, `keyMap` pentru rândurile noi), `ICurriculumValidationService`, `CurriculumMatrix` (calculul totalurilor). Copiile, preluările și versiunile noi preiau tot conținutul.
 - Migrația completează pe datele existente `ValueKind` și `RowNumber`. Instrucțiunile de date rulează prin `EXEC(N'…')`, deoarece în scriptul SQL idempotent sunt în același lot cu `ALTER TABLE` care adaugă coloanele.
+
+**Planurile-cadru predefinite** *(etapa 4.1.3)*. Planurile-cadru din OMEC 4350/2025, anexele 2–5 (liceu, filiera teoretică, frecvență zi: matematică-informatică, științe ale naturii, științe sociale, filologie), sunt transcrise în fișiere JSON autonome, cu coduri stabile (`Data/Seed/Curriculum/OMEC-4350-2025/`, formatul și deciziile de reprezentare în `Data/Seed/Curriculum/README.md`). Sunt template-uri globale, clasa de intrare a IX-a, aplicabile generațiilor din 2026 (art. 39–40: 2026–2027 IX, 2027–2028 IX–X, 2028–2029 IX–XI, 2029–2030 IX–XII).
+- `ICurriculumTemplateSeedService`: analiza (fără scrieri) și aplicarea idempotentă, pe baza unei amprente SHA-256 a conținutului. Planul lipsă se creează ca ciornă; o versiune publicată nu se modifică (conținutul schimbat devine o ciornă nouă, legată de versiunea anterioară); o ciornă needitată se actualizează; copiile instituțiilor nu se ating; disciplinele standard lipsă se adaugă în nomenclator. Nimic nu se descarcă și nimic nu se importă la pornire.
+- Interfața: Administrare › Planuri-cadru globale › „Sincronizează planurile predefinite” (administratorul global): previzualizare (Plan, Anexă, Versiune, Stare, Acțiune), selecție, aplicare cu progres și rezumat. Pe pagina template-ului importat, un panou de verificare: documentul oficial, verificarea în editor, confirmarea conținutului și „Marchează oficial și publică”. Publicarea și marcarea oficială sunt refuzate până la confirmare; orice editare retrage confirmarea.
+- Completări de model (migrația `AddCurriculumCatalogSync`): poziția `BUG` (buget de ore: CS flexibil, plaja CDEOȘ; nu este disciplină), totaluri de referință pe arie **și** componentă (subtotalurile ariilor din anexe; s-a eliminat CHECK-ul care limita domeniul referinței), coloanele `SourceContentHash`, `ContentVerifiedAt`, `ContentVerifiedByUserId` pe `CurriculumTemplates`. Categoriile de opționale CDEOȘ sunt păstrate ca text în observațiile celulelor.
 
 **Niveluri ulterioare (3–4), propunerea inițială revizuită.** Planul anual (`CurriculumPlans`, legat de `SchoolYearId`) va porni dintr-un template instituțional publicat și va adăuga organizarea:
 - orele de teorie și laborator;
@@ -1351,7 +1356,8 @@ UI „Generare” ──► GenerationService.Enqueue() ──► GenerationRuns
 | 3.2 | Clase și grupe **(implementată)** | `StudentClasses` (schimb moștenit/personalizat, sală de bază, diriginte, legătura cu anul anterior), `StudentGroupSets`, `StudentGroups`, `StudentGroupSetSubjects`, `IStudentGroupConflictService`; generarea claselor (total dorit, completarea golurilor, previzualizare editabilă), generarea grupelor (după număr, capacitate sau sală), bare segmentate editabile prin tragere, repartizarea sălilor de bază, „Preia clasele din anul anterior”; Orar › Configurare › Clase și grupe | 3.1 |
 | 4.1.1 | Catalogul de template-uri pentru planurile de învățământ **(implementată)** | `StandardNomenclatureItems` (identificatori standard) și asocierile `StandardItemId` din nomenclatoarele instituției, `CurriculumComponents`, `CurriculumAreas`, `CurriculumTemplates` (globale și instituționale, versiuni, proveniență, generații), `CurriculumTemplateGrades`, `CurriculumTemplateItems`, `CurriculumTemplateItemHours`; `ICurriculumTemplateEligibilityService` (aplicabilitate progresivă pe generații), preluarea în instituție cu asocieri, importul idempotent al catalogului (doar date fictive de test; catalogul oficial este o cerință separată); Administrare › Planuri-cadru globale; Orar › Planuri de învățământ (Catalog național, Template-urile instituției) | 2.3, 2.4 |
 | 4.1.2 | Editorul matriceal al template-urilor **(implementată)** | Editorul suprapus (editabil sau doar citire) din catalogul global și din template-urile instituției: matrice clase × componente, arii reordonabile, editare ca în Excel (selecție, copiere/lipire, umplere, undo/redo), proprietăți pe celulă (fix, interval, anual, nu se aplică), totaluri și referințe, distribuirea pe activități (doar instituțional), panoul de verificare, salvarea diferențelor cu `RowVersion`, publicare și versiune nouă; `CurriculumTemplateAreas`, `CurriculumTemplateComponents`, `CurriculumTemplateReferenceTotals`, `CurriculumTemplateActivityHours`, coloanele noi pe linii și ore | 4.1.1 |
-| 4 | Planuri anuale, particularizări și încadrare | Planul anual pornind din template-ul instituțional, particularizările pe clasă, încadrarea cu validări și totaluri | 3, 4.1.2 |
+| 4.1.3 | Planurile-cadru predefinite (OMEC 4350/2025, anexele 2–5) **(implementată)** | Fișierele JSON ale celor patru planuri, `ICurriculumTemplateSeedService` (analiză, aplicare idempotentă, protecția versiunilor publicate și a copiilor instituționale), dialogul de sincronizare, verificarea și publicarea ca oficial; poziția `BUG`, referințele pe arie și componentă, coloanele de amprentă și de confirmare | 4.1.2 |
+| 4 | Planuri anuale, particularizări și încadrare | Planul anual pornind din template-ul instituțional, particularizările pe clasă, încadrarea cu validări și totaluri | 3, 4.1.3 |
 | 5 | Disponibilități și reguli | `AvailabilityRules` (pe `TeacherInstitutionId`), `ConstraintDefinitions` (seed) și `ScheduleRules`; folosește limitele din `TeacherYearSettings` (etapa 2.5) | 4 |
 | 6 | Orar manual și validator | `Timetables`, `TimetableEntries`, `TimetableValidator`, grile de vizualizare, editare manuală, blocare | 5 |
 | 7 | Prototipul motorului CP-SAT | Proiect separat de test/consolă pe date reale; calibrare | 5 (paralel cu 6) |

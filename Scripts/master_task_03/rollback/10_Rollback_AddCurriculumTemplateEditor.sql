@@ -7,6 +7,7 @@
    Requirement, Notes, MethodNotes din CurriculumTemplateItemHours – se pierd tipul valorilor, cerința și
    observațiile pe celule, pozițiile generice și gruparea liniilor pe rânduri (liniile și orele rămân).
    Rulați doar dacă trebuie anulată instalarea și după backup.
+   Precondiție: rollback-ul etapei 4.1.3 a fost rulat mai întâi.
    Readuce baza la migrația 20261216145726_AddCurriculumTemplates.
    ============================================================================= */
 SET NOCOUNT ON;
@@ -23,6 +24,13 @@ GO
 IF OBJECT_ID(N'[dbo].[__EFMigrationsHistory]', N'U') IS NULL
 BEGIN
     RAISERROR(N'Precondiție neîndeplinită: tabela __EFMigrationsHistory nu există. Rulați mai întâi 00_BaselineMigrationsHistory.sql.', 16, 1);
+    SET NOEXEC ON;   -- nu se mai execută nimic din script
+END;
+GO
+
+IF EXISTS (SELECT 1 FROM [dbo].[__EFMigrationsHistory] WHERE [MigrationId] = N'20261217125246_AddCurriculumCatalogSync')
+BEGIN
+    RAISERROR(N'Rulați mai întâi rollback/11_Rollback_AddCurriculumCatalogSync.sql (migrația 20261217125246_AddCurriculumCatalogSync este încă aplicată).', 16, 1);
     SET NOEXEC ON;   -- nu se mai execută nimic din script
 END;
 GO

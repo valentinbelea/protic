@@ -131,7 +131,8 @@ namespace DocumentPortal.Services.Curriculum
         Task<ServiceResult<int>> SaveItemAsync(int templateId, int? itemId, ItemInput input);
         Task<ServiceResult> DeleteItemAsync(int itemId);
         Task<IReadOnlyList<ServiceMessage>> CheckPublishAsync(int id);
-        Task<ServiceResult> PublishAsync(int id);
+        /// <summary>Publishes a Draft; with <paramref name="markOfficial"/> (global templates) also marks it official, in the same transaction.</summary>
+        Task<ServiceResult> PublishAsync(int id, bool markOfficial = false);
         Task<ServiceResult> ArchiveAsync(int id);
         Task<ServiceResult<int>> NewVersionAsync(int id);
         Task<ServiceResult<int>> DuplicateAsync(int id, DuplicateInput input);
@@ -496,6 +497,7 @@ namespace DocumentPortal.Services.Curriculum
                 if (failure != null) return failure;
                 current.UpdatedAt = DateTime.UtcNow;
                 current.UpdatedByUserId = _tenant.UserId;
+                current.ContentVerifiedAt = null; current.ContentVerifiedByUserId = null;
                 if (current.SourceTemplateId != null && current.InstitutionId != null) current.IsModifiedFromSource = true;
                 using (current.InstitutionId == null ? _db.BeginPlatformScope() : null) await _db.SaveChangesAsync();
                 return ServiceResult.Ok();
@@ -694,10 +696,15 @@ namespace DocumentPortal.Services.Curriculum
             }, InstitutionTx.Conflict<int>);
         }
 
+        /// <summary>An imported Draft whose content was not confirmed against the official document yet.</summary>
+        public static bool NeedsConfirmation(CurriculumTemplate t) =>
+            t.Status == CurriculumTemplateStatus.Draft && t.SourceContentHash != null && t.ContentVerifiedAt == null;
+
         private void Touch(CurriculumTemplate template)
         {
             template.UpdatedAt = DateTime.UtcNow;
             template.UpdatedByUserId = _tenant.UserId;
+            template.ContentVerifiedAt = null; template.ContentVerifiedByUserId = null;
             if (template.SourceTemplateId != null && template.InstitutionId != null) template.IsModifiedFromSource = true;
         }
 
@@ -878,7 +885,7 @@ namespace DocumentPortal.Services.Curriculum
             return Validate(t, await StandardLookup.LoadAsync(_db), null);
         }
 
-        public async Task<ServiceResult> PublishAsync(int id)
+        public async Task<ServiceResult> PublishAsync(int id, bool markOfficial = false)
         {
             var t = await _db.CurriculumTemplates.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id);
             var p = Permissions;
@@ -889,6 +896,14 @@ namespace DocumentPortal.Services.Curriculum
                 _db.ChangeTracker.Clear();
                 var current = await LoadFullAsync(id, true);
                 if (current!.Status != CurriculumTemplateStatus.Draft) return ServiceResult.Fail(ServiceErrorKind.Conflict, CurriculumMessages.NotDraft);
+                // A template imported from the predefined plans is published only after its content was confirmed.
+                if (NeedsConfirmation(current)) return ServiceResult.Fail(ServiceErrorKind.Validation, CurriculumSeedMessages.ConfirmRequired);
+                if (markOfficial)
+                {
+                    if (current.InstitutionId != null) return ServiceResult.Fail(ServiceErrorKind.Validation, CurriculumMessages.NotGlobal);
+                    if (string.IsNullOrWhiteSpace(current.SourceDocumentName) || string.IsNullOrWhiteSpace(current.SourceDocumentNumber) && current.SourceDocumentDate == null)
+                        return ServiceResult.Fail(ServiceErrorKind.Validation, CurriculumMessages.OfficialNeedsSource);
+                }
                 var problems = Validate(current, await StandardLookup.LoadAsync(_db), null);
                 if (problems.Count > 0) return ServiceResult.Fail(ServiceErrorKind.Validation, problems[0], null, problems.Skip(1).ToList());
                 // The errors of the plan check (values, distribution on activities, associations…) also block publishing.
@@ -900,6 +915,7 @@ namespace DocumentPortal.Services.Curriculum
                     if (errors.Count > 0) return ServiceResult.Fail(ServiceErrorKind.Validation, errors[0], null, errors.Skip(1).ToList());
                 }
                 current.Status = CurriculumTemplateStatus.Published;
+                if (markOfficial) current.IsOfficial = true;
                 current.PublishedAt = DateTime.UtcNow;
                 current.PublishedByUserId = _tenant.UserId;
                 current.UpdatedAt = current.PublishedAt;
@@ -927,6 +943,7 @@ namespace DocumentPortal.Services.Curriculum
                 if (t.Status == CurriculumTemplateStatus.Archived) return ServiceResult.Fail(ServiceErrorKind.Conflict, CurriculumMessages.ArchivedReadOnly);
                 if (official && (string.IsNullOrWhiteSpace(t.SourceDocumentName) || string.IsNullOrWhiteSpace(t.SourceDocumentNumber) && t.SourceDocumentDate == null))
                     return ServiceResult.Fail(ServiceErrorKind.Validation, CurriculumMessages.OfficialNeedsSource);
+                if (official && NeedsConfirmation(t)) return ServiceResult.Fail(ServiceErrorKind.Validation, CurriculumSeedMessages.ConfirmRequired);
                 t.IsOfficial = official;
                 return null;
             });

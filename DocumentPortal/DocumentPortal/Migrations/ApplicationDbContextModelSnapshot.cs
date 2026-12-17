@@ -637,6 +637,12 @@ namespace DocumentPortal.Migrations
                         .HasMaxLength(30)
                         .HasColumnType("nvarchar(30)");
 
+                    b.Property<DateTime?>("ContentVerifiedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("ContentVerifiedByUserId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2(0)");
 
@@ -718,6 +724,12 @@ namespace DocumentPortal.Migrations
                     b.Property<string>("SourceAnnex")
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("SourceContentHash")
+                        .HasMaxLength(64)
+                        .IsUnicode(false)
+                        .HasColumnType("char(64)")
+                        .IsFixedLength();
 
                     b.Property<DateTime?>("SourceDocumentDate")
                         .HasColumnType("date");
@@ -1194,8 +1206,6 @@ namespace DocumentPortal.Migrations
 
                     b.ToTable("CurriculumTemplateReferenceTotals", null, t =>
                         {
-                            t.HasCheckConstraint("CK_CurriculumTemplateReferenceTotals_Scope", "[CurriculumComponentId] IS NULL OR [CurriculumAreaId] IS NULL");
-
                             t.HasCheckConstraint("CK_CurriculumTemplateReferenceTotals_Values", "([WeeklyHours] IS NULL OR [WeeklyHours] BETWEEN 0 AND 60) AND ([MinWeeklyHours] IS NULL OR [MinWeeklyHours] BETWEEN 0 AND 60) AND ([MaxWeeklyHours] IS NULL OR [MaxWeeklyHours] BETWEEN 0 AND 60) AND ([MinWeeklyHours] IS NULL OR [MaxWeeklyHours] IS NULL OR [MinWeeklyHours] <= [MaxWeeklyHours]) AND ([WeeklyHours] IS NOT NULL OR [MinWeeklyHours] IS NOT NULL OR [MaxWeeklyHours] IS NOT NULL)");
                         });
                 });

@@ -276,7 +276,8 @@ namespace DocumentPortal.Services.Curriculum
                 var total = CurriculumMatrix.ForReference(d, r);
                 var cmp = CurriculumMatrix.Compare(total, r);
                 if (cmp == null || cmp.Status == ReferenceStatus.Ok) continue;
-                var scope = r.AreaId != null ? $"{c.Areas.GetValueOrDefault(r.AreaId.Value)}, {G(r.Grade)}"
+                var scope = r.AreaId != null
+                    ? $"{c.Areas.GetValueOrDefault(r.AreaId.Value)}{(r.ComponentId is > 0 ? " · " + c.Components.GetValueOrDefault(r.ComponentId.Value)?.Code : "")}, {G(r.Grade)}"
                     : r.ComponentId != null ? $"{(r.ComponentId == 0 ? "—" : c.Components.GetValueOrDefault(r.ComponentId.Value)?.Code)}, {G(r.Grade)}"
                     : G(r.Grade);
                 var entered = total.IsFixed ? H(total.Min) : $"{H(total.Min)}–{H(total.Max)}";

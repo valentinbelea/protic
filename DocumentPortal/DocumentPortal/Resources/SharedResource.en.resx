@@ -5676,4 +5676,268 @@
   <data name="Position of the plan" xml:space="preserve">
     <value>Position of the plan</value>
   </data>
+  <data name="A new draft v{0} will be created." xml:space="preserve">
+    <value>A new draft v{0} will be created.</value>
+  </data>
+  <data name="Action" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Apply the selected plans" xml:space="preserve">
+    <value>Apply the selected plans</value>
+  </data>
+  <data name="Applying {0} of {1}: {2}" xml:space="preserve">
+    <value>Applying {0} of {1}: {2}</value>
+  </data>
+  <data name="Check the content and the totals in the editor" xml:space="preserve">
+    <value>Check the content and the totals in the editor</value>
+  </data>
+  <data name="Confirm that the content was checked against the official document?" xml:space="preserve">
+    <value>Confirm that the content was checked against the official document?</value>
+  </data>
+  <data name="Confirm the content" xml:space="preserve">
+    <value>Confirm the content</value>
+  </data>
+  <data name="Confirm the content of the imported template (checked against the official document) before publishing it or marking it as official." xml:space="preserve">
+    <value>Confirm the content of the imported template (checked against the official document) before publishing it or marking it as official.</value>
+  </data>
+  <data name="Content changed" xml:space="preserve">
+    <value>Content changed</value>
+  </data>
+  <data name="Content confirmed on {0}. It can be marked as official and published." xml:space="preserve">
+    <value>Content confirmed on {0}. It can be marked as official and published.</value>
+  </data>
+  <data name="Create draft version v{0}" xml:space="preserve">
+    <value>Create draft version v{0}</value>
+  </data>
+  <data name="Create draft v{0}" xml:space="preserve">
+    <value>Create draft v{0}</value>
+  </data>
+  <data name="Draft v{0} created." xml:space="preserve">
+    <value>Draft v{0} created.</value>
+  </data>
+  <data name="Draft v{0} updated." xml:space="preserve">
+    <value>Draft v{0} updated.</value>
+  </data>
+  <data name="Drafts updated" xml:space="preserve">
+    <value>Drafts updated</value>
+  </data>
+  <data name="Grade {0} is outside the education cycle." xml:space="preserve">
+    <value>Grade {0} is outside the education cycle.</value>
+  </data>
+  <data name="Identical to version v{0}." xml:space="preserve">
+    <value>Identical to version v{0}.</value>
+  </data>
+  <data name="Ignored" xml:space="preserve">
+    <value>Ignored</value>
+  </data>
+  <data name="Imported as a draft. Compare it with the official document (subjects, hours, totals, notes), then confirm the content. Until then it cannot be published or marked as official." xml:space="preserve">
+    <value>Imported as a draft. Compare it with the official document (subjects, hours, totals, notes), then confirm the content. Until then it cannot be published or marked as official.</value>
+  </data>
+  <data name="Imported from the predefined plans of the application" xml:space="preserve">
+    <value>Imported from the predefined plans of the application</value>
+  </data>
+  <data name="Imported plans are created as drafts: they are never published or marked as official automatically, and published versions and the copies of the institutions are never changed." xml:space="preserve">
+    <value>Imported plans are created as drafts: they are never published or marked as official automatically, and published versions and the copies of the institutions are never changed.</value>
+  </data>
+  <data name="Incomplete data" xml:space="preserve">
+    <value>Incomplete data</value>
+  </data>
+  <data name="Inserted" xml:space="preserve">
+    <value>Inserted</value>
+  </data>
+  <data name="Mark as official and publish" xml:space="preserve">
+    <value>Mark as official and publish</value>
+  </data>
+  <data name="Mark this version as official and publish it? It then appears in the national catalog and its content can no longer be changed." xml:space="preserve">
+    <value>Mark this version as official and publish it? It then appears in the national catalog and its content can no longer be changed.</value>
+  </data>
+  <data name="Missing field: {0}." xml:space="preserve">
+    <value>Missing field: {0}.</value>
+  </data>
+  <data name="New version available" xml:space="preserve">
+    <value>New version available</value>
+  </data>
+  <data name="New versions" xml:space="preserve">
+    <value>New versions</value>
+  </data>
+  <data name="New in catalog" xml:space="preserve">
+    <value>New in catalog</value>
+  </data>
+  <data name="No action" xml:space="preserve">
+    <value>No action</value>
+  </data>
+  <data name="No predefined plan has the code {0}." xml:space="preserve">
+    <value>No predefined plan has the code {0}.</value>
+  </data>
+  <data name="No predefined plan was found among the files of the application." xml:space="preserve">
+    <value>No predefined plan was found among the files of the application.</value>
+  </data>
+  <data name="Nothing to apply." xml:space="preserve">
+    <value>Nothing to apply.</value>
+  </data>
+  <data name="Official document" xml:space="preserve">
+    <value>Official document</value>
+  </data>
+  <data name="Only a draft can be confirmed." xml:space="preserve">
+    <value>Only a draft can be confirmed.</value>
+  </data>
+  <data name="Open the official document" xml:space="preserve">
+    <value>Open the official document</value>
+  </data>
+  <data name="Open the template" xml:space="preserve">
+    <value>Open the template</value>
+  </data>
+  <data name="Plan" xml:space="preserve">
+    <value>Plan</value>
+  </data>
+  <data name="Predefined plan" xml:space="preserve">
+    <value>Predefined plan</value>
+  </data>
+  <data name="Predefined plans and their state in the global catalog" xml:space="preserve">
+    <value>Predefined plans and their state in the global catalog</value>
+  </data>
+  <data name="Published versions are never changed: a new draft version v{0} will be created." xml:space="preserve">
+    <value>Published versions are never changed: a new draft version v{0} will be created.</value>
+  </data>
+  <data name="Review each imported plan against the official document, confirm its content, then mark it as official and publish it." xml:space="preserve">
+    <value>Review each imported plan against the official document, confirm its content, then mark it as official and publish it.</value>
+  </data>
+  <data name="Review of the imported plan" xml:space="preserve">
+    <value>Review of the imported plan</value>
+  </data>
+  <data name="Row {0}: give either a subject or a position with a label." xml:space="preserve">
+    <value>Row {0}: give either a subject or a position with a label.</value>
+  </data>
+  <data name="Select all the plans that can be applied" xml:space="preserve">
+    <value>Select all the plans that can be applied</value>
+  </data>
+  <data name="Standard subjects added" xml:space="preserve">
+    <value>Standard subjects added</value>
+  </data>
+  <data name="Synchronization finished." xml:space="preserve">
+    <value>Synchronization finished.</value>
+  </data>
+  <data name="Synchronization summary" xml:space="preserve">
+    <value>Synchronization summary</value>
+  </data>
+  <data name="Synchronize the predefined plans" xml:space="preserve">
+    <value>Synchronize the predefined plans</value>
+  </data>
+  <data name="The catalog already has a newer version (v{0}) than the file (v{1})." xml:space="preserve">
+    <value>The catalog already has a newer version (v{0}) than the file (v{1}).</value>
+  </data>
+  <data name="The code {0} appears in more than one file ({1})." xml:space="preserve">
+    <value>The code {0} appears in more than one file ({1}).</value>
+  </data>
+  <data name="The confirmation of the content was withdrawn." xml:space="preserve">
+    <value>The confirmation of the content was withdrawn.</value>
+  </data>
+  <data name="The content was confirmed." xml:space="preserve">
+    <value>The content was confirmed.</value>
+  </data>
+  <data name="The draft v{0} was changed in the application after the import; it is left unchanged. Publish or delete it to import the file." xml:space="preserve">
+    <value>The draft v{0} was changed in the application after the import; it is left unchanged. Publish or delete it to import the file.</value>
+  </data>
+  <data name="The draft v{0}, unchanged since its import, will be updated." xml:space="preserve">
+    <value>The draft v{0}, unchanged since its import, will be updated.</value>
+  </data>
+  <data name="The file cannot be read: {0}." xml:space="preserve">
+    <value>The file cannot be read: {0}.</value>
+  </data>
+  <data name="The file is marked as incomplete ({0})." xml:space="preserve">
+    <value>The file is marked as incomplete ({0}).</value>
+  </data>
+  <data name="The framework plans are read from the files of the application (OMEC 4350/2025, annexes 2–5); nothing is downloaded. This analysis has not changed anything yet." xml:space="preserve">
+    <value>The framework plans are read from the files of the application (OMEC 4350/2025, annexes 2–5); nothing is downloaded. This analysis has not changed anything yet.</value>
+  </data>
+  <data name="The hours do not match the official totals: {0}" xml:space="preserve">
+    <value>The hours do not match the official totals: {0}</value>
+  </data>
+  <data name="The request failed." xml:space="preserve">
+    <value>The request failed.</value>
+  </data>
+  <data name="The standard subject {0} ({1}) was added to the nomenclature." xml:space="preserve">
+    <value>The standard subject {0} ({1}) was added to the nomenclature.</value>
+  </data>
+  <data name="The standard subject {0} ({1}) will be added to the nomenclature." xml:space="preserve">
+    <value>The standard subject {0} ({1}) will be added to the nomenclature.</value>
+  </data>
+  <data name="The standard subject {0} of the file is invalid (code, name or short name)." xml:space="preserve">
+    <value>The standard subject {0} of the file is invalid (code, name or short name).</value>
+  </data>
+  <data name="The standard subject {0} is named &quot;{1}&quot; in the nomenclature and &quot;{2}&quot; in the file; the nomenclature is kept." xml:space="preserve">
+    <value>The standard subject {0} is named "{1}" in the nomenclature and "{2}" in the file; the nomenclature is kept.</value>
+  </data>
+  <data name="The subject {0} is neither in the standard nomenclature nor among the subjects of the file." xml:space="preserve">
+    <value>The subject {0} is neither in the standard nomenclature nor among the subjects of the file.</value>
+  </data>
+  <data name="The template was marked as official and published." xml:space="preserve">
+    <value>The template was marked as official and published.</value>
+  </data>
+  <data name="Unknown code {0} ({1})." xml:space="preserve">
+    <value>Unknown code {0} ({1}).</value>
+  </data>
+  <data name="Unknown file format: expected {0}, version {1}." xml:space="preserve">
+    <value>Unknown file format: expected {0}, version {1}.</value>
+  </data>
+  <data name="Update draft v{0}" xml:space="preserve">
+    <value>Update draft v{0}</value>
+  </data>
+  <data name="Validation error" xml:space="preserve">
+    <value>Validation error</value>
+  </data>
+  <data name="Version v{0} was imported from this content and changed in the application afterwards; it is left unchanged." xml:space="preserve">
+    <value>Version v{0} was imported from this content and changed in the application afterwards; it is left unchanged.</value>
+  </data>
+  <data name="Withdraw the confirmation" xml:space="preserve">
+    <value>Withdraw the confirmation</value>
+  </data>
+  <data name="catalog" xml:space="preserve">
+    <value>catalog</value>
+  </data>
+  <data name="data" xml:space="preserve">
+    <value>data</value>
+  </data>
+  <data name="file" xml:space="preserve">
+    <value>file</value>
+  </data>
+  <data name="{0} appears twice in the file." xml:space="preserve">
+    <value>{0} appears twice in the file.</value>
+  </data>
+  <data name="{0} is longer than {1} characters." xml:space="preserve">
+    <value>{0} is longer than {1} characters.</value>
+  </data>
+  <data name="{0}, {1}, grade {2}: a note is given for a cell without value." xml:space="preserve">
+    <value>{0}, {1}, grade {2}: a note is given for a cell without value.</value>
+  </data>
+  <data name="{0}, {1}, grade {2}: invalid value &quot;{3}&quot;." xml:space="preserve">
+    <value>{0}, {1}, grade {2}: invalid value "{3}".</value>
+  </data>
+  <data name="Reference total {0}: invalid value &quot;{1}&quot;." xml:space="preserve">
+    <value>Reference total {0}: invalid value "{1}".</value>
+  </data>
+  <data name="{0}: grade {1} is not among the grades of the file." xml:space="preserve">
+    <value>{0}: grade {1} is not among the grades of the file.</value>
+  </data>
+  <data name="{0}: the area {1} is not among the areas of the file." xml:space="preserve">
+    <value>{0}: the area {1} is not among the areas of the file.</value>
+  </data>
+  <data name="{0}: the component {1} is not among the components of the file." xml:space="preserve">
+    <value>{0}: the component {1} is not among the components of the file.</value>
+  </data>
+  <data name="{0}: unknown position {1}." xml:space="preserve">
+    <value>{0}: unknown position {1}.</value>
+  </data>
+  <data name="Budget of hours" xml:space="preserve">
+    <value>Budget of hours</value>
+  </data>
+  <data name="Applied" xml:space="preserve">
+    <value>Applied</value>
+  </data>
+  <data name="Standard subjects that will be added to the nomenclature: {0}." xml:space="preserve">
+    <value>Standard subjects that will be added to the nomenclature: {0}.</value>
+  </data>
+  <data name="Standard subjects added to the nomenclature: {0}." xml:space="preserve">
+    <value>Standard subjects added to the nomenclature: {0}.</value>
+  </data>
 </root>

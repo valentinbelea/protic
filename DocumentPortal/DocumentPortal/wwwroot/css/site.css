@@ -1581,6 +1581,24 @@ body.sh-dragging { cursor: ew-resize; user-select: none; }
 .cu-status--archived { background: var(--pt-locked); color: var(--pt-ink-muted); border-color: var(--pt-line); }
 .cu-official { background: var(--pt-mark-blue); color: var(--pt-accent-dark); font-weight: 600; }
 .cu-kinds { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+/* Synchronization of the predefined plans and review of an imported plan */
+.cu-seed { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: .75rem; font-weight: 600; white-space: nowrap; border: 1px solid transparent; }
+.cu-seed--new { background: var(--pt-mark-blue); color: var(--pt-accent-dark); }
+.cu-seed--existing { background: var(--pt-locked); color: var(--pt-ink-muted); border-color: var(--pt-line); }
+.cu-seed--changed { background: var(--pt-mark-yellow); color: #6B4E00; }
+.cu-seed--done { background: var(--pt-mark-green); color: #1E5B2A; border-color: #B7DDB2; }
+.cu-seed--error { background: #FBE3E1; color: #8A1C12; border-color: #F1B8B2; }
+.cu-sync__check { width: 2.25rem; }
+.cu-sync__message { color: var(--pt-ink-muted); }
+.cu-sync__progress { margin: 8px 0 12px; }
+.cu-sync__summary { padding: 10px 12px; border: 1px solid var(--pt-line); border-radius: 8px; background: var(--pt-locked); }
+.cu-sync__summary:focus { outline: 2px solid var(--pt-accent-dark); outline-offset: 2px; }
+.cu-sync__counts { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 6px 16px; margin: 0 0 6px; }
+.cu-sync__counts dt { font-size: .75rem; font-weight: 500; color: var(--pt-ink-muted); }
+.cu-sync__counts dd { margin: 0; font-size: 1.1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cu-review { padding: 10px 12px; border: 1px solid #F0D78C; border-radius: 8px; background: #FFF9E6; }
+.cu-review--ok { border-color: #B7DDB2; background: var(--pt-mark-green); }
+.cu-review__steps { margin: 0; padding-left: 1.25rem; display: grid; gap: 6px; }
 
 .cu-head .card-body { display: grid; gap: 8px; }
 .cu-head__badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }

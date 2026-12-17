@@ -1,6 +1,6 @@
 ﻿/* =============================================================================
    ProTIC – înregistrarea stării actuale a bazei de producție (baseline)
-   Se rulează O SINGURĂ DATĂ, înaintea scripturilor 01–10, pe o bază creată fără migrații EF
+   Se rulează O SINGURĂ DATĂ, înaintea scripturilor 01–11, pe o bază creată fără migrații EF
    (fără tabela __EFMigrationsHistory).
 
    Creează tabela __EFMigrationsHistory (ca EF Core) și înregistrează ca aplicate cele 6 migrații
@@ -111,7 +111,7 @@ IF NOT EXISTS (
     INSERT INTO @problems (Problem) VALUES (N'Users: lipsește cheia primară pe coloana Id');
 
 INSERT INTO @problems (Problem)
-SELECT N'Tabela ' + t.name + N' există deja (ar trebui creată de scripturile 01–10)'
+SELECT N'Tabela ' + t.name + N' există deja (ar trebui creată de scripturile 01–11)'
 FROM sys.tables t
 WHERE SCHEMA_NAME(t.schema_id) = N'dbo' AND t.name IN (N'Institutions', N'InstitutionRequests', N'InstitutionRoles', N'UserInstitutions', N'UserInstitutionRoles', N'SchoolYears', N'CalendarPeriods', N'Buildings', N'BuildingDistances', N'RoomTypes', N'Rooms', N'EducationCycles', N'GradeLevels', N'EducationTracks', N'EducationTrackCycles', N'Profiles', N'Specializations', N'StudyRegimes', N'Subjects', N'ActivityTypes', N'SubjectActivityTypes', N'SubjectRoomRequirements', N'Teachers', N'TeacherInstitutions', N'TeacherSubjects', N'TeacherYearSettings', N'Shifts', N'ShiftBreaks', N'TimeSlots', N'ShiftGradeLevels', N'StudentClasses', N'StudentGroupSets', N'StudentGroups', N'StudentGroupSetSubjects', N'StandardNomenclatureItems', N'CurriculumComponents', N'CurriculumAreas', N'CurriculumTemplates', N'CurriculumTemplateGrades', N'CurriculumTemplateItems', N'CurriculumTemplateItemHours', N'CurriculumTemplateAreas', N'CurriculumTemplateComponents', N'CurriculumTemplateReferenceTotals', N'CurriculumTemplateActivityHours');
 

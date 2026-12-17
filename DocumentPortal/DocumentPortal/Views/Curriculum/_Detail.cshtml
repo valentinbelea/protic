@@ -32,6 +32,10 @@
             {
                 <span class="badge text-bg-light">@Localizer["Customized"]</span>
             }
+            @if (Model.IsGlobal && t.SourceContentHash != null)
+            {
+                <span class="badge text-bg-light" title="@Localizer["Imported from the predefined plans of the application"]"><i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i> @Localizer["Predefined plan"]</span>
+            }
         </div>
         @if (!string.IsNullOrEmpty(t.Description))
         {
@@ -69,6 +73,55 @@
                 <div class="cu-facts__wide"><dt>@Localizer["Notes"]</dt><dd>@t.Notes</dd></div>
             }
         </dl>
+        @if (isAdmin && Model.IsGlobal && t.SourceContentHash != null && t.Status == CurriculumTemplateStatus.Draft)
+        {
+            var confirmed = t.ContentVerifiedAt != null;
+            <section class="cu-review @(confirmed ? "cu-review--ok" : null)" aria-labelledby="cu-review-title">
+                <h2 class="h6 mb-1" id="cu-review-title"><i class="bi @(confirmed ? "bi-check2-circle" : "bi-clipboard-check")" aria-hidden="true"></i> @Localizer["Review of the imported plan"]</h2>
+                <p class="small mb-2">
+                    @if (confirmed)
+                    {
+                        @string.Format(Localizer["Content confirmed on {0}. It can be marked as official and published."].Value, t.ContentVerifiedAt!.Value.ToLocalTime().ToString("g"))
+                    }
+                    else
+                    {
+                        @Localizer["Imported as a draft. Compare it with the official document (subjects, hours, totals, notes), then confirm the content. Until then it cannot be published or marked as official."]
+                    }
+                </p>
+                <ol class="cu-review__steps small">
+                    <li>
+                        @if (!string.IsNullOrEmpty(t.SourceUrl))
+                        {
+                            <a href="@t.SourceUrl" target="_blank" rel="noopener noreferrer">@Localizer["Open the official document"] <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+                        }
+                        else
+                        {
+                            @Localizer["Open the official document"]
+                        }
+                    </li>
+                    <li><button type="button" class="btn btn-link btn-sm p-0 align-baseline" data-cu-editor="@Url.Action("EditorData", ctl, new { id = t.Id })">@Localizer["Check the content and the totals in the editor"]</button></li>
+                    <li>
+                        <form method="post" action="@Url.Action("ConfirmContent", ctl, new { id = t.Id, confirmed = !confirmed })" class="d-inline" data-pt-live-post>
+                            @Html.AntiForgeryToken()
+                            @if (confirmed)
+                            {
+                                <button type="submit" class="btn btn-sm btn-outline-secondary"><i class="bi bi-x-circle" aria-hidden="true"></i> @Localizer["Withdraw the confirmation"]</button>
+                            }
+                            else
+                            {
+                                <button type="submit" class="btn btn-sm btn-primary" data-pt-confirm="@Localizer["Confirm that the content was checked against the official document?"]"><i class="bi bi-check2-square" aria-hidden="true"></i> @Localizer["Confirm the content"]</button>
+                            }
+                        </form>
+                    </li>
+                    <li>
+                        <form method="post" action="@Url.Action("PublishOfficial", ctl, new { id = t.Id })" class="d-inline" data-pt-live-post>
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-success" disabled="@(!confirmed)" data-pt-confirm="@Localizer["Mark this version as official and publish it? It then appears in the national catalog and its content can no longer be changed."]"><i class="bi bi-patch-check" aria-hidden="true"></i> @Localizer["Mark as official and publish"]</button>
+                        </form>
+                    </li>
+                </ol>
+            </section>
+        }
         <div class="cu-actions">
             @if (Model.CanEdit)
             {

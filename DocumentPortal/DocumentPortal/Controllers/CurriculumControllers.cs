@@ -536,10 +536,14 @@ namespace DocumentPortal.Controllers
     public class GlobalCurriculumController : CurriculumTemplatesControllerBase
     {
         private readonly IStandardNomenclatureService _standards;
+        private readonly ICurriculumTemplateSeedService _seed;
 
         public GlobalCurriculumController(ICurriculumTemplateService templates, ICurriculumEditorService editor, ICurriculumValidationService validation,
-            IStandardNomenclatureService standards) : base(templates, editor, validation) =>
+            IStandardNomenclatureService standards, ICurriculumTemplateSeedService seed) : base(templates, editor, validation)
+        {
             _standards = standards;
+            _seed = seed;
+        }
 
         protected override bool IsAdmin => true;
 
@@ -579,6 +583,76 @@ namespace DocumentPortal.Controllers
         public async Task<IActionResult> SetOfficial(int id, bool official) =>
             LiveResult(await Templates.SetOfficialAsync(id, official), ChangedEvent,
                 official ? "The template was marked as official." : "The template is no longer marked as official.", DetailsUrl(id));
+
+        // ---- Predefined framework plans (OMEC 4350/2025…) ----
+
+        /// <summary>The synchronization dialog: a dry analysis of the files, nothing is written.</summary>
+        [HttpGet]
+        public async Task<IActionResult> Sync()
+        {
+            var result = await _seed.AnalyzeAsync();
+            if (!result.Succeeded) return FatalResult(result) ?? NotFound();
+            var model = new SeedSyncModel
+            {
+                Entries = result.Value!.Select(e => new SeedSyncRow(e, CurriculumLabels.SeedStatus(e.Status), Format(CurriculumLabels.SeedAction(e.Action, e.CatalogVersion)),
+                    SeedLines(e.Messages.Concat(e.Warnings.Where(w => w.Key == CurriculumSeedMessages.SubjectWillBeAdded))),
+                    e.Warnings.Where(w => w.Key != CurriculumSeedMessages.SubjectWillBeAdded).Select(Format).ToList(),
+                    e.TemplateId == null ? null : DetailsUrl(e.TemplateId.Value))).ToList()
+            };
+            return ModalForm(Views + "Forms/_Sync.cshtml", model);
+        }
+
+        /// <summary>The messages of a plan, the standard subjects added to the nomenclature merged into one line.</summary>
+        private List<string> SeedLines(IEnumerable<ServiceMessage> messages)
+        {
+            var list = messages.ToList();
+            var lines = new List<string>();
+            foreach (var (key, merged) in new[] { (CurriculumSeedMessages.SubjectWillBeAdded, "Standard subjects that will be added to the nomenclature: {0}."),
+                                                  (CurriculumSeedMessages.SubjectAdded, "Standard subjects added to the nomenclature: {0}.") })
+            {
+                var subjects = list.Where(m => m.Key == key).Select(m => $"{m.Args[0]} ({m.Args[1]})").ToList();
+                if (subjects.Count > 0) lines.Add(Format(new ServiceMessage(merged, string.Join(", ", subjects))));
+            }
+            return list.Where(m => m.Key != CurriculumSeedMessages.SubjectWillBeAdded && m.Key != CurriculumSeedMessages.SubjectAdded).Select(Format).Concat(lines).ToList();
+        }
+
+        /// <summary>Applies one predefined plan (the dialog posts them one by one, to show the progress).</summary>
+        [HttpPost]
+        public async Task<IActionResult> SyncApply(string code)
+        {
+            var result = await _seed.ApplyAsync(code ?? "");
+            if (!result.Succeeded)
+            {
+                if (result.ErrorKind == ServiceErrorKind.Forbidden) return Forbid();
+                Response.StatusCode = StatusCodes.Status409Conflict;
+                return Json(new { error = Message(result) });
+            }
+            var r = result.Value!;
+            var e = r.Entry;
+            var kind = r.Applied
+                ? e.Action switch { SeedAction.Create => "inserted", SeedAction.CreateVersion => "version", _ => "updated" }
+                : e.Status is SeedStatus.Invalid or SeedStatus.Incomplete ? "error" : "ignored";
+            var warnings = e.Warnings.Where(w => w.Key != CurriculumSeedMessages.SubjectWillBeAdded).Select(Format).ToList();
+            return Json(new
+            {
+                code = e.Code, applied = r.Applied, kind, version = r.Version,
+                status = r.Applied ? L["Applied"].Value : L[CurriculumLabels.SeedStatus(e.Status)].Value,
+                result = r.Applied ? Format(r.Messages[0]) : L["No action"].Value,
+                messages = SeedLines(r.Messages), warnings, addedSubjects = r.AddedSubjects.Count,
+                url = r.TemplateId == null ? null : DetailsUrl(r.TemplateId.Value)
+            });
+        }
+
+        /// <summary>Confirms (or withdraws the confirmation) that the content of an imported draft was checked against the official document.</summary>
+        [HttpPost]
+        public async Task<IActionResult> ConfirmContent(int id, bool confirmed) =>
+            LiveResult(await _seed.ConfirmContentAsync(id, confirmed), ChangedEvent,
+                confirmed ? "The content was confirmed." : "The confirmation of the content was withdrawn.", DetailsUrl(id));
+
+        /// <summary>Marks a reviewed global draft as official and publishes it, in one step.</summary>
+        [HttpPost]
+        public async Task<IActionResult> PublishOfficial(int id) =>
+            LiveResult(await Templates.PublishAsync(id, markOfficial: true), ChangedEvent, "The template was marked as official and published.", DetailsUrl(id));
 
         // ---- Standard nomenclature ----
 

@@ -103,6 +103,40 @@ namespace DocumentPortal.ViewModels.Curriculum
         };
 
         public static string Grades(IEnumerable<byte> grades) => string.Join(", ", grades.OrderBy(g => g).Select(CurriculumTemplateService.GradeLabel));
+
+        public static string SeedStatus(SeedStatus s) => s switch
+        {
+            Services.Curriculum.SeedStatus.New => "New in catalog",
+            Services.Curriculum.SeedStatus.Existing => "Already exists",
+            Services.Curriculum.SeedStatus.NewVersionAvailable => "New version available",
+            Services.Curriculum.SeedStatus.ContentChanged => "Content changed",
+            Services.Curriculum.SeedStatus.Incomplete => "Incomplete data",
+            _ => "Validation error"
+        };
+
+        public static string SeedStatusCss(SeedStatus s) => s switch
+        {
+            Services.Curriculum.SeedStatus.New => "cu-seed--new",
+            Services.Curriculum.SeedStatus.Existing => "cu-seed--existing",
+            Services.Curriculum.SeedStatus.NewVersionAvailable or Services.Curriculum.SeedStatus.ContentChanged => "cu-seed--changed",
+            _ => "cu-seed--error"
+        };
+
+        public static Services.ServiceMessage SeedAction(SeedAction a, int? version) => a switch
+        {
+            Services.Curriculum.SeedAction.Create => new("Create draft v{0}", version ?? 1),
+            Services.Curriculum.SeedAction.CreateVersion => new("Create draft version v{0}", version ?? 1),
+            Services.Curriculum.SeedAction.UpdateDraft => new("Update draft v{0}", version ?? 1),
+            _ => new("No action")
+        };
+    }
+
+    /// <summary>A row of the synchronization dialog (texts already localized).</summary>
+    public sealed record SeedSyncRow(SeedEntry Entry, string StatusKey, string Action, IReadOnlyList<string> Messages, IReadOnlyList<string> Warnings, string? DetailsUrl);
+
+    public sealed class SeedSyncModel
+    {
+        public IReadOnlyList<SeedSyncRow> Entries { get; init; } = Array.Empty<SeedSyncRow>();
     }
 
     public class TemplateFormModel

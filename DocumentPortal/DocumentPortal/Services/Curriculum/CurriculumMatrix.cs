@@ -181,9 +181,9 @@ namespace DocumentPortal.Services.Curriculum
         public static MatrixTotal Area(EditorDocument d, int? areaId, byte grade, int? componentId = null) =>
             Total(d.Rows.Where(r => r.AreaId == areaId), c => c.Grade == grade && (componentId == null || c.ComponentId == componentId));
 
-        /// <summary>Total of the scope of a reference.</summary>
+        /// <summary>Total of the scope of a reference (an area, possibly limited to one component).</summary>
         public static MatrixTotal ForReference(EditorDocument d, EditorReference r) =>
-            r.AreaId != null ? Area(d, r.AreaId, r.Grade)
+            r.AreaId != null ? Area(d, r.AreaId, r.Grade, r.ComponentId)
             : r.ComponentId != null ? Component(d, r.Grade, r.ComponentId.Value)
             : Grade(d, r.Grade);
 

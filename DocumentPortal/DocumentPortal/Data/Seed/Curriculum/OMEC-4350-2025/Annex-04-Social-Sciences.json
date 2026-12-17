@@ -1,0 +1,962 @@
+{
+  "format": "protic-curriculum-template",
+  "formatVersion": 1,
+  "code": "RO-LIC-TEO-UMAN-SS-4350-2025",
+  "name": "Liceu, filiera teoretică, profil umanist, științe sociale – OMEC 4350/2025",
+  "description": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera teoretică, profilul umanist, specializarea științe sociale, clasele a IX-a – a XII-a (Anexa nr. 4 la OMEC nr. 4.350/20.06.2025).",
+  "templateVersion": 1,
+  "dataVersion": 1,
+  "completeness": "complete",
+  "source": {
+    "documentName": "Ordinul ministrului educației și cercetării nr. 4.350/20.06.2025 privind aprobarea planurilor-cadru pentru învățământul liceal cu frecvență zi",
+    "number": "4350",
+    "date": "2025-06-20",
+    "annex": "Anexa nr. 4",
+    "title": "Plan-cadru pentru învățământul liceal cu frecvență zi, filiera teoretică, profilul umanist, specializarea științe sociale, clasele a IX-a – a XII-a",
+    "url": "https://www.edu.ro/sites/default/files/_fi%C8%99iere/Legislatie/2025/OMEC_4350_2025/Anexa_4_OMEC_4350_2025.pdf",
+    "pageUrl": "https://www.edu.ro/OMEC_4350_2025_planuri_cadru_liceu_frecventa_zi",
+    "sha256": "417fe2f9a58198b148d9d361b9a5a3fc633f8c5d523f537144f9f326a20ca7c8",
+    "pages": 4,
+    "related": [
+      {
+        "title": "Ordinul nr. 4.350/20.06.2025 (art. 39–40: aplicarea progresivă)",
+        "url": "https://www.edu.ro/sites/default/files/_fi%C8%99iere/Legislatie/2025/OMEC_4350_2025/OMEC_4350_2025.pdf",
+        "sha256": "cf591dcfbc7d7fc01219b2a9156ec02f2e9a268293dc37265b82b795872ff96e"
+      },
+      {
+        "title": "Anexa nr. 1 – Nota de fundamentare (Tabelul nr. 4: disciplinele specifice ale TC)",
+        "url": "https://www.edu.ro/sites/default/files/_fi%C8%99iere/Legislatie/2025/OMEC_4350_2025/Anexa_1_OMEC_4350_2025.pdf",
+        "sha256": "cb379dfdbb2f27d474cd237b767e9e14c9c5eae2ef9e65377a3d93e6de0e0fc4"
+      }
+    ],
+    "retrievedAt": "2026-12-17",
+    "amendments": "Nicio modificare publicată pe pagina oficială a ordinului la data preluării (2026-12-17)."
+  },
+  "classification": {
+    "cycle": "LIC",
+    "track": "TEO",
+    "profile": "UMAN",
+    "specialization": "SS",
+    "form": "ZI",
+    "regime": "NORMAL",
+    "language": null
+  },
+  "applicability": {
+    "entryGrade": 9,
+    "fromCohort": 2026,
+    "toCohort": null,
+    "effectiveFrom": null,
+    "effectiveTo": null,
+    "basis": "Art. 39: planurile-cadru „se aplică progresiv, începând cu generația de elevi care intră în clasa a IX-a în anul școlar 2026−2027”. Art. 40: în 2025-2026 se mențin planurile-cadru valabile în 2024-2025; în 2026-2027 se aplică la clasa a IX-a, în 2027-2028 la clasele a IX-a și a X-a, în 2028-2029 la clasele a IX-a – a XI-a, iar începând cu 2029-2030 la clasele a IX-a – a XII-a."
+  },
+  "grades": [
+    9,
+    10,
+    11,
+    12
+  ],
+  "components": [
+    "TC",
+    "CS",
+    "CDEOS"
+  ],
+  "areas": [
+    "LC",
+    "MSN",
+    "OS",
+    "ARTE",
+    "EFS",
+    "TEH",
+    "CO"
+  ],
+  "standardSubjects": [
+    {
+      "code": "LLR",
+      "name": "Limba și literatura română",
+      "shortName": "Rom"
+    },
+    {
+      "code": "LAT",
+      "name": "Limba latină",
+      "shortName": "Lat"
+    },
+    {
+      "code": "MATE",
+      "name": "Matematică",
+      "shortName": "Mat"
+    },
+    {
+      "code": "FIZ",
+      "name": "Fizică",
+      "shortName": "Fiz"
+    },
+    {
+      "code": "CHIM",
+      "name": "Chimie",
+      "shortName": "Chim"
+    },
+    {
+      "code": "BIO",
+      "name": "Biologie",
+      "shortName": "Bio"
+    },
+    {
+      "code": "MASS",
+      "name": "Matematică aplicată în științele sociale",
+      "shortName": "Mat. apl."
+    },
+    {
+      "code": "STIAM",
+      "name": "ȘTIAM",
+      "shortName": "ȘTIAM"
+    },
+    {
+      "code": "IST",
+      "name": "Istorie",
+      "shortName": "Ist"
+    },
+    {
+      "code": "ICR",
+      "name": "Istoria comunismului din România",
+      "shortName": "Ist. com."
+    },
+    {
+      "code": "IEH",
+      "name": "Istoria evreilor. Holocaustul",
+      "shortName": "Ist. evr."
+    },
+    {
+      "code": "GEO",
+      "name": "Geografie",
+      "shortName": "Geo"
+    },
+    {
+      "code": "LOG",
+      "name": "Logică",
+      "shortName": "Log"
+    },
+    {
+      "code": "PSIH",
+      "name": "Psihologie",
+      "shortName": "Psih"
+    },
+    {
+      "code": "SOC",
+      "name": "Sociologie",
+      "shortName": "Soc"
+    },
+    {
+      "code": "FIL",
+      "name": "Filosofie",
+      "shortName": "Fil"
+    },
+    {
+      "code": "STSOC",
+      "name": "Studii sociale",
+      "shortName": "St. soc."
+    },
+    {
+      "code": "EEA",
+      "name": "Economie și educație antreprenorială",
+      "shortName": "Ec. antrepr."
+    },
+    {
+      "code": "REL",
+      "name": "Religie",
+      "shortName": "Rel"
+    },
+    {
+      "code": "MUZ",
+      "name": "Educație muzicală",
+      "shortName": "Muz"
+    },
+    {
+      "code": "EDVIZ",
+      "name": "Educație vizuală",
+      "shortName": "Ed. viz."
+    },
+    {
+      "code": "EDTEAT",
+      "name": "Educație teatrală",
+      "shortName": "Ed. teatr."
+    },
+    {
+      "code": "EFS",
+      "name": "Educație fizică și sport",
+      "shortName": "EFS"
+    },
+    {
+      "code": "TIC",
+      "name": "Tehnologia informației și a comunicațiilor",
+      "shortName": "TIC"
+    },
+    {
+      "code": "DPCC",
+      "name": "Dezvoltare personală și consiliere în carieră",
+      "shortName": "DPCC"
+    }
+  ],
+  "rows": [
+    {
+      "area": "LC",
+      "subject": "LLR",
+      "notes": "Anexa nr. 1, Tabelul nr. 4: „inclusiv unități de învățare de gramatică, respectiv elemente de oratorie, retorică și abilități media”.",
+      "hours": {
+        "TC": {
+          "9": 3,
+          "10": 3,
+          "11": 2,
+          "12": 2
+        },
+        "CS": {
+          "9": 1,
+          "10": 1,
+          "11": 2,
+          "12": 2
+        }
+      }
+    },
+    {
+      "area": "LC",
+      "position": "LM1",
+      "label": "Limba modernă 1",
+      "notes": "Disciplină generică: limba modernă se stabilește de unitatea de învățământ. Anexa nr. 1, Tabelul nr. 4: „inclusiv elemente de interculturalitate”.",
+      "hours": {
+        "TC": {
+          "9": 2,
+          "10": 2,
+          "11": 2,
+          "12": 2
+        },
+        "CS": {
+          "9": 1,
+          "10": 1,
+          "11": 1,
+          "12": 1
+        }
+      }
+    },
+    {
+      "area": "LC",
+      "position": "LM2",
+      "label": "Limba modernă 2",
+      "notes": "Disciplină generică: limba modernă se stabilește de unitatea de învățământ.",
+      "hours": {
+        "TC": {
+          "9": 1,
+          "10": 1,
+          "11": 1,
+          "12": 1
+        },
+        "CS": {
+          "9": 1,
+          "10": 1,
+          "11": 1,
+          "12": 1
+        }
+      }
+    },
+    {
+      "area": "LC",
+      "subject": "LAT",
+      "hours": {
+        "TC": {
+          "9": "-",
+          "10": "-",
+          "11": "-",
+          "12": "-"
+        },
+        "CS": {
+          "9": 1,
+          "10": 1,
+          "11": "-",
+          "12": "-"
+        }
+      }
+    },
+    {
+      "area": "MSN",
+      "subject": "MATE",
+      "hours": {
+        "TC": {
+          "9": 2,
+          "10": 2,
+          "11": "-",
+          "12": "-"
+        },
+        "CS": {
+          "9": "-",
+          "10": "-",
+          "11": "-",
+          "12": "-"
+        }
+      }
+    },
+    {
+      "area": "MSN",
+      "subject": "FIZ",
+      "hours": {
+        "TC": {
+          "9": 1,
+          "10": 1,
+          "11": "-",
+          "12": "-"
+        },
+        "CS": {
+          "9": "-",
+          "11": "-",
+          "12": "-"
+        }
+      }
+    },
+    {
+      "area": "MSN",
+      "subject": "CHIM",
+      "hours": {
+        "TC": {
+          "9": 1,
+          "10": 1,
+          "11": "-",
+          "12": "-"
+        },
+        "CS": {
+          "9": "-",
+          "10": "-",
+          "11": "-",
+          "12": "-"
+        }
+      }
+    },
+    {
+      "area": "MSN",
+      "subject": "BIO",
+      "hours": {
+        "TC": {
+          "9": 1,
+          "10": 1,
+          "11": "-",
+          "12": "-"
+        },
+        "CS": {
+          "9": "-",
+          "10": "-",
+          "11": "-",
+          "12": "-"
+        }
+      }
+    },
+    {
+      "area": "MSN",
+      "subject": "MASS",
+      "hours": {
+        "CS": {
+          "11": 1,
+          "12": 1
+        }
+      }
+    },
+    {
+      "area": "MSN",
+      "subject": "STIAM",
+      "notes": "Notele specifice, pct. 1: „cu programă școlară în acord cu specializarea științe sociale, profilul umanist, filiera teoretică, cu accent pe abordări integrate care valorifică matematica și fizica”.",
+      "hours": {
+        "TC": {
+          "9": "-",
+          "10": "-",
+          "11": "-",
+          "12": "-"
+        },
+        "CS": {
+          "9": "-",
+          "10": "-",
+          "11": 1,
+          "12": 1
+        }
+      }
+    },
+    {
+      "area": "OS",
+      "subject": "IST",
+      "notes": "Anexa nr. 1, Tabelul nr. 4: „în clasele a XI-a și a XII-a, displina se va axa pe istoria românilor și a României; Academia Română va fi implicată în elaborarea curriculumului de specialitate”.",
+      "hours": {
+        "TC": {
+          "9": 1,
+          "10": 1,
+          "11": 1,
+          "12": 1
+        },
+        "CS": {
+          "9": 1,
+          "10": 2,
+          "11": 2,
+          "12": 2
+        }
+      }
+    },
+    {
+      "area": "OS",
+      "subject": "ICR",
+      "notes": "Anexa nr. 1, cap. X: fără corespondență cu probele examenului național de bacalaureat.",
+      "hours": {
+        "TC": {
+          "9": "-",
+          "10": "-",
+          "11": "-",
+          "12": 1
+        },
+        "CS": {
+          "9": "-",
+          "10": "-",
+          "11": "-",
+          "12": "-"
+        }
+      }
+    },
+    {
+      "area": "OS",
+      "subject": "IEH",
+      "notes": "Anexa nr. 1, cap. X: fără corespondență cu probele examenului național de bacalaureat.",
+      "hours": {
+        "TC": {
+          "9": "-",
+          "10": "-",
+          "11": 1,
+          "12": "-"
+        },
+        "CS": {
+          "9": "-",
+          "10": "-",
+          "11": "-",
+          "12": "-"
+        }
+      }
+    },
+    {
+      "area": "OS",
+      "subject": "GEO",
+      "notes": "Anexa nr. 1, Tabelul nr. 4: „în clasele a XI-a și a XII-a, displina se va axa pe geografia României, va conține și tematici privind geologia; Academia Română va fi implicată în elaborarea curriculumului de specialitate”.",
+      "hours": {
+        "TC": {
+          "9": 1,
+          "10": 1,
+          "11": 1,
+          "12": 1
+        },
+        "CS": {
+          "9": 1,
+          "10": 1,
+          "11": 1,
+          "12": 1
+        }
+      }
+    },
+    {
+      "area": "OS",
+      "subject": "LOG",
+      "derivedFrom": "Disciplină socio-umană",
+      "notes": "Planul-cadru prevede „Disciplină socio-umană”. Conform Anexei nr. 1, Tabelul nr. 4, nota ***: „În cadrul denumirii generale a disciplinei socio-umane, pentru toate filierele, profilurile și specializările/calificările profesionale, bugetul de ore corespunzător TC este alocat următoarelor discipline specifice”: clasa a IX-a Logică (1), clasa a X-a Psihologie (1) și Sociologie (1), clasa a XI-a Filosofie (1), clasa a XII-a Economie și educație antreprenorială (1). Orele de CS ale disciplinei socio-umane sunt cele din Notele specifice, pct. 2 „Precizări privind disciplina socio-umană (TC+CS fix)”.",
+      "hours": {
+        "TC": {
+          "9": 1
+        },
+        "CS": {
+          "9": 1
+        }
+      }
+    },
+    {
+      "area": "OS",
+      "subject": "PSIH",
+      "derivedFrom": "Disciplină socio-umană",
+      "notes": "Planul-cadru prevede „Disciplină socio-umană”. Conform Anexei nr. 1, Tabelul nr. 4, nota ***: „În cadrul denumirii generale a disciplinei socio-umane, pentru toate filierele, profilurile și specializările/calificările profesionale, bugetul de ore corespunzător TC este alocat următoarelor discipline specifice”: clasa a IX-a Logică (1), clasa a X-a Psihologie (1) și Sociologie (1), clasa a XI-a Filosofie (1), clasa a XII-a Economie și educație antreprenorială (1). Orele de CS ale disciplinei socio-umane sunt cele din Notele specifice, pct. 2 „Precizări privind disciplina socio-umană (TC+CS fix)”.",
+      "hours": {
+        "TC": {
+          "10": 1
+        },
+        "CS": {
+          "10": 1
+        }
+      }
+    },
+    {
+      "area": "OS",
+      "subject": "SOC",
+      "derivedFrom": "Disciplină socio-umană",
+      "notes": "Planul-cadru prevede „Disciplină socio-umană”. Conform Anexei nr. 1, Tabelul nr. 4, nota ***: „În cadrul denumirii generale a disciplinei socio-umane, pentru toate filierele, profilurile și specializările/calificările profesionale, bugetul de ore corespunzător TC este alocat următoarelor discipline specifice”: clasa a IX-a Logică (1), clasa a X-a Psihologie (1) și Sociologie (1), clasa a XI-a Filosofie (1), clasa a XII-a Economie și educație antreprenorială (1). Orele de CS ale disciplinei socio-umane sunt cele din Notele specifice, pct. 2 „Precizări privind disciplina socio-umană (TC+CS fix)”.",
+      "hours": {
+        "TC": {
+          "10": 1
+        },
+        "CS": {
+          "11": 1
+        }
+      }
+    },
+    {
+      "area": "OS",
+      "subject": "FIL",
+      "derivedFrom": "Disciplină socio-umană",
+      "notes": "Planul-cadru prevede „Disciplină socio-umană”. Conform Anexei nr. 1, Tabelul nr. 4, nota ***: „În cadrul denumirii generale a disciplinei socio-umane, pentru toate filierele, profilurile și specializările/calificările profesionale, bugetul de ore corespunzător TC este alocat următoarelor discipline specifice”: clasa a IX-a Logică (1), clasa a X-a Psihologie (1) și Sociologie (1), clasa a XI-a Filosofie (1), clasa a XII-a Economie și educație antreprenorială (1). Orele de CS ale disciplinei socio-umane sunt cele din Notele specifice, pct. 2 „Precizări privind disciplina socio-umană (TC+CS fix)”.",
+      "hours": {
+        "TC": {
+          "11": 1
+        },
+        "CS": {
+          "11": 2
+        }
+      }
+    },
+    {
+      "area": "OS",
+      "subject": "STSOC",
+      "derivedFrom": "Disciplină socio-umană",
+      "notes": "Planul-cadru prevede „Disciplină socio-umană”. Conform Anexei nr. 1, Tabelul nr. 4, nota ***: „În cadrul denumirii generale a disciplinei socio-umane, pentru toate filierele, profilurile și specializările/calificările profesionale, bugetul de ore corespunzător TC este alocat următoarelor discipline specifice”: clasa a IX-a Logică (1), clasa a X-a Psihologie (1) și Sociologie (1), clasa a XI-a Filosofie (1), clasa a XII-a Economie și educație antreprenorială (1). Orele de CS ale disciplinei socio-umane sunt cele din Notele specifice, pct. 2 „Precizări privind disciplina socio-umană (TC+CS fix)”.",
+      "hours": {
+        "CS": {
+          "11": 1
+        }
+      }
+    },
+    {
+      "area": "OS",
+      "subject": "EEA",
+      "derivedFrom": "Disciplină socio-umană",
+      "notes": "Planul-cadru prevede „Disciplină socio-umană”. Conform Anexei nr. 1, Tabelul nr. 4, nota ***: „În cadrul denumirii generale a disciplinei socio-umane, pentru toate filierele, profilurile și specializările/calificările profesionale, bugetul de ore corespunzător TC este alocat următoarelor discipline specifice”: clasa a IX-a Logică (1), clasa a X-a Psihologie (1) și Sociologie (1), clasa a XI-a Filosofie (1), clasa a XII-a Economie și educație antreprenorială (1). Orele de CS ale disciplinei socio-umane sunt cele din Notele specifice, pct. 2 „Precizări privind disciplina socio-umană (TC+CS fix)”. Anexa nr. 1: „Economie și educație antreprenorială (incluzând abordări care integrează și elemente de educație financiară și juridică - legislația muncii)”.",
+      "hours": {
+        "TC": {
+          "12": 1
+        },
+        "CS": {
+          "12": 1
+        }
+      }
+    },
+    {
+      "area": "OS",
+      "subject": "REL",
+      "notes": "Anexa nr. 1, Tabelul nr. 4: „inclusiv cu abordarea unor aspecte moral-etice și privind cultivarea spiritului de toleranță și a respectului reciproc”. Înscrierea la orele de Religie se face la cererea scrisă a elevului major sau a părinților/reprezentantului legal (Anexa nr. 1, cap. X).",
+      "hours": {
+        "TC": {
+          "9": 1,
+          "10": 1,
+          "11": 1,
+          "12": 1
+        },
+        "CS": {
+          "9": "-",
+          "10": "-",
+          "11": "-",
+          "12": "-"
+        }
+      }
+    },
+    {
+      "area": "ARTE",
+      "subject": "MUZ",
+      "derivedFrom": "Discipline din domeniul arte",
+      "notes": "Planul-cadru prevede „Discipline din domeniul arte”. Conform Anexei nr. 1, Tabelul nr. 4, nota ****, bugetul de ore corespunzător TC este alocat următoarelor discipline specifice: clasa a IX-a Educație muzicală (0,5) și Educație vizuală (0,5), clasa a X-a Educație muzicală (0,5) și Educație vizuală (0,5), clasa a XI-a Educație teatrală (0,5) și Educație teatrală (0,5); Nr. ore/săptămână: 1 în fiecare clasă.",
+      "hours": {
+        "TC": {
+          "9": 0.5,
+          "10": 0.5
+        }
+      }
+    },
+    {
+      "area": "ARTE",
+      "subject": "EDVIZ",
+      "derivedFrom": "Discipline din domeniul arte",
+      "notes": "Planul-cadru prevede „Discipline din domeniul arte”. Conform Anexei nr. 1, Tabelul nr. 4, nota ****, bugetul de ore corespunzător TC este alocat următoarelor discipline specifice: clasa a IX-a Educație muzicală (0,5) și Educație vizuală (0,5), clasa a X-a Educație muzicală (0,5) și Educație vizuală (0,5), clasa a XI-a Educație teatrală (0,5) și Educație teatrală (0,5); Nr. ore/săptămână: 1 în fiecare clasă.",
+      "hours": {
+        "TC": {
+          "9": 0.5,
+          "10": 0.5
+        }
+      }
+    },
+    {
+      "area": "ARTE",
+      "subject": "EDTEAT",
+      "derivedFrom": "Discipline din domeniul arte",
+      "notes": "Planul-cadru prevede „Discipline din domeniul arte”. Conform Anexei nr. 1, Tabelul nr. 4, nota ****, bugetul de ore corespunzător TC este alocat următoarelor discipline specifice: clasa a IX-a Educație muzicală (0,5) și Educație vizuală (0,5), clasa a X-a Educație muzicală (0,5) și Educație vizuală (0,5), clasa a XI-a Educație teatrală (0,5) și Educație teatrală (0,5); Nr. ore/săptămână: 1 în fiecare clasă.",
+      "hours": {
+        "TC": {
+          "11": 1
+        }
+      },
+      "cellNotes": {
+        "TC": {
+          "11": "Anexa nr. 1, nota ****: la clasa a XI-a sunt indicate două fracțiuni de 0,5, ambele „Educație teatrală” (total 1 oră/săptămână)."
+        }
+      }
+    },
+    {
+      "area": "EFS",
+      "subject": "EFS",
+      "hours": {
+        "TC": {
+          "9": 1,
+          "10": 1,
+          "11": 1,
+          "12": 1
+        },
+        "CS": {
+          "9": "-",
+          "10": "-",
+          "11": "-",
+          "12": "-"
+        }
+      }
+    },
+    {
+      "area": "TEH",
+      "subject": "TIC",
+      "notes": "Anexa nr. 1, Tabelul nr. 4: „inclusiv elemente de securitate cibernetică, siguranță pe internet, IA, elemente introductive în programare”.",
+      "hours": {
+        "TC": {
+          "9": 1,
+          "10": 1,
+          "11": 1,
+          "12": 1
+        },
+        "CS": {
+          "9": "-",
+          "10": "-",
+          "11": "-",
+          "12": "-"
+        }
+      }
+    },
+    {
+      "area": "CO",
+      "subject": "DPCC",
+      "hours": {
+        "TC": {
+          "9": 1,
+          "10": 1,
+          "11": 1,
+          "12": 1
+        },
+        "CS": {
+          "9": "-",
+          "10": "-",
+          "11": "-",
+          "12": "-"
+        },
+        "CDEOS": {
+          "9": "-",
+          "10": "-",
+          "11": "-",
+          "12": "-"
+        }
+      }
+    },
+    {
+      "area": null,
+      "position": "BUG",
+      "label": "CS flexibil",
+      "notes": "Buget de ore CS flexibil, de distribuit de unitatea de învățământ (nu este o disciplină). Notele specifice, pct. 1: „Ore alocate către discipline din ariile curriculare Om și societate, respectiv Limbă și comunicare, prin decizia unității de învățământ, cu prioritate pentru discipline socio-umane.”",
+      "hours": {
+        "TC": {
+          "9": "-",
+          "10": "-",
+          "11": "-",
+          "12": "-"
+        },
+        "CS": {
+          "9": 1,
+          "10": "-",
+          "11": "-",
+          "12": 3
+        },
+        "CDEOS": {
+          "9": "-",
+          "10": "-",
+          "11": "-",
+          "12": "-"
+        }
+      }
+    },
+    {
+      "area": null,
+      "position": "BUG",
+      "label": "CDEOȘ – plaja orară",
+      "notes": "Plaja orară CDEOȘ (minim–maxim ore/săptămână), de distribuit de unitatea de învățământ pe opționale (nu este o disciplină). Categoriile de opționale și limitele lor sunt indicate în observațiile fiecărei clase.",
+      "hours": {
+        "CDEOS": {
+          "9": "1-3",
+          "10": "1-3",
+          "11": "3-6",
+          "12": "3-6"
+        }
+      },
+      "cellNotes": {
+        "CDEOS": {
+          "9": "Notele specifice (CDEOȘ): Opționale care sprijină specializarea/profilul (în ariile curriculare Limbă și comunicare și/sau Om și societate): -; Opționale care sprijină filiera, complementare profilului: -; Alte discipline stabilite prin oferta anuală a unității de învățământ: 1–3.",
+          "10": "Notele specifice (CDEOȘ): Opționale care sprijină specializarea/profilul (în ariile curriculare Limbă și comunicare și/sau Om și societate): -; Opționale care sprijină filiera, complementare profilului: -; Alte discipline stabilite prin oferta anuală a unității de învățământ: 1–3.",
+          "11": "Notele specifice (CDEOȘ): Opționale care sprijină specializarea/profilul (în ariile curriculare Limbă și comunicare și/sau Om și societate): 0–3; Opționale care sprijină filiera, complementare profilului: 0–1; Alte discipline stabilite prin oferta anuală a unității de învățământ: 1–2.",
+          "12": "Notele specifice (CDEOȘ): Opționale care sprijină specializarea/profilul (în ariile curriculare Limbă și comunicare și/sau Om și societate): 0–3; Opționale care sprijină filiera, complementare profilului: 0–1; Alte discipline stabilite prin oferta anuală a unității de învățământ: 1–2."
+        }
+      },
+      "budget": {
+        "categories": [
+          {
+            "name": "Opționale care sprijină specializarea/profilul (în ariile curriculare Limbă și comunicare și/sau Om și societate)",
+            "hours": {
+              "9": "-",
+              "10": "-",
+              "11": "0-3",
+              "12": "0-3"
+            },
+            "observations": "- opționale în ofertă națională sau elaborate la nivelul unității de învățământ, accentuând abordările diferențiate ale procesului de învățare, în relație cu disciplinele de specialitate menționate (aprofundare/disciplină nouă/opțional integrat)\n- elevii pot opta ca orele prevăzute la clasa a XII-a să fie alocate pentru pregătirea probelor A1 și E ale examenului național de bacalaureat, respectiv pentru admiterea la studii universitare, în funcție de nevoile și interesele lor de învățare (aprofundare)\n- minimum 50% din propunerile de opționale din oferta școlii vor viza ariile curriculare Limbă și comunicare și/sau Om și societate"
+          },
+          {
+            "name": "Opționale care sprijină filiera, complementare profilului",
+            "hours": {
+              "9": "-",
+              "10": "-",
+              "11": "0-1",
+              "12": "0-1"
+            },
+            "observations": "- opționale în ofertă națională sau elaborate la nivelul unității de învățământ, inclusiv prin care să se asigure pregătirea elevilor pentru susținerea probei F din cadrul examenului național de bacalaureat (aprofundare, disciplină nouă) sau sprijin în continuarea unui traseu academic"
+          },
+          {
+            "name": "Alte discipline stabilite prin oferta anuală a unității de învățământ",
+            "hours": {
+              "9": "1-3",
+              "10": "1-3",
+              "11": "1-2",
+              "12": "1-2"
+            },
+            "observations": "- discipline în ofertă națională recomandate în Anexa 1 la prezentul ordin, în secțiunea dedicată CDEOȘ\n- discipline care întăresc caracterul funcțional al limbii în contextul specializării (de exemplu: producere și receptare de texte științifice)\n- discipline care promovează activitățile în echipă (joc sportiv, ansamblu artistic, învățare bazată pe proiecte, dezbatere etc.)\n- tipul de opționale și alocarea orelor este la decizia unității de învățământ, în acord cu nevoile și interesele de învățare ale elevilor"
+          }
+        ]
+      }
+    }
+  ],
+  "references": {
+    "total": {
+      "9": "28-30",
+      "10": "29-31",
+      "11": "30-33",
+      "12": "29-32"
+    },
+    "components": {
+      "TC": {
+        "9": 19,
+        "10": 20,
+        "11": 14,
+        "12": 13
+      },
+      "CS": {
+        "9": 8,
+        "10": 8,
+        "11": 13,
+        "12": 13
+      },
+      "CDEOS": {
+        "9": "1-3",
+        "10": "1-3",
+        "11": "3-6",
+        "12": "3-6"
+      }
+    },
+    "areas": {
+      "LC": {
+        "TC": {
+          "9": 6,
+          "10": 6,
+          "11": 5,
+          "12": 5
+        },
+        "CS": {
+          "9": 4,
+          "10": 4,
+          "11": 4,
+          "12": 4
+        }
+      },
+      "MSN": {
+        "TC": {
+          "9": 5,
+          "10": 5,
+          "11": 0,
+          "12": 0
+        },
+        "CS": {
+          "9": 0,
+          "10": 0,
+          "11": 2,
+          "12": 2
+        }
+      },
+      "OS": {
+        "TC": {
+          "9": 4,
+          "10": 5,
+          "11": 5,
+          "12": 5
+        },
+        "CS": {
+          "9": 3,
+          "10": 4,
+          "11": 7,
+          "12": 4
+        }
+      },
+      "ARTE": {
+        "TC": {
+          "9": 1,
+          "10": 1,
+          "11": 1,
+          "12": 0
+        },
+        "CS": {
+          "9": 0,
+          "10": 0,
+          "11": 0,
+          "12": 0
+        },
+        "CDEOS": {
+          "9": 0,
+          "10": 0
+        }
+      },
+      "EFS": {
+        "TC": {
+          "9": 1,
+          "10": 1,
+          "11": 1,
+          "12": 1
+        },
+        "CS": {
+          "9": 0,
+          "10": 0,
+          "11": 0,
+          "12": 0
+        }
+      },
+      "TEH": {
+        "TC": {
+          "9": 1,
+          "10": 1,
+          "11": 1,
+          "12": 1
+        },
+        "CS": {
+          "9": 0,
+          "10": 0,
+          "11": 0,
+          "12": 0
+        }
+      },
+      "CO": {
+        "TC": {
+          "9": 1,
+          "10": 1,
+          "11": 1,
+          "12": 1
+        },
+        "CS": {
+          "9": 0,
+          "10": 0,
+          "11": 0,
+          "12": 0
+        },
+        "CDEOS": {
+          "9": 0,
+          "10": 0,
+          "11": 0,
+          "12": 0
+        }
+      }
+    }
+  },
+  "notes": [
+    {
+      "title": "Aplicarea pe generații",
+      "source": "Ordinul nr. 4.350/2025, art. 39–40",
+      "text": "Art. 39: planurile-cadru „se aplică progresiv, începând cu generația de elevi care intră în clasa a IX-a în anul școlar 2026−2027”. Art. 40: în 2025-2026 se mențin planurile-cadru valabile în 2024-2025; în 2026-2027 se aplică la clasa a IX-a, în 2027-2028 la clasele a IX-a și a X-a, în 2028-2029 la clasele a IX-a – a XI-a, iar începând cu 2029-2030 la clasele a IX-a – a XII-a."
+    },
+    {
+      "title": "Curriculum la decizia elevului din oferta școlii (CDEOȘ)",
+      "source": "Anexa nr. 4, Note specifice",
+      "text": "Opționale care sprijină specializarea/profilul (în ariile curriculare Limbă și comunicare și/sau Om și societate):\n- opționale în ofertă națională sau elaborate la nivelul unității de învățământ, accentuând abordările diferențiate ale procesului de învățare, în relație cu disciplinele de specialitate menționate (aprofundare/disciplină nouă/opțional integrat)\n- elevii pot opta ca orele prevăzute la clasa a XII-a să fie alocate pentru pregătirea probelor A1 și E ale examenului național de bacalaureat, respectiv pentru admiterea la studii universitare, în funcție de nevoile și interesele lor de învățare (aprofundare)\n- minimum 50% din propunerile de opționale din oferta școlii vor viza ariile curriculare Limbă și comunicare și/sau Om și societate\nOpționale care sprijină filiera, complementare profilului:\n- opționale în ofertă națională sau elaborate la nivelul unității de învățământ, inclusiv prin care să se asigure pregătirea elevilor pentru susținerea probei F din cadrul examenului național de bacalaureat (aprofundare, disciplină nouă) sau sprijin în continuarea unui traseu academic\nAlte discipline stabilite prin oferta anuală a unității de învățământ:\n- discipline în ofertă națională recomandate în Anexa 1 la prezentul ordin, în secțiunea dedicată CDEOȘ\n- discipline care întăresc caracterul funcțional al limbii în contextul specializării (de exemplu: producere și receptare de texte științifice)\n- discipline care promovează activitățile în echipă (joc sportiv, ansamblu artistic, învățare bazată pe proiecte, dezbatere etc.)\n- tipul de opționale și alocarea orelor este la decizia unității de învățământ, în acord cu nevoile și interesele de învățare ale elevilor"
+    },
+    {
+      "title": "Alte precizări",
+      "source": "Anexa nr. 4, Note specifice",
+      "text": "Aplicarea prezentului plan-cadru se va realiza prin coroborarea acestuia cu notele specifice și cu prevederile Notei de fundamentare a planurilor-cadru pentru învățământul liceal, forma cu frecvență zi, cuprinsă în Anexa nr. 1."
+    }
+  ],
+  "optionalExamples": {
+    "intro": "Exemple* de alte discipline/module de tip opțional care pot fi incluse în ofertă națională pentru învățământul liceal, filiera teoretică, profilul umanist, specializarea științe sociale:",
+    "items": [
+      {
+        "title": "Neuroștiințe",
+        "type": "Disciplină nouă"
+      },
+      {
+        "title": "Politologie",
+        "type": "Disciplină nouă"
+      },
+      {
+        "title": "Gândire critică",
+        "type": "Disciplină nouă"
+      },
+      {
+        "title": "Etică aplicată",
+        "type": "Disciplină nouă"
+      },
+      {
+        "title": "Comunicare mediatică",
+        "type": "Disciplină nouă"
+      },
+      {
+        "title": "Dezbatere, oratorie și retorică",
+        "type": "Disciplină nouă"
+      },
+      {
+        "title": "Multiculturalism și minorități",
+        "type": "Disciplină nouă"
+      },
+      {
+        "title": "Istoria filosofiei",
+        "type": "Disciplină nouă"
+      },
+      {
+        "title": "Filosofi români",
+        "type": "Disciplină nouă"
+      },
+      {
+        "title": "Drepturi de autor și proprietate intelectuală",
+        "type": "Disciplină nouă"
+      },
+      {
+        "title": "Strategii de comunicare",
+        "type": "Opțional integrat"
+      },
+      {
+        "title": "Sănătate mentală",
+        "type": "Disciplină nouă"
+      },
+      {
+        "title": "Marketing și social media",
+        "type": "Disciplină nouă"
+      },
+      {
+        "title": "Antropologie culturală",
+        "type": "Disciplină nouă"
+      },
+      {
+        "title": "Hazarde naturale și antropogene",
+        "type": "Disciplină nouă"
+      },
+      {
+        "title": "Sisteme informatice geografice (GIS)",
+        "type": "Opțional integrat"
+      }
+    ],
+    "footnote": "*Lista cu exemple nu este limitativă, putând fi completată cu alte titluri, și are caracter orientativ. Pe pagina web a Centrului Național pentru Curriculum și Evaluare va fi disponibilă lista completă și actualizată periodic, după caz, a disciplinelor opționale cu programe școlare aprobate prin ordin de ministru, care constituie oferta națională pentru CDEOȘ."
+  }
+}

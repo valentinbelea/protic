@@ -32,9 +32,8 @@ fără verificare.
 | `test` | **Exclusiv date fictive**, pentru teste și demonstrații | coduri `TEST-…`; niciodată oficiale; refuzat în mediul Production |
 | `official` | Planuri-cadru transcrise din documentele oficiale | `isOfficial` cere documentul sursă (denumire și număr sau dată); valorile trebuie verificate cu documentul |
 
-**Catalogul oficial nu este populat în această etapă.** Sursa viitoare sunt anexele 2–5 ale OMEC 4350/2025, publicate
-pe edu.ro. Transcrierea lor este o cerință separată: nu se introduc valori aproximative sau inventate.
 Setul fictiv folosit de teste este `DocumentPortal.Tests/TestData/curriculum-test-catalog.json`.
+Planurile-cadru oficiale nu se importă cu acest instrument, ci cu sincronizarea descrisă mai jos.
 
 ## Format
 
@@ -78,3 +77,71 @@ Setul fictiv folosit de teste este `DocumentPortal.Tests/TestData/curriculum-tes
   ]
 }
 ```
+
+# Planurile-cadru predefinite (OMEC 4350/2025, anexele 2–5)
+
+Folderul `OMEC-4350-2025/` conține transcrierea planurilor-cadru pentru liceu, filiera teoretică, frecvență zi,
+aprobate prin OMEC nr. 4.350/20.06.2025 (pagina oficială: <https://www.edu.ro/OMEC_4350_2025_planuri_cadru_liceu_frecventa_zi>):
+
+| Fișier | Anexa | Cod template |
+|---|---|---|
+| `Annex-02-Mathematics-Informatics.json` | Anexa nr. 2 | `RO-LIC-TEO-REAL-MI-4350-2025` |
+| `Annex-03-Natural-Sciences.json` | Anexa nr. 3 | `RO-LIC-TEO-REAL-SN-4350-2025` |
+| `Annex-04-Social-Sciences.json` | Anexa nr. 4 | `RO-LIC-TEO-UMAN-SS-4350-2025` |
+| `Annex-05-Philology.json` | Anexa nr. 5 | `RO-LIC-TEO-UMAN-FIL-4350-2025` |
+
+Toate sunt template-uri globale (fără instituție), clasa de intrare a IX-a, clasele IX–XII, forma ZI, regimul NORMAL,
+aplicabile generațiilor care intră în clasa a IX-a începând cu 2026 (art. 39–40 din ordin: 2026–2027 clasa a IX-a,
+2027–2028 IX–X, 2028–2029 IX–XI, 2029–2030 IX–XII). Valorile sunt transcrise din PDF-urile oficiale (amprenta SHA-256
+a fiecărui PDF este în `source.sha256`); la data transcrierii (17.12.2026) nu au fost găsite modificări oficiale ale anexelor.
+
+## Sincronizarea
+
+Fișierele sunt copiate la build și la publicare (`DocumentPortal.csproj`); aplicația nu descarcă nimic și nu importă
+nimic la pornire. Sincronizarea se face din **Administrare › Planuri-cadru globale › Sincronizează planurile predefinite**
+(doar administratorul global), cu `ICurriculumTemplateSeedService`:
+
+1. **Analiza** (fără scrieri) compară fiecare fișier cu catalogul, după cod și o amprentă SHA-256 a conținutului
+   (calculată la fel din fișier și din baza de date, pe coduri, fără id-uri): *Nou*, *Există deja*, *Versiune nouă disponibilă*,
+   *Conținut modificat*, *Date incomplete*, *Eroare de validare*.
+2. **Aplicarea**, pentru planurile selectate, câte unul, fiecare în propria tranzacție:
+   - planul lipsă se creează ca **ciornă v1**;
+   - o versiune publicată sau arhivată **nu se modifică niciodată**: conținutul schimbat devine o ciornă nouă (vN+1),
+     legată de versiunea anterioară;
+   - o ciornă importată și needitată se actualizează; una editată după import nu se atinge;
+   - copiile instituțiilor nu se modifică niciodată;
+   - disciplinele standard lipsă din nomenclator se adaugă (cod și denumire din `standardSubjects`).
+   Rularea repetată nu schimbă nimic.
+3. **Verificarea**: pe pagina template-ului importat, administratorul deschide documentul oficial, verifică în editor
+   conținutul și totalurile și confirmă conținutul. Abia apoi poate „Marca oficial și publica” (într-un singur pas).
+   Nimic nu se publică sau nu se marchează oficial automat; orice editare a ciornei retrage confirmarea.
+   După publicare, planul apare în Catalogul național.
+
+## Formatul (`"format": "protic-curriculum-template"`, `formatVersion` 1)
+
+- `code`, `name`, `description`, `templateVersion` (versiunea din catalog), `dataVersion` (revizia transcrierii),
+  `completeness` (`complete`; altă valoare blochează aplicarea).
+- `source`: denumirea, numărul și data ordinului, anexa, titlul, URL-ul PDF-ului și al paginii, SHA-256, numărul de pagini,
+  documentele conexe, data preluării și modificările oficiale verificate.
+- `classification` (ciclu, filieră, profil, specializare, formă, regim) și `applicability` (clasa de intrare, prima generație, temeiul).
+- `grades`, `components` (`TC`, `CS`, `CDEOS`), `areas` (în ordinea din anexă), `standardSubjects`.
+- `rows`, în ordinea din anexă: `area`, `subject` (cod standard) sau `position` + `label` (rânduri fără disciplină concretă),
+  `notes`, `hours[componentă][clasă]` = număr (`0.5`), interval (`"1-3"`) sau `"-"` (nu se aplică), `cellNotes` opționale.
+- `references`: totalul pe clasă, totalurile pe componentă și subtotalurile ariilor pe componentă, așa cum apar în anexă.
+- `notes` (notele anexei) și `optionalExamples` (exemplele de opționale, doar ca text).
+
+## Decizii de reprezentare
+
+- **„-”** din anexă devine o celulă „nu se aplică”, nu 0.
+- **Subtotalurile ariilor** nu sunt rânduri: devin totaluri de referință pe arie și componentă, verificate de editor
+  (nu se adună de două ori în totalul clasei).
+- **CS flexibil** și **plaja CDEOȘ** sunt rânduri de buget (`position` `BUG`, fără arie), nu discipline; categoriile de
+  opționale CDEOȘ și limitele lor sunt în observațiile celulelor.
+- **Limba modernă 1/2** rămân rânduri generice (`LM1`, `LM2`), fără a fixa limba.
+- **Informatică**, **TIC** și **Informatică și TIC** sunt discipline distincte. Orele nu se împart pe teorie și laborator.
+- „Disciplină socio-umană” și „Discipline din domeniul arte” sunt concretizate conform Anexei nr. 1, Tabelul nr. 4
+  (Logică, Psihologie, Sociologie, Filosofie, Economie…; Educație muzicală/vizuală/teatrală), cu nota de proveniență pe rând.
+- În clasa a XI-a, anexa enumeră „Educație teatrală” de două ori (0,5 + 0,5): se reprezintă un singur rând cu 1 oră, cu notă.
+
+O corectură a transcrierii se face în fișier, mărind `dataVersion`. La sincronizare, dacă versiunea din catalog este
+publicată, se propune o ciornă nouă (vN+1); dacă este o ciornă needitată, ea se actualizează.
