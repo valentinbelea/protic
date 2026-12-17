@@ -108,6 +108,8 @@ namespace DocumentPortal.Tests
             services.AddScoped<IStandardMappingService, StandardMappingService>();
             services.AddScoped<IStandardNomenclatureService, StandardNomenclatureService>();
             services.AddScoped<ICurriculumCatalogImporter, CurriculumCatalogImporter>();
+            services.AddScoped<ICurriculumEditorService, CurriculumEditorService>();
+            services.AddScoped<ICurriculumValidationService, CurriculumValidationService>();
             return services.BuildServiceProvider();
         }
 
@@ -168,6 +170,8 @@ namespace DocumentPortal.Tests
         public IStandardMappingService Mappings => Services.GetRequiredService<IStandardMappingService>();
         public IStandardNomenclatureService Standards => Services.GetRequiredService<IStandardNomenclatureService>();
         public ICurriculumCatalogImporter Importer => Services.GetRequiredService<ICurriculumCatalogImporter>();
+        public ICurriculumEditorService Editor => Services.GetRequiredService<ICurriculumEditorService>();
+        public ICurriculumValidationService Validation => Services.GetRequiredService<ICurriculumValidationService>();
 
         public static async Task<UserScope> CreateAsync(ServiceProvider provider, User user, int? activeInstitutionId = null)
         {

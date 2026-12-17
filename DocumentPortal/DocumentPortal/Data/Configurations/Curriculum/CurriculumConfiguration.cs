@@ -28,6 +28,9 @@ namespace DocumentPortal.Data.Configurations.Curriculum
         public const int GradeNotes = 500;
         public const int Label = 150;
         public const int ItemNotes = 1000;
+        public const int PositionCode = 10;
+        public const int CellNotes = 500;
+        public const int MethodNotes = 1000;
         public const int MaxDisplayOrder = 9999;
         public const int MaxVersion = 999;
         public const decimal MaxWeeklyHours = 60m;
@@ -212,11 +215,13 @@ namespace DocumentPortal.Data.Configurations.Curriculum
                 t.HasCheckConstraint("CK_CurriculumTemplateItems_Subject",
                     "[StandardSubjectId] IS NOT NULL OR [SubjectId] IS NOT NULL OR LEN([Label]) > 0");
                 t.HasCheckConstraint("CK_CurriculumTemplateItems_GlobalSubject", "[InstitutionId] IS NOT NULL OR [SubjectId] IS NULL");
+                t.HasCheckConstraint("CK_CurriculumTemplateItems_RowNumber", "[RowNumber] >= 0");
             });
             b.HasKey(x => x.Id);
             b.HasAlternateKey(x => new { x.Id, x.CurriculumTemplateId });
             b.Property(x => x.Requirement).HasConversion<byte>();
             b.Property(x => x.Label).HasMaxLength(CurriculumLimits.Label);
+            b.Property(x => x.PositionCode).HasMaxLength(CurriculumLimits.PositionCode);
             b.Property(x => x.Notes).HasMaxLength(CurriculumLimits.ItemNotes);
             b.Property(x => x.CreatedAt).HasColumnType("datetime2(0)");
             b.Property(x => x.UpdatedAt).HasColumnType("datetime2(0)");
@@ -230,6 +235,9 @@ namespace DocumentPortal.Data.Configurations.Curriculum
             // System type, or own type of the same institution: checked by the service.
             b.HasOne(x => x.ActivityType).WithMany().HasForeignKey(x => x.ActivityTypeId).OnDelete(DeleteBehavior.Restrict);
             b.HasIndex(x => new { x.CurriculumTemplateId, x.DisplayOrder });
+            // One line per component in a row of the matrix (NULL component counts as one value).
+            b.HasIndex(x => new { x.CurriculumTemplateId, x.RowNumber, x.CurriculumComponentId }).IsUnique().HasFilter(null)
+                .HasDatabaseName("UX_CurriculumTemplateItems_Row_Component");
         }
     }
 
@@ -250,12 +258,22 @@ namespace DocumentPortal.Data.Configurations.Curriculum
                     + " AND ([WeeklyHours] IS NULL OR [MinWeeklyHours] IS NULL OR [WeeklyHours] >= [MinWeeklyHours])"
                     + " AND ([WeeklyHours] IS NULL OR [MaxWeeklyHours] IS NULL OR [WeeklyHours] <= [MaxWeeklyHours])");
                 t.HasCheckConstraint("CK_CurriculumTemplateItemHours_Any",
-                    "[WeeklyHours] IS NOT NULL OR [MinWeeklyHours] IS NOT NULL OR [MaxWeeklyHours] IS NOT NULL OR [AnnualHours] IS NOT NULL");
+                    "[IsNotApplicable] = 1 OR [WeeklyHours] IS NOT NULL OR [MinWeeklyHours] IS NOT NULL OR [MaxWeeklyHours] IS NOT NULL OR [AnnualHours] IS NOT NULL");
+                t.HasCheckConstraint("CK_CurriculumTemplateItemHours_ValueKind", "[ValueKind] BETWEEN 1 AND 3");
+                t.HasCheckConstraint("CK_CurriculumTemplateItemHours_Requirement", "[Requirement] IS NULL OR [Requirement] BETWEEN 1 AND 2");
+                // A cell that does not apply has no hours.
+                t.HasCheckConstraint("CK_CurriculumTemplateItemHours_NotApplicable",
+                    "[IsNotApplicable] = 0 OR ([WeeklyHours] IS NULL AND [MinWeeklyHours] IS NULL AND [MaxWeeklyHours] IS NULL AND [AnnualHours] IS NULL)");
             });
             b.HasKey(x => x.Id);
             b.Property(x => x.WeeklyHours).HasPrecision(5, 2);
             b.Property(x => x.MinWeeklyHours).HasPrecision(5, 2);
             b.Property(x => x.MaxWeeklyHours).HasPrecision(5, 2);
+            b.Property(x => x.ValueKind).HasConversion<byte>().HasDefaultValue(CurriculumValueKind.Fixed).HasSentinel((CurriculumValueKind)0);
+            b.Property(x => x.Requirement).HasConversion<byte?>();
+            b.Property(x => x.Notes).HasMaxLength(CurriculumLimits.CellNotes);
+            b.Property(x => x.MethodNotes).HasMaxLength(CurriculumLimits.MethodNotes);
+            b.HasAlternateKey(x => new { x.Id, x.CurriculumTemplateId });
             // Item and grade of the same template (composite keys).
             b.HasOne(x => x.Item).WithMany(i => i.Hours).HasForeignKey(x => new { x.CurriculumTemplateItemId, x.CurriculumTemplateId })
                 .HasPrincipalKey(i => new { i.Id, i.CurriculumTemplateId }).OnDelete(DeleteBehavior.Cascade);
@@ -263,6 +281,90 @@ namespace DocumentPortal.Data.Configurations.Curriculum
                 .HasPrincipalKey(g => new { g.Id, g.CurriculumTemplateId }).OnDelete(DeleteBehavior.NoAction);
             b.HasIndex(x => new { x.CurriculumTemplateItemId, x.CurriculumTemplateGradeId }).IsUnique();
             b.HasIndex(x => new { x.CurriculumTemplateGradeId, x.CurriculumTemplateId });
+        }
+    }
+
+    public class CurriculumTemplateAreaConfiguration : IEntityTypeConfiguration<CurriculumTemplateArea>
+    {
+        public void Configure(EntityTypeBuilder<CurriculumTemplateArea> b)
+        {
+            b.ToTable("CurriculumTemplateAreas", t =>
+                t.HasCheckConstraint("CK_CurriculumTemplateAreas_DisplayOrder", $"[DisplayOrder] BETWEEN 0 AND {CurriculumLimits.MaxDisplayOrder}"));
+            b.HasKey(x => x.Id);
+            b.HasOne(x => x.Template).WithMany(t => t.Areas).HasForeignKey(x => x.CurriculumTemplateId).OnDelete(DeleteBehavior.Cascade);
+            b.HasOne(x => x.Area).WithMany().HasForeignKey(x => x.CurriculumAreaId).OnDelete(DeleteBehavior.Restrict);
+            b.HasIndex(x => new { x.CurriculumTemplateId, x.CurriculumAreaId }).IsUnique();
+            b.HasIndex(x => x.CurriculumAreaId);
+        }
+    }
+
+    public class CurriculumTemplateComponentConfiguration : IEntityTypeConfiguration<CurriculumTemplateComponent>
+    {
+        public void Configure(EntityTypeBuilder<CurriculumTemplateComponent> b)
+        {
+            b.ToTable("CurriculumTemplateComponents", t =>
+                t.HasCheckConstraint("CK_CurriculumTemplateComponents_DisplayOrder", $"[DisplayOrder] BETWEEN 0 AND {CurriculumLimits.MaxDisplayOrder}"));
+            b.HasKey(x => x.Id);
+            b.HasOne(x => x.Template).WithMany(t => t.Components).HasForeignKey(x => x.CurriculumTemplateId).OnDelete(DeleteBehavior.Cascade);
+            b.HasOne(x => x.Component).WithMany().HasForeignKey(x => x.CurriculumComponentId).OnDelete(DeleteBehavior.Restrict);
+            b.HasIndex(x => new { x.CurriculumTemplateId, x.CurriculumComponentId }).IsUnique();
+            b.HasIndex(x => x.CurriculumComponentId);
+        }
+    }
+
+    public class CurriculumTemplateReferenceTotalConfiguration : IEntityTypeConfiguration<CurriculumTemplateReferenceTotal>
+    {
+        public void Configure(EntityTypeBuilder<CurriculumTemplateReferenceTotal> b)
+        {
+            var max = CurriculumLimits.MaxWeeklyHours.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            b.ToTable("CurriculumTemplateReferenceTotals", t =>
+            {
+                t.HasCheckConstraint("CK_CurriculumTemplateReferenceTotals_Values",
+                    $"([WeeklyHours] IS NULL OR [WeeklyHours] BETWEEN 0 AND {max})"
+                    + $" AND ([MinWeeklyHours] IS NULL OR [MinWeeklyHours] BETWEEN 0 AND {max})"
+                    + $" AND ([MaxWeeklyHours] IS NULL OR [MaxWeeklyHours] BETWEEN 0 AND {max})"
+                    + " AND ([MinWeeklyHours] IS NULL OR [MaxWeeklyHours] IS NULL OR [MinWeeklyHours] <= [MaxWeeklyHours])"
+                    + " AND ([WeeklyHours] IS NOT NULL OR [MinWeeklyHours] IS NOT NULL OR [MaxWeeklyHours] IS NOT NULL)");
+                // A reference is the total of a grade, of a component or of an area, never of both.
+                t.HasCheckConstraint("CK_CurriculumTemplateReferenceTotals_Scope", "[CurriculumComponentId] IS NULL OR [CurriculumAreaId] IS NULL");
+            });
+            b.HasKey(x => x.Id);
+            b.Property(x => x.WeeklyHours).HasPrecision(5, 2);
+            b.Property(x => x.MinWeeklyHours).HasPrecision(5, 2);
+            b.Property(x => x.MaxWeeklyHours).HasPrecision(5, 2);
+            b.Property(x => x.Notes).HasMaxLength(CurriculumLimits.CellNotes);
+            // Grade of the same template (composite key); deleted with the grade (and the template).
+            b.HasOne(x => x.Grade).WithMany().HasForeignKey(x => new { x.CurriculumTemplateGradeId, x.CurriculumTemplateId })
+                .HasPrincipalKey(g => new { g.Id, g.CurriculumTemplateId }).OnDelete(DeleteBehavior.Cascade);
+            b.HasOne<CurriculumTemplate>().WithMany(t => t.ReferenceTotals).HasForeignKey(x => x.CurriculumTemplateId).OnDelete(DeleteBehavior.NoAction);
+            b.HasOne(x => x.Component).WithMany().HasForeignKey(x => x.CurriculumComponentId).OnDelete(DeleteBehavior.Restrict);
+            b.HasOne(x => x.Area).WithMany().HasForeignKey(x => x.CurriculumAreaId).OnDelete(DeleteBehavior.Restrict);
+            b.HasIndex(x => new { x.CurriculumTemplateGradeId, x.CurriculumComponentId, x.CurriculumAreaId }).IsUnique().HasFilter(null)
+                .HasDatabaseName("UX_CurriculumTemplateReferenceTotals_Scope");
+            b.HasIndex(x => x.CurriculumTemplateId);
+        }
+    }
+
+    public class CurriculumTemplateActivityHoursConfiguration : IEntityTypeConfiguration<CurriculumTemplateActivityHours>
+    {
+        public void Configure(EntityTypeBuilder<CurriculumTemplateActivityHours> b)
+        {
+            var max = CurriculumLimits.MaxWeeklyHours.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            b.ToTable("CurriculumTemplateActivityHours", t =>
+            {
+                t.HasCheckConstraint("CK_CurriculumTemplateActivityHours_Values", $"[WeeklyHours] BETWEEN 0 AND {max}");
+                // Distribution on activity types: institutional templates only.
+                t.HasCheckConstraint("CK_CurriculumTemplateActivityHours_Institution", "[InstitutionId] IS NOT NULL");
+            });
+            b.HasKey(x => x.Id);
+            b.Property(x => x.WeeklyHours).HasPrecision(5, 2);
+            // Cell of the same template (composite key); deleted with the cell.
+            b.HasOne(x => x.Hours).WithMany(h => h.Activities).HasForeignKey(x => new { x.CurriculumTemplateItemHoursId, x.CurriculumTemplateId })
+                .HasPrincipalKey(h => new { h.Id, h.CurriculumTemplateId }).OnDelete(DeleteBehavior.Cascade);
+            // System type, or own type of the same institution: checked by the service.
+            b.HasOne(x => x.ActivityType).WithMany().HasForeignKey(x => x.ActivityTypeId).OnDelete(DeleteBehavior.Restrict);
+            b.HasIndex(x => new { x.CurriculumTemplateItemHoursId, x.ActivityTypeId }).IsUnique();
+            b.HasIndex(x => x.ActivityTypeId);
         }
     }
 

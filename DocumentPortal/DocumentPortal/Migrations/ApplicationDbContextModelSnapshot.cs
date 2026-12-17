@@ -816,6 +816,113 @@ namespace DocumentPortal.Migrations
                         });
                 });
 
+            modelBuilder.Entity("DocumentPortal.Models.Curriculum.CurriculumTemplateActivityHours", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ActivityTypeId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CurriculumTemplateId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CurriculumTemplateItemHoursId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("InstitutionId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("WeeklyHours")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ActivityTypeId");
+
+                    b.HasIndex("CurriculumTemplateItemHoursId", "ActivityTypeId")
+                        .IsUnique();
+
+                    b.HasIndex("CurriculumTemplateItemHoursId", "CurriculumTemplateId");
+
+                    b.ToTable("CurriculumTemplateActivityHours", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_CurriculumTemplateActivityHours_Institution", "[InstitutionId] IS NOT NULL");
+
+                            t.HasCheckConstraint("CK_CurriculumTemplateActivityHours_Values", "[WeeklyHours] BETWEEN 0 AND 60");
+                        });
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Curriculum.CurriculumTemplateArea", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CurriculumAreaId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CurriculumTemplateId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DisplayOrder")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("InstitutionId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CurriculumAreaId");
+
+                    b.HasIndex("CurriculumTemplateId", "CurriculumAreaId")
+                        .IsUnique();
+
+                    b.ToTable("CurriculumTemplateAreas", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_CurriculumTemplateAreas_DisplayOrder", "[DisplayOrder] BETWEEN 0 AND 9999");
+                        });
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Curriculum.CurriculumTemplateComponent", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CurriculumComponentId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CurriculumTemplateId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DisplayOrder")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("InstitutionId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CurriculumComponentId");
+
+                    b.HasIndex("CurriculumTemplateId", "CurriculumComponentId")
+                        .IsUnique();
+
+                    b.ToTable("CurriculumTemplateComponents", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_CurriculumTemplateComponents_DisplayOrder", "[DisplayOrder] BETWEEN 0 AND 9999");
+                        });
+                });
+
             modelBuilder.Entity("DocumentPortal.Models.Curriculum.CurriculumTemplateGrade", b =>
                 {
                     b.Property<int>("Id")
@@ -893,8 +1000,15 @@ namespace DocumentPortal.Migrations
                         .HasMaxLength(1000)
                         .HasColumnType("nvarchar(1000)");
 
+                    b.Property<string>("PositionCode")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
                     b.Property<byte>("Requirement")
                         .HasColumnType("tinyint");
+
+                    b.Property<int>("RowNumber")
+                        .HasColumnType("int");
 
                     b.Property<byte[]>("RowVersion")
                         .IsConcurrencyToken()
@@ -928,6 +1042,10 @@ namespace DocumentPortal.Migrations
 
                     b.HasIndex("SubjectId", "InstitutionId");
 
+                    b.HasIndex("CurriculumTemplateId", "RowNumber", "CurriculumComponentId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_CurriculumTemplateItems_Row_Component");
+
                     b.ToTable("CurriculumTemplateItems", null, t =>
                         {
                             t.HasCheckConstraint("CK_CurriculumTemplateItems_DisplayOrder", "[DisplayOrder] BETWEEN 0 AND 9999");
@@ -935,6 +1053,8 @@ namespace DocumentPortal.Migrations
                             t.HasCheckConstraint("CK_CurriculumTemplateItems_GlobalSubject", "[InstitutionId] IS NOT NULL OR [SubjectId] IS NULL");
 
                             t.HasCheckConstraint("CK_CurriculumTemplateItems_Requirement", "[Requirement] BETWEEN 1 AND 2");
+
+                            t.HasCheckConstraint("CK_CurriculumTemplateItems_RowNumber", "[RowNumber] >= 0");
 
                             t.HasCheckConstraint("CK_CurriculumTemplateItems_Subject", "[StandardSubjectId] IS NOT NULL OR [SubjectId] IS NOT NULL OR LEN([Label]) > 0");
                         });
@@ -963,13 +1083,32 @@ namespace DocumentPortal.Migrations
                     b.Property<int?>("InstitutionId")
                         .HasColumnType("int");
 
+                    b.Property<bool>("IsNotApplicable")
+                        .HasColumnType("bit");
+
                     b.Property<decimal?>("MaxWeeklyHours")
                         .HasPrecision(5, 2)
                         .HasColumnType("decimal(5,2)");
 
+                    b.Property<string>("MethodNotes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
                     b.Property<decimal?>("MinWeeklyHours")
                         .HasPrecision(5, 2)
                         .HasColumnType("decimal(5,2)");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<byte?>("Requirement")
+                        .HasColumnType("tinyint");
+
+                    b.Property<byte>("ValueKind")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint")
+                        .HasDefaultValue((byte)1);
 
                     b.Property<decimal?>("WeeklyHours")
                         .HasPrecision(5, 2)
@@ -986,11 +1125,78 @@ namespace DocumentPortal.Migrations
 
                     b.ToTable("CurriculumTemplateItemHours", null, t =>
                         {
-                            t.HasCheckConstraint("CK_CurriculumTemplateItemHours_Any", "[WeeklyHours] IS NOT NULL OR [MinWeeklyHours] IS NOT NULL OR [MaxWeeklyHours] IS NOT NULL OR [AnnualHours] IS NOT NULL");
+                            t.HasCheckConstraint("CK_CurriculumTemplateItemHours_Any", "[IsNotApplicable] = 1 OR [WeeklyHours] IS NOT NULL OR [MinWeeklyHours] IS NOT NULL OR [MaxWeeklyHours] IS NOT NULL OR [AnnualHours] IS NOT NULL");
 
                             t.HasCheckConstraint("CK_CurriculumTemplateItemHours_Interval", "([MinWeeklyHours] IS NULL OR [MaxWeeklyHours] IS NULL OR [MinWeeklyHours] <= [MaxWeeklyHours]) AND ([WeeklyHours] IS NULL OR [MinWeeklyHours] IS NULL OR [WeeklyHours] >= [MinWeeklyHours]) AND ([WeeklyHours] IS NULL OR [MaxWeeklyHours] IS NULL OR [WeeklyHours] <= [MaxWeeklyHours])");
 
+                            t.HasCheckConstraint("CK_CurriculumTemplateItemHours_NotApplicable", "[IsNotApplicable] = 0 OR ([WeeklyHours] IS NULL AND [MinWeeklyHours] IS NULL AND [MaxWeeklyHours] IS NULL AND [AnnualHours] IS NULL)");
+
+                            t.HasCheckConstraint("CK_CurriculumTemplateItemHours_Requirement", "[Requirement] IS NULL OR [Requirement] BETWEEN 1 AND 2");
+
+                            t.HasCheckConstraint("CK_CurriculumTemplateItemHours_ValueKind", "[ValueKind] BETWEEN 1 AND 3");
+
                             t.HasCheckConstraint("CK_CurriculumTemplateItemHours_Values", "([WeeklyHours] IS NULL OR [WeeklyHours] BETWEEN 0 AND 60) AND ([MinWeeklyHours] IS NULL OR [MinWeeklyHours] BETWEEN 0 AND 60) AND ([MaxWeeklyHours] IS NULL OR [MaxWeeklyHours] BETWEEN 0 AND 60) AND ([AnnualHours] IS NULL OR [AnnualHours] BETWEEN 0 AND 2000)");
+                        });
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Curriculum.CurriculumTemplateReferenceTotal", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("CurriculumAreaId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("CurriculumComponentId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CurriculumTemplateGradeId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CurriculumTemplateId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("InstitutionId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal?>("MaxWeeklyHours")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
+
+                    b.Property<decimal?>("MinWeeklyHours")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<decimal?>("WeeklyHours")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CurriculumAreaId");
+
+                    b.HasIndex("CurriculumComponentId");
+
+                    b.HasIndex("CurriculumTemplateId");
+
+                    b.HasIndex("CurriculumTemplateGradeId", "CurriculumTemplateId");
+
+                    b.HasIndex("CurriculumTemplateGradeId", "CurriculumComponentId", "CurriculumAreaId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_CurriculumTemplateReferenceTotals_Scope");
+
+                    b.ToTable("CurriculumTemplateReferenceTotals", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_CurriculumTemplateReferenceTotals_Scope", "[CurriculumComponentId] IS NULL OR [CurriculumAreaId] IS NULL");
+
+                            t.HasCheckConstraint("CK_CurriculumTemplateReferenceTotals_Values", "([WeeklyHours] IS NULL OR [WeeklyHours] BETWEEN 0 AND 60) AND ([MinWeeklyHours] IS NULL OR [MinWeeklyHours] BETWEEN 0 AND 60) AND ([MaxWeeklyHours] IS NULL OR [MaxWeeklyHours] BETWEEN 0 AND 60) AND ([MinWeeklyHours] IS NULL OR [MaxWeeklyHours] IS NULL OR [MinWeeklyHours] <= [MaxWeeklyHours]) AND ([WeeklyHours] IS NOT NULL OR [MinWeeklyHours] IS NOT NULL OR [MaxWeeklyHours] IS NOT NULL)");
                         });
                 });
 
@@ -4442,6 +4648,64 @@ namespace DocumentPortal.Migrations
                     b.Navigation("StudyRegime");
                 });
 
+            modelBuilder.Entity("DocumentPortal.Models.Curriculum.CurriculumTemplateActivityHours", b =>
+                {
+                    b.HasOne("DocumentPortal.Models.Subjects.ActivityType", "ActivityType")
+                        .WithMany()
+                        .HasForeignKey("ActivityTypeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("DocumentPortal.Models.Curriculum.CurriculumTemplateItemHours", "Hours")
+                        .WithMany("Activities")
+                        .HasForeignKey("CurriculumTemplateItemHoursId", "CurriculumTemplateId")
+                        .HasPrincipalKey("Id", "CurriculumTemplateId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ActivityType");
+
+                    b.Navigation("Hours");
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Curriculum.CurriculumTemplateArea", b =>
+                {
+                    b.HasOne("DocumentPortal.Models.Curriculum.CurriculumArea", "Area")
+                        .WithMany()
+                        .HasForeignKey("CurriculumAreaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("DocumentPortal.Models.Curriculum.CurriculumTemplate", "Template")
+                        .WithMany("Areas")
+                        .HasForeignKey("CurriculumTemplateId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Area");
+
+                    b.Navigation("Template");
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Curriculum.CurriculumTemplateComponent", b =>
+                {
+                    b.HasOne("DocumentPortal.Models.Curriculum.CurriculumComponent", "Component")
+                        .WithMany()
+                        .HasForeignKey("CurriculumComponentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("DocumentPortal.Models.Curriculum.CurriculumTemplate", "Template")
+                        .WithMany("Components")
+                        .HasForeignKey("CurriculumTemplateId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Component");
+
+                    b.Navigation("Template");
+                });
+
             modelBuilder.Entity("DocumentPortal.Models.Curriculum.CurriculumTemplateGrade", b =>
                 {
                     b.HasOne("DocumentPortal.Models.Curriculum.CurriculumTemplate", "Template")
@@ -4519,6 +4783,38 @@ namespace DocumentPortal.Migrations
                     b.Navigation("Grade");
 
                     b.Navigation("Item");
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Curriculum.CurriculumTemplateReferenceTotal", b =>
+                {
+                    b.HasOne("DocumentPortal.Models.Curriculum.CurriculumArea", "Area")
+                        .WithMany()
+                        .HasForeignKey("CurriculumAreaId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("DocumentPortal.Models.Curriculum.CurriculumComponent", "Component")
+                        .WithMany()
+                        .HasForeignKey("CurriculumComponentId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("DocumentPortal.Models.Curriculum.CurriculumTemplate", null)
+                        .WithMany("ReferenceTotals")
+                        .HasForeignKey("CurriculumTemplateId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("DocumentPortal.Models.Curriculum.CurriculumTemplateGrade", "Grade")
+                        .WithMany()
+                        .HasForeignKey("CurriculumTemplateGradeId", "CurriculumTemplateId")
+                        .HasPrincipalKey("Id", "CurriculumTemplateId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Area");
+
+                    b.Navigation("Component");
+
+                    b.Navigation("Grade");
                 });
 
             modelBuilder.Entity("DocumentPortal.Models.Curriculum.StandardNomenclatureItem", b =>
@@ -5093,14 +5389,25 @@ namespace DocumentPortal.Migrations
 
             modelBuilder.Entity("DocumentPortal.Models.Curriculum.CurriculumTemplate", b =>
                 {
+                    b.Navigation("Areas");
+
+                    b.Navigation("Components");
+
                     b.Navigation("Grades");
 
                     b.Navigation("Items");
+
+                    b.Navigation("ReferenceTotals");
                 });
 
             modelBuilder.Entity("DocumentPortal.Models.Curriculum.CurriculumTemplateItem", b =>
                 {
                     b.Navigation("Hours");
+                });
+
+            modelBuilder.Entity("DocumentPortal.Models.Curriculum.CurriculumTemplateItemHours", b =>
+                {
+                    b.Navigation("Activities");
                 });
 
             modelBuilder.Entity("DocumentPortal.Models.Institutions.Institution", b =>

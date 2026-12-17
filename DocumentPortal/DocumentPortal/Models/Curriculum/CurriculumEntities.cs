@@ -92,6 +92,25 @@ namespace DocumentPortal.Models.Curriculum
         Optional = 2
     }
 
+    /// <summary>How the hours of a cell are given: weekly (fractional allowed), a weekly interval or an annual volume.</summary>
+    public enum CurriculumValueKind : byte
+    {
+        Fixed = 1,
+        Range = 2,
+        Annual = 3
+    }
+
+    /// <summary>Generic curricular positions, particularized later by the institution or the annual plan.</summary>
+    public static class CurriculumPositions
+    {
+        public const string ModernLanguage1 = "LM1";
+        public const string ModernLanguage2 = "LM2";
+        public const string Optional = "OPT";
+        public const string IntegratedOptional = "OPTI";
+        public const string Custom = "POS";
+        public static readonly string[] All = { ModernLanguage1, ModernLanguage2, Optional, IntegratedOptional, Custom };
+    }
+
     /// <summary>
     /// Curriculum template (framework plan): global (InstitutionId NULL, platform catalog) or of an institution. Not tied
     /// to a school year. A family is identified by (InstitutionId, Code); each version is a row (VersionNumber,
@@ -163,6 +182,57 @@ namespace DocumentPortal.Models.Curriculum
         public Structure.StudyRegime? StudyRegime { get; set; }
         public List<CurriculumTemplateGrade> Grades { get; set; } = new();
         public List<CurriculumTemplateItem> Items { get; set; } = new();
+        public List<CurriculumTemplateArea> Areas { get; set; } = new();
+        public List<CurriculumTemplateComponent> Components { get; set; } = new();
+        public List<CurriculumTemplateReferenceTotal> ReferenceTotals { get; set; } = new();
+    }
+
+    /// <summary>A curricular area included in the plan, with its order in the template (the global nomenclature is not changed).</summary>
+    public class CurriculumTemplateArea : ISharedNomenclature
+    {
+        public int Id { get; set; }
+        public int CurriculumTemplateId { get; set; }
+        public int? InstitutionId { get; set; }
+        public int CurriculumAreaId { get; set; }
+        public int DisplayOrder { get; set; }
+
+        public CurriculumTemplate? Template { get; set; }
+        public CurriculumArea? Area { get; set; }
+    }
+
+    /// <summary>A curricular component shown as a column of the template, in order.</summary>
+    public class CurriculumTemplateComponent : ISharedNomenclature
+    {
+        public int Id { get; set; }
+        public int CurriculumTemplateId { get; set; }
+        public int? InstitutionId { get; set; }
+        public int CurriculumComponentId { get; set; }
+        public int DisplayOrder { get; set; }
+
+        public CurriculumTemplate? Template { get; set; }
+        public CurriculumComponent? Component { get; set; }
+    }
+
+    /// <summary>
+    /// Reference total of the source document for a grade: the whole grade (no component, no area), a component (e.g. the
+    /// budget of optional hours) or an area. Compared with the hours entered; never counted as a subject.
+    /// </summary>
+    public class CurriculumTemplateReferenceTotal : ISharedNomenclature
+    {
+        public int Id { get; set; }
+        public int CurriculumTemplateId { get; set; }
+        public int? InstitutionId { get; set; }
+        public int CurriculumTemplateGradeId { get; set; }
+        public int? CurriculumComponentId { get; set; }
+        public int? CurriculumAreaId { get; set; }
+        public decimal? WeeklyHours { get; set; }
+        public decimal? MinWeeklyHours { get; set; }
+        public decimal? MaxWeeklyHours { get; set; }
+        public string? Notes { get; set; }
+
+        public CurriculumTemplateGrade? Grade { get; set; }
+        public CurriculumComponent? Component { get; set; }
+        public CurriculumArea? Area { get; set; }
     }
 
     /// <summary>A grade (year of study) included in a template.</summary>
@@ -195,6 +265,13 @@ namespace DocumentPortal.Models.Curriculum
         /// <summary>Own subject of the institution (never set in a global template).</summary>
         public int? SubjectId { get; set; }
         public string? Label { get; set; }
+        /// <summary>Generic position (LM1, LM2, OPT, OPTI, POS) when the line is not a given subject.</summary>
+        public string? PositionCode { get; set; }
+        /// <summary>
+        /// Row of the matrix: the lines of one subject (or position) share it, one line per curricular component.
+        /// Unique per (template, row, component).
+        /// </summary>
+        public int RowNumber { get; set; }
         public int? ActivityTypeId { get; set; }
         public CurriculumRequirement Requirement { get; set; } = CurriculumRequirement.Mandatory;
         public int DisplayOrder { get; set; }
@@ -231,8 +308,33 @@ namespace DocumentPortal.Models.Curriculum
         public decimal? MinWeeklyHours { get; set; }
         public decimal? MaxWeeklyHours { get; set; }
         public short? AnnualHours { get; set; }
+        public CurriculumValueKind ValueKind { get; set; } = CurriculumValueKind.Fixed;
+        /// <summary>The subject does not apply on this grade and component (different from an empty cell or an explicit 0).</summary>
+        public bool IsNotApplicable { get; set; }
+        /// <summary>Requirement of this cell when it differs from the line (NULL = as the line).</summary>
+        public CurriculumRequirement? Requirement { get; set; }
+        public string? Notes { get; set; }
+        public string? MethodNotes { get; set; }
 
         public CurriculumTemplateItem? Item { get; set; }
         public CurriculumTemplateGrade? Grade { get; set; }
+        public List<CurriculumTemplateActivityHours> Activities { get; set; } = new();
+    }
+
+    /// <summary>
+    /// Distribution of the weekly hours of a cell on activity types (institutional templates only, e.g. Informatics 3 =
+    /// theory 1 + laboratory 2). The cell keeps the curricular value; the distribution is checked against it, never added to it.
+    /// </summary>
+    public class CurriculumTemplateActivityHours : ISharedNomenclature
+    {
+        public int Id { get; set; }
+        public int CurriculumTemplateId { get; set; }
+        public int? InstitutionId { get; set; }
+        public int CurriculumTemplateItemHoursId { get; set; }
+        public int ActivityTypeId { get; set; }
+        public decimal WeeklyHours { get; set; }
+
+        public CurriculumTemplateItemHours? Hours { get; set; }
+        public Subjects.ActivityType? ActivityType { get; set; }
     }
 }

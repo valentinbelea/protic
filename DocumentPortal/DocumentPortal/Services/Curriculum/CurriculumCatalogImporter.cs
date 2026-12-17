@@ -249,6 +249,8 @@ namespace DocumentPortal.Services.Curriculum
                     order += 10;
                     var item = new CurriculumTemplateItem
                     {
+                        // Each line of a definition is a row of the matrix.
+                        RowNumber = order / 10,
                         StandardSubjectId = std.Find(StandardKind.Subject, i.Subject)?.Id, Label = CurriculumText.Trim(i.Label),
                         ActivityTypeId = string.IsNullOrWhiteSpace(i.Activity) ? null : activities[i.Activity.Trim().ToUpperInvariant()].Id,
                         CurriculumComponentId = string.IsNullOrWhiteSpace(i.Component) ? null : components[i.Component.Trim().ToUpperInvariant()].Id,
@@ -259,7 +261,8 @@ namespace DocumentPortal.Services.Curriculum
                         item.Hours.Add(new CurriculumTemplateItemHours
                         {
                             Grade = grades[byte.Parse(key, CultureInfo.InvariantCulture)], Item = item,
-                            WeeklyHours = h.Weekly, MinWeeklyHours = h.Min, MaxWeeklyHours = h.Max, AnnualHours = h.Annual
+                            WeeklyHours = h.Weekly, MinWeeklyHours = h.Min, MaxWeeklyHours = h.Max, AnnualHours = h.Annual,
+                            ValueKind = CurriculumTemplateService.KindOf(h.Weekly, h.Min, h.Max, h.Annual)
                         });
                     t.Items.Add(item);
                 }

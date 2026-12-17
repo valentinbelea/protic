@@ -85,6 +85,9 @@ namespace DocumentPortal.Services.Curriculum
         private async Task<CurriculumTemplate?> LoadAsync(int id) =>
             await _db.CurriculumTemplates.AsNoTracking()
                 .Include(t => t.Grades)
+                .Include(t => t.Areas)
+                .Include(t => t.Components)
+                .Include(t => t.ReferenceTotals)
                 .Include(t => t.Items).ThenInclude(i => i.Hours)
                 .AsSplitQuery()
                 .FirstOrDefaultAsync(t => t.Id == id && t.InstitutionId == null && t.Status == CurriculumTemplateStatus.Published);

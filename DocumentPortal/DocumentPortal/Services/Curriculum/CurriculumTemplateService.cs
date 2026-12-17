@@ -147,10 +147,13 @@ namespace DocumentPortal.Services.Curriculum
         private readonly ApplicationDbContext _db;
         private readonly ITenantContext _tenant;
 
-        public CurriculumTemplateService(ApplicationDbContext db, ITenantContext tenant)
+        private readonly ICurriculumValidationService? _validation;
+
+        public CurriculumTemplateService(ApplicationDbContext db, ITenantContext tenant, ICurriculumValidationService? validation = null)
         {
             _db = db;
             _tenant = tenant;
+            _validation = validation;
         }
 
         public CurriculumPermissions Permissions => CurriculumPermissions.For(_tenant);
@@ -376,10 +379,18 @@ namespace DocumentPortal.Services.Curriculum
         }
 
         /// <summary>Institutions see their own templates and the published global ones; the platform administrator every global one.</summary>
-        private bool CanSee(CurriculumTemplate t, CurriculumPermissions p) =>
+        private bool CanSee(CurriculumTemplate t, CurriculumPermissions p) => IsVisible(t, p, InstitutionId);
+
+        internal static bool IsVisible(CurriculumTemplate t, CurriculumPermissions p, int? institutionId) =>
             t.InstitutionId == null
                 ? t.Status == CurriculumTemplateStatus.Published && (p.CanView || p.CanManageGlobal) || p.CanManageGlobal
-                : t.InstitutionId == InstitutionId && p.CanView;
+                : t.InstitutionId == institutionId && p.CanView;
+
+        /// <summary>Kind of a cell given by its values (lines entered in the line form or imported).</summary>
+        public static CurriculumValueKind KindOf(decimal? weekly, decimal? min, decimal? max, short? annual) =>
+            min != null || max != null ? CurriculumValueKind.Range
+            : weekly == null && annual != null ? CurriculumValueKind.Annual
+            : CurriculumValueKind.Fixed;
 
         public async Task<ServiceResult<IReadOnlyList<VersionRow>>> GetVersionsAsync(int id)
         {
@@ -658,6 +669,8 @@ namespace DocumentPortal.Services.Curriculum
                     {
                         CurriculumTemplateId = templateId, InstitutionId = template.InstitutionId,
                         CreatedAt = DateTime.UtcNow, CreatedByUserId = _tenant.UserId,
+                        // A line added with the form is a new row of the matrix.
+                        RowNumber = (await _db.CurriculumTemplateItems.Where(i => i.CurriculumTemplateId == templateId).MaxAsync(i => (int?)i.RowNumber) ?? 0) + 1,
                         DisplayOrder = input.DisplayOrder ?? ((await _db.CurriculumTemplateItems.Where(i => i.CurriculumTemplateId == templateId)
                             .MaxAsync(i => (int?)i.DisplayOrder) ?? 0) + 10)
                     };
@@ -763,6 +776,8 @@ namespace DocumentPortal.Services.Curriculum
                 existing.MinWeeklyHours = min;
                 existing.MaxWeeklyHours = max;
                 existing.AnnualHours = annual;
+                existing.ValueKind = KindOf(w, min, max, annual);
+                existing.IsNotApplicable = false;
             }
             return null;
         }
@@ -847,7 +862,10 @@ namespace DocumentPortal.Services.Curriculum
         private async Task<CurriculumTemplate?> LoadFullAsync(int id, bool tracking) =>
             await (tracking ? _db.CurriculumTemplates : _db.CurriculumTemplates.AsNoTracking())
                 .Include(x => x.Grades)
-                .Include(x => x.Items).ThenInclude(i => i.Hours)
+                .Include(x => x.Areas)
+                .Include(x => x.Components)
+                .Include(x => x.ReferenceTotals)
+                .Include(x => x.Items).ThenInclude(i => i.Hours).ThenInclude(h => h.Activities)
                 .Include(x => x.Items).ThenInclude(i => i.StandardSubject)
                 .Include(x => x.Items).ThenInclude(i => i.Subject)
                 .AsSplitQuery()
@@ -873,6 +891,14 @@ namespace DocumentPortal.Services.Curriculum
                 if (current!.Status != CurriculumTemplateStatus.Draft) return ServiceResult.Fail(ServiceErrorKind.Conflict, CurriculumMessages.NotDraft);
                 var problems = Validate(current, await StandardLookup.LoadAsync(_db), null);
                 if (problems.Count > 0) return ServiceResult.Fail(ServiceErrorKind.Validation, problems[0], null, problems.Skip(1).ToList());
+                // The errors of the plan check (values, distribution on activities, associations…) also block publishing.
+                if (_validation != null)
+                {
+                    var check = await _validation.CheckAsync(id);
+                    var errors = check.Value?.Issues.Where(i => i.Severity == IssueSeverity.Error).Select(i => new ServiceMessage(i.Key, i.Args)).ToList()
+                                 ?? new List<ServiceMessage>();
+                    if (errors.Count > 0) return ServiceResult.Fail(ServiceErrorKind.Validation, errors[0], null, errors.Skip(1).ToList());
+                }
                 current.Status = CurriculumTemplateStatus.Published;
                 current.PublishedAt = DateTime.UtcNow;
                 current.PublishedByUserId = _tenant.UserId;
@@ -1046,29 +1072,57 @@ namespace DocumentPortal.Services.Curriculum
                 gradeMap[g.Id] = ng;
                 copy.Grades.Add(ng);
             }
+            // Areas and columns of the plan, reference totals of the kept grades.
+            foreach (var a in source.Areas.OrderBy(a => a.DisplayOrder))
+                copy.Areas.Add(new CurriculumTemplateArea { InstitutionId = institutionId, CurriculumAreaId = a.CurriculumAreaId, DisplayOrder = a.DisplayOrder });
+            foreach (var c in source.Components.OrderBy(c => c.DisplayOrder))
+                copy.Components.Add(new CurriculumTemplateComponent { InstitutionId = institutionId, CurriculumComponentId = c.CurriculumComponentId, DisplayOrder = c.DisplayOrder });
+            foreach (var r in source.ReferenceTotals.Where(r => gradeMap.ContainsKey(r.CurriculumTemplateGradeId)))
+                copy.ReferenceTotals.Add(new CurriculumTemplateReferenceTotal
+                {
+                    InstitutionId = institutionId, Grade = gradeMap[r.CurriculumTemplateGradeId], CurriculumComponentId = r.CurriculumComponentId,
+                    CurriculumAreaId = r.CurriculumAreaId, WeeklyHours = r.WeeklyHours, MinWeeklyHours = r.MinWeeklyHours, MaxWeeklyHours = r.MaxWeeklyHours,
+                    Notes = r.Notes
+                });
+            // A row is copied whole when one of its lines has hours on the kept grades.
+            var keptRows = source.Items.Where(i => i.Hours.Any(h => gradeMap.ContainsKey(h.CurriculumTemplateGradeId))).Select(i => i.RowNumber).ToHashSet();
             foreach (var i in source.Items.OrderBy(i => i.DisplayOrder).ThenBy(i => i.Id))
             {
                 var hours = i.Hours.Where(h => gradeMap.ContainsKey(h.CurriculumTemplateGradeId)).ToList();
-                if (hours.Count == 0 && grades != null) continue;
+                if (grades != null && !keptRows.Contains(i.RowNumber)) continue;
                 int? subjectId = source.InstitutionId == institutionId ? i.SubjectId
                     : i.StandardSubjectId != null && subjectMap != null && subjectMap.TryGetValue(i.StandardSubjectId.Value, out var local) ? local : null;
                 var ni = new CurriculumTemplateItem
                 {
                     InstitutionId = institutionId, CurriculumAreaId = i.CurriculumAreaId, CurriculumComponentId = i.CurriculumComponentId,
                     StandardSubjectId = i.StandardSubjectId, SubjectId = institutionId == null ? null : subjectId, Label = i.Label,
+                    PositionCode = i.PositionCode, RowNumber = i.RowNumber,
                     ActivityTypeId = i.ActivityTypeId, Requirement = i.Requirement, DisplayOrder = i.DisplayOrder, Notes = i.Notes,
                     CreatedAt = now, CreatedByUserId = _tenant.UserId
                 };
                 foreach (var h in hours)
-                    ni.Hours.Add(new CurriculumTemplateItemHours
+                {
+                    var nh = new CurriculumTemplateItemHours
                     {
                         InstitutionId = institutionId, Grade = gradeMap[h.CurriculumTemplateGradeId], WeeklyHours = h.WeeklyHours,
-                        MinWeeklyHours = h.MinWeeklyHours, MaxWeeklyHours = h.MaxWeeklyHours, AnnualHours = h.AnnualHours
-                    });
+                        MinWeeklyHours = h.MinWeeklyHours, MaxWeeklyHours = h.MaxWeeklyHours, AnnualHours = h.AnnualHours,
+                        ValueKind = h.ValueKind, IsNotApplicable = h.IsNotApplicable, Requirement = h.Requirement, Notes = h.Notes, MethodNotes = h.MethodNotes
+                    };
+                    // The distribution on activity types belongs to the institution: copied only within it.
+                    if (institutionId != null && source.InstitutionId == institutionId)
+                        foreach (var a in h.Activities)
+                            nh.Activities.Add(new CurriculumTemplateActivityHours { InstitutionId = institutionId, ActivityTypeId = a.ActivityTypeId, WeeklyHours = a.WeeklyHours });
+                    ni.Hours.Add(nh);
+                }
                 copy.Items.Add(ni);
             }
             // The hours rows need the template id of the composite keys: EF sets it through the navigation of the item.
-            foreach (var ni in copy.Items) foreach (var h in ni.Hours) h.Item = ni;
+            foreach (var ni in copy.Items)
+            foreach (var h in ni.Hours)
+            {
+                h.Item = ni;
+                foreach (var a in h.Activities) a.Hours = h;
+            }
             return copy;
         }
 
@@ -1084,6 +1138,7 @@ namespace DocumentPortal.Services.Curriculum
                 var current = await _db.CurriculumTemplates.Include(x => x.Grades).Include(x => x.Items).ThenInclude(i => i.Hours).FirstAsync(x => x.Id == id);
                 if (current.Status != CurriculumTemplateStatus.Draft) return ServiceResult.Fail(ServiceErrorKind.Conflict, CurriculumMessages.NotDraft);
                 _db.CurriculumTemplateItemHours.RemoveRange(current.Items.SelectMany(i => i.Hours));
+                _db.CurriculumTemplateReferenceTotals.RemoveRange(await _db.CurriculumTemplateReferenceTotals.Where(r => r.CurriculumTemplateId == id).ToListAsync());
                 _db.CurriculumTemplates.Remove(current);
                 using (current.InstitutionId == null ? _db.BeginPlatformScope() : null) await _db.SaveChangesAsync();
                 return ServiceResult.Ok();

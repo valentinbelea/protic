@@ -92,6 +92,10 @@ namespace DocumentPortal.Data
         public DbSet<CurriculumTemplateGrade> CurriculumTemplateGrades { get; set; }
         public DbSet<CurriculumTemplateItem> CurriculumTemplateItems { get; set; }
         public DbSet<CurriculumTemplateItemHours> CurriculumTemplateItemHours { get; set; }
+        public DbSet<CurriculumTemplateArea> CurriculumTemplateAreas { get; set; }
+        public DbSet<CurriculumTemplateComponent> CurriculumTemplateComponents { get; set; }
+        public DbSet<CurriculumTemplateReferenceTotal> CurriculumTemplateReferenceTotals { get; set; }
+        public DbSet<CurriculumTemplateActivityHours> CurriculumTemplateActivityHours { get; set; }
 
         /// <summary>Active institution of the request; used by the global query filters.</summary>
         public int? CurrentInstitutionId => _tenantState.InstitutionId;

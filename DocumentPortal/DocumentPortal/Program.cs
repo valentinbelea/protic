@@ -81,6 +81,8 @@ builder.Services.AddScoped<DocumentPortal.Services.Curriculum.ICurriculumTakeove
 builder.Services.AddScoped<DocumentPortal.Services.Curriculum.IStandardMappingService, DocumentPortal.Services.Curriculum.StandardMappingService>();
 builder.Services.AddScoped<DocumentPortal.Services.Curriculum.IStandardNomenclatureService, DocumentPortal.Services.Curriculum.StandardNomenclatureService>();
 builder.Services.AddScoped<DocumentPortal.Services.Curriculum.ICurriculumCatalogImporter, DocumentPortal.Services.Curriculum.CurriculumCatalogImporter>();
+builder.Services.AddScoped<DocumentPortal.Services.Curriculum.ICurriculumEditorService, DocumentPortal.Services.Curriculum.CurriculumEditorService>();
+builder.Services.AddScoped<DocumentPortal.Services.Curriculum.ICurriculumValidationService, DocumentPortal.Services.Curriculum.CurriculumValidationService>();
 
 var app = builder.Build();
 
